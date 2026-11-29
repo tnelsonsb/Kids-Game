@@ -16,7 +16,7 @@ export class PointingHand {
   private chain?: Phaser.Tweens.TweenChain;
 
   constructor(private scene: Phaser.Scene) {
-    this.hand = addArt(scene, 0, 0, 'ui.hand').setOrigin(FINGERTIP.x, FINGERTIP.y).setDepth(2000).setVisible(false);
+    this.hand = addArt(scene, 0, 0, 'ui.hand-pointer').setOrigin(FINGERTIP.x, FINGERTIP.y).setDepth(2000).setVisible(false);
   }
 
   /** Taps twice on a spot. */

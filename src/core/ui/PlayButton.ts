@@ -10,7 +10,7 @@ import { sparkleBurst } from '../fx/particles';
  * unlocks properly on iOS).
  */
 export function createPlayButton(scene: Phaser.Scene, x: number, y: number, onPress: () => void): Phaser.GameObjects.Image {
-  const btn = addArt(scene, x, y, 'ui.playButton');
+  const btn = addArt(scene, x, y, 'ui.play-button');
   const b = baseScale(btn);
   const breathing = breathe(scene, btn, 0.06, 800);
   bob(scene, btn, 14, 1300);

@@ -6,6 +6,8 @@ import type Phaser from 'phaser';
  */
 export function installDebugOverlay(game: Phaser.Game, info: () => Record<string, string>): void {
   if (!new URLSearchParams(location.search).has('debug')) return;
+  // Handy for automated testing from the browser console.
+  (window as unknown as { game: Phaser.Game }).game = game;
   const box = document.createElement('div');
   box.style.cssText =
     'position:fixed;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 8px);z-index:20;' +

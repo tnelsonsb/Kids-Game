@@ -49,7 +49,11 @@ src/
     voice/VoicePlayer.ts  say(id): recorded clip → TTS fallback, ducks music
     save/SaveData.ts  stickers + counters
   manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
+    cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
+                     Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
+                     steps/ Stretch, Cover (paint|sprinkle), Place, Cook, Cut, Serve
   activities/<id>/   self-contained activity modules; activities/index.ts imports each one
+                     pizza/ = recipe.ts (all tuning + layout as data) + voice.ts + index.ts
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -71,6 +75,10 @@ src/
 - **Voice**: `app.voice.say('line.id')`; lines are registered per activity (`voiceLines`).
   `{name}` is the child's name (settings.childName; removed neatly when empty).
   `src/assets/voice/<id>.m4a` overrides TTS automatically.
+- **Cooking activities** are a `Recipe` (core/cooking/types.ts) played by `CookingScene`.
+  A new food = new recipe + voice lines + art; add a new step mechanic in core/cooking/steps/
+  only if no existing one fits (register it in `STEP_TYPES` in CookingScene.ts).
+  Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
 - **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity`,
   a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
   Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`.
@@ -81,12 +89,13 @@ src/
 
 ## Testing
 - iPad over Wi-Fi: `npm run dev`, open `http://<PC-IP>:5173` in Safari. Add `?debug` for an
-  FPS/version/audio/offline box. (Offline/home-screen install needs HTTPS → GitHub Pages.)
+  FPS/version/audio/offline box. `?debug` also exposes `window.game` so a whole play-through
+  can be scripted from the browser console (dispatch mouse events on `game.canvas`). (Offline/home-screen install needs HTTPS → GitHub Pages.)
 - GitHub Pages deploys automatically from `main` via `.github/workflows/deploy.yml`.
 
 ## Milestones
 1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden).
-2. Pizza game playable start→finish (placeholder art/sound). Set `START_SCENE` to pizza.
+2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
 3. Final art, animation polish (chef character), music, sfx, voice; texture atlases.
 4. Parental gate + settings (volumes, voice, play-time limit, child name, reset), offline
    hardening, perf pass on iPad 8, Kids Category checklist + privacy policy.

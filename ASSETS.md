@@ -16,9 +16,10 @@ professional later) works from this list.
 - Things drawn by code (not files): confetti, sparkles, tap ripples, the sauce "paint", the
   cut lines, and the finished pizza (it's assembled live from the layers below).
 
-> Note: three existing files will be renamed to match this naming style in Milestone 2:
-> `ui/playButton.svg` → `ui/play-button.svg`, `ui/hand.svg` → `ui/hand-pointer.svg`,
-> `bg/kitchen.svg` stays. (The `test/` folder goes away once the pizza game replaces it.)
+> Milestone 2 status: placeholder versions exist for everything the game uses today (ui buttons,
+> step icons, dough, sauce, cheese, toppings + bins, oven body/door/timer, cutter, serving plate,
+> bear parts, 3 stickers). Not made yet: title logo, chef, heaps, peel, steam/bubble/crumb art,
+> extra backgrounds and stickers. Code draws simple stand-ins for those where needed.
 
 ---
 
@@ -31,6 +32,7 @@ professional later) works from this list.
 | star.svg | ui | Smiling gold star (progress / reward) | 90 × 86 | No |
 | again-button.svg | ui | "Make another pizza": round green button, circular arrow around a small pizza | 260 × 260 | No |
 | home-button.svg | ui | "Back to the kitchen": round blue button with a little house | 260 × 260 | No |
+| done-button.svg | ui | "I'm finished" big green check (toppings step) | 220 × 220 | No |
 | parent-button.svg | ui | Small, plain, low-contrast gear for the parent corner (meant to be overlooked) | 72 × 72 | No |
 | step-dough.svg | ui | Step tracker icon: dough ball | 90 × 90 | No |
 | step-sauce.svg | ui | Step tracker icon: ladle of sauce | 90 × 90 | No |
@@ -182,7 +184,7 @@ bin front drawn over it so the pieces look like they're inside.
 
 ---
 
-**Total:** 98 image files: 17 shared UI, 3 backgrounds, 11 chef, 11 bear, 48 pizza-step
+**Total:** 99 image files: 18 shared UI, 3 backgrounds, 11 chef, 11 bear, 48 pizza-step
 pieces and 8 stickers. 4 already exist (play button, hand, star, kitchen background). The cooking pieces (sections 5–10) are
 the ones a future food (tacos, sundaes) would replace; the chef, buttons, step tracker and
 sticker system are reused as they are.

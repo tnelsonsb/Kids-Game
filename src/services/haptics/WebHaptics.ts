@@ -12,6 +12,9 @@ export class WebHaptics implements HapticsService {
 
   play(kind: HapticKind): void {
     if (!this.supported) return;
+    // Browsers refuse vibration until a real tap has happened; don't even ask before then.
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation;
+    if (activation && !activation.hasBeenActive) return;
     try {
       navigator.vibrate(PATTERNS[kind]);
     } catch {

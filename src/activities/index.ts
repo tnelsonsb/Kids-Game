@@ -4,3 +4,4 @@
  * registerActivity(...), then add one import line below.
  */
 import './test-kitchen';
+import './pizza';
