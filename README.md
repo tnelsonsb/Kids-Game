@@ -35,10 +35,15 @@ No code needed: just drop files in with the right name.
 
 | What | Where | Name it after… |
 |---|---|---|
-| Your voice | `src/assets/voice/` | the line id, e.g. `common.greatJob.m4a` (see `src/manifests/voice.ts`) |
+| Your voice | `src/assets/voice/` | the line id, e.g. `common.greatJob.m4a`: full list in [VOICE_LINES.md](VOICE_LINES.md) |
 | Sound effects | `src/assets/audio/sfx/` | the sound id, e.g. `pop.mp3` (see `src/manifests/audio.ts`) |
 | Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
 | Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `test/tomato.png` |
+
+**The voice:** every line is pre-made as a small MP3 in the friendly "Kristin" voice (public domain),
+so it sounds the same on every device and works offline. After changing any words in a voice-line
+file, run `npm run make-voice` to remake just the changed lines. (iPad voices you download in
+Settings can't be used by web apps; the native app version will be able to.)
 
 Use **.m4a** or **.mp3** for audio (older iPads can't play .ogg). The iPhone Voice Memos app
 records .m4a.
@@ -56,5 +61,7 @@ records .m4a.
 | `npm run build` | Make the final version in `dist/` |
 | `npm run preview` | Try the final version (with offline support) on this PC |
 | `npm run icons` | Rebuild the home-screen icons from `art/icon.svg` |
+| `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox) |
+| `npm run voice-list` | Refresh VOICE_LINES.md (what to record, and which you've done) |
 
 How the code is organized: see [CLAUDE.md](CLAUDE.md).

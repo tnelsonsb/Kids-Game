@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale } from '../../art';
 import { bob, breathe, idleWiggle, popIn, squash, stretch } from '../../fx/juice';
-import { sparkleBurst } from '../../fx/particles';
+import { sparkleBurst, trailSparkle } from '../../fx/particles';
 import { imageSize } from '../../../manifests/images';
 import { DESIGN } from '../../layout';
 import type { PlaceItem, PlaceStepConfig } from '../types';
@@ -31,6 +31,7 @@ export class PlaceStep extends Step<PlaceStepConfig> {
   private total = 0;
   private doneButton?: Phaser.GameObjects.Image;
   private readonly lift = 60;
+  private lastTrail = 0;
 
   start(): void {
     const { cfg } = this;
@@ -46,6 +47,10 @@ export class PlaceStep extends Step<PlaceStepConfig> {
       const dx = p.x - img.x;
       img.setPosition(p.x, p.y - this.lift);
       img.angle = Phaser.Math.Linear(img.angle, Phaser.Math.Clamp(dx * 0.6, -14, 14), 0.3);
+      if (this.scene.time.now - this.lastTrail > 70) {
+        this.lastTrail = this.scene.time.now;
+        trailSparkle(this.scene, img.x, img.y);
+      }
     });
     this.onInput('pointerup', () => this.drop());
 

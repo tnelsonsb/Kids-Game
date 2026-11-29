@@ -9,7 +9,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
     "typecheck": "tsc --noEmit",
-    "icons": "node scripts/make-icons.mjs"
+    "icons": "node scripts/make-icons.mjs",
+    "voice-list": "node scripts/voice-list.ts",
+    "make-voice": "node scripts/make-voice.ts"
   },
   "dependencies": {
     "phaser": "^4.2.1"

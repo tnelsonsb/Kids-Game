@@ -136,3 +136,38 @@ export function tapRipple(scene: Phaser.Scene, x: number, y: number): void {
     onComplete: () => ring.destroy(),
   });
 }
+
+/** One tiny twinkle, used as a trail behind something being dragged. */
+export function trailSparkle(scene: Phaser.Scene, x: number, y: number): void {
+  const star = scene.add
+    .image(x + Phaser.Math.Between(-14, 14), y + Phaser.Math.Between(-14, 14), 'fx.star')
+    .setTint(Phaser.Utils.Array.GetRandom([0xffffff, 0xffe066, 0xfff3b0]))
+    .setScale(s(0.35))
+    .setDepth(480);
+  scene.tweens.add({
+    targets: star,
+    scale: 0,
+    angle: 90,
+    y: star.y + 20,
+    duration: 420,
+    onComplete: () => star.destroy(),
+  });
+}
+
+/** Little pieces (crumbs, bubbles...) that hop out and fall with gravity. */
+export function crumbs(scene: Phaser.Scene, x: number, y: number, key: string, count = 5): void {
+  for (let i = 0; i < count; i++) {
+    const c = scene.add.image(x, y, key).setScale(1 / R).setDepth(600).setAngle(Phaser.Math.Between(0, 360));
+    const dx = Phaser.Math.Between(-70, 70);
+    scene.tweens.add({ targets: c, x: x + dx, duration: 600, ease: 'Linear' });
+    scene.tweens.add({
+      targets: c,
+      y: { from: y, to: y + Phaser.Math.Between(60, 130) },
+      angle: c.angle + Phaser.Math.Between(-200, 200),
+      alpha: { from: 1, to: 0 },
+      duration: 600,
+      ease: 'Quad.easeIn',
+      onComplete: () => c.destroy(),
+    });
+  }
+}

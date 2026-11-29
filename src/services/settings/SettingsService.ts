@@ -11,6 +11,12 @@ export interface Settings {
   playTimeLimitMinutes: number;
   /** Used in voice lines like "Great job, {name}!". Empty = lines skip the name. */
   childName: string;
+  /**
+   * Which iPad voice reads the lines, by name (e.g. "Tom"). Empty = pick the best
+   * one automatically. Download better voices on the iPad in Settings → Accessibility
+   * → Spoken Content → Voices; the game uses the highest-quality version installed.
+   */
+  voiceName: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -19,6 +25,7 @@ export const DEFAULT_SETTINGS: Settings = {
   voiceEnabled: true,
   playTimeLimitMinutes: 0,
   childName: '',
+  voiceName: 'Tom', // our family's pick; changeable in the parent settings (Milestone 4)
 };
 
 type Listener = (settings: Settings) => void;

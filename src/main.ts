@@ -39,7 +39,9 @@ async function start(): Promise<void> {
   const settings = await services.settings.load();
   services.audio.setMusicVolume(settings.musicVolume);
   services.audio.setSfxVolume(settings.sfxVolume);
+  services.speech.setPreferredVoice(settings.voiceName);
   services.settings.onChange((s) => {
+    services.speech.setPreferredVoice(s.voiceName);
     services.audio.setMusicVolume(s.musicVolume);
     services.audio.setSfxVolume(s.sfxVolume);
     if (!s.voiceEnabled) voice.stop();
@@ -86,6 +88,7 @@ async function start(): Promise<void> {
     scale: String(RENDER_SCALE),
     size: `${game.scale.width}x${game.scale.height}`,
     audio: app.audio.unlocked ? 'on' : 'locked (tap)',
+    voice: app.speech.describe(),
     offline: offlineStatus,
   }));
 

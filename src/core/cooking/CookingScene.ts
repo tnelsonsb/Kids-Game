@@ -5,7 +5,8 @@ import { bob, breathe, popIn, stretch } from '../fx/juice';
 import { confettiRain, sparkleBurst } from '../fx/particles';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { BaseScene } from '../scenes/BaseScene';
-import { addBackdrop } from '../ui/Backdrop';
+import { addBackdrop, switchBackdrop } from '../ui/Backdrop';
+import { Chef } from '../ui/Chef';
 import { Dish } from './Dish';
 import { StepTracker } from './StepTracker';
 import { CookStep } from './steps/CookStep';
@@ -41,6 +42,8 @@ export class CookingScene extends BaseScene {
   private index = 0;
   private hintFn?: (count: number) => void;
   private shared: StepContext['shared'] = {};
+  private backdrop!: Phaser.GameObjects.Image;
+  private chef?: Chef;
 
   constructor(protected recipe: Recipe) {
     super(recipe.sceneKey);
@@ -49,7 +52,7 @@ export class CookingScene extends BaseScene {
   create(): void {
     const r = this.recipe;
     this.setupScene({ music: r.music });
-    addBackdrop(this, r.backdrop);
+    this.backdrop = addBackdrop(this, r.backdrop);
     this.index = 0;
     this.current = undefined;
     this.hintFn = undefined;
@@ -66,6 +69,18 @@ export class CookingScene extends BaseScene {
       'ui.step-check',
     );
     this.useIdleHint({ firstDelayMs: 6000, repeatMs: 9000, onHint: (n) => this.hintFn?.(n) });
+
+    // The chef keeps the child company (drawn behind the topping bins).
+    if (r.chef) {
+      this.chef = new Chef(this, r.chef.x, r.chef.y, r.chef.scale).setDepth(60);
+      popIn(this, this.chef.container, 200, 600);
+      this.time.delayedCall(800, () => this.chef?.wave());
+      // A tap on the chef makes him giggle (the steps ignore taps up there).
+      this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
+        const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+        if (this.chef?.hitTest(p.x, p.y)) this.chef.tickle();
+      });
+    }
 
     app.voice.say(r.voice.intro, { interrupt: false });
     this.time.delayedCall(700, () => this.runStep(0));
@@ -97,7 +112,8 @@ export class CookingScene extends BaseScene {
     this.index = i;
     const cfg = this.recipe.steps[i];
     this.tracker.setCurrent(i);
-    if (cfg.music) app.audio.playMusic(cfg.music);
+    app.audio.playMusic(cfg.music ?? this.recipe.music);
+    this.backdrop = switchBackdrop(this, this.backdrop, cfg.backdrop ?? this.recipe.backdrop);
     this.hinter?.poke();
     this.hintFn = undefined;
     this.current = new STEP_TYPES[cfg.type](this.context(), cfg);
@@ -106,6 +122,7 @@ export class CookingScene extends BaseScene {
 
   private stepComplete(): void {
     this.tracker.markDone(this.index);
+    this.chef?.cheer();
     this.hand.hide();
     const last = this.index === this.recipe.steps.length - 1;
     if (last) {
@@ -128,6 +145,8 @@ export class CookingScene extends BaseScene {
     const stickerKey = r.stickers[(made - 1) % r.stickers.length];
     await app.save.addSticker(stickerKey);
 
+    app.audio.playMusic(r.finaleMusic ?? r.music);
+    app.audio.playSfx('rise');
     // A sunburst behind the sticker.
     const glow = this.add
       .image(DESIGN.cx, 520, 'fx.dot')
@@ -152,7 +171,7 @@ export class CookingScene extends BaseScene {
       this.tweens.add({ targets: glow, alpha: 0, duration: 400, onComplete: () => glow.destroy() });
       this.tweens.add({
         targets: sticker,
-        x: 120,
+        x: DESIGN.width - 120,
         y: 150,
         scaleX: b.x * 0.4,
         scaleY: b.y * 0.4,

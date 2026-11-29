@@ -10,4 +10,8 @@ export interface SpeechService {
   speak(text: string): Promise<void>;
   cancel(): void;
   readonly available: boolean;
+  /** Use this voice by name when it's installed ("" = choose automatically). */
+  setPreferredVoice(name: string): void;
+  /** Short description of the voice in use (shown in the ?debug box). */
+  describe(): string;
 }

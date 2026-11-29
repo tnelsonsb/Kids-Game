@@ -7,8 +7,8 @@ import { DESIGN, RENDER_SCALE } from '../layout';
  * screen is never completely still. It is drawn larger than the stage so
  * wider iPads never see an edge.
  */
-export function addBackdrop(scene: Phaser.Scene, key = 'bg.kitchen', bubbles = 7): void {
-  addArt(scene, DESIGN.cx, DESIGN.cy, key).setDepth(-100);
+export function addBackdrop(scene: Phaser.Scene, key = 'bg.kitchen', bubbles = 7): Phaser.GameObjects.Image {
+  const bg = addArt(scene, DESIGN.cx, DESIGN.cy, key).setDepth(-100);
 
   for (let i = 0; i < bubbles; i++) {
     const x = Phaser.Math.Between(-150, DESIGN.width + 150);
@@ -29,4 +29,26 @@ export function addBackdrop(scene: Phaser.Scene, key = 'bg.kitchen', bubbles = 7
       ease: 'Sine.easeInOut',
     });
   }
+  return bg;
+}
+
+/** Cross-fades to a different background picture. Returns the new one. */
+export function switchBackdrop(
+  scene: Phaser.Scene,
+  current: Phaser.GameObjects.Image,
+  key: string,
+  duration = 600,
+): Phaser.GameObjects.Image {
+  if (current.texture.key === key) return current;
+  const next = addArt(scene, DESIGN.cx, DESIGN.cy, key).setDepth(-99).setAlpha(0);
+  scene.tweens.add({
+    targets: next,
+    alpha: 1,
+    duration,
+    onComplete: () => {
+      current.destroy();
+      next.setDepth(-100);
+    },
+  });
+  return next;
 }

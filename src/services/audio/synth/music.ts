@@ -1,49 +1,78 @@
 import { midiToFreq, noiseBurst, tone, type SynthContext } from './tools';
 
 /**
- * Procedural background music: short, gentle loops written as data.
- * Notes are MIDI numbers (60 = middle C). `null` = rest.
+ * Procedural background music: gentle 8-bar loops written as data.
+ * Notes are MIDI numbers (60 = middle C, 72 = the C above). `_` = rest.
+ * Each bar has 8 steps (eighth notes).
+ *
+ * Moods: title (bouncy), kitchen (calm, for cooking), oven (playful tick-tock),
+ * party (celebration).
  *
  * These are placeholders. Drop a real music file named after the music id
  * (e.g. src/assets/audio/music/kitchen.mp3) and it replaces the loop automatically.
  */
 export interface Song {
   bpm: number;
-  /** One chord per bar (played as soft plucks). */
+  /** One chord per bar (soft plucks). */
   chords: number[][];
   /** Bass root note per bar. */
   bassRoots: number[];
-  /** 8 steps per bar (eighth notes): 1 = play bass. */
+  /** 8 steps: 1 = bass note. */
   bassPattern: number[];
-  /** 8 steps per bar: which steps pluck the chord. */
+  /** 8 steps: 1 = pluck the chord. */
   chordPattern: number[];
-  /** Melody, 8 steps per bar for the whole loop. */
+  /** The tune: 8 steps per bar for the whole loop. */
   melody: (number | null)[];
-  /** 8 steps per bar: shaker loudness 0..1. */
-  shaker: number[];
+  /** Echo the tune softly on a bell one octave up (every other bar). */
+  bell?: boolean;
+  /** Percussion, 8 steps each, values = loudness 0..1. */
+  shaker?: number[];
+  kick?: number[];
+  clap?: number[];
+  /** Woodblock "tick-tock". */
+  wood?: number[];
+  /** Melody instrument tone: 'marimba' (default) or 'flute'. */
+  lead?: 'marimba' | 'flute';
 }
 
 const _ = null;
 
+const C = [52, 55, 60];
+const F = [53, 57, 60];
+const G = [55, 59, 62];
+const Am = [52, 57, 60];
+const Bb = [53, 58, 62];
+const Gm = [55, 58, 62];
+const Dm = [53, 57, 62];
+const Em = [52, 55, 59];
+const D = [54, 57, 62];
+
 export const SONGS: Record<string, Song> = {
   title: {
-    bpm: 116,
-    chords: [[52, 55, 60], [53, 57, 60], [55, 59, 62], [52, 55, 60]],
-    bassRoots: [36, 41, 43, 36],
+    bpm: 120,
+    chords: [C, F, G, C, Am, F, G, C],
+    bassRoots: [36, 41, 43, 36, 45, 41, 43, 36],
     bassPattern: [1, 0, 0, 0, 1, 0, 1, 0],
-    chordPattern: [1, 0, 1, 0, 1, 0, 1, 0],
+    chordPattern: [0, 0, 1, 0, 0, 0, 1, 0],
     melody: [
       76, _, 79, _, 84, _, 79, _,
       81, _, 77, _, 81, _, 84, _,
       79, _, 74, _, 79, 81, 79, _,
       76, _, 72, _, 76, _, _, _,
+      76, _, 77, _, 79, _, 81, _,
+      84, _, 81, _, 77, _, 81, _,
+      79, _, 83, _, 86, _, 83, _,
+      84, _, _, _, 72, _, _, _,
     ],
+    bell: true,
     shaker: [0.5, 0.2, 0.6, 0.2, 0.5, 0.2, 0.6, 0.3],
+    kick: [0.8, 0, 0, 0, 0.6, 0, 0, 0],
+    clap: [0, 0, 0.5, 0, 0, 0, 0.5, 0],
   },
   kitchen: {
-    bpm: 92,
-    chords: [[53, 57, 60], [53, 58, 62], [55, 58, 62], [52, 55, 60]],
-    bassRoots: [41, 46, 43, 36],
+    bpm: 96,
+    chords: [F, Bb, Gm, C, F, Dm, Bb, C],
+    bassRoots: [41, 46, 43, 36, 41, 38, 46, 36],
     bassPattern: [1, 0, 0, 0, 1, 0, 0, 0],
     chordPattern: [1, 0, 0, 1, 0, 0, 1, 0],
     melody: [
@@ -51,20 +80,81 @@ export const SONGS: Record<string, Song> = {
       74, _, _, 72, 70, _, _, _,
       67, _, 70, _, 74, _, 72, 70,
       72, _, _, _, 76, _, _, _,
+      77, _, 76, _, 72, _, 69, _,
+      74, _, 72, _, 69, _, 65, _,
+      70, _, 72, _, 74, _, 77, _,
+      76, _, 74, _, 72, _, _, _,
     ],
+    bell: true,
+    lead: 'flute',
     shaker: [0.3, 0, 0.2, 0, 0.3, 0, 0.2, 0.1],
+    kick: [0.4, 0, 0, 0, 0, 0, 0, 0],
+  },
+  oven: {
+    bpm: 108,
+    chords: [G, Em, C, D, G, Em, C, D],
+    bassRoots: [43, 40, 36, 38, 43, 40, 36, 38],
+    bassPattern: [1, 0, 1, 0, 1, 0, 1, 0],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      79, _, 78, 79, _, 74, _, _,
+      76, _, 74, 76, _, 71, _, _,
+      72, 74, 76, _, 79, _, 76, _,
+      74, _, _, _, 78, _, _, _,
+      79, _, 83, _, 81, _, 79, _,
+      76, _, 79, _, 78, _, 76, _,
+      74, _, 76, _, 72, _, 71, _,
+      74, _, 78, _, 81, _, _, _,
+    ],
+    wood: [0.6, 0, 0.4, 0, 0.6, 0, 0.4, 0],
+    shaker: [0, 0.2, 0, 0.2, 0, 0.2, 0, 0.2],
+  },
+  party: {
+    bpm: 132,
+    chords: [C, G, [57, 60, 64], F, C, G, F, G],
+    bassRoots: [36, 43, 45, 41, 36, 43, 41, 43],
+    bassPattern: [1, 0, 1, 0, 1, 0, 1, 1],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      84, _, 84, _, 79, _, 84, _,
+      86, _, 86, _, 83, _, 79, _,
+      84, _, 81, _, 76, _, 81, _,
+      77, _, 81, _, 84, _, 89, _,
+      88, _, 86, _, 84, _, 79, _,
+      83, _, 86, _, 91, _, 86, _,
+      84, _, 81, _, 77, _, 81, _,
+      79, _, 83, _, 86, _, _, _,
+    ],
+    bell: true,
+    shaker: [0.5, 0.3, 0.5, 0.3, 0.5, 0.3, 0.5, 0.3],
+    kick: [0.9, 0, 0, 0, 0.9, 0, 0, 0],
+    clap: [0, 0, 0.7, 0, 0, 0, 0.7, 0],
   },
 };
 
-/** Instruments: all soft and round, nothing harsh. */
+// ---------------------------------------------------------------------------
+// Instruments: all soft and round, nothing harsh.
+
 function marimba(s: SynthContext, t: number, midi: number, vel: number): void {
   const f = midiToFreq(midi);
-  tone(s, t, { f0: f, dur: 0.45, peak: 0.22 * vel, attack: 0.003 });
-  tone(s, t, { f0: f * 4, dur: 0.06, peak: 0.04 * vel, attack: 0.002 });
+  tone(s, t, { f0: f, dur: 0.45, peak: 0.2 * vel, attack: 0.003 });
+  tone(s, t, { f0: f * 4, dur: 0.06, peak: 0.035 * vel, attack: 0.002 });
+}
+
+function flute(s: SynthContext, t: number, midi: number, vel: number): void {
+  const f = midiToFreq(midi);
+  tone(s, t, { type: 'triangle', f0: f, dur: 0.5, peak: 0.13 * vel, attack: 0.04, vibrato: { rate: 5, depth: 3 } });
+  tone(s, t, { f0: f * 2, dur: 0.3, peak: 0.02 * vel, attack: 0.04 });
+}
+
+function bell(s: SynthContext, t: number, midi: number, vel: number): void {
+  const f = midiToFreq(midi + 12);
+  tone(s, t, { f0: f, dur: 0.7, peak: 0.05 * vel, attack: 0.002 });
+  tone(s, t, { f0: f * 3.01, dur: 0.25, peak: 0.015 * vel, attack: 0.002 });
 }
 
 function pluck(s: SynthContext, t: number, midi: number, vel: number): void {
-  tone(s, t, { type: 'triangle', f0: midiToFreq(midi), dur: 0.35, peak: 0.07 * vel, attack: 0.01 });
+  tone(s, t, { type: 'triangle', f0: midiToFreq(midi), dur: 0.35, peak: 0.065 * vel, attack: 0.01 });
 }
 
 function bass(s: SynthContext, t: number, midi: number): void {
@@ -73,6 +163,20 @@ function bass(s: SynthContext, t: number, midi: number): void {
 
 function shaker(s: SynthContext, t: number, vel: number): void {
   noiseBurst(s, t, { dur: 0.045, peak: 0.05 * vel, filter: 'highpass', freq: 6000 });
+}
+
+function kick(s: SynthContext, t: number, vel: number): void {
+  tone(s, t, { f0: 130, f1: 48, dur: 0.18, peak: 0.32 * vel, attack: 0.002 });
+}
+
+function clap(s: SynthContext, t: number, vel: number): void {
+  for (const d of [0, 0.012, 0.024]) {
+    noiseBurst(s, t + d, { dur: 0.06, peak: 0.07 * vel, filter: 'bandpass', freq: 1600, q: 1.2 });
+  }
+}
+
+function wood(s: SynthContext, t: number, vel: number, high: boolean): void {
+  tone(s, t, { f0: high ? 1250 : 940, dur: 0.06, peak: 0.12 * vel, attack: 0.001 });
 }
 
 /**
@@ -118,14 +222,23 @@ export class SongPlayer {
   private playStep(step: number, t: number): void {
     const song = this.song;
     const bar = Math.floor(step / 8);
-    const inBar = step % 8;
+    const i = step % 8;
     const m = song.melody[step];
-    if (m != null) marimba(this.s, t, m, inBar % 2 === 0 ? 1 : 0.8);
-    if (song.chordPattern[inBar]) {
-      for (const n of song.chords[bar]) pluck(this.s, t, n, inBar === 0 ? 1 : 0.7);
+    if (m != null) {
+      const vel = i % 2 === 0 ? 1 : 0.8;
+      if (song.lead === 'flute') flute(this.s, t, m, vel);
+      else marimba(this.s, t, m, vel);
+      if (song.bell && bar % 2 === 1) bell(this.s, t + this.stepDur, m, vel);
     }
-    if (song.bassPattern[inBar]) bass(this.s, t, song.bassRoots[bar]);
-    const sh = song.shaker[inBar];
+    if (song.chordPattern[i]) for (const n of song.chords[bar]) pluck(this.s, t, n, i === 0 ? 1 : 0.7);
+    if (song.bassPattern[i]) bass(this.s, t, song.bassRoots[bar]);
+    const sh = song.shaker?.[i] ?? 0;
     if (sh > 0) shaker(this.s, t, sh);
+    const k = song.kick?.[i] ?? 0;
+    if (k > 0) kick(this.s, t, k);
+    const c = song.clap?.[i] ?? 0;
+    if (c > 0) clap(this.s, t, c);
+    const w = song.wood?.[i] ?? 0;
+    if (w > 0) wood(this.s, t, w, i % 4 === 0);
   }
 }

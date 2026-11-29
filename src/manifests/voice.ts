@@ -1,34 +1,8 @@
 /**
- * VOICE-LINE MANIFEST: everything the game says out loud, by id.
- *
- * - `{name}` is replaced with the child's name from parent settings. If no name
- *   is set, it's left out neatly ("Great job, {name}!" -> "Great job!").
- * - To use YOUR OWN VOICE: record a clip and save it as
- *       src/assets/voice/<id>.m4a   (or .mp3 / .wav)
- *   e.g. src/assets/voice/common.greatJob.m4a
- *   It's then used instead of the robot voice automatically.
- *
- * Each activity adds its own lines (see its config folder); these are shared.
+ * VOICE FILES: finds your recorded clips (src/assets/voice/<line id>.m4a) at
+ * build time. The words themselves live in voiceLines.ts and each activity's voice.ts.
  */
-export const COMMON_VOICE_LINES: Record<string, string> = {
-  'common.tapToPlay': 'Tap the big button to play!',
-  'common.letsCook': "Let's cook, {name}!",
-  'common.greatJob': 'Great job, {name}!',
-  'common.yay': 'Yay!',
-  'common.wow': 'Wow!',
-  'common.youDidIt': 'You did it!',
-  'common.again': "Let's do it again!",
-  'number.1': 'One!',
-  'number.2': 'Two!',
-  'number.3': 'Three!',
-  'number.4': 'Four!',
-  'number.5': 'Five!',
-  'number.6': 'Six!',
-  'number.7': 'Seven!',
-  'number.8': 'Eight!',
-  'number.9': 'Nine!',
-  'number.10': 'Ten!',
-};
+export { COMMON_VOICE_LINES } from './voiceLines';
 
 const voiceFiles = import.meta.glob('../assets/voice/*.{m4a,mp3,wav,aac}', {
   eager: true,
@@ -36,7 +10,14 @@ const voiceFiles = import.meta.glob('../assets/voice/*.{m4a,mp3,wav,aac}', {
   import: 'default',
 }) as Record<string, string>;
 
-/** Recorded clips found at build time, by line id. */
-export const VOICE_FILES: Record<string, string> = Object.fromEntries(
-  Object.entries(voiceFiles).map(([path, url]) => [path.split('/').pop()!.replace(/\.[^.]+$/, ''), url]),
-);
+/**
+ * Clips found at build time, by line id. If a line has both a generated .mp3
+ * and your own recording (.m4a/.wav/.aac), your recording wins.
+ */
+export const VOICE_FILES: Record<string, string> = {};
+for (const [path, url] of Object.entries(voiceFiles)) {
+  const file = path.split('/').pop()!;
+  const id = file.replace(/\.[^.]+$/, '');
+  const isMp3 = file.endsWith('.mp3');
+  if (!VOICE_FILES[id] || !isMp3) VOICE_FILES[id] = url;
+}

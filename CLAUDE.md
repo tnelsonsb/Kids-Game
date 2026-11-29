@@ -27,6 +27,16 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run build`: type-check + production build into `dist/` (with service worker).
 - `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
 - `npm run icons`: regenerate home-screen icons from `art/icon.svg`.
+- `npm run make-voice`: generate voice clips (Piper TTS, public-domain "Kristin" voice) into
+  src/assets/voice/<id>.mp3 for new/changed lines (`-- --force` all, `-- --sample`, `--voice ljspeech`).
+  Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with piper-tts 1.8.0,
+  onnxruntime, lameenc + voices/). Generated ids are tracked in src/assets/voice/_generated.json;
+  parent recordings (.m4a/.wav/.aac) always win and are never overwritten.
+  iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
+  which is why voice lines ship as generated clips; device TTS is only the last fallback.
+- `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
+  Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
+  plain data so this Node script can read them.
 - `npm run typecheck`
 
 ## Architecture
@@ -45,7 +55,8 @@ src/
                      particles.ts (confetti, sparkles, puffs, tap ripple)
     input/dragDrop.ts  makeDraggable() + DropZone magnets
     scenes/BaseScene.ts  every scene extends this
-    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop
+    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop),
+                     Chef (multi-part animated character; mouth syncs to VoicePlayer.onSpeaking)
     voice/VoicePlayer.ts  say(id): recorded clip → TTS fallback, ducks music
     save/SaveData.ts  stickers + counters
   manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
@@ -96,7 +107,10 @@ src/
 ## Milestones
 1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden).
 2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
-3. Final art, animation polish (chef character), music, sfx, voice; texture atlases.
+3. ✅ Chef character, title logo, per-step backgrounds + music (title/kitchen/oven/party),
+   new sfx (tick, clunk, slice, yum, rise), steam/bubbles/crumbs/drag trails, 6 stickers,
+   generated Kristin voice clips for every line + VOICE_LINES.md. Texture atlases deferred: iPad 8 runs smoothly;
+   revisit only if FPS drops.
 4. Parental gate + settings (volumes, voice, play-time limit, child name, reset), offline
    hardening, perf pass on iPad 8, Kids Category checklist + privacy policy.
 5. Kitchen hub launching activities from the registry; prove a 2nd food is mostly data.

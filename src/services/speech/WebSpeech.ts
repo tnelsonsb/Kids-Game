@@ -12,11 +12,28 @@ export class WebSpeech implements SpeechService {
   private voice: SpeechSynthesisVoice | null = null;
   private unlocked = false;
   private finishCurrent: (() => void) | null = null;
+  /** How many voices the iPad listed last time we chose (to notice late arrivals). */
+  private seenVoiceCount = 0;
+  private preferredName = '';
 
   constructor() {
     if (!this.available) return;
     this.pickVoice();
     speechSynthesis.addEventListener?.('voiceschanged', () => this.pickVoice());
+  }
+
+  setPreferredVoice(name: string): void {
+    this.preferredName = name.trim();
+    if (this.available) this.pickVoice();
+  }
+
+  /** For the ?debug box: which voice is in use, and how many English ones exist. */
+  describe(): string {
+    if (!this.available) return 'none (no speech)';
+    this.refreshIfChanged();
+    const english = speechSynthesis.getVoices().filter((v) => v.lang?.toLowerCase().startsWith('en'));
+    if (!this.voice) return `default (${english.length} English found)`;
+    return `${this.voice.name} [${quality(this.voice)}] of ${english.length} English`;
   }
 
   unlock(): void {
@@ -32,6 +49,9 @@ export class WebSpeech implements SpeechService {
   speak(text: string): Promise<void> {
     if (!this.available) return Promise.resolve();
     this.cancel();
+    // iPadOS often lists its voices late (or after a new voice is downloaded),
+    // and doesn't always announce it, so check again before every line.
+    this.refreshIfChanged();
     return new Promise((resolve) => {
       const u = new SpeechSynthesisUtterance(text);
       if (this.voice) u.voice = this.voice;
@@ -64,17 +84,49 @@ export class WebSpeech implements SpeechService {
     finish?.();
   }
 
+  private refreshIfChanged(): void {
+    const count = speechSynthesis.getVoices().length;
+    if (count !== this.seenVoiceCount) this.pickVoice();
+  }
+
   private pickVoice(): void {
     const voices = speechSynthesis.getVoices();
+    this.seenVoiceCount = voices.length;
     if (!voices.length) return;
     const english = voices.filter((v) => v.lang?.toLowerCase().startsWith('en'));
-    for (const name of PREFERRED_VOICES) {
-      const v = english.find((x) => x.name.includes(name));
-      if (v) {
-        this.voice = v;
-        return;
-      }
-    }
-    this.voice = english.find((v) => v.lang === 'en-US') ?? english[0] ?? null;
+    // Score each voice: downloaded high-quality voices first, then friendly
+    // US/UK voices; novelty voices (Bells, Bubbles...) never.
+    // On iPad the quality usually appears only in the hidden ID ("voiceURI"),
+    // e.g. com.apple.voice.enhanced.en-US.Samantha, while the name is just "Samantha".
+    const novelty = /bad news|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|albert|fred|junior|ralph|eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;
+    const score = (v: SpeechSynthesisVoice) => {
+      if (novelty.test(v.name)) return -100;
+      let s = 0;
+      const q = quality(v);
+      if (q === 'premium') s += 40;
+      if (q === 'enhanced') s += 30;
+      // The parent's chosen voice wins over everything (in its best quality).
+      if (this.preferredName && baseName(v) === this.preferredName.toLowerCase()) s += 1000;
+      if (v.default) s += 10;
+      const pref = PREFERRED_VOICES.findIndex((p) => v.name.includes(p));
+      if (pref >= 0) s += 8 - pref;
+      if (v.lang === 'en-US') s += 5;
+      if (v.localService) s += 3; // on-device = works offline
+      return s;
+    };
+    this.voice = [...english].sort((a, b) => score(b) - score(a))[0] ?? null;
   }
+}
+
+/** "Tom (Enhanced)" or "Tom" -> "tom". */
+function baseName(v: SpeechSynthesisVoice): string {
+  return v.name.replace(/\(.*\)/, '').trim().toLowerCase();
+}
+
+/** "premium" / "enhanced" / "standard", from the voice's name or hidden ID. */
+function quality(v: SpeechSynthesisVoice): 'premium' | 'enhanced' | 'standard' {
+  const id = `${v.name} ${v.voiceURI}`.toLowerCase();
+  if (id.includes('premium')) return 'premium';
+  if (id.includes('enhanced')) return 'enhanced';
+  return 'standard';
 }

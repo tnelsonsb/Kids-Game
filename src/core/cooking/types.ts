@@ -37,6 +37,8 @@ interface StepBase {
   voice: StepVoice;
   /** Music id for this step (else the recipe's music). */
   music?: string;
+  /** Background picture for this step (else the recipe's backdrop). */
+  backdrop?: string;
 }
 
 export interface StretchStepConfig extends StepBase {
@@ -190,7 +192,11 @@ export interface Recipe {
   /** Scene key, e.g. "Pizza". */
   sceneKey: string;
   music: string;
+  /** Music for the sticker/celebration at the end. */
+  finaleMusic?: string;
   backdrop: string;
+  /** Where the chef stands (stage position + size). Leave out for no chef. */
+  chef?: { x: number; y: number; scale: number };
   dish: DishConfig;
   steps: StepConfig[];
   voice: {

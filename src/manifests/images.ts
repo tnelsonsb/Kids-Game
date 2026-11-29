@@ -21,6 +21,10 @@ export const IMAGES: Record<string, ImageEntry> = {
   'ui.hand-pointer': { width: 150, height: 190 },
   'ui.star': { width: 90, height: 86 },
   'bg.kitchen': { width: 2000, height: 1400 },
+  'bg.kitchen-oven': { width: 2000, height: 1400 },
+  'bg.dining': { width: 2000, height: 1400 },
+  'ui.title-logo': { width: 760, height: 520 },
+  'ui.title-logo-hat': { width: 300, height: 220 },
 
   'ui.again-button': { width: 260, height: 260 },
   'ui.home-button': { width: 260, height: 260 },
@@ -66,6 +70,21 @@ export const IMAGES: Record<string, ImageEntry> = {
   'pizza.cutter-wheel': { width: 120, height: 120 },
   'pizza.serving-plate': { width: 400, height: 260 },
 
+  'chars.chef-body': { width: 300, height: 340 },
+  'chars.chef-head': { width: 240, height: 230 },
+  'chars.chef-hat': { width: 220, height: 190 },
+  'chars.chef-eyes-open': { width: 130, height: 60 },
+  'chars.chef-eyes-closed': { width: 130, height: 40 },
+  'chars.chef-mustache': { width: 120, height: 40 },
+  'chars.chef-mouth-smile': { width: 90, height: 40 },
+  'chars.chef-mouth-open': { width: 90, height: 60 },
+  'chars.chef-mouth-oh': { width: 50, height: 50 },
+  'chars.chef-arm-left': { width: 110, height: 200 },
+  'chars.chef-arm-right': { width: 110, height: 200 },
+  'chars.crumb': { width: 24, height: 20 },
+  'pizza.steam-wisp': { width: 90, height: 140 },
+  'pizza.cheese-bubble': { width: 40, height: 40 },
+
   'chars.bear-body': { width: 360, height: 360 },
   'chars.bear-head': { width: 280, height: 250 },
   'chars.bear-eyes-open': { width: 130, height: 50 },
@@ -77,6 +96,9 @@ export const IMAGES: Record<string, ImageEntry> = {
   'stickers.sticker-pizza': { width: 240, height: 240 },
   'stickers.sticker-bear': { width: 240, height: 240 },
   'stickers.sticker-oven': { width: 240, height: 240 },
+  'stickers.sticker-chef-hat': { width: 240, height: 240 },
+  'stickers.sticker-pepperoni': { width: 240, height: 240 },
+  'stickers.sticker-mushroom': { width: 240, height: 240 },
 
   // M1 test kitchen
   'test.tomato': { width: 150, height: 150 },

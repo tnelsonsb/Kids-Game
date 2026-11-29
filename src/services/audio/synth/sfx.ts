@@ -99,6 +99,36 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     }
   },
 
+  /** Oven timer tick. */
+  tick(s, t, p) {
+    tone(s, t, { f0: 1500 * p, dur: 0.04, peak: 0.12, attack: 0.001 });
+  },
+
+  /** Oven door shutting: a soft, rounded thunk. */
+  clunk(s, t, p) {
+    tone(s, t, { f0: 180 * p, f1: 90 * p, dur: 0.2, peak: 0.45 });
+    noiseBurst(s, t, { dur: 0.08, peak: 0.25, filter: 'lowpass', freq: 900 });
+  },
+
+  /** Pizza cutter: a bright rolling swish. */
+  slice(s, t, p) {
+    noiseBurst(s, t, { dur: 0.32, peak: 0.28, filter: 'bandpass', freq: 2400, freqEnd: 5200, q: 3, attack: 0.03 });
+    tone(s, t, { type: 'triangle', f0: 1800 * p, f1: 2600 * p, dur: 0.25, peak: 0.05 });
+  },
+
+  /** "Mmm!": a happy humming rise. */
+  yum(s, t, p) {
+    tone(s, t, { type: 'triangle', f0: 260 * p, f1: 390 * p, dur: 0.5, peak: 0.25, attack: 0.05, vibrato: { rate: 7, depth: 10 } });
+    tone(s, t + 0.45, { type: 'triangle', f0: 390 * p, f1: 520 * p, dur: 0.35, peak: 0.2, vibrato: { rate: 7, depth: 10 } });
+  },
+
+  /** A magical rising sweep (reveals, stickers). */
+  rise(s, t, p) {
+    [72, 76, 79, 84, 88, 91, 96].forEach((m, i) => {
+      tone(s, t + i * 0.045, { type: 'triangle', f0: midiToFreq(m) * p, dur: 0.3, peak: 0.08 });
+    });
+  },
+
   /** A marimba note. Used for counting: pass a rising pitch for each number. */
   note(s, t, p) {
     const f = midiToFreq(72) * p;

@@ -16,10 +16,12 @@ professional later) works from this list.
 - Things drawn by code (not files): confetti, sparkles, tap ripples, the sauce "paint", the
   cut lines, and the finished pizza (it's assembled live from the layers below).
 
-> Milestone 2 status: placeholder versions exist for everything the game uses today (ui buttons,
-> step icons, dough, sauce, cheese, toppings + bins, oven body/door/timer, cutter, serving plate,
-> bear parts, 3 stickers). Not made yet: title logo, chef, heaps, peel, steam/bubble/crumb art,
-> extra backgrounds and stickers. Code draws simple stand-ins for those where needed.
+> Status after Milestone 3: made (in our own placeholder-plus style): everything the game
+> uses, including the chef (all parts), title logo + hat, kitchen-oven and dining backgrounds,
+> 6 stickers, steam wisp, cheese bubble, crumb. Still not made (not needed by the game yet):
+> parent-button, tile-pizza (Milestone 4/5), heaps, peel, oven glow/inside/glass-shine/smoke,
+> cut-guide, flour/sauce extras, bear cheeks/arms, sticker-shine. The game draws simple
+> stand-ins where these would go.
 
 ---
 

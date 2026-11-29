@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale, setBaseScale } from '../../art';
 import { bob, popIn, stretch } from '../../fx/juice';
-import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
+import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../../fx/particles';
 import type { ServeStepConfig } from '../types';
 import { Step } from './Step';
 
@@ -23,6 +23,7 @@ export class ServeStep extends Step<ServeStepConfig> {
   private grabOffset = { x: 0, y: 0 };
   private eating = false;
   private fed = 0;
+  private lastTrail = 0;
 
   start(): void {
     const { scene, cfg } = this;
@@ -55,6 +56,10 @@ export class ServeStep extends Step<ServeStepConfig> {
       if (!this.held || !pointer.isDown) return;
       const p = this.stagePoint(pointer);
       this.held.setPosition(p.x + this.grabOffset.x, p.y + this.grabOffset.y);
+      if (this.scene.time.now - this.lastTrail > 70) {
+        this.lastTrail = this.scene.time.now;
+        trailSparkle(this.scene, this.held.x, this.held.y);
+      }
     });
     this.onInput('pointerup', () => this.release());
 
@@ -176,7 +181,7 @@ export class ServeStep extends Step<ServeStepConfig> {
           const left = 1 - (i + 1) / cfg.chomps;
           const b = baseScale(slice);
           scene.tweens.add({ targets: slice, scale: b.x * Math.max(0.05, left), duration: 120 });
-          puff(scene, slice.x, slice.y - 20, 0xf2b866, 6);
+          crumbs(scene, slice.x, slice.y - 10, 'chars.crumb', 5);
         });
       });
     }
@@ -192,7 +197,8 @@ export class ServeStep extends Step<ServeStepConfig> {
     this.eyes.setTexture(c.eyesClosed);
     this.mouth.setTexture(c.mouthHappy);
     stretch(scene, this.customer, 0.15, 600);
-    app.audio.playSfx('cheer');
+    app.audio.playSfx('yum');
+    scene.time.delayedCall(500, () => app.audio.playSfx('cheer'));
     app.haptics.play('success');
     confettiBurst(scene, this.customer.x, this.customer.y - 120, 60);
     sparkleBurst(scene, this.customer.x, this.customer.y - 160, 20);

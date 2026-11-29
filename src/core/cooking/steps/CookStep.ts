@@ -137,7 +137,7 @@ export class CookStep extends Step<CookStepConfig> {
     const { scene, cfg } = this;
     const db = baseScale(this.door);
     scene.tweens.add({ targets: this.door, scaleY: db.y, duration: 380, ease: 'Back.easeOut' });
-    app.audio.playSfx('pop', { pitch: 0.7 });
+    app.audio.playSfx('clunk');
     squash(scene, this.body, 0.05);
     if (cfg.cookingVoice) scene.time.delayedCall(500, () => app.voice.say(cfg.cookingVoice!));
 
@@ -174,14 +174,61 @@ export class CookStep extends Step<CookStepConfig> {
       loop: true,
       callback: () => app.audio.playSfx('sizzle', { volume: 0.7 }),
     });
+    const tick = scene.time.addEvent({ delay: 500, loop: true, callback: () => app.audio.playSfx('tick') });
+    const bubbles = scene.time.addEvent({
+      delay: 260,
+      loop: true,
+      callback: () => this.cheeseBubble(slot.x + Phaser.Math.Between(-110, 110), slot.y + Phaser.Math.Between(-60, 60)),
+    });
     app.audio.playSfx('sizzle', { volume: 0.7 });
 
     scene.time.delayedCall(cfg.durationMs, () => {
       steam.remove();
       sizzle.remove();
+      tick.remove();
+      bubbles.remove();
       if (cfg.transform.pieceTint) d.tintPieces(cfg.transform.pieceTint);
       this.openDoor();
     });
+  }
+
+  /** A little cheese bubble that grows and pops (seen through the oven window). */
+  private cheeseBubble(x: number, y: number): void {
+    const b = addArt(this.scene, x, y, 'pizza.cheese-bubble').setDepth(215);
+    const base = baseScale(b);
+    b.setScale(0);
+    this.scene.tweens.chain({
+      targets: b,
+      tweens: [
+        { scaleX: base.x, scaleY: base.y, duration: 380, ease: 'Sine.easeOut' },
+        { scaleX: base.x * 1.5, scaleY: base.y * 1.5, alpha: 0, duration: 120 },
+      ],
+      onComplete: () => b.destroy(),
+    });
+  }
+
+  /** Curly steam rising off the hot food for a while after it comes out. */
+  private steamFromFood(): void {
+    const scene = this.scene;
+    const home = this.ctx.dishHome();
+    const ev = scene.time.addEvent({
+      delay: 420,
+      repeat: 14,
+      callback: () => {
+        const w = addArt(scene, home.x + Phaser.Math.Between(-180, 180), home.y + Phaser.Math.Between(-60, 80), 'pizza.steam-wisp')
+          .setDepth(470)
+          .setAlpha(0);
+        scene.tweens.add({
+          targets: w,
+          y: w.y - 170,
+          alpha: { from: 0.75, to: 0 },
+          duration: 1700,
+          ease: 'Sine.easeOut',
+          onComplete: () => w.destroy(),
+        });
+      },
+    });
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => ev.remove());
   }
 
   private steamPuff(x: number, y: number): void {
@@ -229,6 +276,7 @@ export class CookStep extends Step<CookStepConfig> {
           d.container.setDepth(100);
           sparkleBurst(scene, d.x, d.y, 26);
           app.audio.playSfx('sparkle');
+          this.steamFromFood();
         },
       });
       d.container.setDepth(500);

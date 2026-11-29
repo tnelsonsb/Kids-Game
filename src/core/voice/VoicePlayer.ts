@@ -15,6 +15,8 @@ export class VoicePlayer {
   private lines: Record<string, string> = {};
   private token = 0;
   private queue: Promise<void> = Promise.resolve();
+  private speakingListeners = new Set<(speaking: boolean) => void>();
+  private speaking = false;
 
   constructor(
     private audio: AudioService,
@@ -64,16 +66,33 @@ export class VoicePlayer {
     this.audio.stopClip();
     this.speech.cancel();
     this.audio.duckMusic(false);
+    this.setSpeaking(false);
+  }
+
+  /** Hear when talking starts/stops (the chef moves his mouth while it talks). */
+  onSpeaking(fn: (speaking: boolean) => void): () => void {
+    this.speakingListeners.add(fn);
+    return () => this.speakingListeners.delete(fn);
+  }
+
+  private setSpeaking(on: boolean): void {
+    if (this.speaking === on) return;
+    this.speaking = on;
+    for (const fn of this.speakingListeners) fn(on);
   }
 
   private async play(id: string, token: number): Promise<void> {
     this.audio.duckMusic(true);
+    this.setSpeaking(true);
     try {
       const file = this.files[id];
       if (file) await this.audio.playClip(file);
       else await this.speech.speak(this.text(id));
     } finally {
-      if (token === this.token) this.audio.duckMusic(false);
+      if (token === this.token) {
+        this.audio.duckMusic(false);
+        this.setSpeaking(false);
+      }
     }
   }
 }
