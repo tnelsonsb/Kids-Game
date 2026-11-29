@@ -1,0 +1,72 @@
+import Phaser from 'phaser';
+import { app } from '../../app/context';
+import { DESIGN, RENDER_SCALE } from '../layout';
+import { IdleHinter, type IdleHinterOptions } from '../ui/IdleHinter';
+import { PointingHand } from '../ui/PointingHand';
+import { installTapFeedback } from '../ui/TapFeedback';
+
+/** Warm peach used for fades between scenes. */
+const FADE = { r: 255, g: 217, b: 168 };
+
+/**
+ * Every scene in the game extends this. It gives you:
+ *  - the 1600 x 1200 stage, centered and crisp on any iPad
+ *  - a soft fade in/out between scenes (`this.goTo('SceneKey')`)
+ *  - a ripple + sound on every touch
+ *  - `this.hand` (pointing hand) and `this.useIdleHint(...)`
+ *
+ * RULE: call `this.setupScene()` first thing in your create().
+ */
+export abstract class BaseScene extends Phaser.Scene {
+  protected hand!: PointingHand;
+  protected hinter?: IdleHinter;
+  private leaving = false;
+
+  protected setupScene(options: { music?: string } = {}): void {
+    this.leaving = false;
+    this.hinter = undefined;
+    const cam = this.cameras.main;
+    cam.setZoom(RENDER_SCALE);
+    cam.centerOn(DESIGN.cx, DESIGN.cy);
+    const recenter = () => {
+      cam.setZoom(RENDER_SCALE);
+      cam.centerOn(DESIGN.cx, DESIGN.cy);
+    };
+    this.scale.on(Phaser.Scale.Events.RESIZE, recenter);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.scale.off(Phaser.Scale.Events.RESIZE, recenter));
+
+    // A finger must move a little before a drag starts, so a wobbly tap stays a tap.
+    this.input.dragDistanceThreshold = 8;
+    cam.fadeIn(320, FADE.r, FADE.g, FADE.b);
+    installTapFeedback(this);
+    this.hand = new PointingHand(this);
+    if (options.music) app.audio.playMusic(options.music);
+  }
+
+  /** Show a hint (hand + voice) after a few idle seconds. */
+  protected useIdleHint(opts: IdleHinterOptions): IdleHinter {
+    this.hinter = new IdleHinter(this, {
+      ...opts,
+      onCancel: () => {
+        this.hand.hide();
+        opts.onCancel?.();
+      },
+    });
+    return this.hinter;
+  }
+
+  /** Fade out and switch to another scene. */
+  protected goTo(key: string, data?: object): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    this.input.enabled = false;
+    this.hinter?.pause();
+    app.voice.stop();
+    const cam = this.cameras.main;
+    cam.fadeOut(300, FADE.r, FADE.g, FADE.b);
+    cam.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.input.enabled = true;
+      this.scene.start(key, data);
+    });
+  }
+}

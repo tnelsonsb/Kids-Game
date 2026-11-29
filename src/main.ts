@@ -1,0 +1,109 @@
+/**
+ * STARTUP. Runs once when the app opens:
+ *  1. lock the page down for little fingers
+ *  2. create the services (storage, audio, speech, haptics, settings)
+ *  3. load saved settings + progress
+ *  4. register activities and start the game engine
+ *  5. register the service worker (offline support)
+ */
+import Phaser from 'phaser';
+import { registerSW } from 'virtual:pwa-register';
+import pkg from '../package.json';
+import './activities';
+import { BootScene } from './app/BootScene';
+import { app } from './app/context';
+import { allActivities } from './app/registry';
+import { StartScene } from './app/StartScene';
+import { DESIGN, RENDER_SCALE } from './core/layout';
+import { SaveData } from './core/save/SaveData';
+import { VoicePlayer } from './core/voice/VoicePlayer';
+import { COMMON_VOICE_LINES, VOICE_FILES } from './manifests/voice';
+import { installDebugOverlay } from './platform/debugOverlay';
+import { installFirstTapUnlock } from './platform/firstTapUnlock';
+import { installPageGuards } from './platform/pageGuards';
+import { readSafeArea } from './platform/safeArea';
+import { installTouchFilter } from './platform/touchFilter';
+import { createServices } from './services';
+
+let offlineStatus = 'checking…';
+
+async function start(): Promise<void> {
+  installPageGuards();
+  installTouchFilter();
+
+  const services = createServices();
+  const save = new SaveData(services.storage);
+  const voice = new VoicePlayer(services.audio, services.speech, services.settings, VOICE_FILES);
+  Object.assign(app, services, { voice, save, safeArea: readSafeArea(), version: pkg.version });
+
+  const settings = await services.settings.load();
+  services.audio.setMusicVolume(settings.musicVolume);
+  services.audio.setSfxVolume(settings.sfxVolume);
+  services.settings.onChange((s) => {
+    services.audio.setMusicVolume(s.musicVolume);
+    services.audio.setSfxVolume(s.sfxVolume);
+    if (!s.voiceEnabled) voice.stop();
+  });
+  await save.load();
+
+  installFirstTapUnlock(() => {
+    services.audio.unlock();
+    services.speech.unlock();
+  });
+
+  voice.register(COMMON_VOICE_LINES);
+  const activityScenes: Array<new () => Phaser.Scene> = [];
+  for (const a of allActivities()) {
+    if (a.voiceLines) voice.register(a.voiceLines);
+    activityScenes.push(...a.scenes);
+  }
+
+  const game = new Phaser.Game({
+    type: Phaser.WEBGL,
+    parent: 'game',
+    backgroundColor: '#ffd9a8',
+    width: DESIGN.width * RENDER_SCALE,
+    height: DESIGN.height * RENDER_SCALE,
+    scale: {
+      // EXPAND: always shows the whole 4:3 stage; wider screens see extra background.
+      mode: Phaser.Scale.EXPAND,
+      autoCenter: Phaser.Scale.CENTER_BOTH,
+    },
+    input: {
+      // Only ONE finger is tracked. A second finger or a palm is ignored.
+      activePointers: 1,
+    },
+    // We use our own AudioService instead of Phaser's sound system.
+    audio: { noAudio: true },
+    render: { antialias: true, powerPreference: 'high-performance' },
+    fps: { target: 60 },
+    banner: false,
+    scene: [BootScene, StartScene, ...activityScenes],
+  });
+
+  installDebugOverlay(game, () => ({
+    version: app.version,
+    scale: String(RENDER_SCALE),
+    size: `${game.scale.width}x${game.scale.height}`,
+    audio: app.audio.unlocked ? 'on' : 'locked (tap)',
+    offline: offlineStatus,
+  }));
+
+  if (import.meta.env.PROD) {
+    registerSW({
+      immediate: true,
+      onOfflineReady: () => (offlineStatus = 'ready ✓'),
+      onRegistered: (reg) => {
+        if (reg?.active) offlineStatus = 'ready ✓';
+      },
+      // A newer version was downloaded. It switches over the next time the app is
+      // fully closed and reopened, never in the middle of play.
+      onNeedRefresh: () => (offlineStatus = 'update waiting (reopen app)'),
+      onRegisterError: () => (offlineStatus = 'not available here (needs https)'),
+    });
+  } else {
+    offlineStatus = 'off in dev mode';
+  }
+}
+
+void start();

@@ -1,0 +1,20 @@
+import type Phaser from 'phaser';
+
+/**
+ * Developer-only info box. Shows when the address ends in ?debug
+ * (e.g. http://192.168.1.20:5173/?debug). Kids never see it.
+ */
+export function installDebugOverlay(game: Phaser.Game, info: () => Record<string, string>): void {
+  if (!new URLSearchParams(location.search).has('debug')) return;
+  const box = document.createElement('div');
+  box.style.cssText =
+    'position:fixed;left:calc(env(safe-area-inset-left) + 8px);top:calc(env(safe-area-inset-top) + 8px);z-index:20;' +
+    'font:12px/1.4 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.6);color:#fff;padding:6px 8px;border-radius:6px;pointer-events:none;white-space:pre';
+  document.body.appendChild(box);
+  setInterval(() => {
+    const lines = { fps: game.loop.actualFps.toFixed(0), ...info() };
+    box.textContent = Object.entries(lines)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('\n');
+  }, 500);
+}

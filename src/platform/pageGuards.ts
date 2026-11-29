@@ -1,0 +1,38 @@
+/**
+ * Stops the browser from doing "web page things" that would confuse a toddler:
+ * pinch-zoom, double-tap zoom, text selection, long-press menus, scrolling,
+ * rubber-band bouncing and pull-to-refresh.
+ *
+ * (CSS in index.html does most of this. These listeners catch the cases
+ * iOS Safari still lets through.)
+ */
+export function installPageGuards(): void {
+  const prevent = (e: Event) => e.preventDefault();
+  const opts: AddEventListenerOptions = { passive: false };
+
+  // iOS pinch gestures (Safari-specific events).
+  document.addEventListener('gesturestart', prevent, opts);
+  document.addEventListener('gesturechange', prevent, opts);
+  document.addEventListener('gestureend', prevent, opts);
+
+  // Scrolling / bouncing / pull-to-refresh, and multi-finger zoom.
+  document.addEventListener('touchmove', prevent, opts);
+
+  // Double-tap zoom.
+  document.addEventListener('dblclick', prevent, opts);
+  let lastTouchEnd = 0;
+  document.addEventListener(
+    'touchend',
+    (e) => {
+      const now = performance.now();
+      if (now - lastTouchEnd < 350) e.preventDefault();
+      lastTouchEnd = now;
+    },
+    opts,
+  );
+
+  // Long-press menus, selection, dragging page images.
+  document.addEventListener('contextmenu', prevent, opts);
+  document.addEventListener('selectstart', prevent, opts);
+  document.addEventListener('dragstart', prevent, opts);
+}

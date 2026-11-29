@@ -1,0 +1,265 @@
+import type { ResolvedAudioManifest } from '../../manifests/audio';
+import type { AudioService, PlaySfxOptions } from './AudioService';
+import { SONGS, SongPlayer } from './synth/music';
+import { SFX_RECIPES } from './synth/sfx';
+import { makeNoiseBuffer, type SynthContext } from './synth/tools';
+
+interface CurrentMusic {
+  id: string;
+  gain: GainNode;
+  player?: SongPlayer;
+  source?: AudioBufferSourceNode;
+}
+
+/** Music sits well under effects and voice. */
+const MUSIC_LEVEL = 0.55;
+const DUCK_LEVEL = 0.3;
+
+/**
+ * Web Audio version of AudioService. Sound flows through three volume
+ * "buses" (music, effects, voice) into the speakers, so each can be turned
+ * up or down separately from the parent settings.
+ */
+export class WebAudioService implements AudioService {
+  private ctx?: AudioContext;
+  private musicBus!: GainNode;
+  private sfxBus!: GainNode;
+  private voiceBus!: GainNode;
+  private noise!: AudioBuffer;
+  private buffers = new Map<string, Promise<AudioBuffer | null>>();
+  private music?: CurrentMusic;
+  private wantedMusic?: string;
+  private clip?: { source: AudioBufferSourceNode; done: () => void };
+  private musicVolume = 0.5;
+  private sfxVolume = 0.9;
+  private ducked = false;
+
+  constructor(private manifest: ResolvedAudioManifest) {
+    // When the app comes back from the background, wake the audio back up.
+    document.addEventListener('visibilitychange', () => {
+      if (!this.ctx) return;
+      if (document.hidden) void this.ctx.suspend();
+      else void this.ctx.resume();
+    });
+  }
+
+  get unlocked(): boolean {
+    return this.ctx?.state === 'running';
+  }
+
+  unlock(): void {
+    if (!this.ctx) {
+      this.createGraph();
+    }
+    const ctx = this.ctx!;
+    if (ctx.state !== 'running') void ctx.resume();
+    // Playing one silent sample during a tap fully unlocks older iOS versions.
+    const silent = ctx.createBufferSource();
+    silent.buffer = ctx.createBuffer(1, 1, 22050);
+    silent.connect(ctx.destination);
+    silent.start(0);
+  }
+
+  playSfx(id: string, options: PlaySfxOptions = {}): void {
+    if (!this.ctx || this.ctx.state !== 'running') return;
+    const entry = this.manifest.sfx[id];
+    if (!entry) {
+      console.warn(`[audio] unknown sfx "${id}"`);
+      return;
+    }
+    const pitch = options.pitch ?? 1;
+    const volume = (entry.volume ?? 1) * (options.volume ?? 1);
+    const out = this.ctx.createGain();
+    out.gain.value = volume;
+    out.connect(this.sfxBus);
+
+    if (entry.file) {
+      void this.loadBuffer(entry.file).then((buf) => {
+        if (!buf || !this.ctx) return;
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.playbackRate.value = pitch;
+        src.connect(out);
+        src.start();
+      });
+      return;
+    }
+    const recipe = entry.synth ? SFX_RECIPES[entry.synth] : undefined;
+    recipe?.(this.synth(out), this.ctx.currentTime + 0.005, pitch);
+  }
+
+  playMusic(id: string): void {
+    this.wantedMusic = id;
+    if (!this.ctx) return; // will start on unlock
+    if (this.music?.id === id) return;
+    this.fadeOutMusic();
+
+    const entry = this.manifest.music[id];
+    if (!entry) {
+      console.warn(`[audio] unknown music "${id}"`);
+      return;
+    }
+    const ctx = this.ctx;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(entry.volume ?? 1, ctx.currentTime + 0.8);
+    gain.connect(this.musicBus);
+    const current: CurrentMusic = { id, gain };
+    this.music = current;
+
+    if (entry.file) {
+      void this.loadBuffer(entry.file).then((buf) => {
+        if (!buf || this.music !== current) return;
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        src.connect(gain);
+        src.start();
+        current.source = src;
+      });
+    } else if (entry.synth && SONGS[entry.synth]) {
+      current.player = new SongPlayer(this.synth(gain), SONGS[entry.synth]);
+      current.player.start();
+    }
+  }
+
+  stopMusic(): void {
+    this.wantedMusic = undefined;
+    this.fadeOutMusic();
+  }
+
+  duckMusic(ducked: boolean): void {
+    this.ducked = ducked;
+    this.applyVolumes();
+  }
+
+  async playClip(url: string): Promise<void> {
+    if (!this.ctx) return;
+    this.stopClip();
+    const buf = await this.loadBuffer(url);
+    if (!buf || !this.ctx) return;
+    return new Promise((resolve) => {
+      const src = this.ctx!.createBufferSource();
+      src.buffer = buf;
+      src.connect(this.voiceBus);
+      const done = () => {
+        if (this.clip?.source === src) this.clip = undefined;
+        resolve();
+      };
+      src.onended = done;
+      this.clip = { source: src, done };
+      src.start();
+    });
+  }
+
+  stopClip(): void {
+    if (!this.clip) return;
+    const { source, done } = this.clip;
+    this.clip = undefined;
+    try {
+      source.stop();
+    } catch {
+      /* already stopped */
+    }
+    done();
+  }
+
+  setMusicVolume(volume: number): void {
+    this.musicVolume = volume;
+    this.applyVolumes();
+  }
+
+  setSfxVolume(volume: number): void {
+    this.sfxVolume = volume;
+    this.applyVolumes();
+  }
+
+  // ---------------------------------------------------------------------------
+
+  private createGraph(): void {
+    const ctx = new AudioContext({ latencyHint: 'interactive' });
+    this.ctx = ctx;
+    // Safari 16.4+: play even when the device's silent switch is on (like a game should).
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (session) {
+      try {
+        session.type = 'playback';
+      } catch {
+        /* ignore */
+      }
+    }
+    // A gentle limiter so lots of sounds at once never get harsh.
+    const limiter = ctx.createDynamicsCompressor();
+    limiter.threshold.value = -10;
+    limiter.knee.value = 8;
+    limiter.ratio.value = 6;
+    limiter.connect(ctx.destination);
+
+    this.musicBus = ctx.createGain();
+    this.sfxBus = ctx.createGain();
+    this.voiceBus = ctx.createGain();
+    this.musicBus.connect(limiter);
+    this.sfxBus.connect(limiter);
+    this.voiceBus.connect(limiter);
+    this.noise = makeNoiseBuffer(ctx);
+    this.applyVolumes();
+
+    // Preload any dropped-in sound files (they're local and precached).
+    for (const e of [...Object.values(this.manifest.sfx), ...Object.values(this.manifest.music)]) {
+      if (e.file) void this.loadBuffer(e.file);
+    }
+    if (this.wantedMusic) {
+      const id = this.wantedMusic;
+      // Wait one moment for the context to be running.
+      setTimeout(() => this.playMusic(id), 50);
+    }
+  }
+
+  private synth(out: AudioNode): SynthContext {
+    return { ctx: this.ctx!, out, noise: this.noise };
+  }
+
+  private applyVolumes(): void {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    // Squaring makes the slider feel natural to the ear.
+    const music = this.musicVolume ** 2 * MUSIC_LEVEL * (this.ducked ? DUCK_LEVEL : 1);
+    this.musicBus.gain.setTargetAtTime(music, t, 0.12);
+    this.sfxBus.gain.setTargetAtTime(this.sfxVolume ** 2, t, 0.05);
+    this.voiceBus.gain.setTargetAtTime(1, t, 0.05);
+  }
+
+  private fadeOutMusic(): void {
+    const old = this.music;
+    if (!old || !this.ctx) return;
+    this.music = undefined;
+    const t = this.ctx.currentTime;
+    old.gain.gain.cancelScheduledValues(t);
+    old.gain.gain.setValueAtTime(Math.max(0.0001, old.gain.gain.value), t);
+    old.gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.6);
+    setTimeout(() => {
+      old.player?.stop();
+      try {
+        old.source?.stop();
+      } catch {
+        /* ignore */
+      }
+      old.gain.disconnect();
+    }, 700);
+  }
+
+  private loadBuffer(url: string): Promise<AudioBuffer | null> {
+    let p = this.buffers.get(url);
+    if (!p) {
+      p = fetch(url)
+        .then((r) => r.arrayBuffer())
+        .then((data) => this.ctx!.decodeAudioData(data))
+        .catch((err) => {
+          console.warn(`[audio] could not load ${url}`, err);
+          return null;
+        });
+      this.buffers.set(url, p);
+    }
+    return p;
+  }
+}

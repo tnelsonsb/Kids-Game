@@ -1,0 +1,60 @@
+# Kids Kitchen 🍕
+
+A cooking game for little chefs (ages 2–5), made for iPad. It works offline and has
+no ads, tracking or internet use during play.
+
+## Run it on your PC and play on the iPad (same Wi-Fi)
+
+1. Open a terminal in this folder and run:
+   ```
+   npm run dev
+   ```
+2. It prints a line like `Network: http://192.168.1.23:5173/`. On the iPad, open **Safari**
+   and type that address.
+   - If Windows asks whether Node.js may use the network, choose **Allow** on *Private networks*.
+3. Add `?debug` to the end of the address (e.g. `http://192.168.1.23:5173/?debug`) to see a small
+   info box: frames per second, whether sound is on, offline status.
+
+Changes you make to the code show up on the iPad after a refresh.
+
+## Install it like an app (works in airplane mode)
+
+Offline mode needs a secure (https) address, which the free GitHub Pages hosting provides:
+
+1. Open the GitHub Pages address in **Safari** on the iPad.
+2. Tap the **Share** button → **Add to Home Screen**.
+3. Open it from the home screen once, wait a few seconds, then close it.
+4. Turn on **airplane mode** and open it again. It should work fully.
+
+Updates: when a new version is published, the iPad downloads it in the background
+and switches over the *next* time the app is fully closed and reopened, never in the middle of play.
+
+## Swapping in your own sounds, voice and art
+
+No code needed: just drop files in with the right name.
+
+| What | Where | Name it after… |
+|---|---|---|
+| Your voice | `src/assets/voice/` | the line id, e.g. `common.greatJob.m4a` (see `src/manifests/voice.ts`) |
+| Sound effects | `src/assets/audio/sfx/` | the sound id, e.g. `pop.mp3` (see `src/manifests/audio.ts`) |
+| Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
+| Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `test/tomato.png` |
+
+Use **.m4a** or **.mp3** for audio (older iPads can't play .ogg). The iPhone Voice Memos app
+records .m4a.
+
+### Free sound and music (CC0 = no attribution needed)
+- **Kenney.nl**: game sound packs, all CC0
+- **OpenGameArt.org**: filter by license "CC0"
+- **Freesound.org**: filter by "Creative Commons 0"
+- **Pixabay** music/sounds: free to use under its own license (not CC0, but no attribution required)
+
+## Commands
+| Command | What it does |
+|---|---|
+| `npm run dev` | Play-test server for the iPad over Wi-Fi |
+| `npm run build` | Make the final version in `dist/` |
+| `npm run preview` | Try the final version (with offline support) on this PC |
+| `npm run icons` | Rebuild the home-screen icons from `art/icon.svg` |
+
+How the code is organized: see [CLAUDE.md](CLAUDE.md).

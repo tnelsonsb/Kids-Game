@@ -1,0 +1,93 @@
+# Kids Kitchen: notes for Claude
+
+A toddler cooking game (ages 2–5) for iPad, built as an offline PWA, later wrapped
+with Capacitor for the App Store (Kids Category). The owner is **not a professional
+developer**: explain decisions in plain language, keep things organized, and work in
+milestones that can be tested on the real iPad (an **iPad 8**, 2020: plan performance for it).
+
+## Non-negotiables (from the owner's brief)
+- **No reading required.** Kids never see text. Guidance = voice, animation, pointing hand.
+- **One finger only.** No multi-touch gestures. Huge targets, magnet drop zones.
+- **Nothing is ever wrong.** No fail states, lives, or rushing timers. Be generous.
+- **Every touch gets feedback** (sound + animation; haptics where supported).
+- **Idle hints**: after ~5 s of no touch, show the pointing hand + voice hint.
+- **Something always moves** (bobbing, wiggling, drifting background).
+- **Offline, private**: no network calls during play, no ads, analytics, external links or
+  data collection. A CSP in production enforces `connect-src 'self'`.
+- Parent-only things go behind the **parental gate** (3 s hold + adult challenge).
+
+## Stack
+TypeScript · Vite 8 · **Phaser 4** (WebGL) · vite-plugin-pwa (Workbox precache) · plain Web Audio.
+Phaser 4 is close to Phaser 3 but differs in places (FX/masks → filters, `setTintFill` removed,
+etc.). Phaser ships AI-readable guides in `node_modules/phaser/skills/*/SKILL.md`: check
+those (especially `v3-to-v4-migration`) before using an unfamiliar API.
+
+## Commands
+- `npm run dev`: dev server on the LAN (`--host`), port 5173. No service worker in dev.
+- `npm run build`: type-check + production build into `dist/` (with service worker).
+- `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
+- `npm run icons`: regenerate home-screen icons from `art/icon.svg`.
+- `npm run typecheck`
+
+## Architecture
+```
+src/
+  main.ts            startup: page guards → services → load saves → register activities → Phaser
+  app/               BootScene (loads manifest images), StartScene (play button / audio unlock),
+                     context.ts (`app` singleton), registry.ts (activity registry), startConfig.ts
+  services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
+    storage/ settings/ audio/ speech/ haptics/
+    audio/synth/     procedural sfx + music placeholders
+  core/              shared, activity-agnostic building blocks
+    layout.ts        1600x1200 stage + RENDER_SCALE
+    art.ts           addArt() + base-scale convention
+    fx/              juice.ts (popIn, squash, stretch, wobble, bob, breathe, idleWiggle)
+                     particles.ts (confetti, sparkles, puffs, tap ripple)
+    input/dragDrop.ts  makeDraggable() + DropZone magnets
+    scenes/BaseScene.ts  every scene extends this
+    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop
+    voice/VoicePlayer.ts  say(id): recorded clip → TTS fallback, ducks music
+    save/SaveData.ts  stickers + counters
+  manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
+  activities/<id>/   self-contained activity modules; activities/index.ts imports each one
+  platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
+  assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
+```
+
+### Conventions
+- **Scenes** extend `BaseScene` and call `this.setupScene({ music })` first in `create()`.
+  Use `this.goTo(key)` to change scenes (fades, stops voice). Use `this.useIdleHint(...)` and
+  `this.hand.showTap/showDrag` for hints.
+- **Coordinates**: always the 1600×1200 design stage (`DESIGN`). Never use screen pixels.
+  Keep interactive things well inside the stage; the background bleeds beyond it.
+- **Art**: always `addArt(scene, x, y, key)` (never `scene.add.image` for manifest art) so sizes
+  come from `manifests/images.ts` and juice animations know the base scale.
+  New art: add the file under `src/assets/images/<group>/` + an entry in `IMAGES`.
+  A `.png/.webp` with the same name automatically overrides the `.svg`.
+- **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
+  gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
+- **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.
+  A file `src/assets/audio/sfx/<id>.mp3` (or music/) overrides the synth automatically.
+- **Voice**: `app.voice.say('line.id')`; lines are registered per activity (`voiceLines`).
+  `{name}` is the child's name (settings.childName; removed neatly when empty).
+  `src/assets/voice/<id>.m4a` overrides TTS automatically.
+- **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity`,
+  a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
+  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`.
+  Cooking content should stay data-driven so a new food = mostly config + art.
+- **Platform code** (anything touching `window`, `navigator`, storage, audio APIs) belongs in
+  `services/` or `platform/`, never in scenes, so the Capacitor port stays a swap.
+- Comments are written for a non-developer reader: say *why*, in plain words.
+
+## Testing
+- iPad over Wi-Fi: `npm run dev`, open `http://<PC-IP>:5173` in Safari. Add `?debug` for an
+  FPS/version/audio/offline box. (Offline/home-screen install needs HTTPS → GitHub Pages.)
+- GitHub Pages deploys automatically from `main` via `.github/workflows/deploy.yml`.
+
+## Milestones
+1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden).
+2. Pizza game playable start→finish (placeholder art/sound). Set `START_SCENE` to pizza.
+3. Final art, animation polish (chef character), music, sfx, voice; texture atlases.
+4. Parental gate + settings (volumes, voice, play-time limit, child name, reset), offline
+   hardening, perf pass on iPad 8, Kids Category checklist + privacy policy.
+5. Kitchen hub launching activities from the registry; prove a 2nd food is mostly data.

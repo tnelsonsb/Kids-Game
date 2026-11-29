@@ -1,0 +1,70 @@
+import type { StorageService } from '../storage/StorageService';
+
+/** Everything a parent can change behind the parental gate. */
+export interface Settings {
+  /** 0..1 */
+  musicVolume: number;
+  /** 0..1 */
+  sfxVolume: number;
+  voiceEnabled: boolean;
+  /** Minutes of play before a gentle "time for a break". 0 = no limit. */
+  playTimeLimitMinutes: number;
+  /** Used in voice lines like "Great job, {name}!". Empty = lines skip the name. */
+  childName: string;
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  musicVolume: 0.5,
+  sfxVolume: 0.9,
+  voiceEnabled: true,
+  playTimeLimitMinutes: 0,
+  childName: '',
+};
+
+type Listener = (settings: Settings) => void;
+
+const KEY = 'settings';
+
+/**
+ * Holds the current settings in memory and saves them via StorageService.
+ * Other parts of the game can subscribe to hear about changes (for example,
+ * audio updates its volume immediately).
+ */
+export class SettingsService {
+  private current: Settings = { ...DEFAULT_SETTINGS };
+  private listeners = new Set<Listener>();
+
+  constructor(private storage: StorageService) {}
+
+  async load(): Promise<Settings> {
+    const saved = await this.storage.get<Partial<Settings>>(KEY);
+    this.current = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
+    this.emit();
+    return this.current;
+  }
+
+  get(): Readonly<Settings> {
+    return this.current;
+  }
+
+  async update(changes: Partial<Settings>): Promise<void> {
+    this.current = { ...this.current, ...changes };
+    this.emit();
+    await this.storage.set(KEY, this.current);
+  }
+
+  async reset(): Promise<void> {
+    this.current = { ...DEFAULT_SETTINGS };
+    this.emit();
+    await this.storage.remove(KEY);
+  }
+
+  onChange(listener: Listener): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  private emit(): void {
+    for (const l of this.listeners) l(this.current);
+  }
+}
