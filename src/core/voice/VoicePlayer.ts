@@ -81,11 +81,27 @@ export class VoicePlayer {
     for (const fn of this.speakingListeners) fn(on);
   }
 
+  /** Are there voice clips that say this name (made with `npm run make-voice -- --name X`)? */
+  hasNameClips(name: string): boolean {
+    const suffix = `@${nameSlug(name)}`;
+    return Object.keys(this.files).some((k) => k.endsWith(suffix));
+  }
+
+  /** The clip for a line: the version with the child's name if there is one. */
+  private fileFor(id: string): string | undefined {
+    const name = this.settings.get().childName.trim();
+    if (name && (this.lines[id] ?? '').includes('{name}')) {
+      const named = this.files[`${id}@${nameSlug(name)}`];
+      if (named) return named;
+    }
+    return this.files[id];
+  }
+
   private async play(id: string, token: number): Promise<void> {
     this.audio.duckMusic(true);
     this.setSpeaking(true);
     try {
-      const file = this.files[id];
+      const file = this.fileFor(id);
       if (file) await this.audio.playClip(file);
       else await this.speech.speak(this.text(id));
     } finally {
@@ -95,6 +111,17 @@ export class VoicePlayer {
       }
     }
   }
+}
+
+/** "Sam Lee" -> "sam-lee": how a name appears in clip file names (pizza.serve.yum@sam.mp3). */
+export function nameSlug(name: string): string {
+  return name
+    .trim()
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '') // drop accents: "Zoë" -> "zoe"
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
 }
 
 /** "Great job, {name}!" -> "Great job, Sam!" or, with no name, "Great job!" */

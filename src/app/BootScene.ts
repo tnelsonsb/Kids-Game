@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { makeFxTextures } from '../core/fx/particles';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
 import { resolveImages } from '../manifests/images';
+import { app } from './context';
 
 /**
  * Loads every picture in the image manifest (from the device. It's all
@@ -33,7 +34,9 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     makeFxTextures(this);
-    this.scene.start('Start');
+    // If a break was in progress when the app closed, it continues.
+    this.scene.launch('ParentLayer');
+    this.scene.start(app.playTimer.onBreak ? 'Break' : 'Start');
   }
 
   private drawLoadingDots(): void {

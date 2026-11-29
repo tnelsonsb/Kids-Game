@@ -126,6 +126,19 @@ export class Chef {
     });
   }
 
+  /** Fast asleep: eyes closed, slow breathing, no waving (the break screen). */
+  sleep(): void {
+    this.busy = true; // stops blinks, waves and cheers
+    this.eyes.setTexture(KEYS.eyesClosed);
+    this.mouth.setTexture(KEYS.oh);
+    this.unsubscribe(); // no talking in his sleep
+    const s = this.scene;
+    s.tweens.killTweensOf([this.container, this.head, this.hat]);
+    this.head.setAngle(10);
+    s.tweens.add({ targets: this.container, scaleY: this.container.scaleY * 1.03, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    s.tweens.add({ targets: this.hat, angle: 14, duration: 1800, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+  }
+
   /** Tapped: giggle and wiggle. */
   tickle(): void {
     stretch(this.scene, this.container, 0.12);

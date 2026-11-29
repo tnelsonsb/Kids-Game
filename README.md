@@ -29,6 +29,18 @@ Offline mode needs a secure (https) address, which the free GitHub Pages hosting
 Updates: when a new version is published, the iPad downloads it in the background
 and switches over the *next* time the app is fully closed and reopened, never in the middle of play.
 
+## Parent settings
+
+**Press and hold the faint gear in the top-right corner for 3 seconds**, then tap the numbers
+that are written out in words. From there you can change music and sound volume, turn the voice
+on/off, enter your child's name, set a play-time limit (a calm "time for a break" screen appears
+when time's up and stays until you end it here, or an hour passes), and reset progress.
+
+**Your child's name in the voice:** the pre-made voice clips leave the name out. To have Kristin
+say it, run `npm run make-voice -- --name Sam` on the computer, then publish. Note the repository
+and website are public, so those clips (with the name) would be public too.
+`npm run make-voice -- --remove-name Sam` removes them again.
+
 ## Swapping in your own sounds, voice and art
 
 No code needed: just drop files in with the right name.

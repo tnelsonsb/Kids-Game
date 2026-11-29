@@ -1,0 +1,221 @@
+/* Grown-ups-only screens (parental gate + settings). Plain web page on top of the game. */
+#parent-root {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  background: rgba(40, 22, 12, 0.6);
+  font: 17px/1.35 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  color: #3b2417;
+  -webkit-user-select: none;
+  user-select: none;
+  animation: pr-fade 0.2s ease-out;
+}
+@keyframes pr-fade {
+  from { opacity: 0; }
+}
+#parent-root .pr-panel {
+  position: relative;
+  background: #fffaf3;
+  border-radius: 22px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+  padding: 22px 26px;
+  width: min(760px, 100%);
+  max-height: 100%;
+  overflow: auto;
+}
+#parent-root h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+#parent-root .pr-sub {
+  margin: 0 0 14px;
+  color: #7a5a46;
+  font-size: 15px;
+}
+#parent-root .pr-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 20px;
+  background: #f1e6da;
+  color: #3b2417;
+  font-size: 22px;
+  cursor: pointer;
+}
+#parent-root button {
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---- gate ---- */
+#parent-root .pr-gate {
+  width: min(460px, 100%);
+  text-align: center;
+}
+#parent-root .pr-challenge {
+  font-size: 20px;
+  margin: 6px 0 12px;
+}
+#parent-root .pr-challenge b {
+  color: #c0392b;
+}
+#parent-root .pr-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+#parent-root .pr-dots span {
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: #e5d6c6;
+}
+#parent-root .pr-dots span.on {
+  background: #3fae3a;
+}
+#parent-root .pr-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+#parent-root .pr-pad button {
+  height: 64px;
+  border: 0;
+  border-radius: 14px;
+  background: #f1e6da;
+  color: #3b2417;
+  font-size: 26px;
+  font-weight: 600;
+}
+#parent-root .pr-pad button:active {
+  background: #e2d0bd;
+}
+#parent-root .shake {
+  animation: pr-shake 0.35s;
+}
+@keyframes pr-shake {
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+
+/* ---- settings ---- */
+#parent-root .pr-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 26px;
+}
+#parent-root .pr-row label,
+#parent-root .pr-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+#parent-root .pr-hint {
+  font-size: 13px;
+  color: #8a6a56;
+  margin-top: 4px;
+}
+#parent-root input[type='range'] {
+  width: 100%;
+  accent-color: #e8743b;
+  height: 30px;
+}
+#parent-root input[type='text'] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 10px 12px;
+  border: 2px solid #e5d6c6;
+  border-radius: 12px;
+  background: #fff;
+  -webkit-user-select: text;
+  user-select: text;
+}
+#parent-root .pr-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+#parent-root .pr-seg button {
+  border: 2px solid #e5d6c6;
+  background: #fff;
+  border-radius: 12px;
+  padding: 7px 11px;
+  color: #3b2417;
+}
+#parent-root .pr-seg button.on {
+  background: #e8743b;
+  border-color: #e8743b;
+  color: #fff;
+}
+#parent-root .pr-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+#parent-root .pr-switch input {
+  width: 24px;
+  height: 24px;
+  accent-color: #3fae3a;
+}
+#parent-root .pr-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+#parent-root .pr-actions {
+  display: flex;
+  gap: 10px;
+}
+#parent-root .pr-info {
+  font-size: 13px;
+  color: #8a6a56;
+}
+#parent-root .pr-btn {
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 22px;
+  font-weight: 600;
+  background: #3fae3a;
+  color: #fff;
+}
+#parent-root .pr-btn.secondary {
+  background: #f1e6da;
+  color: #3b2417;
+}
+#parent-root .pr-btn.danger {
+  background: #fbe3df;
+  color: #b03a2e;
+}
+#parent-root .pr-btn.danger.armed {
+  background: #c0392b;
+  color: #fff;
+}
+#parent-root .pr-break {
+  background: #fff1c9;
+  border-radius: 14px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 620px) {
+  #parent-root .pr-grid {
+    grid-template-columns: 1fr;
+  }
+}

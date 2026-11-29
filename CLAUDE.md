@@ -57,7 +57,10 @@ src/
     scenes/BaseScene.ts  every scene extends this
     ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop),
                      Chef (multi-part animated character; mouth syncs to VoicePlayer.onSpeaking)
-    voice/VoicePlayer.ts  say(id): recorded clip → TTS fallback, ducks music
+    voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
+    parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
+                     gate + settings, parent.css), PlayTimer (session/today minutes, break state
+                     persisted), BreakScene (sleeping chef, lullaby)
     save/SaveData.ts  stickers + counters
   manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
@@ -94,6 +97,8 @@ src/
   a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
   Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`.
   Cooking content should stay data-driven so a new food = mostly config + art.
+- **Grown-up UI** goes in the DOM parent panel (reading allowed there); kid UI stays in Phaser
+  with no text.
 - **Platform code** (anything touching `window`, `navigator`, storage, audio APIs) belongs in
   `services/` or `platform/`, never in scenes, so the Capacitor port stays a swap.
 - Comments are written for a non-developer reader: say *why*, in plain words.
@@ -111,6 +116,10 @@ src/
    new sfx (tick, clunk, slice, yum, rise), steam/bubbles/crumbs/drag trails, 6 stickers,
    generated Kristin voice clips for every line + VOICE_LINES.md. Texture atlases deferred: iPad 8 runs smoothly;
    revisit only if FPS drops.
-4. Parental gate + settings (volumes, voice, play-time limit, child name, reset), offline
-   hardening, perf pass on iPad 8, Kids Category checklist + privacy policy.
+4. ✅ Parental gate (3 s hold on top-right gear + "tap seven, two, nine" in words, shuffled
+   keypad) and settings (music/sfx volume, voice on/off, child's name, play-time limit with a
+   persisted break screen, reset progress, stats). KIDS_CATEGORY.md + PRIVACY.md.
+   ParentLayer sets `input.manager.globalTopOnly = false`, otherwise its gear's over/out
+   events swallow the next tap meant for the game. The parent UI is DOM (#parent-root);
+   pageGuards let it behave like a normal page.
 5. Kitchen hub launching activities from the registry; prove a 2nd food is mostly data.

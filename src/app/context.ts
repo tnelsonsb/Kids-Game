@@ -1,3 +1,4 @@
+import type { PlayTimer } from '../core/parental/PlayTimer';
 import type { SaveData } from '../core/save/SaveData';
 import type { VoicePlayer } from '../core/voice/VoicePlayer';
 import type { Insets } from '../platform/safeArea';
@@ -12,6 +13,9 @@ export interface AppContext extends Services {
   save: SaveData;
   safeArea: Insets;
   version: string;
+  playTimer: PlayTimer;
+  /** Live status shown on the parent screen. */
+  status: { offline: string };
 }
 
 export const app = {} as AppContext;

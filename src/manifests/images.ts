@@ -29,6 +29,7 @@ export const IMAGES: Record<string, ImageEntry> = {
   'ui.again-button': { width: 260, height: 260 },
   'ui.home-button': { width: 260, height: 260 },
   'ui.done-button': { width: 220, height: 220 },
+  'ui.parent-button': { width: 72, height: 72 },
   'ui.step-dough': { width: 90, height: 90 },
   'ui.step-sauce': { width: 90, height: 90 },
   'ui.step-cheese': { width: 90, height: 90 },

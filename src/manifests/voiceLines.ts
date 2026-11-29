@@ -17,6 +17,8 @@ export const COMMON_VOICE_LINES: Record<string, string> = {
   'common.wow': 'Wow!',
   'common.youDidIt': 'You did it!',
   'common.again': "Let's do it again!",
+  'common.breakTime': "Time for a little break! Great cooking today, {name}!",
+  'common.sleepy': 'Shhh... Chef is sleeping.',
   'chef.hello': "Hi! I'm Chef! Let's cook!",
   'chef.giggle': 'Hee hee! That tickles!',
   'chef.yum': 'Mmm, yummy!',

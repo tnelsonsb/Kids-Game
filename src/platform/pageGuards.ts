@@ -7,13 +7,18 @@
  * iOS Safari still lets through.)
  */
 export function installPageGuards(): void {
-  const prevent = (e: Event) => e.preventDefault();
+  // The grown-ups' panel (#parent-root) is a normal web page: sliders, text box.
+  const inParentPanel = (e: Event) => (e.target as Element | null)?.closest?.('#parent-root') != null;
+  const prevent = (e: Event) => {
+    if (!inParentPanel(e)) e.preventDefault();
+  };
+  const preventAlways = (e: Event) => e.preventDefault();
   const opts: AddEventListenerOptions = { passive: false };
 
   // iOS pinch gestures (Safari-specific events).
-  document.addEventListener('gesturestart', prevent, opts);
-  document.addEventListener('gesturechange', prevent, opts);
-  document.addEventListener('gestureend', prevent, opts);
+  document.addEventListener('gesturestart', preventAlways, opts);
+  document.addEventListener('gesturechange', preventAlways, opts);
+  document.addEventListener('gestureend', preventAlways, opts);
 
   // Scrolling / bouncing / pull-to-refresh, and multi-finger zoom.
   document.addEventListener('touchmove', prevent, opts);
@@ -24,6 +29,7 @@ export function installPageGuards(): void {
   document.addEventListener(
     'touchend',
     (e) => {
+      if (inParentPanel(e)) return;
       const now = performance.now();
       if (now - lastTouchEnd < 350) e.preventDefault();
       lastTouchEnd = now;

@@ -56,6 +56,7 @@ const MUSIC: Record<string, AudioEntry> = {
   kitchen: { synth: 'kitchen' },
   oven: { synth: 'oven' },
   party: { synth: 'party' },
+  lullaby: { synth: 'lullaby' },
 };
 
 // Vite looks in these folders at build time and bundles whatever it finds.

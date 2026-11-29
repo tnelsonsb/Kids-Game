@@ -15,6 +15,9 @@ import { app } from './app/context';
 import { allActivities } from './app/registry';
 import { StartScene } from './app/StartScene';
 import { DESIGN, RENDER_SCALE } from './core/layout';
+import { BreakScene } from './core/parental/BreakScene';
+import { ParentLayer } from './core/parental/ParentLayer';
+import { PlayTimer } from './core/parental/PlayTimer';
 import { SaveData } from './core/save/SaveData';
 import { VoicePlayer } from './core/voice/VoicePlayer';
 import { COMMON_VOICE_LINES, VOICE_FILES } from './manifests/voice';
@@ -25,7 +28,7 @@ import { readSafeArea } from './platform/safeArea';
 import { installTouchFilter } from './platform/touchFilter';
 import { createServices } from './services';
 
-let offlineStatus = 'checking…';
+const status = { offline: 'checking…' };
 
 async function start(): Promise<void> {
   installPageGuards();
@@ -34,7 +37,8 @@ async function start(): Promise<void> {
   const services = createServices();
   const save = new SaveData(services.storage);
   const voice = new VoicePlayer(services.audio, services.speech, services.settings, VOICE_FILES);
-  Object.assign(app, services, { voice, save, safeArea: readSafeArea(), version: pkg.version });
+  const playTimer = new PlayTimer(services.storage, services.settings);
+  Object.assign(app, services, { voice, save, playTimer, status, safeArea: readSafeArea(), version: pkg.version });
 
   const settings = await services.settings.load();
   services.audio.setMusicVolume(settings.musicVolume);
@@ -47,6 +51,9 @@ async function start(): Promise<void> {
     if (!s.voiceEnabled) voice.stop();
   });
   await save.load();
+  await playTimer.load();
+  // Ask the browser to keep our saved data even when storage gets tight.
+  void navigator.storage?.persist?.().catch(() => undefined);
 
   installFirstTapUnlock(() => {
     services.audio.unlock();
@@ -80,7 +87,8 @@ async function start(): Promise<void> {
     render: { antialias: true, powerPreference: 'high-performance' },
     fps: { target: 60 },
     banner: false,
-    scene: [BootScene, StartScene, ...activityScenes],
+    // ParentLayer is last so it is always drawn on top of everything.
+    scene: [BootScene, StartScene, ...activityScenes, BreakScene, ParentLayer],
   });
 
   installDebugOverlay(game, () => ({
@@ -89,23 +97,23 @@ async function start(): Promise<void> {
     size: `${game.scale.width}x${game.scale.height}`,
     audio: app.audio.unlocked ? 'on' : 'locked (tap)',
     voice: app.speech.describe(),
-    offline: offlineStatus,
-  }));
+    offline: status.offline,
+  }), app);
 
   if (import.meta.env.PROD) {
     registerSW({
       immediate: true,
-      onOfflineReady: () => (offlineStatus = 'ready ✓'),
+      onOfflineReady: () => (status.offline = 'ready ✓'),
       onRegistered: (reg) => {
-        if (reg?.active) offlineStatus = 'ready ✓';
+        if (reg?.active) status.offline = 'ready ✓';
       },
       // A newer version was downloaded. It switches over the next time the app is
       // fully closed and reopened, never in the middle of play.
-      onNeedRefresh: () => (offlineStatus = 'update waiting (reopen app)'),
-      onRegisterError: () => (offlineStatus = 'not available here (needs https)'),
+      onNeedRefresh: () => (status.offline = 'update waiting (reopen app)'),
+      onRegisterError: () => (status.offline = 'not available here (needs https)'),
     });
   } else {
-    offlineStatus = 'off in dev mode';
+    status.offline = 'off in dev mode';
   }
 }
 

@@ -13,7 +13,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "Kristin" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 59.
+Recorded by you so far: **0** of 61.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -27,6 +27,8 @@ Recorded by you so far: **0** of 59.
 | 🤖 | `common.wow.m4a` | Wow! |
 | 🤖 | `common.youDidIt.m4a` | You did it! |
 | 🤖 | `common.again.m4a` | Let's do it again! |
+| 🤖 | `common.breakTime.m4a` | Time for a little break! Great cooking today, {name}! |
+| 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
 | 🤖 | `chef.hello.m4a` | Hi! I'm Chef! Let's cook! |
 | 🤖 | `chef.giggle.m4a` | Hee hee! That tickles! |
 | 🤖 | `chef.yum.m4a` | Mmm, yummy! |

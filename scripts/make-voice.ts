@@ -5,12 +5,16 @@
 //   npm run make-voice -- --force   remake everything
 //   npm run make-voice -- --sample  make just a few samples into tools/voicegen/samples/<voice>/
 //   add  --voice ljspeech  (or kristin) to try a different voice than the default below
+//   npm run make-voice -- --name Sam         also make "Great job, Sam!" versions of {name} lines
+//   npm run make-voice -- --remove-name Sam  delete that name's versions again
+//   (Names are remembered in tools/voicegen/names.json, which stays on this PC. Note: the
+//    clips themselves go into src/assets/voice/, so they're uploaded with the game.)
 //
 // Needs the private toolbox in tools/voicegen/ (Piper + the voice), which is
 // not uploaded to GitHub. Lines you've recorded yourself (.m4a/.wav) are never
 // overwritten: they always win.
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PIZZA_VOICE } from '../src/activities/pizza/voice.ts';
 import { TEST_KITCHEN_VOICE } from '../src/activities/test-kitchen/config.ts';
 import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
@@ -46,10 +50,34 @@ function withoutName(text: string): string {
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 
-const all = { ...COMMON_VOICE_LINES, ...PIZZA_VOICE, ...TEST_KITCHEN_VOICE };
-const lines = Object.entries(all).map(([id, text]) => ({ id, text: withoutName(text) }));
+/** Must match nameSlug() in src/core/voice/VoicePlayer.ts. */
+function nameSlug(name: string): string {
+  return name.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+}
 
 mkdirSync('tools/voicegen', { recursive: true });
+
+// Names to make personal versions for (remembered between runs).
+const NAMES_FILE = 'tools/voicegen/names.json';
+let names: string[] = existsSync(NAMES_FILE) ? JSON.parse(readFileSync(NAMES_FILE, 'utf8')) : [];
+for (const flag of ['--name', '--remove-name']) {
+  const i = cli.indexOf(flag);
+  if (i < 0) continue;
+  const name = cli.splice(i, 2)[1]?.trim();
+  if (!name) continue;
+  names = names.filter((n) => nameSlug(n) !== nameSlug(name));
+  if (flag === '--name') names.push(name);
+}
+writeFileSync(NAMES_FILE, JSON.stringify(names, null, 2));
+
+const all = { ...COMMON_VOICE_LINES, ...PIZZA_VOICE, ...TEST_KITCHEN_VOICE };
+const lines = Object.entries(all).map(([id, text]) => ({ id, text: withoutName(text) }));
+for (const name of names) {
+  for (const [id, text] of Object.entries(all)) {
+    if (text.includes('{name}')) lines.push({ id: `${id}@${nameSlug(name)}`, text: text.replaceAll('{name}', name) });
+  }
+}
+
 writeFileSync('tools/voicegen/lines.json', JSON.stringify(lines, null, 2));
 
 const args = ['scripts/make_voice.py', '--lines', 'tools/voicegen/lines.json', '--model', MODEL, '--out', 'src/assets/voice'];
