@@ -156,6 +156,17 @@ src/
   can be scripted from the browser console (dispatch mouse events on `game.canvas`). (Offline/home-screen install needs HTTPS → GitHub Pages.)
 - GitHub Pages deploys automatically from `main` via `.github/workflows/deploy.yml`.
 
+## Review checkpoints
+At the end of each milestone (e.g. first working food, before adding a new food, before
+offline packaging, before going native):
+1. Stop and summarize what changed.
+2. Review the code for structure, iPad 8 performance, and how easy it is to add new foods
+   (foods/ingredients must stay data-driven, not hard-coded).
+3. Check kid-friendliness: large touch targets, forgiving drag-and-drop, no crashes from rapid
+   tapping, no way to get stuck, no links or purchase paths.
+4. Suggest refactors and wait for the owner's OK before making them.
+5. Once approved, remind the owner to commit to git.
+
 ## Milestones
 1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden).
 2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
