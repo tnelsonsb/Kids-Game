@@ -27,11 +27,16 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run build`: type-check + production build into `dist/` (with service worker).
 - `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
 - `npm run icons`: regenerate home-screen icons from `art/icon.svg`.
-- `npm run make-voice`: generate voice clips (Piper TTS, public-domain "Kristin" voice) into
-  src/assets/voice/<id>.mp3 for new/changed lines (`-- --force` all, `-- --sample`, `--voice ljspeech`).
-  Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with piper-tts 1.8.0,
-  onnxruntime, lameenc + voices/). Generated ids are tracked in src/assets/voice/_generated.json;
-  parent recordings (.m4a/.wav/.aac) always win and are never overwritten.
+- `npm run make-voice`: generate voice clips into src/assets/voice/<id>.mp3 for new/changed lines
+  (`-- --force` all, `-- --sample`, `-- --voice heart|kristin|ljspeech` to compare). The game's
+  voice is **"teacher"**: Kokoro (kokoro-onnx, Apache-2.0) with af_heart + af_sky blended 50/50 at
+  0.85 speed, chosen by the owner for a warm, sing-song preschool-teacher sound (like the style of
+  popular kids' shows; never clone a real person's voice). Lines are written in that style too
+  ("Swirl, swirl, swirl the sauce... all around!"). Clips are trimmed and loudness-matched.
+  Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with kokoro-onnx, piper-tts,
+  onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices).
+  Generated ids are tracked in src/assets/voice/_generated.json; parent recordings
+  (.m4a/.wav/.aac) always win and are never overwritten.
   iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
   which is why voice lines ship as generated clips; device TTS is only the last fallback.
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).

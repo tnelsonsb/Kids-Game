@@ -36,7 +36,7 @@ that are written out in words. From there you can change music and sound volume,
 on/off, enter your child's name, set a play-time limit (a calm "time for a break" screen appears
 when time's up and stays until you end it here, or an hour passes), and reset progress.
 
-**Your child's name in the voice:** the pre-made voice clips leave the name out. To have Kristin
+**Your child's name in the voice:** the pre-made voice clips leave the name out. To have the voice
 say it, run `npm run make-voice -- --name Sam` on the computer, then publish. Note the repository
 and website are public, so those clips (with the name) would be public too.
 `npm run make-voice -- --remove-name Sam` removes them again.
@@ -52,7 +52,8 @@ No code needed: just drop files in with the right name.
 | Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
 | Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `pizza/topping-olive.png`: full guide, sizes and style prompt in [ASSETS.md](ASSETS.md); check them at `?gallery` |
 
-**The voice:** every line is pre-made as a small MP3 in the friendly "Kristin" voice (public domain),
+**The voice:** every line is pre-made as a small MP3 in a warm, sing-song "teacher" voice (Kokoro,
+free and offline),
 so it sounds the same on every device and works offline. After changing any words in a voice-line
 file, run `npm run make-voice` to remake just the changed lines. (iPad voices you download in
 Settings can't be used by web apps; the native app version will be able to.)

@@ -1,16 +1,17 @@
-// Turns every voice line into a natural-sounding MP3 using Piper (offline
-// text-to-speech) and the public-domain "Kristin" voice.
+// Turns every voice line into an MP3 with offline text-to-speech. The game's voice is
+// "teacher": Kokoro's af_heart + af_sky voices blended, a little slow (warm and
+// sing-song, picked by the owner). The older Piper voices are kept for comparison.
 //
 //   npm run make-voice              make any lines that are new or changed
 //   npm run make-voice -- --force   remake everything
 //   npm run make-voice -- --sample  make just a few samples into tools/voicegen/samples/<voice>/
-//   add  --voice ljspeech  (or kristin) to try a different voice than the default below
+//   add  --voice heart  (or kristin, ljspeech) to try a different voice than the default below
 //   npm run make-voice -- --name Sam         also make "Great job, Sam!" versions of {name} lines
 //   npm run make-voice -- --remove-name Sam  delete that name's versions again
 //   (Names are remembered in tools/voicegen/names.json, which stays on this PC. Note: the
 //    clips themselves go into src/assets/voice/, so they're uploaded with the game.)
 //
-// Needs the private toolbox in tools/voicegen/ (Piper + the voice), which is
+// Needs the private toolbox in tools/voicegen/ (Kokoro + Piper + voices), which is
 // not uploaded to GitHub. Lines you've recorded yourself (.m4a/.wav) are never
 // overwritten: they always win.
 import { spawnSync } from 'node:child_process';
@@ -22,24 +23,26 @@ import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
 
 const PYTHON = 'tools/voicegen/.venv/Scripts/python.exe';
 
-/** The voices in the toolbox (all public domain). */
-const VOICES: Record<string, string> = {
-  kristin: 'tools/voicegen/voices/en_US-kristin-medium.onnx',
-  ljspeech: 'tools/voicegen/voices/en_US-ljspeech-high.onnx',
+/** The voices in the toolbox: which engine makes each one. */
+const VOICES: Record<string, { engine: 'kokoro' | 'piper'; file: string }> = {
+  teacher: { engine: 'kokoro', file: 'tools/voicegen/voices/kokoro-v1.0.onnx' },
+  heart: { engine: 'kokoro', file: 'tools/voicegen/voices/kokoro-v1.0.onnx' },
+  kristin: { engine: 'piper', file: 'tools/voicegen/voices/en_US-kristin-medium.onnx' },
+  ljspeech: { engine: 'piper', file: 'tools/voicegen/voices/en_US-ljspeech-high.onnx' },
 };
 /** The voice the game ships with. */
-const DEFAULT_VOICE = 'kristin';
+const DEFAULT_VOICE = 'teacher';
 
 const cli = process.argv.slice(2);
 const vi = cli.indexOf('--voice');
 const voiceName = vi >= 0 ? cli.splice(vi, 2)[1] : DEFAULT_VOICE;
-const MODEL = VOICES[voiceName];
-if (!MODEL) {
+const VOICE = VOICES[voiceName];
+if (!VOICE) {
   console.error(`Unknown voice "${voiceName}". Choose one of: ${Object.keys(VOICES).join(', ')}`);
   process.exit(1);
 }
 
-if (!existsSync(PYTHON) || !existsSync(MODEL)) {
+if (!existsSync(PYTHON) || !existsSync(VOICE.file)) {
   console.error('The voice toolbox is missing (tools/voicegen). Ask Claude to set it up again.');
   process.exit(1);
 }
@@ -81,7 +84,6 @@ for (const name of names) {
 
 writeFileSync('tools/voicegen/lines.json', JSON.stringify(lines, null, 2));
 
-const args = ['scripts/make_voice.py', '--lines', 'tools/voicegen/lines.json', '--model', MODEL, '--out', 'src/assets/voice'];
-args.push('--voice-name', voiceName, ...cli);
+const args = ['scripts/make_voice.py', '--lines', 'tools/voicegen/lines.json', '--engine', VOICE.engine, '--voice', voiceName, '--out', 'src/assets/voice', ...cli];
 const result = spawnSync(PYTHON, args, { stdio: 'inherit' });
 process.exit(result.status ?? 1);
