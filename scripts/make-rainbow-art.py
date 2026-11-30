@@ -5,57 +5,19 @@
 # - Tools, oven, bins, board and rooms are RECOLORED copies of the pizza drawings
 #   (pastel "magic" colors), so they keep exactly the same shapes and sizes.
 # - Dough, sauce, cheese, toppings, stickers are NEW drawings.
-import colorsys
 import math
-import os
 import re
 
-SRC = 'art/flat'
-OUT = 'art/flat/rainbow'
-os.makedirs(OUT, exist_ok=True)
-INK = '#4a2c1d'
+from artlib import FACE, INK, read, sparkle, star_path, svg, to, writer
+from artlib import recolor as _recolor
+from artlib import sticker as _sticker
+
+write = writer('art/flat/rainbow')
 
 
-def hexrgb(h):
-    h = h.lstrip('#')
-    if len(h) == 3:
-        h = ''.join(c * 2 for c in h)
-    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+def recolor(text, hue_for, pastel=0.25):
+    return _recolor(text, hue_for, pastel)
 
-
-def rgbhex(c):
-    return '#' + ''.join(f'{max(0, min(255, round(v * 255))):02x}' for v in c)
-
-
-def recolor(svg, hue_for, pastel=0.25):
-    """Moves every coloured (not outline, not grey) colour to a new hue, a bit pastel."""
-    def sub(m):
-        h = m.group(0)
-        if h.lower() in (INK, '#fff', '#ffffff', '#000', '#000000'):
-            return h
-        r, g, b = hexrgb(h)
-        hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
-        if ss < 0.18 and ll > 0.85:  # near-white stays
-            return h
-        new_h = hue_for(hh * 360, ll, ss)
-        if new_h is None:
-            return h
-        ll2 = ll + (1 - ll) * pastel
-        ss2 = min(1, ss * 0.95 + 0.05)
-        return rgbhex(colorsys.hls_to_rgb((new_h % 360) / 360, ll2, ss2))
-    return re.sub(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b', sub, svg)
-
-
-def read(name):
-    return open(f'{SRC}/{name}.svg', encoding='utf8').read()
-
-
-def write(name, svg):
-    open(f'{OUT}/{name}.svg', 'w', encoding='utf8').write(svg)
-
-
-def to(hue):
-    return lambda h, l, s: hue
 
 
 # ---- recolored tools -----------------------------------------------------------
@@ -91,11 +53,6 @@ def cloud(x, y, s):
             f'C 0 -70 70 -64 74 -20 C 110 -22 116 30 84 30 Z" fill="#ffffff" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/></g>')
 
 
-def sparkle(x, y, r, color='#ffffff'):
-    return (f'<path d="M {x} {y - r} Q {x + r * 0.18} {y - r * 0.18} {x + r} {y} Q {x + r * 0.18} {y + r * 0.18} {x} {y + r} '
-            f'Q {x - r * 0.18} {y + r * 0.18} {x - r} {y} Q {x - r * 0.18} {y - r * 0.18} {x} {y - r} Z" fill="{color}" opacity="0.9"/>')
-
-
 def room_hue(h, l, s):
     if 15 <= h <= 70:  # creams, oranges, woods
         if l > 0.8:
@@ -110,20 +67,20 @@ for room in ['kitchen', 'kitchen-oven', 'dining']:
     hue = room_hue
     if room == 'dining':  # the red-and-white tablecloth goes pink-and-white
         hue = lambda h, l, s: 325 if (h < 15 or h > 345) else room_hue(h, l, s)
-    svg = recolor(read(f'bg/{room}'), hue, 0.15)
+    room_svg = recolor(read(f'bg/{room}'), hue, 0.15)
     extra = rainbow_arc(560, 760, 430, 34) + cloud(170, 700, 1.1) + cloud(930, 690, 0.9)
     extra += ''.join(sparkle(x, y, r) for x, y, r in [(300, 260, 26), (760, 180, 20), (1180, 320, 30), (520, 470, 16), (1400, 600, 22), (90, 420, 18)])
     if room == 'dining':
         extra = rainbow_arc(1000, 900, 520, 36) + cloud(500, 820, 1.0) + cloud(1480, 820, 1.0) + ''.join(
             sparkle(x, y, r) for x, y, r in [(250, 520, 22), (820, 300, 26), (1250, 520, 20), (1700, 480, 24)])
     # Cupboard fronts go mint (not pink like the counter).
-    svg = re.sub(r'(<linearGradient id="front".*?</linearGradient>)', lambda m: recolor(m.group(1), to(165), 0.1), svg, flags=re.S)
+    room_svg = re.sub(r'(<linearGradient id="front".*?</linearGradient>)', lambda m: recolor(m.group(1), to(165), 0.1), room_svg, flags=re.S)
     # Put the decorations after the wall and its tile/dot pattern (the first two full-size
     # rects at the top level), behind everything else.
-    i = svg.index('</defs>')
+    i = room_svg.index('</defs>')
     for _ in range(2):
-        i = svg.index('/>', svg.index('<rect', i)) + 2
-    write(f'bg-{room}', svg[:i] + extra + svg[i:])
+        i = room_svg.index('/>', room_svg.index('<rect', i)) + 2
+    write(f'bg-{room}', room_svg[:i] + extra + room_svg[i:])
 
 # ---- dough: pink dough with rainbow swirls; flat dough with a candy rainbow crust ----
 
@@ -183,21 +140,6 @@ write('cheese-melted', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560
 # ---- magic toppings ----
 
 
-def svg(w, h, body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>'
-
-
-def star_path(cx, cy, r1, r2, n=5, rot=-90):
-    pts = []
-    for i in range(n * 2):
-        r = r1 if i % 2 == 0 else r2
-        a = math.radians(rot + i * 180 / n)
-        pts.append(f'{cx + r * math.cos(a):.1f} {cy + r * math.sin(a):.1f}')
-    return 'M ' + ' L '.join(pts) + ' Z'
-
-
-FACE = lambda cx, cy, s=1: (f'<circle cx="{cx - 9 * s}" cy="{cy}" r="{3.5 * s}" fill="{INK}"/><circle cx="{cx + 9 * s}" cy="{cy}" r="{3.5 * s}" fill="{INK}"/>'
-                            f'<path d="M {cx - 6 * s} {cy + 7 * s} Q {cx} {cy + 12 * s} {cx + 6 * s} {cy + 7 * s}" fill="none" stroke="{INK}" stroke-width="{3 * s}" stroke-linecap="round"/>')
 write('topping-star', svg(110, 110, f'<path d="{star_path(55, 58, 50, 22)}" fill="#ffe14d" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>' + FACE(55, 58)))
 write('topping-moon', svg(100, 100, f'<path d="M 64 10 A 42 42 0 1 0 92 70 A 34 34 0 1 1 64 10 Z" fill="#fff3a3" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
                          f'<circle cx="34" cy="60" r="5" fill="#f2d86b"/><circle cx="48" cy="80" r="4" fill="#f2d86b"/>'))
@@ -221,8 +163,7 @@ write('topping-comet', svg(110, 100, '<path d="M 8 84 Q 40 70 62 46" fill="none"
 
 
 def sticker(name, body, bg='#fff0fa'):
-    write(name, svg(240, 240, f'<circle cx="122" cy="126" r="110" fill="{INK}" opacity="0.18"/><circle cx="120" cy="120" r="110" fill="#fff" stroke="{INK}" stroke-width="8"/>'
-                    f'<circle cx="120" cy="120" r="94" fill="{bg}"/>{body}'))
+    _sticker(write, name, body, bg)
 
 
 sticker('sticker-rainbow-pizza', ''.join(f'<path d="M60 70 Q120 44 180 70 L120 196 Z" fill="{c}" transform="translate(0 {i * 3})" />' for i, c in enumerate([])) +
@@ -235,4 +176,4 @@ sticker('sticker-moon', f'<path d="M 138 46 A 70 70 0 1 0 186 150 A 56 56 0 1 1 
 sticker('sticker-heart', f'<path d="M120 190 C60 148 46 108 70 82 C88 64 112 72 120 92 C128 72 152 64 170 82 C194 108 180 148 120 190 Z" fill="#ff5fa2" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>' + FACE(120, 120, 1.4), '#ffe8f2')
 sticker('sticker-gem', f'<path d="M 86 64 L 154 64 L 186 104 L 120 188 L 54 104 Z" fill="#a77bff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
         f'<path d="M 54 104 L 186 104 M 86 64 L 102 104 L 120 188 L 138 104 L 154 64" fill="none" stroke="{INK}" stroke-width="4" opacity="0.6"/>', '#e8fff4')
-print('rainbow art written to', OUT)
+print('rainbow art written to art/flat/rainbow')

@@ -12,9 +12,6 @@
     "icons": "node scripts/make-icons.mjs",
     "voice-list": "node scripts/voice-list.ts",
     "make-voice": "node scripts/make-voice.ts",
-    "art-import": "node scripts/art.ts import",
-    "art-prompts": "node scripts/art.ts prompts",
-    "blender-lab": "node scripts/blender.ts",
     "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts"
   },
   "dependencies": {

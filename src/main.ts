@@ -14,6 +14,7 @@ import { BootScene } from './app/BootScene';
 import { GalleryScene } from './app/GalleryScene';
 import { LabScene } from './app/LabScene';
 import { HubScene } from './app/HubScene';
+import { LoadingScene } from './app/LoadingScene';
 import { StickerBookScene } from './app/StickerBookScene';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
@@ -92,7 +93,7 @@ async function start(): Promise<void> {
     fps: { target: 60 },
     banner: false,
     // ParentLayer is last so it is always drawn on top of everything.
-    scene: [BootScene, StartScene, HubScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
+    scene: [BootScene, StartScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
   });
 
   installDebugOverlay(game, () => ({

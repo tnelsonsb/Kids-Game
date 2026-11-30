@@ -63,3 +63,35 @@ export function isRasterArt(key: string): boolean {
 export function imageSize(key: string): ImageEntry {
   return IMAGES[key] ?? { width: 100, height: 100 };
 }
+
+// --- Which pictures load when (memory matters on older iPads) ---------------------------
+
+/**
+ * Picture groups every screen may need: loaded at startup and never released.
+ * Each food's own groups (its `art` in the activity registry) load when it starts
+ * and are released back at the hub.
+ */
+const SHARED_GROUPS = new Set(['ui', 'chef', 'bear', 'chars', 'stickers']);
+const SHARED_KEYS = new Set(['bg.kitchen']);
+
+/** "pizza.oven-body" -> "pizza" */
+export function imageGroup(key: string): string {
+  return key.split('.')[0];
+}
+
+/** Needed everywhere? (shared groups, the hub's kitchen, and every food's stickers for the book) */
+export function isSharedImage(key: string): boolean {
+  return SHARED_GROUPS.has(imageGroup(key)) || SHARED_KEYS.has(key) || key.includes('.sticker-');
+}
+
+/** Backgrounds sit behind everything and are soft, so they're drawn at normal (not extra-sharp) size. */
+export function isBackground(key: string): boolean {
+  const [group, name] = key.split('.');
+  return group === 'bg' || name.startsWith('bg-');
+}
+
+/** The pictures in some groups (e.g. a food's ["cupcake", "pizza"]). */
+export function imagesInGroups(groups: string[]): ResolvedImage[] {
+  const want = new Set(groups);
+  return resolveImages().filter((i) => want.has(imageGroup(i.key)));
+}

@@ -1,5 +1,5 @@
 import type { DrinkRecipe } from '../../core/drinks/types';
-import { PIZZA } from '../pizza/recipe';
+import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
 
 /**
  * THE SMOOTHIE RECIPE (played by the drink engine, core/drinks):
@@ -8,11 +8,6 @@ import { PIZZA } from '../pizza/recipe';
  * Art: art/flat/smoothie (images "smoothie.*").
  */
 const S = (name: string) => `smoothie.${name}`;
-const bins = (() => {
-  const s = PIZZA.steps.find((x) => x.type === 'place');
-  if (!s || s.type !== 'place') throw new Error('pizza has no toppings step');
-  return s.items.map((i) => i.bin);
-})();
 
 const FRUITS: Array<[string, number]> = [
   ['banana', 0xffe066],
@@ -45,7 +40,7 @@ export const SMOOTHIE: DrinkRecipe = {
   music: 'kitchen',
   finaleMusic: 'party',
   backdrop: S('bg-kitchen'),
-  chef: PIZZA.chef,
+  chef: CHEF_SPOT,
   counter: 'smoothie.made',
   stickers: [S('sticker-smoothie'), S('sticker-banana'), S('sticker-blender'), S('sticker-watermelon'), S('sticker-umbrella'), S('sticker-kiwi')],
   voice: { intro: 'smoothie.intro', sticker: 'smoothie.sticker', again: 'smoothie.again' },
@@ -69,7 +64,7 @@ export const SMOOTHIE: DrinkRecipe = {
     blade: S('blade'),
   },
   fruits: {
-    items: FRUITS.map(([id, color], i) => ({ id, key: S(`fruit-${id}`), color, voice: `fruit.${id}`, bin: bins[i] })),
+    items: FRUITS.map(([id, color], i) => ({ id, key: S(`fruit-${id}`), color, voice: `fruit.${id}`, bin: SIDE_BINS[i] })),
     bin: { back: S('bin-back'), front: S('bin-front') },
     scaleInJar: 0.75,
     minPieces: 2,
@@ -92,7 +87,7 @@ export const SMOOTHIE: DrinkRecipe = {
   },
   pour: { voice: v('pour') },
   decorate: {
-    items: DECORATIONS.map(([id, spot], i) => ({ id, key: S(id), voice: `deco.${id}`, spot, bin: bins[i] })),
+    items: DECORATIONS.map(([id, spot], i) => ({ id, key: S(id), voice: `deco.${id}`, spot, bin: SIDE_BINS[i] })),
     bin: { back: S('bin-back'), front: S('bin-front') },
     minPieces: 1,
     maxPieces: 10,

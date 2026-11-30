@@ -1,21 +1,9 @@
 // Writes VOICE_LINES.md: every line the game says, with the exact file name to
 // record it as. Run with:  npm run voice-list
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
-import { PIZZA_VOICE } from '../src/activities/pizza/voice.ts';
-import { RAINBOW_VOICE } from '../src/activities/rainbow-pizza/voice.ts';
-import { CUPCAKE_VOICE } from '../src/activities/cupcake/voice.ts';
-import { SMOOTHIE_VOICE } from '../src/activities/smoothie/voice.ts';
-import { TEST_KITCHEN_VOICE } from '../src/activities/test-kitchen/config.ts';
+import { voiceGroups } from './voiceSources.ts';
 
-const groups: Array<[string, Record<string, string>]> = [
-  ['Shared (every activity)', COMMON_VOICE_LINES],
-  ['Pizza', PIZZA_VOICE],
-  ['Rainbow sparkle pizza', RAINBOW_VOICE],
-  ['Cupcakes', CUPCAKE_VOICE],
-  ['Smoothies', SMOOTHIE_VOICE],
-  ['Test kitchen (developer check)', TEST_KITCHEN_VOICE],
-];
+const groups: Array<[string, Record<string, string>]> = (await voiceGroups()).map((g) => [g.title, g.lines]);
 
 const dir = 'src/assets/voice';
 // Clips made by `npm run make-voice` are listed in _generated.json; anything else is yours.

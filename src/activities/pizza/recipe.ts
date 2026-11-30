@@ -1,4 +1,5 @@
 import type { Recipe } from '../../core/cooking/types';
+import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
 
 /**
  * THE PIZZA RECIPE: everything about the pizza game, as data.
@@ -14,7 +15,7 @@ export const PIZZA: Recipe = {
   music: 'kitchen',
   finaleMusic: 'party',
   backdrop: 'bg.kitchen',
-  chef: { x: 150, y: 340, scale: 0.42 },
+  chef: CHEF_SPOT,
   counter: 'pizza.made',
   stickers: [
     'stickers.sticker-pizza',
@@ -93,14 +94,14 @@ export const PIZZA: Recipe = {
       maxPieces: 24,
       doneHint: 'pizza.toppings.doneHint',
       items: [
-        { id: 'pepperoni', key: 'pizza.topping-pepperoni', voice: 'topping.pepperoni', bin: { x: 190, y: 380 } },
-        { id: 'mushroom', key: 'pizza.topping-mushroom', voice: 'topping.mushroom', bin: { x: 190, y: 580 } },
-        { id: 'olive', key: 'pizza.topping-olive', voice: 'topping.olive', bin: { x: 190, y: 780 } },
-        { id: 'pepper-green', key: 'pizza.topping-pepper-green', voice: 'topping.pepper-green', bin: { x: 190, y: 980 } },
-        { id: 'pineapple', key: 'pizza.topping-pineapple', voice: 'topping.pineapple', bin: { x: 1410, y: 380 } },
-        { id: 'tomato', key: 'pizza.topping-tomato', voice: 'topping.tomato', bin: { x: 1410, y: 580 } },
-        { id: 'onion', key: 'pizza.topping-onion', voice: 'topping.onion', bin: { x: 1410, y: 780 } },
-        { id: 'basil', key: 'pizza.topping-basil', voice: 'topping.basil', bin: { x: 1410, y: 980 } },
+        { id: 'pepperoni', key: 'pizza.topping-pepperoni', voice: 'topping.pepperoni', bin: SIDE_BINS[0] },
+        { id: 'mushroom', key: 'pizza.topping-mushroom', voice: 'topping.mushroom', bin: SIDE_BINS[1] },
+        { id: 'olive', key: 'pizza.topping-olive', voice: 'topping.olive', bin: SIDE_BINS[2] },
+        { id: 'pepper-green', key: 'pizza.topping-pepper-green', voice: 'topping.pepper-green', bin: SIDE_BINS[3] },
+        { id: 'pineapple', key: 'pizza.topping-pineapple', voice: 'topping.pineapple', bin: SIDE_BINS[4] },
+        { id: 'tomato', key: 'pizza.topping-tomato', voice: 'topping.tomato', bin: SIDE_BINS[5] },
+        { id: 'onion', key: 'pizza.topping-onion', voice: 'topping.onion', bin: SIDE_BINS[6] },
+        { id: 'basil', key: 'pizza.topping-basil', voice: 'topping.basil', bin: SIDE_BINS[7] },
       ],
       voice: { intro: 'pizza.toppings.intro', hint: 'pizza.toppings.hint', done: 'pizza.toppings.done' },
     },

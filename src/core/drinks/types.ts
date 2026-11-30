@@ -1,3 +1,4 @@
+import type { ActivityBasics } from '../scenes/ActivityScene';
 import type { Point, StepVoice } from '../cooking/types';
 
 /** The inside of a see-through container (blender jar, glass), relative to its center. */
@@ -35,16 +36,7 @@ export interface Decoration {
  *   fruits into the blender → pour milk → blend (hold the button; the color comes from
  *   the fruits chosen) → pour into a glass → decorate → serve (Bear sips it).
  */
-export interface DrinkRecipe {
-  id: string;
-  sceneKey: string;
-  music: string;
-  finaleMusic?: string;
-  backdrop: string;
-  chef?: { x: number; y: number; scale: number };
-  counter: string;
-  stickers: string[];
-  voice: { intro: string; sticker: string; again: string };
+export interface DrinkRecipe extends ActivityBasics {
   icons: { fruit: string; milk: string; blend: string; pour: string; decorate: string; serve: string };
 
   blender: {

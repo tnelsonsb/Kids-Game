@@ -16,12 +16,7 @@
 // overwritten: they always win.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { PIZZA_VOICE } from '../src/activities/pizza/voice.ts';
-import { RAINBOW_VOICE } from '../src/activities/rainbow-pizza/voice.ts';
-import { CUPCAKE_VOICE } from '../src/activities/cupcake/voice.ts';
-import { SMOOTHIE_VOICE } from '../src/activities/smoothie/voice.ts';
-import { TEST_KITCHEN_VOICE } from '../src/activities/test-kitchen/config.ts';
-import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
+import { allVoiceLines } from './voiceSources.ts';
 
 const PYTHON = 'tools/voicegen/.venv/Scripts/python.exe';
 
@@ -76,7 +71,7 @@ for (const flag of ['--name', '--remove-name']) {
 }
 writeFileSync(NAMES_FILE, JSON.stringify(names, null, 2));
 
-const all = { ...COMMON_VOICE_LINES, ...PIZZA_VOICE, ...RAINBOW_VOICE, ...CUPCAKE_VOICE, ...SMOOTHIE_VOICE, ...TEST_KITCHEN_VOICE };
+const all = await allVoiceLines();
 const lines = Object.entries(all).map(([id, text]) => ({ id, text: withoutName(text) }));
 for (const name of names) {
   for (const [id, text] of Object.entries(all)) {

@@ -48,8 +48,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 ```
 src/
   main.ts            startup: page guards → services → load saves → register activities → Phaser
-  app/               BootScene (loads manifest images), StartScene (play button / audio unlock),
-                     HubScene (one tile per registered activity + sticker book), StickerBookScene,
+  app/               BootScene (loads only the SHARED pictures), StartScene (play button / audio
+                     unlock), HubScene (one tile per registered activity + sticker book; releases
+                     the last food's pictures), LoadingScene (loads a food's picture groups, then
+                     starts it), StickerBookScene, artLoader.ts (queue/release pictures),
                      context.ts (`app` singleton), registry.ts (activity registry), startConfig.ts
   services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
     storage/ settings/ audio/ speech/ haptics/
@@ -61,7 +63,13 @@ src/
                      particles.ts (confetti, sparkles, puffs, tap ripple)
     input/dragDrop.ts  makeDraggable() + DropZone magnets
     scenes/BaseScene.ts  every scene extends this
-    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop),
+    scenes/ActivityScene.ts  SHARED PLAYER for every food: room, step tracker, chef, idle hints,
+                     runs steps in order (room/music per step), sticker finale. Engines only say
+                     buildWorld(), steps() and makeStep(). scenes/GameStep.ts = shared step base
+    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop,
+                     addTableFront), shared kitchen WIDGETS: DoneButton, Bins (bins of things to
+                     drag), Oven (bake animation), ServeTable (BearTable + Feeder: drag OR tap
+                     food to Bear; eat / celebrate), Finale (sticker + again/home),
                      Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
                      pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
@@ -78,7 +86,8 @@ src/
                      Vessel (see-through jar/glass with a drawn liquid: any level/color, wavy top),
                      steps.ts (Fruit, Milk, Blend = hold button, color = mix of fruit colors,
                      PourGlass = very forgiving, Decorate, Sip). Fruit colors mix like paint on a
-                     red-yellow-blue wheel (mixFruitColors). Steps extend scenes/GameStep
+                     red-yellow-blue wheel (mixFruitColors).
+                     All three engines extend scenes/ActivityScene and use the shared widgets.
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
                      steps/ Stretch, Cover (paint|sprinkle), Place, Cook, Cut, Serve
@@ -88,6 +97,7 @@ src/
                      rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
                      cupcake/ = a BakeryRecipe played by the bakery engine
                      smoothie/ = a DrinkRecipe played by the drink engine
+                     kitchenLayout.ts = shared spots (SIDE_BINS, CHEF_SPOT) recipes use
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -100,8 +110,13 @@ src/
   Keep interactive things well inside the stage; the background bleeds beyond it.
 - **Art**: always `addArt(scene, x, y, key)` (never `scene.add.image` for manifest art) so sizes
   come from `manifests/images.ts` and juice animations know the base scale.
-  New art: add the file under `src/assets/images/<group>/` + an entry in `IMAGES`.
-  A `.png/.webp` with the same name automatically overrides the `.svg`.
+  New art: add a flat drawing to `art/flat/<group>/` and run `npm run draw-art`; its size comes
+  from the drawing's width/height (manifests/artImages.ts + drawnImages.ts are GENERATED; the
+  IMAGES list has no hand entries). A `.png/.webp` with the same name overrides the `.svg`.
+- **Memory (iPad 8)**: only shared groups (ui, chef, bear, chars, stickers, every `*.sticker-*`,
+  bg.kitchen) load at startup. Each activity lists its picture groups in `art` (registry);
+  LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
+  textures). Backgrounds load at 1x, not RENDER_SCALE. A food's art must live in its listed groups.
 - **ART IS CODE-DRAWN, ONE STYLE** (owner's choice, Nov 2026): `npm run draw-art` runs two steps:
   1. scripts/restyle.ts, the *style pass*: reads the flat drawings in art/flat/<group>/*.svg (the
      editable source) and writes shaded copies to src/assets/images/<group>/ (soft 3D-ish shading:
@@ -110,23 +125,14 @@ src/
   2. scripts/draw-art.ts: the PUPPETS drawn in code: chef pieces → images/chef/, bear pieces →
      images/bear/ (sizes → manifests/drawnImages.ts, joints → core/ui/puppetRigs.ts), plus
      pizza/topping-pepperoni and pizza/dough-flat.
-  PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). ServeStep
-  uses PuppetBear (watches the carried slice, reaches, chomps, claps, licks). `?lab` = puppet test
+  PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). Every
+  food's serve step uses PuppetBear via ServeTable (watches the food, reaches, chomps, claps).
+  Food art scripts (make-rainbow/cupcake/smoothie-art.py) share scripts/artlib.py. `?lab` = puppet test
   bench. Art preview page (dev server): /scripts/art-preview.html?h=200&n=pizza/oven-body,ui/star. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
 - **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
   `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
   shape and size; JPGs are ignored and listed.
-- **Art import** (`npm run art-import`, scripts/art.ts + scripts/art_import.py, Pillow in the
-  tools/voicegen venv): images in git-ignored `art-inbox/` named by PROMPTS.md "Save as" names
-  (or an asset name) are background-removed (alpha kept / chroma key on magenta / edge flood fill
-  for white-grey-checkerboard), despeckled, sheet-split (grids in scripts/art-prompts.ts),
-  fitted to 2x canvases (poses share a scale stored in chars/_pose-scale.json, feet anchored),
-  backgrounds to 2800px WebP. `npm run art-prompts` regenerates PROMPTS.md. The image list lives
-  in src/manifests/imageList.ts (import-free so scripts can read it).
-- **Art lab**: `?lab` = LabScene: the chef with action buttons, current vs experimental food
-  (experiments drawn by draw-art.ts into images/lab/). 3D experiment (not in the game):
-  `npm run blender-lab` (scripts/blender.ts → portable Blender 5.2 in git-ignored tools/blender;
-  scripts/blender/chef3d.py renders a toy chef + food with Cycles; output stays in tools/blender).
+- **Art lab**: `?lab` = LabScene: the chef and bear puppets with buttons for every move.
 - **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
   gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
 - **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.
@@ -140,9 +146,10 @@ src/
   Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
 - **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity`,
   a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
-  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`, and add its
-  voice file to scripts/make-voice.ts + scripts/voice-list.ts. Give it `icon` (hub tile art
-  `ui.tile-<id>`, 340x340), `nameVoice` and `stickers` so the hub and sticker book pick it up.
+  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts` (voice
+  files are found automatically by scripts/voiceSources.ts: export `<NAME>_VOICE` from voice.ts).
+  Give it `icon` (hub tile art `ui.tile-<id>`, 340x340), `art` (its picture groups), `nameVoice`
+  and `stickers` so the hub, loader and sticker book pick it up.
   Cooking content should stay data-driven so a new food = mostly config + art.
 - **Grown-up UI** goes in the DOM parent panel (reading allowed there); kid UI stays in Phaser
   with no text.

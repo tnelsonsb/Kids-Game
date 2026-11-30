@@ -46,15 +46,6 @@ export class Dish {
 
     this.base = scene.add.image(0, 0, cfg.baseStages[0].key);
     this.container.add(this.base);
-    // Overlays marked `under` sit right on the base, below the paint layers
-    // (e.g. a baked cupcake top that the frosting then goes on).
-    const addOverlay = (o: DishConfig['overlays'][number]) => {
-      const img = scene.add.image(0, 0, o.key).setAlpha(0);
-      img.setDisplaySize(o.size, o.size);
-      this.container.add(img);
-      this.overlays.set(o.id, img);
-    };
-    cfg.overlays.filter((o) => o.under).forEach(addOverlay);
 
     const px = Math.round(this.size * R);
     for (const layer of cfg.layers) {
@@ -65,7 +56,12 @@ export class Dish {
       this.container.add(img);
       this.layers.set(layer.id, { tex, img, radius: layer.radius });
     }
-    cfg.overlays.filter((o) => !o.under).forEach(addOverlay);
+    for (const o of cfg.overlays) {
+      const img = scene.add.image(0, 0, o.key).setAlpha(0);
+      img.setDisplaySize(o.size, o.size);
+      this.container.add(img);
+      this.overlays.set(o.id, img);
+    }
     this.pieces = scene.add.container(0, 0);
     this.container.add(this.pieces);
     this.setGrowth(0);
@@ -179,18 +175,12 @@ export class Dish {
     const c = px / 2;
     const base = this.base;
     tex.stamp(base.texture.key, undefined, c, c, { scaleX: base.scaleX * R, scaleY: base.scaleY * R });
-    const stampOverlays = (under: boolean) => {
-      for (const o of this.cfg.overlays) {
-        const img = this.overlays.get(o.id);
-        if (img && !!o.under === under && img.alpha > 0)
-          tex.stamp(img.texture.key, undefined, c, c, { scaleX: img.scaleX * R, scaleY: img.scaleY * R, alpha: img.alpha });
-      }
-    };
-    stampOverlays(true);
     for (const { img } of this.layers.values()) {
       if (img.visible && img.alpha > 0) tex.stamp(img.texture.key, undefined, c, c, { alpha: img.alpha });
     }
-    stampOverlays(false);
+    for (const img of this.overlays.values()) {
+      if (img.alpha > 0) tex.stamp(img.texture.key, undefined, c, c, { scaleX: img.scaleX * R, scaleY: img.scaleY * R, alpha: img.alpha });
+    }
     for (const p of this.pieces.list as Phaser.GameObjects.Image[]) {
       tex.stamp(p.texture.key, undefined, c + p.x * R, c + p.y * R, {
         angle: p.angle,

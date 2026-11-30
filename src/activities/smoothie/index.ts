@@ -16,6 +16,7 @@ registerActivity({
   icon: 'ui.tile-smoothie',
   color: 0xffd166,
   scenes: [SmoothieScene],
+  art: ['smoothie'],
   entryScene: SMOOTHIE.sceneKey,
   voiceLines: SMOOTHIE_VOICE,
   nameVoice: 'smoothie.name',

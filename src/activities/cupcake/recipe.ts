@@ -1,5 +1,5 @@
 import type { BakeryRecipe } from '../../core/bakery/types';
-import { PIZZA } from '../pizza/recipe';
+import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
 
 /**
  * THE CUPCAKE RECIPE (played by the bakery engine, core/bakery):
@@ -8,11 +8,6 @@ import { PIZZA } from '../pizza/recipe';
  * whichever cupcake you like. Art: art/flat/cupcake (images "cupcake.*").
  */
 const C = (name: string) => `cupcake.${name}`;
-const pizzaBins = (() => {
-  const s = PIZZA.steps.find((x) => x.type === 'place');
-  if (!s || s.type !== 'place') throw new Error('pizza has no toppings step');
-  return s.items.map((i) => i.bin);
-})();
 
 const TREATS = ['cherry', 'strawberry', 'blueberry', 'chip', 'heart', 'gummy', 'marshmallow', 'star'];
 const v = (step: string, keys = ['intro', 'hint', 'done']) =>
@@ -24,7 +19,7 @@ export const CUPCAKE: BakeryRecipe = {
   music: 'kitchen',
   finaleMusic: 'party',
   backdrop: C('bg-kitchen'),
-  chef: PIZZA.chef,
+  chef: CHEF_SPOT,
   counter: 'cupcake.made',
   stickers: [C('sticker-cupcake'), C('sticker-cherry'), C('sticker-sprinkles'), C('sticker-gummy'), C('sticker-strawberry'), C('sticker-candle')],
   voice: { intro: 'cupcake.intro', sticker: 'cupcake.sticker', again: 'cupcake.again' },
@@ -105,7 +100,7 @@ export const CUPCAKE: BakeryRecipe = {
   },
   treats: {
     bin: { back: C('bin-back'), front: C('bin-front') },
-    items: TREATS.map((t, i) => ({ id: t, key: C(`topping-${t}`), voice: `treat.${t}`, bin: pizzaBins[i] })),
+    items: TREATS.map((t, i) => ({ id: t, key: C(`topping-${t}`), voice: `treat.${t}`, bin: SIDE_BINS[i] })),
     minPieces: 3,
     maxPieces: 20,
     pieceScale: 0.55,

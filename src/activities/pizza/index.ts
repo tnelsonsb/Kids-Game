@@ -16,6 +16,7 @@ registerActivity({
   icon: 'ui.tile-pizza',
   color: 0xff6b5a,
   scenes: [PizzaScene],
+  art: ['pizza', 'bg'],
   entryScene: PIZZA.sceneKey,
   voiceLines: PIZZA_VOICE,
   nameVoice: 'pizza.name',

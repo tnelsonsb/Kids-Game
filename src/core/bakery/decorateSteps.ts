@@ -1,37 +1,23 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
-import { bob, breathe, idleWiggle, popIn, squash, stretch } from '../fx/juice';
-import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../fx/particles';
-import { DESIGN, RENDER_SCALE } from '../layout';
+import { idleWiggle, popIn, squash, stretch } from '../fx/juice';
+import { sparkleBurst, trailSparkle } from '../fx/particles';
+import { RENDER_SCALE } from '../layout';
 import { imageSize } from '../../manifests/images';
-import { addTableFront } from '../ui/Backdrop';
-import { PuppetBear } from '../ui/PuppetBear';
+import { Bins } from '../ui/Bins';
+import { doneButton } from '../ui/DoneButton';
+import { BearTable, Feeder } from '../ui/ServeTable';
 import { BakeryStep } from './BakeryStep';
 import type { Cupcake } from './Pan';
 import type { FrostingColor } from './types';
 import type { PlaceItem } from '../cooking/types';
 
-/** A big green "I'm done" button (appears once enough has been done). */
-function doneButton(scene: Phaser.Scene, onTap: () => void): Phaser.GameObjects.Image {
-  const btn = addArt(scene, DESIGN.cx, 1090, 'ui.done-button').setDepth(600);
-  popIn(scene, btn, 300);
-  scene.time.delayedCall(800, () => {
-    breathe(scene, btn, 0.07, 700);
-    bob(scene, btn, 10, 1100);
-  });
-  btn.setInteractive({
-    hitArea: new Phaser.Geom.Circle(btn.width / 2, btn.height / 2, (btn.width / 2) * 1.35),
-    hitAreaCallback: Phaser.Geom.Circle.Contains,
-  });
-  btn.on('pointerup', onTap);
-  return btn;
-}
-
 /**
- * FROST: a row of piping bags in different colors. Tap a color, then frost any
- * cupcake: each one can be a different color (or several!). A cupcake that's
- * mostly frosted fills in the rest by itself. All frosted = done.
+ * FROST: big piping bags in different colors (two columns on the right). Tap a
+ * color, then frost any cupcake: each one can be a different color (or several!).
+ * A cupcake that's mostly frosted fills in the rest by itself. After two, a green
+ * check appears: tapping it frosts the others in cheerful colors. All frosted = done.
  */
 export class FrostStep extends BakeryStep {
   private bags: Array<{ color: FrostingColor; parts: Phaser.GameObjects.Container; home: { x: number; y: number } }> = [];
@@ -40,15 +26,16 @@ export class FrostStep extends BakeryStep {
   private holding = false;
   private last?: { x: number; y: number };
   private lastSound = 0;
+  private button?: Phaser.GameObjects.Image;
 
   start(): void {
     const { scene } = this;
     const f = this.recipe.frost;
     this.color = f.colors[0];
-    const gap = 1000 / f.colors.length;
+    const rows = Math.ceil(f.colors.length / 2);
     f.colors.forEach((color, i) => {
-      const home = { x: 1435, y: 150 + gap * (i + 0.5) };
-      const parts = this.makeBag(color, home.x, home.y, 0.55).setDepth(300);
+      const home = { x: i % 2 ? 1510 : 1370, y: 300 + (Math.floor(i / 2) * 640) / Math.max(1, rows - 1) };
+      const parts = this.makeBag(color, home.x, home.y, 0.68).setDepth(300);
       popIn(scene, parts, 100 + i * 80);
       this.onCleanup(idleWiggle(scene, parts, 1800, 5000));
       this.bags.push({ color, parts, home });
@@ -74,6 +61,7 @@ export class FrostStep extends BakeryStep {
     this.onCleanup(() => {
       this.bags.forEach((b) => b.parts.destroy());
       this.tool?.destroy();
+      this.button?.destroy();
     });
   }
 
@@ -89,7 +77,7 @@ export class FrostStep extends BakeryStep {
   private press(pt: { x: number; y: number }): void {
     if (this.isEnding) return;
     // Picked a color?
-    const bag = this.bags.find((b) => Phaser.Math.Distance.Between(pt.x, pt.y, b.home.x, b.home.y) < 95);
+    const bag = this.bags.find((b) => Phaser.Math.Distance.Between(pt.x, pt.y, b.home.x, b.home.y) < 110);
     if (bag) {
       this.color = bag.color;
       stretch(this.scene, bag.parts, 0.2);
@@ -169,7 +157,24 @@ export class FrostStep extends BakeryStep {
     sparkleBurst(this.scene, w.x, w.y, 14);
     app.audio.playSfx('sparkle');
     app.haptics.play('medium');
-    if (this.pan.cupcakes.every((x) => x.frosted)) this.done();
+    const frosted = this.pan.cupcakes.filter((x) => x.frosted).length;
+    if (frosted >= this.pan.cupcakes.length) this.done();
+    else if (frosted === 2 && !this.button) this.button = doneButton(this.scene, () => this.frostTheRest());
+  }
+
+  /** The check was tapped: the unfrosted cupcakes get frosted too, one by one. */
+  private frostTheRest(): void {
+    if (this.isEnding) return;
+    this.release();
+    const left = this.pan.cupcakes.filter((c) => !c.frosted);
+    const colors = this.recipe.frost.colors;
+    left.forEach((c, i) =>
+      this.scene.time.delayedCall(i * 300, () => {
+        if (c.frosted) return;
+        c.frostColor = colors[(c.index + i + 1) % colors.length].color;
+        this.cupcakeDone(c);
+      }),
+    );
   }
 
   private done(): void {
@@ -178,6 +183,7 @@ export class FrostStep extends BakeryStep {
     this.ctx.hand.hide();
     app.haptics.play('success');
     if (this.recipe.frost.voice.done) app.voice.say(this.recipe.frost.voice.done);
+    if (this.button) this.scene.tweens.add({ targets: this.button, scale: 0, duration: 250, ease: 'Back.easeIn' });
     this.bags.forEach((b, i) => this.scene.tweens.add({ targets: b.parts, x: '+=260', alpha: 0, duration: 350, delay: 300 + i * 50 }));
     this.scene.time.delayedCall(1500, () => this.finish());
   }
@@ -301,7 +307,7 @@ export class SprinkleStep extends BakeryStep {
  * a few; a full pan finishes by itself.
  */
 export class TreatsStep extends BakeryStep {
-  private bins: Array<{ item: PlaceItem; parts: Phaser.GameObjects.Image[]; top: Phaser.GameObjects.Image }> = [];
+  private bins!: Bins<PlaceItem>;
   private held?: { img: Phaser.GameObjects.Image; item: PlaceItem };
   private counts = new Map<string, number>();
   private total = 0;
@@ -311,22 +317,7 @@ export class TreatsStep extends BakeryStep {
   start(): void {
     const { scene } = this;
     const t = this.recipe.treats;
-    t.items.forEach((item, i) => {
-      const { x, y } = item.bin;
-      const back = addArt(scene, x, y, t.bin.back).setDepth(140);
-      const samples = [
-        { x: -55, y: -18 },
-        { x: 0, y: -30 },
-        { x: 55, y: -16 },
-        { x: -25, y: -2 },
-        { x: 30, y: 0 },
-      ].map((o) => addArt(scene, x + o.x, y + o.y, item.key).setDepth(145).setAngle(Phaser.Math.Between(-25, 25)));
-      const front = addArt(scene, x, y + 38, t.bin.front).setDepth(150);
-      const parts = [back, ...samples, front];
-      parts.forEach((p) => popIn(scene, p, 80 + i * 70));
-      this.onCleanup(idleWiggle(scene, samples[1], 1500, 4500));
-      this.bins.push({ item, parts, top: samples[1] });
-    });
+    this.bins = new Bins(scene, t.items, t.bin, (fn) => this.onCleanup(fn));
     if (t.voice.intro) app.voice.say(t.voice.intro, { interrupt: false });
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => this.press(this.stagePoint(p)));
@@ -346,13 +337,12 @@ export class TreatsStep extends BakeryStep {
         app.voice.say(t.doneHint);
         return;
       }
-      const bin = Phaser.Utils.Array.GetRandom(this.bins);
+      const item = Phaser.Utils.Array.GetRandom(t.items);
       const c = Phaser.Utils.Array.GetRandom(this.pan.cupcakes);
-      this.ctx.hand.showDrag(bin.item.bin, this.pan.worldOf(c), bin.item.key);
+      this.ctx.hand.showDrag(item.bin, this.pan.worldOf(c), item.key);
       if (t.voice.hint && (count === 1 || count % 2 === 1)) app.voice.say(t.voice.hint);
     });
     this.onCleanup(() => {
-      this.bins.forEach((b) => b.parts.forEach((p) => p.destroy()));
       this.held?.img.destroy();
       this.button?.destroy();
     });
@@ -360,14 +350,13 @@ export class TreatsStep extends BakeryStep {
 
   private press(pt: { x: number; y: number }): void {
     if (this.isEnding || this.held) return;
-    const bin = this.bins.find((b) => Phaser.Math.Distance.Between(pt.x, pt.y, b.item.bin.x, b.item.bin.y - 10) < 150);
-    if (!bin) return;
-    const img = addArt(this.scene, pt.x, pt.y - 60, bin.item.key).setDepth(500);
+    const item = this.bins.pick(pt.x, pt.y);
+    if (!item) return;
+    const img = addArt(this.scene, pt.x, pt.y - 60, item.key).setDepth(500);
     const b = baseScale(img);
     img.setScale(b.x * 0.5);
     this.scene.tweens.add({ targets: img, scaleX: b.x * 1.15, scaleY: b.y * 1.15, duration: 160, ease: 'Back.easeOut' });
-    squash(this.scene, bin.top, 0.2);
-    this.held = { img, item: bin.item };
+    this.held = { img, item };
     app.audio.playSfx('pickup');
     app.haptics.play('light');
     this.ctx.hand.hide();
@@ -435,169 +424,54 @@ export class TreatsStep extends BakeryStep {
     sparkleBurst(this.scene, this.pan.x, this.pan.y, 30);
     if (this.recipe.treats.voice.done) app.voice.say(this.recipe.treats.voice.done);
     if (this.button) this.scene.tweens.add({ targets: this.button, scale: 0, duration: 250, ease: 'Back.easeIn' });
-    this.bins.forEach((b, i) => this.scene.tweens.add({ targets: b.parts, alpha: 0, y: '+=80', duration: 350, delay: 300 + i * 40 }));
+    this.bins.hide();
     this.scene.time.delayedCall(1700, () => this.finish());
   }
 }
 
 /**
- * SERVE: the bear sits at the table. Every cupcake waits on the table; drag
- * whichever one you like to Bear's plate and he eats it (chomp, chomp...), then
- * claps. Keep feeding him the others if you want.
+ * SERVE: the bear sits at the table and every cupcake waits on the table. Give him
+ * whichever one you like (drag it to his plate, or just tap it) and he eats it,
+ * then claps. Keep feeding him the others if you want.
  */
 export class BakeryServeStep extends BakeryStep {
-  private bear!: PuppetBear;
-  private plate!: Phaser.GameObjects.Image;
-  private treats: Phaser.GameObjects.Container[] = [];
-  private homes = new Map<Phaser.GameObjects.Container, { x: number; y: number }>();
-  private held?: Phaser.GameObjects.Container;
-  private grab = { x: 0, y: 0 };
-  private eating = false;
   private fed = 0;
 
   start(): void {
     const { scene, pan } = this;
     const s = this.recipe.serve;
-    this.bear = new PuppetBear(scene, s.customer.x, s.customer.y);
-    this.bear.container.setDepth(90);
-    popIn(scene, this.bear.container, 0, 600);
-    addTableFront(scene, s.backdrop, s.tableY, 95);
-    this.plate = addArt(scene, s.plate.x, s.plate.y, s.plate.key).setDepth(120);
-    popIn(scene, this.plate, 250);
-    app.audio.playSfx('boing');
+    const table = new BearTable(scene, { customer: s.customer, tableY: s.tableY, backdrop: s.backdrop, plate: s.plate });
 
     // Each cupcake becomes its own picture and hops onto the table.
+    const treats: Phaser.GameObjects.Container[] = [];
+    const homes = new Map<Phaser.GameObjects.Container, { x: number; y: number }>();
     pan.cupcakes.forEach((c, i) => {
       const key = `bakery.served.${i}`;
       c.flatten(key);
       const w = pan.worldOf(c);
       const t = scene.add.container(w.x, w.y, [scene.add.image(0, 0, key).setScale(1 / RENDER_SCALE)]).setDepth(110).setScale(pan.scale);
       const home = s.waitAt[i % s.waitAt.length];
-      this.homes.set(t, home);
-      this.treats.push(t);
-      scene.tweens.add({
-        targets: t,
-        x: home.x,
-        y: home.y,
-        scale: s.waitScale,
-        duration: 650,
-        delay: i * 90,
-        ease: 'Back.easeOut',
-        onComplete: () => setBaseScale(t, s.waitScale),
-      });
+      homes.set(t, home);
+      treats.push(t);
+      scene.tweens.add({ targets: t, ...home, scale: s.waitScale, duration: 650, delay: i * 90, ease: 'Back.easeOut', onComplete: () => setBaseScale(t, s.waitScale) });
     });
     pan.container.setVisible(false);
     if (s.voice.intro) scene.time.delayedCall(500, () => app.voice.say(s.voice.intro!, { interrupt: false }));
 
-    this.onInput('pointerdown', (p: Phaser.Input.Pointer) => this.press(this.stagePoint(p)));
-    this.onInput('pointermove', (p: Phaser.Input.Pointer) => {
-      if (!this.held || !p.isDown) return;
-      const pt = this.stagePoint(p);
-      this.held.setPosition(pt.x + this.grab.x, pt.y + this.grab.y);
-      this.bear.watch(this.held.x, this.held.y);
-    });
-    this.onInput('pointerup', () => this.release());
+    const feeder = new Feeder(scene, table, treats, homes, { x: s.plate.x, y: s.plate.y - 30 }, (food) =>
+      table.eat(scene, food, s.chomps, () =>
+        table.celebrate(scene, s.yumVoice, () => {
+          feeder.busy = false;
+          if (++this.fed === 1) this.finish();
+        }),
+      ),
+    );
+    feeder.listen((e, fn) => this.onInput(e, fn), (p) => this.stagePoint(p), () => this.ctx.hand.hide());
     this.ctx.setHint((count) => {
-      const t = this.treats[0];
-      if (!t || this.eating) return;
+      const t = feeder.next;
+      if (!t || feeder.busy) return;
       this.ctx.hand.showDrag({ x: t.x, y: t.y }, { x: s.plate.x, y: s.plate.y });
       if (s.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(s.voice.hint);
-    });
-  }
-
-  private press(pt: { x: number; y: number }): void {
-    if (this.eating || this.held) return;
-    let best: Phaser.GameObjects.Container | undefined;
-    let bestD = 160;
-    for (const t of this.treats) {
-      const d = Phaser.Math.Distance.Between(pt.x, pt.y, t.x, t.y);
-      if (d < bestD) {
-        best = t;
-        bestD = d;
-      }
-    }
-    if (!best) {
-      if (Phaser.Math.Distance.Between(pt.x, pt.y, this.bear.container.x, this.bear.container.y) < 220) {
-        stretch(this.scene, this.bear.container, 0.1);
-        app.audio.playSfx('boing', { pitch: 1.3, volume: 0.6 });
-      }
-      return;
-    }
-    this.held = best;
-    this.grab = { x: best.x - pt.x, y: best.y - pt.y - 30 };
-    this.scene.tweens.killTweensOf(best);
-    best.setDepth(500);
-    const b = baseScale(best);
-    this.scene.tweens.add({ targets: best, scale: b.x * 1.15, duration: 140, ease: 'Back.easeOut' });
-    this.bear.mouthOpen();
-    this.bear.reach(true);
-    this.bear.watch(best.x, best.y);
-    app.audio.playSfx('pickup');
-    this.ctx.hand.hide();
-  }
-
-  private release(): void {
-    const t = this.held;
-    if (!t) return;
-    this.held = undefined;
-    this.bear.reach(false);
-    this.bear.stopWatching();
-    const s = this.recipe.serve;
-    const b = baseScale(t);
-    if (Phaser.Math.Distance.Between(t.x, t.y, s.plate.x, s.plate.y) < 300) {
-      this.treats = this.treats.filter((x) => x !== t);
-      t.setDepth(130);
-      app.audio.playSfx('pop');
-      this.scene.tweens.add({ targets: t, x: s.plate.x, y: s.plate.y - 30, scale: b.x, duration: 260, ease: 'Back.easeOut', onComplete: () => this.eat(t) });
-    } else {
-      this.bear.mouthClosed();
-      const home = this.homes.get(t)!;
-      app.audio.playSfx('dropBack');
-      this.scene.tweens.add({ targets: t, x: home.x, y: home.y, scale: b.x, duration: 450, ease: 'Sine.easeInOut', onComplete: () => t.setDepth(110) });
-    }
-  }
-
-  private eat(t: Phaser.GameObjects.Container): void {
-    const { scene } = this;
-    const s = this.recipe.serve;
-    this.eating = true;
-    const gap = 520;
-    for (let i = 0; i < s.chomps; i++) {
-      scene.time.delayedCall(250 + i * gap, () => {
-        this.bear.mouthOpen();
-        this.bear.nod();
-        scene.time.delayedCall(180, () => {
-          this.bear.mouthClosed();
-          app.audio.playSfx('chomp', { pitch: 0.9 + Math.random() * 0.2 });
-          app.haptics.play('light');
-          const left = 1 - (i + 1) / s.chomps;
-          scene.tweens.add({ targets: t, scale: baseScale(t).x * Math.max(0.05, left), duration: 120 });
-          crumbs(scene, t.x, t.y - 10, 'chars.crumb', 5);
-        });
-      });
-    }
-    scene.time.delayedCall(250 + s.chomps * gap + 150, () => {
-      t.destroy();
-      this.yum();
-    });
-  }
-
-  private yum(): void {
-    const { scene } = this;
-    const s = this.recipe.serve;
-    this.bear.happy();
-    stretch(scene, this.bear.container, 0.15, 600);
-    app.audio.playSfx('yum');
-    scene.time.delayedCall(500, () => app.audio.playSfx('cheer'));
-    app.haptics.play('success');
-    confettiBurst(scene, this.bear.container.x, this.bear.container.y - 120, 60);
-    sparkleBurst(scene, this.bear.container.x, this.bear.container.y - 160, 20);
-    app.voice.say(s.yumVoice);
-    this.fed++;
-    scene.time.delayedCall(1800, () => {
-      this.bear.normal();
-      this.eating = false;
-      if (this.fed === 1) this.finish();
     });
   }
 }

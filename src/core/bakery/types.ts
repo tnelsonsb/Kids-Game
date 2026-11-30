@@ -1,3 +1,4 @@
+import type { ActivityBasics } from '../scenes/ActivityScene';
 import type { PlaceItem, Point, StepVoice } from '../cooking/types';
 
 /** A frosting color the child can pick. White frosting art is tinted to `color`. */
@@ -15,18 +16,7 @@ export interface FrostingColor {
  *   each one) → sprinkles → treats on top → serve (drag any one to the customer).
  * Everything here is data; the BakeryScene plays it.
  */
-export interface BakeryRecipe {
-  id: string;
-  /** Scene key, e.g. "Cupcake". */
-  sceneKey: string;
-  music: string;
-  finaleMusic?: string;
-  backdrop: string;
-  chef?: { x: number; y: number; scale: number };
-  /** Save-data counter, e.g. "cupcake.made". */
-  counter: string;
-  stickers: string[];
-  voice: { intro: string; sticker: string; again: string };
+export interface BakeryRecipe extends ActivityBasics {
   /** Step tracker pictures, one per step in the order above. */
   icons: { mix: string; pour: string; bake: string; frost: string; sprinkles: string; treats: string; serve: string };
 

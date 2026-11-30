@@ -107,5 +107,13 @@ export const DRAWN_IMAGES: Record<string, { width: number; height: number }> = {
   "bear.tongue": {
     "width": 48,
     "height": 48
+  },
+  "pizza.topping-pepperoni": {
+    "width": 110,
+    "height": 110
+  },
+  "pizza.dough-flat": {
+    "width": 640,
+    "height": 640
   }
 };

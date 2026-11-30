@@ -16,6 +16,7 @@ registerActivity({
   icon: 'ui.tile-rainbow-pizza',
   color: 0xb98cff,
   scenes: [RainbowPizzaScene],
+  art: ['rainbow', 'pizza'],
   entryScene: RAINBOW_PIZZA.sceneKey,
   voiceLines: RAINBOW_VOICE,
   nameVoice: 'rainbow.name',

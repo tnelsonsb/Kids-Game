@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { makeFxTextures } from '../core/fx/particles';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
-import { resolveImages } from '../manifests/images';
+import { queueImages, startupImages } from './artLoader';
 import { app } from './context';
 
 /**
- * Loads every picture in the image manifest (from the device. It's all
- * precached), shows three bouncing dots meanwhile, then goes to the Start scene.
+ * Loads the shared pictures (buttons, chef, bear, stickers, the hub's kitchen; all
+ * precached on the device), shows three bouncing dots meanwhile, then goes to the
+ * Start scene. Each food's own pictures load later, when it's picked (LoadingScene).
  */
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -19,17 +20,10 @@ export class BootScene extends Phaser.Scene {
     cam.centerOn(DESIGN.cx, DESIGN.cy);
     this.drawLoadingDots();
 
-    for (const img of resolveImages()) {
-      if (img.isSvg) {
-        // Draw the vector art at the iPad's real resolution for crisp edges.
-        this.load.svg(img.key, img.url, {
-          width: Math.round(img.width * RENDER_SCALE),
-          height: Math.round(img.height * RENDER_SCALE),
-        });
-      } else {
-        this.load.image(img.key, img.url);
-      }
-    }
+    // Only the shared pictures now; each food's pictures load when it's picked (LoadingScene).
+    // The art gallery wants to see everything.
+    const q = new URLSearchParams(location.search);
+    queueImages(this, startupImages(q.has('gallery')));
   }
 
   create(): void {

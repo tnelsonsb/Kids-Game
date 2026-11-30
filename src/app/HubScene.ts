@@ -7,6 +7,7 @@ import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
 import { createChef } from '../core/ui/Chef';
 import { app } from './context';
+import { releaseFoodImages } from './artLoader';
 import { hubActivities } from './registry';
 
 const TILE_Y = 520;
@@ -24,6 +25,8 @@ export class HubScene extends BaseScene {
 
   create(): void {
     this.setupScene({ music: 'title' });
+    // Back at the hub: free the last food's pictures (they reload when it's picked again).
+    releaseFoodImages(this);
     addBackdrop(this);
 
     const chef = createChef(this, 200, 860, 0.62).setDepth(20);
@@ -77,7 +80,7 @@ export class HubScene extends BaseScene {
         breathe(this, tile, 0.03, 900 + i * 120);
       });
       pressable(tile, () => {
-        this.goTo(a.entryScene); // (goTo stops any voice, so speak after it)
+        this.goTo('Loading', { target: a.entryScene, groups: a.art }); // (goTo stops any voice, so speak after it)
         if (a.nameVoice) app.voice.say(a.nameVoice);
       });
       tiles.push(tile);

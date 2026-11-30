@@ -1,18 +1,13 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale } from '../../art';
-import { bob, breathe, idleWiggle, popIn, squash, stretch } from '../../fx/juice';
+import { squash, stretch } from '../../fx/juice';
 import { sparkleBurst, trailSparkle } from '../../fx/particles';
 import { imageSize } from '../../../manifests/images';
-import { DESIGN } from '../../layout';
+import { Bins } from '../../ui/Bins';
+import { doneButton } from '../../ui/DoneButton';
 import type { PlaceItem, PlaceStepConfig } from '../types';
 import { Step } from './Step';
-
-interface Bin {
-  item: PlaceItem;
-  parts: Phaser.GameObjects.GameObject[];
-  samples: Phaser.GameObjects.Image[];
-}
 
 /**
  * PLACE: drag pieces (toppings) from bins onto the dish.
@@ -24,7 +19,7 @@ interface Bin {
  * - After a few pieces a big green check appears: tap it when you're done.
  */
 export class PlaceStep extends Step<PlaceStepConfig> {
-  private bins: Bin[] = [];
+  private bins!: Bins<PlaceItem>;
   private held?: { img: Phaser.GameObjects.Image; item: PlaceItem };
   private placed: Array<{ x: number; y: number; r: number }> = [];
   private counts = new Map<string, number>();
@@ -36,7 +31,7 @@ export class PlaceStep extends Step<PlaceStepConfig> {
   start(): void {
     const { cfg } = this;
     this.ctx.setBoardVisible(true);
-    cfg.items.forEach((item, i) => this.makeBin(item, i));
+    this.bins = new Bins(this.scene, cfg.items, cfg.bin, (fn) => this.onCleanup(fn));
     if (cfg.voice.intro) app.voice.say(cfg.voice.intro, { interrupt: false });
 
     this.onInput('pointerdown', (pointer: Phaser.Input.Pointer) => this.press(pointer));
@@ -60,57 +55,23 @@ export class PlaceStep extends Step<PlaceStepConfig> {
         app.voice.say(cfg.doneHint);
         return;
       }
-      const bin = Phaser.Utils.Array.GetRandom(this.bins);
+      const item = Phaser.Utils.Array.GetRandom(cfg.items);
       const d = this.dish;
-      this.ctx.hand.showDrag(bin.item.bin, { x: d.x + Phaser.Math.Between(-80, 80), y: d.y + Phaser.Math.Between(-60, 60) }, bin.item.key);
+      this.ctx.hand.showDrag(item.bin, { x: d.x + Phaser.Math.Between(-80, 80), y: d.y + Phaser.Math.Between(-60, 60) }, item.key);
       if (cfg.voice.hint && (count === 1 || count % 2 === 1)) app.voice.say(cfg.voice.hint);
     });
 
     this.onCleanup(() => {
-      for (const b of this.bins) for (const p of b.parts) p.destroy();
       this.held?.img.destroy();
       this.doneButton?.destroy();
     });
   }
 
-  private makeBin(item: PlaceItem, index: number): void {
-    const { scene, cfg } = this;
-    const { x, y } = item.bin;
-    const back = addArt(scene, x, y, cfg.bin.back).setDepth(140);
-    const samples: Phaser.GameObjects.Image[] = [];
-    const offsets = [
-      { x: -55, y: -18 },
-      { x: 0, y: -30 },
-      { x: 55, y: -16 },
-      { x: -25, y: -2 },
-      { x: 30, y: 0 },
-    ];
-    for (const o of offsets) {
-      const s = addArt(scene, x + o.x, y + o.y, item.key).setDepth(145).setAngle(Phaser.Math.Between(-25, 25));
-      samples.push(s);
-    }
-    const front = addArt(scene, x, y + 38, cfg.bin.front).setDepth(150);
-    const parts = [back, ...samples, front];
-    parts.forEach((p) => popIn(scene, p as Phaser.GameObjects.Image, 80 + index * 70));
-    // The top sample wiggles now and then: "pick me!"
-    const stop = idleWiggle(scene, samples[1], 1500, 4500);
-    this.onCleanup(stop);
-    this.bins.push({ item, parts, samples });
-  }
-
   private press(pointer: Phaser.Input.Pointer): void {
     if (this.isFinished || this.held) return;
     const p = this.stagePoint(pointer);
-    // Generous: anywhere within 150 px of a bin's center picks from it.
-    let best: Bin | undefined;
-    let bestD = 150;
-    for (const b of this.bins) {
-      const d = Phaser.Math.Distance.Between(p.x, p.y, b.item.bin.x, b.item.bin.y - 10);
-      if (d < bestD) {
-        best = b;
-        bestD = d;
-      }
-    }
+    // Generous: anywhere near a bin picks from it.
+    const best = this.bins.pick(p.x, p.y);
     if (!best) {
       // Tapping a placed piece makes it jump happily.
       const local = this.dish.toLocal(p.x, p.y);
@@ -123,12 +84,11 @@ export class PlaceStep extends Step<PlaceStepConfig> {
       }
       return;
     }
-    const img = addArt(this.scene, p.x, p.y - this.lift, best.item.key).setDepth(500);
+    const img = addArt(this.scene, p.x, p.y - this.lift, best.key).setDepth(500);
     const b = baseScale(img);
     img.setScale(b.x * 0.5, b.y * 0.5);
     this.scene.tweens.add({ targets: img, scaleX: b.x * 1.25, scaleY: b.y * 1.25, duration: 160, ease: 'Back.easeOut' });
-    squash(this.scene, best.samples[1], 0.2);
-    this.held = { img, item: best.item };
+    this.held = { img, item: best };
     app.audio.playSfx('pickup');
     app.haptics.play('light');
     this.ctx.hand.hide();
@@ -224,18 +184,7 @@ export class PlaceStep extends Step<PlaceStepConfig> {
   }
 
   private showDoneButton(): void {
-    const btn = addArt(this.scene, DESIGN.cx, 1085, 'ui.done-button').setDepth(600);
-    this.doneButton = btn;
-    popIn(this.scene, btn, 300);
-    this.scene.time.delayedCall(800, () => {
-      breathe(this.scene, btn, 0.07, 700);
-      bob(this.scene, btn, 10, 1100);
-    });
-    btn.setInteractive({
-      hitArea: new Phaser.Geom.Circle(btn.width / 2, btn.height / 2, (btn.width / 2) * 1.35),
-      hitAreaCallback: Phaser.Geom.Circle.Contains,
-    });
-    btn.on('pointerup', () => this.done());
+    this.doneButton = doneButton(this.scene, () => this.done());
   }
 
   private done(): void {
@@ -251,15 +200,7 @@ export class PlaceStep extends Step<PlaceStepConfig> {
     sparkleBurst(this.scene, this.dish.x, this.dish.y, 30);
     if (this.cfg.voice.done) app.voice.say(this.cfg.voice.done);
     // Bins tidy away.
-    this.bins.forEach((b, i) =>
-      this.scene.tweens.add({
-        targets: b.parts,
-        alpha: 0,
-        y: '+=80',
-        duration: 350,
-        delay: 300 + i * 40,
-      }),
-    );
+    this.bins.hide();
     this.scene.time.delayedCall(1700, () => this.finish());
   }
 }

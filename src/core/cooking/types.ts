@@ -1,3 +1,5 @@
+import type { ActivityBasics } from '../scenes/ActivityScene';
+
 /**
  * RECIPE FORMAT: how a cooking activity describes itself as DATA.
  *
@@ -172,34 +174,16 @@ export interface DishConfig {
   baseStages: Array<{ key: string; width: number; height: number }>;
   /** Paint layers, in drawing order (e.g. sauce, cheese). */
   layers: Array<{ id: string; radius: number }>;
-  /** Overlay pictures that can fade in later (e.g. melted cheese), keyed by id. `under` = drawn
-   *  below the paint layers (e.g. a baked cupcake top that frosting goes on). */
-  overlays: Array<{ id: string; key: string; size: number; under?: boolean }>;
+  /** Overlay pictures that can fade in later (e.g. melted cheese), keyed by id. */
+  overlays: Array<{ id: string; key: string; size: number }>;
   /** Pieces must stay this far inside the edge (e.g. off the crust). */
   pieceRadius: number;
 }
 
-export interface Recipe {
-  id: string;
-  /** Scene key, e.g. "Pizza". */
-  sceneKey: string;
-  music: string;
-  /** Music for the sticker/celebration at the end. */
-  finaleMusic?: string;
-  backdrop: string;
-  /** Where the chef stands (stage position + size). Leave out for no chef. */
-  chef?: { x: number; y: number; scale: number };
+/** A cooking recipe: the shared basics (core/scenes/ActivityScene) plus the dish and its steps. */
+export interface Recipe extends ActivityBasics {
   dish: DishConfig;
   steps: StepConfig[];
-  voice: {
-    intro: string;
-    sticker: string;
-    again: string;
-  };
-  /** Sticker image keys, awarded in turn. */
-  stickers: string[];
-  /** Save-data counter for how many were made. */
-  counter: string;
   /** Sparkly food: little stars twinkle on the dish in these colors (e.g. rainbow pizza). */
   twinkle?: number[];
 }

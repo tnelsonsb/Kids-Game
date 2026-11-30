@@ -446,8 +446,8 @@ for (const p of all) {
     `src/assets/images/${p.group}/${p.name}.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}">${p.svg}</svg>\n`,
   );
-  if (p.exact) continue;
   sizes[`${p.group}.${p.name}`] = { width: vb[2], height: vb[3] };
+  if (p.exact) continue;
   (rigs[p.group] ??= {})[p.name] = {
     ox: +((p.pivot[0] - vb[0]) / vb[2]).toFixed(4),
     oy: +((p.pivot[1] - vb[1]) / vb[3]).toFixed(4),

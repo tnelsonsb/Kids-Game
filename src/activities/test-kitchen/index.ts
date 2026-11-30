@@ -9,6 +9,7 @@ registerActivity({
   icon: 'test.tomato',
   color: 0xff6b5a,
   scenes: [TestKitchenScene],
+  art: ['test'],
   entryScene: 'TestKitchen',
   voiceLines: TEST_KITCHEN_VOICE,
   hidden: true,

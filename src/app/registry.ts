@@ -22,6 +22,12 @@ export interface ActivityDefinition {
   entryScene: string;
   /** Voice lines this activity adds (id -> text). */
   voiceLines?: Record<string, string>;
+  /**
+   * The picture groups this activity uses (folders in src/assets/images), loaded when
+   * it starts and released back at the hub, e.g. ["cupcake", "pizza"] (it borrows the
+   * pizza's oven and plate). Shared pictures (ui, chef, bear, stickers) are always there.
+   */
+  art: string[];
   /** Voice line said when its hub tile is tapped (e.g. "Pizza!"). */
   nameVoice?: string;
   /** Every sticker this activity can award (image keys), for the sticker book. */

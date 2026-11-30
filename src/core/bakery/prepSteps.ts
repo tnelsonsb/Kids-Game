@@ -1,9 +1,9 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
-import { addArt, baseScale, setBaseScale } from '../art';
-import { popIn, squash, stretch, wobble } from '../fx/juice';
+import { addArt, setBaseScale } from '../art';
+import { popIn, squash, stretch } from '../fx/juice';
 import { puff, sparkleBurst } from '../fx/particles';
-import { RENDER_SCALE } from '../layout';
+import { Oven } from '../ui/Oven';
 import { BakeryStep } from './BakeryStep';
 import type { Cupcake } from './Pan';
 
@@ -264,14 +264,10 @@ export class PourStep extends BakeryStep {
 /**
  * BAKE: slide the pan into the oven (drag it, or just tap it). The door closes,
  * it glows, steam puffs, the timer spins, the cupcakes turn golden, DING, and
- * the pan comes back out.
+ * the pan comes back out. (The oven itself is shared: core/ui/Oven.)
  */
 export class BakeStep extends BakeryStep {
-  private body!: Phaser.GameObjects.Image;
-  private door!: Phaser.GameObjects.Image;
-  private timer!: Phaser.GameObjects.Image;
-  private hand!: Phaser.GameObjects.Image;
-  private glow?: Phaser.GameObjects.Image;
+  private oven!: Oven;
   private holding = false;
   private grab = { x: 0, y: 0 };
   private downAt = { x: 0, y: 0 };
@@ -280,14 +276,8 @@ export class BakeStep extends BakeryStep {
   start(): void {
     const { scene, pan } = this;
     const b = this.recipe.bake;
-    this.body = addArt(scene, b.x, b.y, b.oven.body).setDepth(200);
-    this.door = addArt(scene, b.x + b.doorAt.x, b.y + b.doorAt.y, b.oven.door).setOrigin(0.5, 1).setDepth(230);
-    this.timer = addArt(scene, b.x + b.timerAt.x, b.y + b.timerAt.y, b.oven.timer).setDepth(240);
-    this.hand = addArt(scene, this.timer.x, this.timer.y, b.oven.timerHand).setOrigin(0.5, 0.9).setDepth(241);
-    const db = baseScale(this.door);
-    this.door.setScale(db.x, db.y * 0.12);
-    [this.body, this.timer, this.hand].forEach((o, i) => popIn(scene, o, i * 80));
-    this.onCleanup(() => [this.body, this.door, this.timer, this.hand, this.glow].forEach((o) => o?.destroy()));
+    this.oven = new Oven(scene, b.oven, b.x, b.y, b.doorAt, b.timerAt, { x: b.x + b.slot.x, y: b.y + b.slot.y });
+    this.onCleanup(() => this.oven.destroy());
 
     scene.tweens.add({
       targets: pan.container,
@@ -303,10 +293,7 @@ export class BakeStep extends BakeryStep {
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       const pt = this.stagePoint(p);
       if (this.inOven) {
-        if (Phaser.Math.Distance.Between(pt.x, pt.y, this.body.x, this.body.y) < 420) {
-          wobble(this.scene, this.body, 3);
-          app.audio.playSfx('boing', { volume: 0.5 });
-        }
+        if (Phaser.Math.Distance.Between(pt.x, pt.y, this.oven.body.x, this.oven.body.y) < 420) this.oven.poke();
         return;
       }
       if (Phaser.Math.Distance.Between(pt.x, pt.y, pan.x, pan.y) > 330 * pan.scale + 60) return;
@@ -327,7 +314,7 @@ export class BakeStep extends BakeryStep {
       if (!this.holding) return;
       this.holding = false;
       const pt = this.stagePoint(p);
-      const slot = this.slot();
+      const slot = this.oven.slot;
       const tap = Phaser.Math.Distance.Between(pt.x, pt.y, this.downAt.x, this.downAt.y) < 20;
       if (tap || Phaser.Math.Distance.Between(pan.x, pan.y, slot.x, slot.y) < 360) this.putIn();
       else {
@@ -337,14 +324,9 @@ export class BakeStep extends BakeryStep {
     });
     this.ctx.setHint((count) => {
       if (this.inOven) return;
-      this.ctx.hand.showDrag({ x: b.waitAt.x, y: b.waitAt.y }, this.slot());
+      this.ctx.hand.showDrag({ x: b.waitAt.x, y: b.waitAt.y }, this.oven.slot);
       if (b.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(b.voice.hint);
     });
-  }
-
-  private slot(): { x: number; y: number } {
-    const b = this.recipe.bake;
-    return { x: b.x + b.slot.x, y: b.y + b.slot.y };
   }
 
   private putIn(): void {
@@ -352,59 +334,25 @@ export class BakeStep extends BakeryStep {
     this.inOven = true;
     const { scene, pan } = this;
     const b = this.recipe.bake;
-    const slot = this.slot();
+    const slot = this.oven.slot;
     pan.container.setDepth(210);
     app.audio.playSfx('whoosh');
-    scene.tweens.add({
-      targets: pan.container,
-      x: slot.x,
-      y: slot.y,
-      scale: b.slotScale,
-      duration: 380,
-      ease: 'Cubic.easeOut',
-      onComplete: () => this.bake(),
-    });
+    scene.tweens.add({ targets: pan.container, x: slot.x, y: slot.y, scale: b.slotScale, duration: 380, ease: 'Cubic.easeOut', onComplete: () => this.bake() });
   }
 
   private bake(): void {
     const { scene, pan } = this;
     const b = this.recipe.bake;
-    const db = baseScale(this.door);
-    scene.tweens.add({ targets: this.door, scaleY: db.y, duration: 380, ease: 'Back.easeOut' });
-    app.audio.playSfx('clunk');
-    squash(scene, this.body, 0.05);
-    if (b.bakingVoice) scene.time.delayedCall(500, () => app.voice.say(b.bakingVoice!));
-    const slot = this.slot();
-    this.glow = scene.add
-      .image(slot.x, slot.y, 'fx.dot')
-      .setTint(b.glow)
-      .setBlendMode(Phaser.BlendModes.ADD)
-      .setScale(7 / RENDER_SCALE, 4.2 / RENDER_SCALE)
-      .setAlpha(0)
-      .setDepth(220);
-    scene.tweens.add({ targets: this.glow, alpha: { from: 0.2, to: 0.55 }, duration: 500, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-    scene.tweens.add({ targets: this.hand, angle: 360, duration: b.durationMs, ease: 'Linear' });
     // The cupcakes rise and turn golden, one after another.
     pan.cupcakes.forEach((c, i) =>
       scene.tweens.add({ targets: c.bakedImage, alpha: 1, duration: b.durationMs * 0.5, delay: b.durationMs * (0.15 + i * 0.08) }),
     );
-    const steam = scene.time.addEvent({
-      delay: 380,
-      loop: true,
-      callback: () => {
-        const top = { x: this.body.x, y: this.body.y - this.body.displayHeight / 2 };
-        puff(scene, top.x + Phaser.Math.Between(-160, 160), top.y + 20, 0xffffff, 3);
-      },
-    });
-    const tick = scene.time.addEvent({ delay: 500, loop: true, callback: () => app.audio.playSfx('tick') });
-    scene.time.delayedCall(b.durationMs, () => {
-      steam.remove();
-      tick.remove();
-      this.glow?.destroy();
-      this.glow = undefined;
-      app.audio.playSfx('ding');
-      app.haptics.play('success');
-      scene.tweens.add({ targets: this.door, scaleY: db.y * 0.12, duration: 350, ease: 'Back.easeIn' });
+    this.oven.bake({ durationMs: b.durationMs, glow: b.glow, voice: b.bakingVoice }, () => {
+      // Every cupcake comes out fully golden, whatever happened while baking.
+      for (const c of pan.cupcakes) {
+        scene.tweens.killTweensOf(c.bakedImage);
+        c.bakedImage.setAlpha(1);
+      }
       if (b.voice.done) app.voice.say(b.voice.done);
       // Back out to the counter, full size.
       const cfg = this.recipe.pan;
@@ -420,7 +368,7 @@ export class BakeStep extends BakeryStep {
           setBaseScale(pan.container, 1);
           pan.container.setDepth(100);
           sparkleBurst(scene, pan.x, pan.y, 24);
-          scene.tweens.add({ targets: [this.body, this.door, this.timer, this.hand], alpha: 0, duration: 400 });
+          this.oven.slideAway(0);
           scene.time.delayedCall(700, () => this.finish());
         },
       });

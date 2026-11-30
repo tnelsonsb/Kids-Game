@@ -4,59 +4,16 @@
 #
 # Seen from the side: a blender (jar back / jar front glass, with the fruit and liquid
 # drawn in between by the game), a milk carton, a tall glass, fruits and decorations.
-import colorsys
 import math
-import os
 import re
 
-SRC = 'art/flat'
+from artlib import FACE, INK, read, recolor, star_path, svg, to, writer
+from artlib import sticker as _sticker
+
 OUT = 'art/flat/smoothie'
-os.makedirs(OUT, exist_ok=True)
-INK = '#4a2c1d'
+write = writer(OUT)
 
 
-def svg(w, h, body):
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{body}</svg>'
-
-
-def write(name, s, folder=OUT):
-    open(f'{folder}/{name}.svg', 'w', encoding='utf8').write(s)
-
-
-def read(name):
-    return open(f'{SRC}/{name}.svg', encoding='utf8').read()
-
-
-def hexrgb(h):
-    h = h.lstrip('#')
-    if len(h) == 3:
-        h = ''.join(c * 2 for c in h)
-    return tuple(int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
-
-
-def rgbhex(c):
-    return '#' + ''.join(f'{max(0, min(255, round(v * 255))):02x}' for v in c)
-
-
-def recolor(text, hue_for, pastel=0.2):
-    def sub(m):
-        h = m.group(0)
-        if h.lower() in (INK, '#fff', '#ffffff', '#000', '#000000'):
-            return h
-        r, g, b = hexrgb(h)
-        hh, ll, ss = colorsys.rgb_to_hls(r, g, b)
-        if ss < 0.18 and ll > 0.85:
-            return h
-        nh = hue_for(hh * 360, ll, ss)
-        if nh is None:
-            return h
-        return rgbhex(colorsys.hls_to_rgb((nh % 360) / 360, ll + (1 - ll) * pastel, min(1, ss * 0.95 + 0.05)))
-    return re.sub(r'#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b', sub, text)
-
-
-to = lambda hue: (lambda h, l, s: hue)
-FACE = lambda cx, cy, s=1: (f'<circle cx="{cx - 9 * s}" cy="{cy}" r="{3.5 * s}" fill="{INK}"/><circle cx="{cx + 9 * s}" cy="{cy}" r="{3.5 * s}" fill="{INK}"/>'
-                            f'<path d="M {cx - 6 * s} {cy + 7 * s} Q {cx} {cy + 12 * s} {cx + 6 * s} {cy + 7 * s}" fill="none" stroke="{INK}" stroke-width="{3 * s}" stroke-linecap="round"/>')
 
 # ---- blender ------------------------------------------------------------------------------
 # Jar 300 x 440. Inside (where fruit and liquid go): top edge y=60 from x=36..264, bottom y=396
@@ -185,8 +142,7 @@ write('tile-smoothie', svg(340, 340, f'<ellipse cx="170" cy="326" rx="130" ry="1
 
 
 def sticker(name, body, bg='#fff6ea'):
-    write(name, svg(240, 240, f'<circle cx="122" cy="126" r="110" fill="{INK}" opacity="0.18"/><circle cx="120" cy="120" r="110" fill="#fff" stroke="{INK}" stroke-width="8"/>'
-                    f'<circle cx="120" cy="120" r="94" fill="{bg}"/>{body}'))
+    _sticker(write, name, body, bg)
 
 
 sticker('sticker-smoothie', glass_drawing(120, 140, 0.85), '#fff3d6')

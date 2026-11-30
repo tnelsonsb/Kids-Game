@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
-import { bob, breathe, idleWiggle, popIn, squash, stretch } from '../fx/juice';
-import { confettiBurst, puff, sparkleBurst, trailSparkle } from '../fx/particles';
-import { DESIGN } from '../layout';
+import { breathe, popIn, squash, stretch } from '../fx/juice';
+import { puff, sparkleBurst, trailSparkle } from '../fx/particles';
 import { GameStep, type GameStepContext } from '../scenes/GameStep';
-import { addTableFront } from '../ui/Backdrop';
-import { PuppetBear } from '../ui/PuppetBear';
+import { Bins } from '../ui/Bins';
+import { doneButton } from '../ui/DoneButton';
+import { BearTable, Feeder } from '../ui/ServeTable';
 import type { Decoration, DrinkRecipe, Fruit } from './types';
 import { lerpColor, mixFruitColors, type Vessel } from './Vessel';
 
@@ -27,74 +27,16 @@ abstract class DrinkStep extends GameStep<DrinkContext> {
   }
 }
 
-/** A big green "I'm done" button. */
-function doneButton(scene: Phaser.Scene, onTap: () => void): Phaser.GameObjects.Image {
-  const btn = addArt(scene, DESIGN.cx, 1090, 'ui.done-button').setDepth(600);
-  popIn(scene, btn, 300);
-  scene.time.delayedCall(800, () => {
-    breathe(scene, btn, 0.07, 700);
-    bob(scene, btn, 10, 1100);
-  });
-  btn.setInteractive({
-    hitArea: new Phaser.Geom.Circle(btn.width / 2, btn.height / 2, (btn.width / 2) * 1.35),
-    hitAreaCallback: Phaser.Geom.Circle.Contains,
-  });
-  btn.on('pointerup', onTap);
-  return btn;
-}
-
-/** Baskets on both sides; drag things from them. Shared by fruits and decorations. */
-class Baskets<T extends { id: string; key: string; bin: { x: number; y: number } }> {
-  readonly parts: Phaser.GameObjects.Image[] = [];
-  private tops = new Map<T, Phaser.GameObjects.Image>();
-  constructor(
-    onCleanup: (fn: () => void) => void,
-    private scene: Phaser.Scene,
-    readonly items: T[],
-    bin: { back: string; front: string },
-  ) {
-    items.forEach((item, i) => {
-      const { x, y } = item.bin;
-      const back = addArt(scene, x, y, bin.back).setDepth(140);
-      const samples = [
-        { x: -50, y: -18 },
-        { x: 0, y: -30 },
-        { x: 50, y: -16 },
-      ].map((o) => addArt(scene, x + o.x, y + o.y, item.key).setDepth(145).setAngle(Phaser.Math.Between(-20, 20)));
-      samples.forEach((s) => s.setScale(s.scaleX * 0.8));
-      const front = addArt(scene, x, y + 38, bin.front).setDepth(150);
-      const all = [back, ...samples, front];
-      all.forEach((p) => popIn(scene, p, 80 + i * 60));
-      this.parts.push(...all);
-      this.tops.set(item, samples[1]);
-      onCleanup(idleWiggle(scene, samples[1], 1500, 4500));
-    });
-    onCleanup(() => this.parts.forEach((p) => p.destroy()));
-  }
-
-  pick(x: number, y: number): T | undefined {
-    const item = this.items.find((i) => Phaser.Math.Distance.Between(x, y, i.bin.x, i.bin.y - 10) < 150);
-    if (item) squash(this.scene, this.tops.get(item)!, 0.2);
-    return item;
-  }
-
-  hide(): void {
-    this.scene.tweens.add({ targets: this.parts, alpha: 0, y: '+=80', duration: 350 });
-  }
-}
-
-// ------------------------------------------------------------------------------------------
-
 /** FRUITS: drag fruit from the baskets into the blender jar. They tumble in and stack up. */
 export class FruitStep extends DrinkStep {
-  private baskets!: Baskets<Fruit>;
+  private baskets!: Bins<Fruit>;
   private held?: { img: Phaser.GameObjects.Image; fruit: Fruit };
   private button?: Phaser.GameObjects.Image;
   private lastTrail = 0;
 
   start(): void {
     const f = this.recipe.fruits;
-    this.baskets = new Baskets((fn) => this.onCleanup(fn), this.scene, f.items, f.bin);
+    this.baskets = new Bins(this.scene, f.items, f.bin, (fn) => this.onCleanup(fn), { samples: 3, sampleScale: 0.8 });
     if (f.voice.intro) app.voice.say(f.voice.intro, { interrupt: false });
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.isEnding || this.held) return;
@@ -566,7 +508,7 @@ export class PourGlassStep extends DrinkStep {
 
 /** DECORATE: drag decorations onto the glass: a straw, an umbrella, cream, fruit... */
 export class DecorateStep extends DrinkStep {
-  private baskets!: Baskets<Decoration>;
+  private baskets!: Bins<Decoration>;
   private held?: { img: Phaser.GameObjects.Image; item: Decoration };
   private count = 0;
   private hasStraw = false;
@@ -592,7 +534,7 @@ export class DecorateStep extends DrinkStep {
       ease: 'Back.easeOut',
       onComplete: () => setBaseScale(glass.container, g.decorateScale),
     });
-    this.baskets = new Baskets((fn) => this.onCleanup(fn), scene, d.items, d.bin);
+    this.baskets = new Bins(scene, d.items, d.bin, (fn) => this.onCleanup(fn), { samples: 3, sampleScale: 0.8 });
     if (d.voice.intro) app.voice.say(d.voice.intro, { interrupt: false });
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.isEnding || this.held) return;
@@ -702,110 +644,47 @@ export class DecorateStep extends DrinkStep {
 
 // ------------------------------------------------------------------------------------------
 
-/** SERVE: put the drink in front of Bear and he sips it through the straw (slurp!). */
+/**
+ * SERVE: give Bear the drink (drag it in front of him, or just tap it) and he sips
+ * it through the straw: slurp, slurp... then cheers.
+ */
 export class SipStep extends DrinkStep {
-  private bear!: PuppetBear;
-  private coaster!: Phaser.GameObjects.Image;
-  private holding = false;
-  private grab = { x: 0, y: 0 };
-  private drinking = false;
-
   start(): void {
     const { scene } = this;
     const s = this.recipe.serve;
     const { glass } = this.ctx;
-    this.bear = new PuppetBear(scene, s.customer.x, s.customer.y);
-    this.bear.container.setDepth(90);
-    popIn(scene, this.bear.container, 0, 600);
-    addTableFront(scene, s.backdrop, s.tableY, 95);
-    this.coaster = addArt(scene, s.sipAt.x, s.sipAt.y + 130 * s.scale, s.coaster).setDepth(105);
-    popIn(scene, this.coaster, 200);
+    const table = new BearTable(scene, { customer: s.customer, tableY: s.tableY, backdrop: s.backdrop, plate: { key: s.coaster, x: s.sipAt.x, y: s.sipAt.y + 130 * s.scale } });
     glass.container.setDepth(110);
-    scene.tweens.add({
-      targets: glass.container,
-      x: s.waitAt.x,
-      y: s.waitAt.y,
-      scale: s.scale,
-      duration: 600,
-      ease: 'Back.easeOut',
-      onComplete: () => setBaseScale(glass.container, s.scale),
-    });
-    app.audio.playSfx('boing');
+    scene.tweens.add({ targets: glass.container, x: s.waitAt.x, y: s.waitAt.y, scale: s.scale, duration: 600, ease: 'Back.easeOut', onComplete: () => setBaseScale(glass.container, s.scale) });
     if (s.voice.intro) scene.time.delayedCall(500, () => app.voice.say(s.voice.intro!, { interrupt: false }));
 
-    this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
-      if (this.drinking || this.isEnding) return;
-      const pt = this.stagePoint(p);
-      if (Phaser.Math.Distance.Between(pt.x, pt.y, glass.x, glass.y) > 220) return;
-      this.holding = true;
-      this.grab = { x: glass.x - pt.x, y: glass.y - pt.y };
-      glass.container.setDepth(500);
-      this.bear.reach(true);
-      this.bear.mouthOpen();
-      app.audio.playSfx('pickup');
-      this.ctx.hand.hide();
-    });
-    this.onInput('pointermove', (p: Phaser.Input.Pointer) => {
-      if (!this.holding || !p.isDown) return;
-      const pt = this.stagePoint(p);
-      glass.container.setPosition(pt.x + this.grab.x, pt.y + this.grab.y);
-      this.bear.watch(glass.x, glass.y - 100);
-    });
-    this.onInput('pointerup', () => {
-      if (!this.holding) return;
-      this.holding = false;
-      this.bear.reach(false);
-      this.bear.stopWatching();
-      if (Phaser.Math.Distance.Between(glass.x, glass.y, s.sipAt.x, s.sipAt.y) < 300) this.drink();
-      else {
-        this.bear.mouthClosed();
-        glass.container.setDepth(110);
-        app.audio.playSfx('dropBack');
-        this.scene.tweens.add({ targets: glass.container, x: s.waitAt.x, y: s.waitAt.y, duration: 450 });
-      }
-    });
+    const feeder = new Feeder(scene, table, [glass.container], new Map([[glass.container, s.waitAt]]), s.sipAt, () => this.sip(table));
+    feeder.listen((e, fn) => this.onInput(e, fn), (p) => this.stagePoint(p), () => this.ctx.hand.hide());
     this.ctx.setHint((count) => {
-      if (this.drinking) return;
+      if (feeder.busy) return;
       this.ctx.hand.showDrag({ x: glass.x, y: glass.y }, s.sipAt);
       if (s.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(s.voice.hint);
     });
   }
 
-  private drink(): void {
-    this.drinking = true;
+  /** Slurp, slurp: the drink goes down a bit with each sip. */
+  private sip(table: BearTable): void {
     const { scene } = this;
     const s = this.recipe.serve;
     const { glass } = this.ctx;
+    const bear = table.bear;
     glass.container.setDepth(110);
-    scene.tweens.add({ targets: glass.container, x: s.sipAt.x, y: s.sipAt.y, duration: 300, ease: 'Back.easeOut' });
     const start = glass.level;
     for (let i = 0; i < s.sips; i++) {
-      scene.time.delayedCall(500 + i * 650, () => {
-        this.bear.mouthOpen();
-        this.bear.nod();
-        app.audio.playSfx('squish', { pitch: 0.55 + Math.random() * 0.15, volume: 0.8 }); // slurp!
-        const to = start * (1 - (i + 1) / s.sips);
-        scene.tweens.add({ targets: glass, level: to, duration: 450 });
+      scene.time.delayedCall(400 + i * 650, () => {
+        bear.mouthOpen();
+        bear.nod();
+        app.audio.playSfx('squish', { pitch: 0.55 + Math.random() * 0.15, volume: 0.8 });
+        scene.tweens.add({ targets: glass, level: start * (1 - (i + 1) / s.sips), duration: 450 });
         puff(scene, glass.x, glass.y - 120, glass.color, 3);
-        scene.time.delayedCall(300, () => this.bear.mouthClosed());
+        scene.time.delayedCall(300, () => bear.mouthClosed());
       });
     }
-    scene.time.delayedCall(500 + s.sips * 650 + 200, () => this.yum());
-  }
-
-  private yum(): void {
-    const { scene } = this;
-    this.bear.happy();
-    stretch(scene, this.bear.container, 0.15, 600);
-    app.audio.playSfx('yum');
-    scene.time.delayedCall(500, () => app.audio.playSfx('cheer'));
-    app.haptics.play('success');
-    confettiBurst(scene, this.bear.container.x, this.bear.container.y - 120, 60);
-    sparkleBurst(scene, this.bear.container.x, this.bear.container.y - 160, 20);
-    app.voice.say(this.recipe.serve.yumVoice);
-    scene.time.delayedCall(1800, () => {
-      this.bear.normal();
-      this.finish();
-    });
+    scene.time.delayedCall(400 + s.sips * 650 + 200, () => table.celebrate(scene, s.yumVoice, () => this.finish()));
   }
 }

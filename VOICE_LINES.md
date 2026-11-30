@@ -46,89 +46,7 @@ Recorded by you so far: **0** of 181.
 | 🤖 | `number.9.m4a` | Nine! |
 | 🤖 | `number.10.m4a` | Ten! |
 
-## Pizza
-
-| Voice | File name | Words |
-|---|---|---|
-| 🤖 | `pizza.name.m4a` | Pizza! |
-| 🤖 | `pizza.intro.m4a` | Let's make a pizza! |
-| 🤖 | `pizza.dough.intro.m4a` | Let's rub the dough... to make it big! |
-| 🤖 | `pizza.dough.hint.m4a` | Rub, rub, rub the dough! |
-| 🤖 | `pizza.dough.done.m4a` | Wow! Look how big! |
-| 🤖 | `pizza.sauce.intro.m4a` | Now... the red sauce! |
-| 🤖 | `pizza.sauce.hint.m4a` | Swirl, swirl, swirl the sauce... all around! |
-| 🤖 | `pizza.sauce.done.m4a` | Ooh, yummy red sauce! |
-| 🤖 | `pizza.cheese.intro.m4a` | Now let's sprinkle the cheese! |
-| 🤖 | `pizza.cheese.hint.m4a` | Shake, shake, shake the cheese! |
-| 🤖 | `pizza.cheese.done.m4a` | So much cheese! |
-| 🤖 | `pizza.toppings.intro.m4a` | Let's add some toppings! |
-| 🤖 | `pizza.toppings.hint.m4a` | Put the toppings... on the pizza! |
-| 🤖 | `pizza.toppings.doneHint.m4a` | All done? Tap the green check! |
-| 🤖 | `pizza.toppings.done.m4a` | Wow! What a pizza! |
-| 🤖 | `topping.pepperoni.m4a` | Ooh... red pepperoni! |
-| 🤖 | `topping.mushroom.m4a` | A brown mushroom! |
-| 🤖 | `topping.olive.m4a` | A black olive! |
-| 🤖 | `topping.pepper-green.m4a` | Green pepper! |
-| 🤖 | `topping.pineapple.m4a` | Yellow pineapple! |
-| 🤖 | `topping.tomato.m4a` | A red tomato! |
-| 🤖 | `topping.onion.m4a` | Purple onion! |
-| 🤖 | `topping.basil.m4a` | Green basil! |
-| 🤖 | `pizza.bake.intro.m4a` | Into the oven it goes! |
-| 🤖 | `pizza.bake.hint.m4a` | Slide the pizza... into the oven! |
-| 🤖 | `pizza.bake.baking.m4a` | Ooh, it's getting hot! Let's watch it bake. |
-| 🤖 | `pizza.bake.done.m4a` | Ding! The pizza is ready! |
-| 🤖 | `pizza.slice.intro.m4a` | Now let's cut the pizza! |
-| 🤖 | `pizza.slice.hint.m4a` | Swipe across the pizza... to cut it! |
-| 🤖 | `pizza.slice.halves.m4a` | Two halves! One, two! |
-| 🤖 | `pizza.slice.quarters.m4a` | Four slices! One, two, three, four! |
-| 🤖 | `pizza.serve.intro.m4a` | Bear is hungry! Can you give Bear a slice? |
-| 🤖 | `pizza.serve.hint.m4a` | Put a slice... on Bear's plate! |
-| 🤖 | `pizza.serve.yum.m4a` | Yummy! Thank you, {name}! |
-| 🤖 | `pizza.sticker.m4a` | You got a sticker! |
-| 🤖 | `pizza.again.m4a` | Should we make another pizza? |
-
-## Rainbow sparkle pizza
-
-| Voice | File name | Words |
-|---|---|---|
-| 🤖 | `rainbow.name.m4a` | Rainbow pizza! |
-| 🤖 | `rainbow.intro.m4a` | Let's make a rainbow sparkle pizza! |
-| 🤖 | `rainbow.dough.intro.m4a` | Let's rub the rainbow dough... to make it big! |
-| 🤖 | `rainbow.dough.hint.m4a` | Rub, rub, rub the rainbow dough! |
-| 🤖 | `rainbow.dough.done.m4a` | Ooh! A big rainbow pizza! |
-| 🤖 | `rainbow.sauce.intro.m4a` | Now... the pink unicorn sauce! |
-| 🤖 | `rainbow.sauce.hint.m4a` | Swirl, swirl, swirl the unicorn sauce... all around! |
-| 🤖 | `rainbow.sauce.done.m4a` | Ooh, sparkly unicorn sauce! |
-| 🤖 | `rainbow.cheese.intro.m4a` | Now let's sprinkle the stardust cheese! |
-| 🤖 | `rainbow.cheese.hint.m4a` | Shake, shake, shake the stardust! |
-| 🤖 | `rainbow.cheese.done.m4a` | So much stardust! |
-| 🤖 | `rainbow.toppings.intro.m4a` | Let's add some magic toppings! |
-| 🤖 | `rainbow.toppings.hint.m4a` | Put the magic toppings... on the pizza! |
-| 🤖 | `rainbow.toppings.doneHint.m4a` | All done? Tap the green check! |
-| 🤖 | `rainbow.toppings.done.m4a` | Wow! What a magical pizza! |
-| 🤖 | `magic.star.m4a` | Ooh... a twinkle star! |
-| 🤖 | `magic.moon.m4a` | A moon slice! |
-| 🤖 | `magic.heart.m4a` | A heart gummy! |
-| 🤖 | `magic.drop.m4a` | A rainbow drop! |
-| 🤖 | `magic.cloud.m4a` | A fluffy cloud puff! |
-| 🤖 | `magic.gem.m4a` | A sparkly gem berry! |
-| 🤖 | `magic.mushroom.m4a` | A fairy mushroom! |
-| 🤖 | `magic.comet.m4a` | Whoosh! A comet candy! |
-| 🤖 | `rainbow.bake.intro.m4a` | Into the magic oven it goes! |
-| 🤖 | `rainbow.bake.hint.m4a` | Slide the pizza... into the magic oven! |
-| 🤖 | `rainbow.bake.baking.m4a` | Ooh, it's sparkling! Let's watch the magic. |
-| 🤖 | `rainbow.bake.done.m4a` | Ding! The rainbow pizza is ready! |
-| 🤖 | `rainbow.slice.intro.m4a` | Now let's cut the rainbow pizza! |
-| 🤖 | `rainbow.slice.hint.m4a` | Swipe across the pizza... to cut it! |
-| 🤖 | `rainbow.slice.halves.m4a` | Two halves! One, two! |
-| 🤖 | `rainbow.slice.quarters.m4a` | Four sparkly slices! One, two, three, four! |
-| 🤖 | `rainbow.serve.intro.m4a` | Bear wants to try the rainbow pizza! Can you give Bear a slice? |
-| 🤖 | `rainbow.serve.hint.m4a` | Put a slice... on Bear's plate! |
-| 🤖 | `rainbow.serve.yum.m4a` | Magical! Thank you, {name}! |
-| 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! |
-| 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
-
-## Cupcakes
+## Cupcake
 
 | Voice | File name | Words |
 |---|---|---|
@@ -174,7 +92,89 @@ Recorded by you so far: **0** of 181.
 | 🤖 | `cupcake.sticker.m4a` | You got a sticker! |
 | 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
 
-## Smoothies
+## Pizza
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `pizza.name.m4a` | Pizza! |
+| 🤖 | `pizza.intro.m4a` | Let's make a pizza! |
+| 🤖 | `pizza.dough.intro.m4a` | Let's rub the dough... to make it big! |
+| 🤖 | `pizza.dough.hint.m4a` | Rub, rub, rub the dough! |
+| 🤖 | `pizza.dough.done.m4a` | Wow! Look how big! |
+| 🤖 | `pizza.sauce.intro.m4a` | Now... the red sauce! |
+| 🤖 | `pizza.sauce.hint.m4a` | Swirl, swirl, swirl the sauce... all around! |
+| 🤖 | `pizza.sauce.done.m4a` | Ooh, yummy red sauce! |
+| 🤖 | `pizza.cheese.intro.m4a` | Now let's sprinkle the cheese! |
+| 🤖 | `pizza.cheese.hint.m4a` | Shake, shake, shake the cheese! |
+| 🤖 | `pizza.cheese.done.m4a` | So much cheese! |
+| 🤖 | `pizza.toppings.intro.m4a` | Let's add some toppings! |
+| 🤖 | `pizza.toppings.hint.m4a` | Put the toppings... on the pizza! |
+| 🤖 | `pizza.toppings.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `pizza.toppings.done.m4a` | Wow! What a pizza! |
+| 🤖 | `topping.pepperoni.m4a` | Ooh... red pepperoni! |
+| 🤖 | `topping.mushroom.m4a` | A brown mushroom! |
+| 🤖 | `topping.olive.m4a` | A black olive! |
+| 🤖 | `topping.pepper-green.m4a` | Green pepper! |
+| 🤖 | `topping.pineapple.m4a` | Yellow pineapple! |
+| 🤖 | `topping.tomato.m4a` | A red tomato! |
+| 🤖 | `topping.onion.m4a` | Purple onion! |
+| 🤖 | `topping.basil.m4a` | Green basil! |
+| 🤖 | `pizza.bake.intro.m4a` | Into the oven it goes! |
+| 🤖 | `pizza.bake.hint.m4a` | Slide the pizza... into the oven! |
+| 🤖 | `pizza.bake.baking.m4a` | Ooh, it's getting hot! Let's watch it bake. |
+| 🤖 | `pizza.bake.done.m4a` | Ding! The pizza is ready! |
+| 🤖 | `pizza.slice.intro.m4a` | Now let's cut the pizza! |
+| 🤖 | `pizza.slice.hint.m4a` | Swipe across the pizza... to cut it! |
+| 🤖 | `pizza.slice.halves.m4a` | Two halves! One, two! |
+| 🤖 | `pizza.slice.quarters.m4a` | Four slices! One, two, three, four! |
+| 🤖 | `pizza.serve.intro.m4a` | Bear is hungry! Can you give Bear a slice? |
+| 🤖 | `pizza.serve.hint.m4a` | Put a slice... on Bear's plate! |
+| 🤖 | `pizza.serve.yum.m4a` | Yummy! Thank you, {name}! |
+| 🤖 | `pizza.sticker.m4a` | You got a sticker! |
+| 🤖 | `pizza.again.m4a` | Should we make another pizza? |
+
+## Rainbow pizza
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `rainbow.name.m4a` | Rainbow pizza! |
+| 🤖 | `rainbow.intro.m4a` | Let's make a rainbow sparkle pizza! |
+| 🤖 | `rainbow.dough.intro.m4a` | Let's rub the rainbow dough... to make it big! |
+| 🤖 | `rainbow.dough.hint.m4a` | Rub, rub, rub the rainbow dough! |
+| 🤖 | `rainbow.dough.done.m4a` | Ooh! A big rainbow pizza! |
+| 🤖 | `rainbow.sauce.intro.m4a` | Now... the pink unicorn sauce! |
+| 🤖 | `rainbow.sauce.hint.m4a` | Swirl, swirl, swirl the unicorn sauce... all around! |
+| 🤖 | `rainbow.sauce.done.m4a` | Ooh, sparkly unicorn sauce! |
+| 🤖 | `rainbow.cheese.intro.m4a` | Now let's sprinkle the stardust cheese! |
+| 🤖 | `rainbow.cheese.hint.m4a` | Shake, shake, shake the stardust! |
+| 🤖 | `rainbow.cheese.done.m4a` | So much stardust! |
+| 🤖 | `rainbow.toppings.intro.m4a` | Let's add some magic toppings! |
+| 🤖 | `rainbow.toppings.hint.m4a` | Put the magic toppings... on the pizza! |
+| 🤖 | `rainbow.toppings.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `rainbow.toppings.done.m4a` | Wow! What a magical pizza! |
+| 🤖 | `magic.star.m4a` | Ooh... a twinkle star! |
+| 🤖 | `magic.moon.m4a` | A moon slice! |
+| 🤖 | `magic.heart.m4a` | A heart gummy! |
+| 🤖 | `magic.drop.m4a` | A rainbow drop! |
+| 🤖 | `magic.cloud.m4a` | A fluffy cloud puff! |
+| 🤖 | `magic.gem.m4a` | A sparkly gem berry! |
+| 🤖 | `magic.mushroom.m4a` | A fairy mushroom! |
+| 🤖 | `magic.comet.m4a` | Whoosh! A comet candy! |
+| 🤖 | `rainbow.bake.intro.m4a` | Into the magic oven it goes! |
+| 🤖 | `rainbow.bake.hint.m4a` | Slide the pizza... into the magic oven! |
+| 🤖 | `rainbow.bake.baking.m4a` | Ooh, it's sparkling! Let's watch the magic. |
+| 🤖 | `rainbow.bake.done.m4a` | Ding! The rainbow pizza is ready! |
+| 🤖 | `rainbow.slice.intro.m4a` | Now let's cut the rainbow pizza! |
+| 🤖 | `rainbow.slice.hint.m4a` | Swipe across the pizza... to cut it! |
+| 🤖 | `rainbow.slice.halves.m4a` | Two halves! One, two! |
+| 🤖 | `rainbow.slice.quarters.m4a` | Four sparkly slices! One, two, three, four! |
+| 🤖 | `rainbow.serve.intro.m4a` | Bear wants to try the rainbow pizza! Can you give Bear a slice? |
+| 🤖 | `rainbow.serve.hint.m4a` | Put a slice... on Bear's plate! |
+| 🤖 | `rainbow.serve.yum.m4a` | Magical! Thank you, {name}! |
+| 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! |
+| 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
+
+## Smoothie
 
 | Voice | File name | Words |
 |---|---|---|
@@ -219,7 +219,7 @@ Recorded by you so far: **0** of 181.
 | 🤖 | `smoothie.sticker.m4a` | You got a sticker! |
 | 🤖 | `smoothie.again.m4a` | Should we make another smoothie? |
 
-## Test kitchen (developer check)
+## Test kitchen
 
 | Voice | File name | Words |
 |---|---|---|
