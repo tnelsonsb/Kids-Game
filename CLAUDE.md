@@ -70,6 +70,10 @@ src/
                      persisted), BreakScene (sleeping chef, lullaby)
     save/SaveData.ts  stickers + counters
   manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
+    bakery/          BAKERY ENGINE (several treats in a pan): BakeryScene plays a BakeryRecipe
+                     (types.ts); Pan/Cupcake (each with its own frosting/sprinkle layers and
+                     treats), prepSteps (Mix, Pour, Bake), decorateSteps (Frost, Sprinkle,
+                     Treats, BakeryServeStep)
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
                      steps/ Stretch, Cover (paint|sprinkle), Place, Cook, Cut, Serve
@@ -77,6 +81,7 @@ src/
                      pizza/ = recipe.ts (all tuning + layout as data) + voice.ts + index.ts
                      rainbow-pizza/ = the pizza recipe re-skinned (only differences: art keys
                      rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
+                     cupcake/ = a BakeryRecipe played by the bakery engine
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -161,5 +166,9 @@ src/
 5. Kitchen hub launching activities from the registry (Play → Hub; finale home → Hub), sticker
    book (all activities' stickers, earned ones stuck in), and the RAINBOW SPARKLE PIZZA: same
    gameplay as the pizza, its own art package (art/flat/rainbow, made by
-   scripts/make-rainbow-art.py), magic toppings, voice. Next: the ice-cream sundae (a new recipe;
-   ServeStep needs to serve an unsliced dish).
+   scripts/make-rainbow-art.py), magic toppings, voice. Then CUPCAKES (owner chose them over a
+   sundae), on the new BAKERY engine (core/bakery): mix in a bowl with a spoon under the finger →
+   pour into a 4-cup pan (drag or tap) → bake → frost each cupcake in any of 6 colors (white art
+   tinted) → sprinkles → treats on any cupcake → drag whichever cupcake to Bear. Art by
+   scripts/make-cupcake-art.py. (The cooking engine also gained `under` overlays and serving an
+   unsliced dish whole; nothing uses them yet.)

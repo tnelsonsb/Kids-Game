@@ -172,8 +172,9 @@ export interface DishConfig {
   baseStages: Array<{ key: string; width: number; height: number }>;
   /** Paint layers, in drawing order (e.g. sauce, cheese). */
   layers: Array<{ id: string; radius: number }>;
-  /** Overlay pictures that can fade in later (e.g. melted cheese), keyed by id. */
-  overlays: Array<{ id: string; key: string; size: number }>;
+  /** Overlay pictures that can fade in later (e.g. melted cheese), keyed by id. `under` = drawn
+   *  below the paint layers (e.g. a baked cupcake top that frosting goes on). */
+  overlays: Array<{ id: string; key: string; size: number; under?: boolean }>;
   /** Pieces must stay this far inside the edge (e.g. off the crust). */
   pieceRadius: number;
 }

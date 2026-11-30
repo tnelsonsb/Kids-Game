@@ -17,9 +17,9 @@ const OUT = 'src/assets/images';
  * Drawings that stay flat: the sauce splat is stamped many times to paint the sauce, and
  * shading each stamp made the sauce look spotty.
  */
-const KEEP_FLAT = new Set(['pizza/sauce-splat', 'rainbow/sauce-splat']);
+const KEEP_FLAT = new Set(['pizza/sauce-splat', 'rainbow/sauce-splat', 'cupcake/frosting-blob']);
 /** Backgrounds get a gentler version (they sit behind everything and should stay calm). */
-const GENTLE = (name: string) => name.startsWith('bg/') || name.startsWith('rainbow/bg-') || name === 'ui/book';
+const GENTLE = (name: string) => name.startsWith('bg/') || name.startsWith('rainbow/bg-') || name.startsWith('cupcake/bg-') || name === 'ui/book';
 
 // ---------- a tiny SVG reader --------------------------------------------------------
 interface Node {

@@ -1,11 +1,12 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale, setBaseScale } from '../../art';
-import { DESIGN } from '../../layout';
+import { RENDER_SCALE } from '../../layout';
 import { popIn, stretch } from '../../fx/juice';
 import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../../fx/particles';
 import type { ServeStepConfig } from '../types';
 import { PuppetBear } from '../../ui/PuppetBear';
+import { addTableFront } from '../../ui/Backdrop';
 import { Step } from './Step';
 
 /**
@@ -35,6 +36,15 @@ export class ServeStep extends Step<ServeStepConfig> {
     // The cut food moves over to wait.
     const d = this.dish;
     this.slices = this.ctx.shared.slices ?? [];
+    // Nothing was cut (e.g. a cupcake): serve the whole thing as one piece.
+    if (!this.slices.length) {
+      const key = 'cooking.final';
+      d.flatten(key);
+      const whole = scene.add.container(d.x, d.y, [scene.add.image(0, 0, key).setScale(1 / RENDER_SCALE)]).setDepth(110);
+      setBaseScale(whole, 1);
+      d.setVisible(false);
+      this.slices = [whole];
+    }
     for (const s of this.slices) {
       const tx = cfg.foodAt.x + (s.x - d.x) * cfg.foodScale;
       const ty = cfg.foodAt.y + (s.y - d.y) * cfg.foodScale;
@@ -80,14 +90,7 @@ export class ServeStep extends Step<ServeStepConfig> {
     this.customer.setDepth(90);
     popIn(scene, this.customer, 0, 600);
     // The table: the part of the backdrop below the table edge, drawn again in front of him.
-    if (cfg.backdrop) {
-      const front = addArt(scene, DESIGN.cx, DESIGN.cy, cfg.backdrop).setDepth(95);
-      const top = front.y - front.displayHeight / 2;
-      const fy = ((cfg.tableY - top) / front.displayHeight) * front.frame.height;
-      front.setCrop(0, fy, front.frame.width, front.frame.height - fy);
-      front.setAlpha(0);
-      scene.tweens.add({ targets: front, alpha: 1, duration: 500 }); // fades in with the new room
-    }
+    if (cfg.backdrop) addTableFront(scene, cfg.backdrop, cfg.tableY, 95);
     app.audio.playSfx('boing');
   }
 

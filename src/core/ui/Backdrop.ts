@@ -52,3 +52,17 @@ export function switchBackdrop(
   });
   return next;
 }
+
+/**
+ * Draws the part of a backdrop below `tableY` again, in front of whatever sits behind
+ * the table (a customer), so they look seated at it. Fades in with the room.
+ */
+export function addTableFront(scene: Phaser.Scene, key: string, tableY: number, depth: number): Phaser.GameObjects.Image {
+  const front = addArt(scene, DESIGN.cx, DESIGN.cy, key).setDepth(depth);
+  const top = front.y - front.displayHeight / 2;
+  const fy = ((tableY - top) / front.displayHeight) * front.frame.height;
+  front.setCrop(0, fy, front.frame.width, front.frame.height - fy);
+  front.setAlpha(0);
+  scene.tweens.add({ targets: front, alpha: 1, duration: 500 });
+  return front;
+}

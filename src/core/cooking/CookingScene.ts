@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
-import { addArt, baseScale } from '../art';
-import { bob, breathe, popIn, stretch } from '../fx/juice';
-import { confettiRain, sparkleBurst, twinkle } from '../fx/particles';
-import { DESIGN, RENDER_SCALE } from '../layout';
+import { addArt } from '../art';
+import { popIn } from '../fx/juice';
+import { twinkle } from '../fx/particles';
 import { BaseScene } from '../scenes/BaseScene';
 import { addBackdrop, switchBackdrop } from '../ui/Backdrop';
 import { createChef, type Chef } from '../ui/Chef';
+import { runFinale } from '../ui/Finale';
 import { Dish } from './Dish';
 import { StepTracker } from './StepTracker';
 import { CookStep } from './steps/CookStep';
@@ -153,82 +153,19 @@ export class CookingScene extends BaseScene {
     this.time.delayedCall(500, () => this.runStep(this.index + 1));
   }
 
-  // --- the end: sticker + "again" / "home" -------------------------------------
+  // --- the end: sticker + "again" / "home" (shared with the bakery: core/ui/Finale.ts) ---
 
-  private async finale(): Promise<void> {
+  private finale(): void {
     const r = this.recipe;
-    const made = await app.save.increment(r.counter);
-    const stickerKey = r.stickers[(made - 1) % r.stickers.length];
-    await app.save.addSticker(stickerKey);
-
-    app.audio.playMusic(r.finaleMusic ?? r.music);
-    app.audio.playSfx('rise');
-    // A sunburst behind the sticker.
-    const glow = this.add
-      .image(DESIGN.cx, 520, 'fx.dot')
-      .setTint(0xfff3b0)
-      .setAlpha(0)
-      .setScale(0.1)
-      .setDepth(800);
-    this.tweens.add({ targets: glow, alpha: 0.9, scale: 9 / RENDER_SCALE, duration: 500, ease: 'Cubic.easeOut' });
-    const sticker = addArt(this, DESIGN.cx, 520, stickerKey).setDepth(801);
-    popIn(this, sticker, 150, 600);
-    this.time.delayedCall(250, () => {
-      app.audio.playSfx('sparkle');
-      app.audio.playSfx('cheer', { volume: 0.7 });
-      sparkleBurst(this, DESIGN.cx, 520, 30);
-      confettiRain(this, 1500);
+    void runFinale(this, {
+      counter: r.counter,
+      stickers: r.stickers,
+      music: r.finaleMusic ?? r.music,
+      voice: r.voice,
+      hand: this.hand,
+      setHint: (fn) => (this.hintFn = fn),
+      againScene: r.sceneKey,
+      goTo: (key) => this.goTo(key),
     });
-    app.voice.say(r.voice.sticker);
-
-    // Then it shrinks into the corner (off to the sticker book).
-    this.time.delayedCall(2600, () => {
-      const b = baseScale(sticker);
-      this.tweens.add({ targets: glow, alpha: 0, duration: 400, onComplete: () => glow.destroy() });
-      this.tweens.add({
-        targets: sticker,
-        x: DESIGN.width - 120,
-        y: 150,
-        scaleX: b.x * 0.4,
-        scaleY: b.y * 0.4,
-        angle: -12,
-        duration: 700,
-        ease: 'Cubic.easeInOut',
-      });
-      this.showEndButtons();
-    });
-  }
-
-  private showEndButtons(): void {
-    const again = addArt(this, DESIGN.cx - 170, 1040, 'ui.again-button').setDepth(810);
-    const home = addArt(this, DESIGN.cx + 170, 1040, 'ui.home-button').setDepth(810);
-    [again, home].forEach((btn, i) => {
-      popIn(this, btn, 200 + i * 150);
-      this.time.delayedCall(800 + i * 150, () => {
-        breathe(this, btn, 0.05, 800 + i * 100);
-        bob(this, btn, 8, 1200);
-      });
-      btn.setInteractive({
-        hitArea: new Phaser.Geom.Circle(btn.width / 2, btn.height / 2, (btn.width / 2) * 1.2),
-        hitAreaCallback: Phaser.Geom.Circle.Contains,
-      });
-    });
-    let chosen = false;
-    const choose = (btn: Phaser.GameObjects.Image, go: () => void) => {
-      if (chosen) return;
-      chosen = true;
-      stretch(this, btn, 0.25);
-      app.audio.playSfx('pop');
-      sparkleBurst(this, btn.x, btn.y, 14);
-      this.time.delayedCall(350, go);
-    };
-    again.on('pointerup', () => choose(again, () => this.goTo(this.recipe.sceneKey)));
-    home.on('pointerup', () => choose(home, () => this.goTo('Hub')));
-
-    app.voice.say(this.recipe.voice.again, { interrupt: false });
-    this.hintFn = (count) => {
-      this.hand.showTap(again.x, again.y);
-      if (count % 2 === 1) app.voice.say(this.recipe.voice.again);
-    };
   }
 }

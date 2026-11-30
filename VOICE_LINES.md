@@ -13,7 +13,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "Kristin" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 101.
+Recorded by you so far: **0** of 142.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -128,6 +128,52 @@ Recorded by you so far: **0** of 101.
 | 🤖 | `rainbow.serve.yum.m4a` | Mmm, magical! Thank you, {name}! |
 | 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! Yay! |
 | 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
+
+## Cupcakes
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `cupcake.name.m4a` | Cupcakes! |
+| 🤖 | `cupcake.intro.m4a` | Let's bake some cupcakes! Yay! |
+| 🤖 | `cupcake.mix.intro.m4a` | Let's stir the batter... round and round! |
+| 🤖 | `cupcake.mix.hint.m4a` | Stir, stir, stir with the spoon! |
+| 🤖 | `cupcake.mix.done.m4a` | Ooh, nice and smooth! |
+| 🤖 | `cupcake.pour.intro.m4a` | Now let's pour the batter... into the cups! |
+| 🤖 | `cupcake.pour.hint.m4a` | Pour the batter... into a cup! |
+| 🤖 | `cupcake.pour.done.m4a` | All the cups are full! |
+| 🤖 | `cupcake.bake.intro.m4a` | Into the oven they go! |
+| 🤖 | `cupcake.bake.hint.m4a` | Slide the cupcakes... into the oven! |
+| 🤖 | `cupcake.bake.baking.m4a` | Ooh, they're getting warm! Let's watch them rise. |
+| 🤖 | `cupcake.bake.done.m4a` | Ding! Golden cupcakes! |
+| 🤖 | `cupcake.frost.intro.m4a` | Pick a frosting color! |
+| 🤖 | `cupcake.frost.hint.m4a` | Tap a color... then frost a cupcake! |
+| 🤖 | `cupcake.frost.done.m4a` | Ooh, so many colors! |
+| 🤖 | `color.pink.m4a` | Pink! |
+| 🤖 | `color.blue.m4a` | Blue! |
+| 🤖 | `color.yellow.m4a` | Yellow! |
+| 🤖 | `color.purple.m4a` | Purple! |
+| 🤖 | `color.green.m4a` | Green! |
+| 🤖 | `color.chocolate.m4a` | Chocolate! |
+| 🤖 | `cupcake.sprinkles.intro.m4a` | Time for sprinkles! |
+| 🤖 | `cupcake.sprinkles.hint.m4a` | Shake, shake, shake the sprinkles! |
+| 🤖 | `cupcake.sprinkles.done.m4a` | Wow! Rainbow sprinkles! |
+| 🤖 | `cupcake.treats.intro.m4a` | Let's add some treats on top! |
+| 🤖 | `cupcake.treats.hint.m4a` | Put a treat... on a cupcake! |
+| 🤖 | `cupcake.treats.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `cupcake.treats.done.m4a` | Wow! What yummy cupcakes! |
+| 🤖 | `treat.cherry.m4a` | Ooh... a red cherry! |
+| 🤖 | `treat.strawberry.m4a` | A strawberry! |
+| 🤖 | `treat.blueberry.m4a` | A blueberry! |
+| 🤖 | `treat.chip.m4a` | A chocolate chip! |
+| 🤖 | `treat.heart.m4a` | A candy heart! |
+| 🤖 | `treat.gummy.m4a` | A gummy bear! |
+| 🤖 | `treat.marshmallow.m4a` | A soft marshmallow! |
+| 🤖 | `treat.star.m4a` | A candy star! |
+| 🤖 | `cupcake.serve.intro.m4a` | Bear is hungry! Which cupcake will you give him? |
+| 🤖 | `cupcake.serve.hint.m4a` | Put a cupcake... on Bear's plate! |
+| 🤖 | `cupcake.serve.yum.m4a` | Mmm, yummy! Thank you, {name}! |
+| 🤖 | `cupcake.sticker.m4a` | You got a sticker! Yay! |
+| 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
 
 ## Test kitchen (developer check)
 

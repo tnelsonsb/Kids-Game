@@ -1,0 +1,126 @@
+import type { PlaceItem, Point, StepVoice } from '../cooking/types';
+
+/** A frosting color the child can pick. White frosting art is tinted to `color`. */
+export interface FrostingColor {
+  id: string;
+  color: number;
+  /** Said when picked, e.g. "Pink!" */
+  voice: string;
+}
+
+/**
+ * A BAKERY RECIPE: several small treats made together in a pan (cupcakes, later
+ * muffins or cookies). The steps always run in this order:
+ *   mix (bowl + spoon) → pour (into the pan's cups) → bake → frost (pick a color for
+ *   each one) → sprinkles → treats on top → serve (drag any one to the customer).
+ * Everything here is data; the BakeryScene plays it.
+ */
+export interface BakeryRecipe {
+  id: string;
+  /** Scene key, e.g. "Cupcake". */
+  sceneKey: string;
+  music: string;
+  finaleMusic?: string;
+  backdrop: string;
+  chef?: { x: number; y: number; scale: number };
+  /** Save-data counter, e.g. "cupcake.made". */
+  counter: string;
+  stickers: string[];
+  voice: { intro: string; sticker: string; again: string };
+  /** Step tracker pictures, one per step in the order above. */
+  icons: { mix: string; pour: string; bake: string; frost: string; sprinkles: string; treats: string; serve: string };
+
+  mix: {
+    bowl: string;
+    /** Batter pictures from lumpy to smooth (inside the bowl). */
+    stages: string[];
+    spoon: string;
+    /** Where the spoon's round end is in its picture (0-1), so it sits under the finger. */
+    spoonTip: Point;
+    /** Total stirring (stage px of finger travel) to finish. */
+    rubDistance: number;
+    puff?: string;
+    voice: StepVoice;
+  };
+  pour: {
+    /** The bowl seen from the side (spout on the left). */
+    bowl: string;
+    voice: StepVoice;
+  };
+  pan: {
+    key: string;
+    /** Where the pan sits while decorating. */
+    x: number;
+    y: number;
+    /** Cup centers relative to the pan's center. */
+    cups: Point[];
+    /** Paper cup, raw batter, baked top (each centered in a cup). */
+    cup: string;
+    batter: string;
+    baked: string;
+    /** Radius of the cake inside a cup (where frosting/treats go). */
+    innerRadius: number;
+  };
+  bake: {
+    oven: { body: string; door: string; timer: string; timerHand: string };
+    x: number;
+    y: number;
+    doorAt: Point;
+    timerAt: Point;
+    /** Where the pan goes inside, relative to the oven center, and how small. */
+    slot: Point;
+    slotScale: number;
+    /** Where the pan waits before going in. */
+    waitAt: Point;
+    waitScale: number;
+    durationMs: number;
+    glow: number;
+    backdrop?: string;
+    music?: string;
+    bakingVoice?: string;
+    voice: StepVoice;
+  };
+  frost: {
+    /** White blob stamped (tinted) to paint frosting; stays flat. */
+    brush: string;
+    /** Piping bag: the frosting inside (tinted) and the bag itself. */
+    bagFill: string;
+    bagBody: string;
+    /** Where the bag's tip is relative to its picture center. */
+    bagTip: Point;
+    colors: FrostingColor[];
+    /** Fraction of a cupcake that counts as frosted (the rest fills itself in). */
+    target: number;
+    voice: StepVoice;
+  };
+  sprinkles: {
+    jar: string;
+    jarHome: Point;
+    brushes: string[];
+    /** Average coverage that finishes the step. */
+    target: number;
+    voice: StepVoice;
+  };
+  treats: {
+    bin: { back: string; front: string };
+    items: PlaceItem[];
+    minPieces: number;
+    maxPieces: number;
+    /** Treats are drawn this much smaller on a cupcake than in the bins. */
+    pieceScale: number;
+    doneHint: string;
+    voice: StepVoice;
+  };
+  serve: {
+    backdrop: string;
+    customer: Point;
+    tableY: number;
+    plate: { key: string; x: number; y: number };
+    /** Where the finished treats wait (one spot each) and how big. */
+    waitAt: Point[];
+    waitScale: number;
+    chomps: number;
+    yumVoice: string;
+    voice: StepVoice;
+  };
+}
