@@ -5,3 +5,4 @@
  */
 import './test-kitchen';
 import './pizza';
+import './rainbow-pizza';

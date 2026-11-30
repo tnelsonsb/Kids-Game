@@ -199,4 +199,6 @@ export interface Recipe {
   stickers: string[];
   /** Save-data counter for how many were made. */
   counter: string;
+  /** Sparkly food: little stars twinkle on the dish in these colors (e.g. rainbow pizza). */
+  twinkle?: number[];
 }

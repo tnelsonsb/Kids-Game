@@ -18,4 +18,6 @@ registerActivity({
   scenes: [PizzaScene],
   entryScene: PIZZA.sceneKey,
   voiceLines: PIZZA_VOICE,
+  nameVoice: 'pizza.name',
+  stickers: PIZZA.stickers,
 });

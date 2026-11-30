@@ -44,6 +44,7 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 src/
   main.ts            startup: page guards → services → load saves → register activities → Phaser
   app/               BootScene (loads manifest images), StartScene (play button / audio unlock),
+                     HubScene (one tile per registered activity + sticker book), StickerBookScene,
                      context.ts (`app` singleton), registry.ts (activity registry), startConfig.ts
   services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
     storage/ settings/ audio/ speech/ haptics/
@@ -69,6 +70,8 @@ src/
                      steps/ Stretch, Cover (paint|sprinkle), Place, Cook, Cut, Serve
   activities/<id>/   self-contained activity modules; activities/index.ts imports each one
                      pizza/ = recipe.ts (all tuning + layout as data) + voice.ts + index.ts
+                     rainbow-pizza/ = the pizza recipe re-skinned (only differences: art keys
+                     rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -93,7 +96,7 @@ src/
      pizza/topping-pepperoni and pizza/dough-flat.
   PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). ServeStep
   uses PuppetBear (watches the carried slice, reaches, chomps, claps, licks). `?lab` = puppet test
-  bench. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
+  bench. Art preview page (dev server): /scripts/art-preview.html?h=200&n=pizza/oven-body,ui/star. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
 - **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
   `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
   shape and size; JPGs are ignored and listed.
@@ -121,7 +124,9 @@ src/
   Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
 - **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity`,
   a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
-  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`.
+  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts`, and add its
+  voice file to scripts/make-voice.ts + scripts/voice-list.ts. Give it `icon` (hub tile art
+  `ui.tile-<id>`, 340x340), `nameVoice` and `stickers` so the hub and sticker book pick it up.
   Cooking content should stay data-driven so a new food = mostly config + art.
 - **Grown-up UI** goes in the DOM parent panel (reading allowed there); kid UI stays in Phaser
   with no text.
@@ -148,4 +153,8 @@ src/
    ParentLayer sets `input.manager.globalTopOnly = false`, otherwise its gear's over/out
    events swallow the next tap meant for the game. The parent UI is DOM (#parent-root);
    pageGuards let it behave like a normal page.
-5. Kitchen hub launching activities from the registry; prove a 2nd food is mostly data.
+5. Kitchen hub launching activities from the registry (Play → Hub; finale home → Hub), sticker
+   book (all activities' stickers, earned ones stuck in), and the RAINBOW SPARKLE PIZZA: same
+   gameplay as the pizza, its own art package (art/flat/rainbow, made by
+   scripts/make-rainbow-art.py), magic toppings, voice. Next: the ice-cream sundae (a new recipe;
+   ServeStep needs to serve an unsliced dish).

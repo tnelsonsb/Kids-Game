@@ -154,6 +154,21 @@ export function trailSparkle(scene: Phaser.Scene, x: number, y: number): void {
   });
 }
 
+/** A single star that twinkles in place (grows, spins a little, fades): for sparkly food. */
+export function twinkle(scene: Phaser.Scene, x: number, y: number, colors: number[], depth = 470): void {
+  const star = scene.add.image(x, y, 'fx.star').setTint(Phaser.Utils.Array.GetRandom(colors)).setScale(0).setDepth(depth);
+  const size = s(Phaser.Math.FloatBetween(0.25, 0.5));
+  scene.tweens.add({
+    targets: star,
+    scale: size,
+    angle: Phaser.Math.Between(-45, 45),
+    duration: 380,
+    yoyo: true,
+    ease: 'Sine.easeInOut',
+    onComplete: () => star.destroy(),
+  });
+}
+
 /** Little pieces (crumbs, bubbles...) that hop out and fall with gravity. */
 export function crumbs(scene: Phaser.Scene, x: number, y: number, key: string, count = 5): void {
   for (let i = 0; i < count; i++) {

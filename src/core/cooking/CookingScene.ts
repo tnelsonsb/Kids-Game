@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { addArt, baseScale } from '../art';
 import { bob, breathe, popIn, stretch } from '../fx/juice';
-import { confettiRain, sparkleBurst } from '../fx/particles';
+import { confettiRain, sparkleBurst, twinkle } from '../fx/particles';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { BaseScene } from '../scenes/BaseScene';
 import { addBackdrop, switchBackdrop } from '../ui/Backdrop';
@@ -79,6 +79,22 @@ export class CookingScene extends BaseScene {
       this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
         const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
         if (this.chef?.hitTest(p.x, p.y)) this.chef.tickle();
+      });
+    }
+
+    // Sparkly food twinkles while it's being made.
+    if (r.twinkle) {
+      const colors = r.twinkle;
+      this.time.addEvent({
+        delay: 230,
+        loop: true,
+        callback: () => {
+          const base = this.dish.baseImage;
+          if (!base.visible || this.dish.radius < 60) return;
+          const a = Math.random() * Math.PI * 2;
+          const d = this.dish.radius * 0.92 * Math.sqrt(Math.random());
+          twinkle(this, this.dish.x + Math.cos(a) * d, this.dish.y + Math.sin(a) * d, colors);
+        },
       });
     }
 
@@ -165,7 +181,7 @@ export class CookingScene extends BaseScene {
     });
     app.voice.say(r.voice.sticker);
 
-    // Then it shrinks into the corner (where the sticker book will live).
+    // Then it shrinks into the corner (off to the sticker book).
     this.time.delayedCall(2600, () => {
       const b = baseScale(sticker);
       this.tweens.add({ targets: glow, alpha: 0, duration: 400, onComplete: () => glow.destroy() });
@@ -207,7 +223,7 @@ export class CookingScene extends BaseScene {
       this.time.delayedCall(350, go);
     };
     again.on('pointerup', () => choose(again, () => this.goTo(this.recipe.sceneKey)));
-    home.on('pointerup', () => choose(home, () => this.goTo('Start')));
+    home.on('pointerup', () => choose(home, () => this.goTo('Hub')));
 
     app.voice.say(this.recipe.voice.again, { interrupt: false });
     this.hintFn = (count) => {

@@ -12,9 +12,9 @@ export interface ActivityDefinition {
   id: string;
   /** For parents / developers only. Kids never see text. */
   title: string;
-  /** Image key shown on the hub tile. */
+  /** Image key of its hub tile (the whole tile picture). */
   icon: string;
-  /** Hub tile color. */
+  /** Accent color (sparkles when its tile is tapped). */
   color: number;
   /** All the scene classes this activity uses. */
   scenes: Array<new () => Phaser.Scene>;
@@ -22,6 +22,10 @@ export interface ActivityDefinition {
   entryScene: string;
   /** Voice lines this activity adds (id -> text). */
   voiceLines?: Record<string, string>;
+  /** Voice line said when its hub tile is tapped (e.g. "Pizza!"). */
+  nameVoice?: string;
+  /** Every sticker this activity can award (image keys), for the sticker book. */
+  stickers?: string[];
   /** Hidden from the hub (e.g. test/dev activities). */
   hidden?: boolean;
 }
@@ -39,4 +43,14 @@ export function allActivities(): readonly ActivityDefinition[] {
 
 export function getActivity(id: string): ActivityDefinition | undefined {
   return activities.find((a) => a.id === id);
+}
+
+/** The activities shown on the hub, in the order they were registered. */
+export function hubActivities(): ActivityDefinition[] {
+  return activities.filter((a) => !a.hidden);
+}
+
+/** Every sticker any activity can award, in order, without repeats (for the sticker book). */
+export function allStickers(): string[] {
+  return [...new Set(activities.flatMap((a) => a.stickers ?? []))];
 }

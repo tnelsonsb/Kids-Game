@@ -16,6 +16,7 @@
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { PIZZA_VOICE } from '../src/activities/pizza/voice.ts';
+import { RAINBOW_VOICE } from '../src/activities/rainbow-pizza/voice.ts';
 import { TEST_KITCHEN_VOICE } from '../src/activities/test-kitchen/config.ts';
 import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
 
@@ -70,7 +71,7 @@ for (const flag of ['--name', '--remove-name']) {
 }
 writeFileSync(NAMES_FILE, JSON.stringify(names, null, 2));
 
-const all = { ...COMMON_VOICE_LINES, ...PIZZA_VOICE, ...TEST_KITCHEN_VOICE };
+const all = { ...COMMON_VOICE_LINES, ...PIZZA_VOICE, ...RAINBOW_VOICE, ...TEST_KITCHEN_VOICE };
 const lines = Object.entries(all).map(([id, text]) => ({ id, text: withoutName(text) }));
 for (const name of names) {
   for (const [id, text] of Object.entries(all)) {

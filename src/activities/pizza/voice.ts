@@ -4,6 +4,7 @@
  * ({name} = the child's name from parent settings; left out if not set.)
  */
 export const PIZZA_VOICE: Record<string, string> = {
+  'pizza.name': 'Pizza!',
   'pizza.intro': "Let's make a pizza!",
 
   'pizza.dough.intro': 'Rub the dough to make it big!',
