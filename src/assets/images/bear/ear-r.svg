@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="50 -334 108 104" width="108" height="104">
+<clipPath id="f65c"><path d="M 60 -284 a 44 42 0 1 0 88 0 a 44 42 0 1 0 -88 0 Z"/></clipPath>
+<filter id="f65b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7.6"/></filter>
+<path d="M 60 -284 a 44 42 0 1 0 88 0 a 44 42 0 1 0 -88 0 Z" fill="#7a4220"/>
+<g clip-path="url(#f65c)">
+  <path d="M 60 -284 a 44 42 0 1 0 88 0 a 44 42 0 1 0 -88 0 Z" fill="#d8995e" filter="url(#f65b)" transform="translate(-7.9 -9.2) translate(104 -284) scale(0.9) translate(-104 284)"/>
+  <ellipse cx="89.04" cy="-305" rx="13.2" ry="7.56" fill="#fff" opacity="0.4" filter="url(#f65b)"/>
+  
+</g>
+<path d="M 60 -284 a 44 42 0 1 0 88 0 a 44 42 0 1 0 -88 0 Z" fill="none" stroke="#4a2c1d" stroke-width="6" stroke-linejoin="round"/>
+<clipPath id="f66c"><path d="M 80 -280 a 24 22 0 1 0 48 0 a 24 22 0 1 0 -48 0 Z"/></clipPath>
+<filter id="f66b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.0"/></filter>
+<path d="M 80 -280 a 24 22 0 1 0 48 0 a 24 22 0 1 0 -48 0 Z" fill="#d9776a"/>
+<g clip-path="url(#f66c)">
+  <path d="M 80 -280 a 24 22 0 1 0 48 0 a 24 22 0 1 0 -48 0 Z" fill="#ffc2b0" filter="url(#f66b)" transform="translate(-4.3 -4.8) translate(104 -280) scale(0.9) translate(-104 280)"/>
+  <ellipse cx="95.84" cy="-291" rx="7.199999999999999" ry="3.96" fill="#fff" opacity="0.3" filter="url(#f66b)"/>
+  
+</g>
+</svg>

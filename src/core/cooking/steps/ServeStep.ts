@@ -1,22 +1,12 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale, setBaseScale } from '../../art';
-import { bob, popIn, stretch } from '../../fx/juice';
+import { DESIGN } from '../../layout';
+import { popIn, stretch } from '../../fx/juice';
 import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../../fx/particles';
 import type { ServeStepConfig } from '../types';
-import { PoseCharacter } from '../../ui/PoseCharacter';
+import { PuppetBear } from '../../ui/PuppetBear';
 import { Step } from './Step';
-
-/** The customer's face moods, for either the SVG-parts bear or the painted-poses bear. */
-interface CustomerFace {
-  blink(): void;
-  mouthOpen(): void;
-  mouthClosed(): void;
-  happy(): void;
-  normal(): void;
-  /** A little head nod while chewing. */
-  nod(): void;
-}
 
 /**
  * SERVE: drag a slice to the hungry animal's plate. It chomps it up
@@ -25,7 +15,7 @@ interface CustomerFace {
  */
 export class ServeStep extends Step<ServeStepConfig> {
   private customer!: Phaser.GameObjects.Container;
-  private face!: CustomerFace;
+  private bear!: PuppetBear;
   private plate!: Phaser.GameObjects.Image;
   private slices: Phaser.GameObjects.Container[] = [];
   private homes = new Map<Phaser.GameObjects.Container, { x: number; y: number }>();
@@ -66,6 +56,7 @@ export class ServeStep extends Step<ServeStepConfig> {
       if (!this.held || !pointer.isDown) return;
       const p = this.stagePoint(pointer);
       this.held.setPosition(p.x + this.grabOffset.x, p.y + this.grabOffset.y);
+      this.bear.watch(this.held.x, this.held.y);
       if (this.scene.time.now - this.lastTrail > 70) {
         this.lastTrail = this.scene.time.now;
         trailSparkle(this.scene, this.held.x, this.held.y);
@@ -79,81 +70,25 @@ export class ServeStep extends Step<ServeStepConfig> {
       this.ctx.hand.showDrag({ x: s.x, y: s.y }, { x: cfg.plate.x, y: cfg.plate.y });
       if (cfg.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(cfg.voice.hint);
     });
-
-    // Blink every few seconds, forever.
-    const blink = scene.time.addEvent({
-      delay: 3200,
-      loop: true,
-      callback: () => {
-        if (!this.eating && !this.held) this.face.blink();
-      },
-    });
-    this.onCleanup(() => blink.remove());
   }
 
+  /** The hungry bear (a puppet: he watches the food, reaches for it, chomps, claps). */
   private buildCustomer(): void {
     const { scene, cfg } = this;
-    const c = cfg.customer;
-    if (c.poses && scene.textures.exists(c.poses.idle)) this.buildPoseCustomer();
-    else this.buildPartsCustomer();
+    this.bear = new PuppetBear(scene, cfg.customer.x, cfg.customer.y);
+    this.customer = this.bear.container;
     this.customer.setDepth(90);
     popIn(scene, this.customer, 0, 600);
+    // The table: the part of the backdrop below the table edge, drawn again in front of him.
+    if (cfg.backdrop) {
+      const front = addArt(scene, DESIGN.cx, DESIGN.cy, cfg.backdrop).setDepth(95);
+      const top = front.y - front.displayHeight / 2;
+      const fy = ((cfg.tableY - top) / front.displayHeight) * front.frame.height;
+      front.setCrop(0, fy, front.frame.width, front.frame.height - fy);
+      front.setAlpha(0);
+      scene.tweens.add({ targets: front, alpha: 1, duration: 500 }); // fades in with the new room
+    }
     app.audio.playSfx('boing');
-  }
-
-  /** Painted bear: whole-body poses (see ASSETS.md section 4). */
-  private buildPoseCustomer(): void {
-    const { scene, cfg } = this;
-    const c = cfg.customer;
-    const char = new PoseCharacter(scene, c.x, c.y, 1, c.poses!, c.poseFootY ?? 180);
-    this.customer = char.container;
-    scene.time.delayedCall(700, () =>
-      scene.tweens.add({ targets: char.image, scaleY: char.image.scaleY * 1.02, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }),
-    );
-    this.face = {
-      blink: () => {
-        if (!char.has('blink')) return;
-        char.show('blink');
-        scene.time.delayedCall(140, () => char.pose === 'blink' && char.show('idle'));
-      },
-      mouthOpen: () => char.show('chomp'),
-      mouthClosed: () => char.show('idle'),
-      happy: () => char.show('happy', true),
-      normal: () => char.show('idle', true),
-      nod: () => scene.tweens.add({ targets: char.image, angle: 4, duration: 120, yoyo: true }),
-    };
-  }
-
-  /** Built-in SVG bear made of parts. */
-  private buildPartsCustomer(): void {
-    const { scene, cfg } = this;
-    const c = cfg.customer;
-    const body = addArt(scene, 0, 0, c.body);
-    const headImg = addArt(scene, 0, 0, c.head);
-    const eyes = addArt(scene, c.eyesAt.x, c.eyesAt.y, c.eyesOpen);
-    const mouth = addArt(scene, c.mouthAt.x, c.mouthAt.y, c.mouthClosed);
-    const head = scene.add.container(c.headAt.x, c.headAt.y, [headImg, eyes, mouth]);
-    setBaseScale(head, 1);
-    this.customer = scene.add.container(c.x, c.y, [body, head]);
-    setBaseScale(this.customer, 1);
-    scene.time.delayedCall(700, () => bob(scene, head, 6, 1100));
-    this.face = {
-      blink: () => {
-        eyes.setTexture(c.eyesClosed);
-        scene.time.delayedCall(140, () => eyes.setTexture(c.eyesOpen));
-      },
-      mouthOpen: () => mouth.setTexture(c.mouthOpen),
-      mouthClosed: () => mouth.setTexture(c.mouthClosed),
-      happy: () => {
-        eyes.setTexture(c.eyesClosed);
-        mouth.setTexture(c.mouthHappy);
-      },
-      normal: () => {
-        eyes.setTexture(c.eyesOpen);
-        mouth.setTexture(c.mouthClosed);
-      },
-      nod: () => scene.tweens.add({ targets: head, angle: 8, duration: 120, yoyo: true }),
-    };
   }
 
   private press(pointer: Phaser.Input.Pointer): void {
@@ -182,7 +117,9 @@ export class ServeStep extends Step<ServeStepConfig> {
     const b = baseScale(best);
     best.setDepth(500);
     this.scene.tweens.add({ targets: best, scale: b.x * 1.15, duration: 140, ease: 'Back.easeOut' });
-    this.face.mouthOpen(); // "ooh, for me?"
+    this.bear.mouthOpen(); // "ooh, for me?"
+    this.bear.reach(true);
+    this.bear.watch(best.x, best.y);
     app.audio.playSfx('pickup');
     this.ctx.hand.hide();
   }
@@ -191,6 +128,8 @@ export class ServeStep extends Step<ServeStepConfig> {
     const s = this.held;
     if (!s) return;
     this.held = undefined;
+    this.bear.reach(false);
+    this.bear.stopWatching();
     const { cfg } = this;
     const b = baseScale(s);
     if (Phaser.Math.Distance.Between(s.x, s.y, cfg.plate.x, cfg.plate.y) < 320) {
@@ -207,7 +146,7 @@ export class ServeStep extends Step<ServeStepConfig> {
       s.setDepth(130);
       app.audio.playSfx('pop');
     } else {
-      this.face.mouthClosed();
+      this.bear.mouthClosed();
       const home = this.homes.get(s)!;
       app.audio.playSfx('dropBack');
       this.scene.tweens.add({
@@ -228,10 +167,10 @@ export class ServeStep extends Step<ServeStepConfig> {
     const chompGap = 520;
     for (let i = 0; i < cfg.chomps; i++) {
       scene.time.delayedCall(250 + i * chompGap, () => {
-        this.face.mouthOpen();
-        this.face.nod();
+        this.bear.mouthOpen();
+        this.bear.nod();
         scene.time.delayedCall(180, () => {
-          this.face.mouthClosed();
+          this.bear.mouthClosed();
           app.audio.playSfx('chomp', { pitch: 0.9 + Math.random() * 0.2 });
           app.haptics.play('light');
           const left = 1 - (i + 1) / cfg.chomps;
@@ -249,7 +188,7 @@ export class ServeStep extends Step<ServeStepConfig> {
 
   private yum(): void {
     const { scene, cfg } = this;
-    this.face.happy();
+    this.bear.happy();
     stretch(scene, this.customer, 0.15, 600);
     app.audio.playSfx('yum');
     scene.time.delayedCall(500, () => app.audio.playSfx('cheer'));
@@ -259,7 +198,7 @@ export class ServeStep extends Step<ServeStepConfig> {
     app.voice.say(cfg.yumVoice);
     this.fed++;
     scene.time.delayedCall(1800, () => {
-      this.face.normal();
+      this.bear.normal();
       this.eating = false;
       if (this.fed === 1) this.finish();
     });

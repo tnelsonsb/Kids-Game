@@ -38,43 +38,7 @@ export const SHEET =
 export const BATCHES: ArtBatch[] = [
   // (The chef is drawn in code now: scripts/draw-art.ts. No prompts needed for him.)
 
-  // --- Bear customer ---
-  {
-    saveAs: 'bear-idle.png',
-    title: 'Bear: sitting (idle)',
-    asset: 'chars.bear-idle',
-    upload: 'your Gemini chef picture (art-inbox/gemini-chef/chef-idle.png), as a style reference',
-    prompt:
-      'A cute brown bear cub in exactly the same art style as the uploaded image, wearing a white bib with red polka dots. ' +
-      'Sitting facing us, upper body only from the tummy up, paws resting at his sides, hungry happy expression, ' +
-      'mouth closed, eyes open. Portrait picture, centered, the bottom edge cuts across his tummy.',
-  },
-  {
-    saveAs: 'bear-blink.png',
-    title: 'Bear: blink (edit of idle)',
-    asset: 'chars.bear-blink',
-    upload: 'the bear-idle picture',
-    edit: true,
-    prompt: 'Edit this image: keep absolutely everything identical, only close his eyes into happy curved lines.',
-  },
-  {
-    saveAs: 'bear-chomp.png',
-    title: 'Bear: chomp (edit of idle)',
-    asset: 'chars.bear-chomp',
-    upload: 'the bear-idle picture',
-    edit: true,
-    prompt: 'Edit this image: keep absolutely everything identical, only open his mouth very wide, about to take a big bite.',
-  },
-  {
-    saveAs: 'bear-happy.png',
-    title: 'Bear: yummy (edit of idle)',
-    asset: 'chars.bear-happy',
-    upload: 'the bear-idle picture',
-    edit: true,
-    prompt:
-      'Edit this image: keep everything identical, only change his face to pure bliss: eyes closed in happy curves, ' +
-      'big wide grin, rosy pink cheeks.',
-  },
+  // (The bear is drawn in code too: scripts/draw-art.ts.)
 
   // --- Food sheets ---
   {

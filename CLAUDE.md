@@ -56,8 +56,8 @@ src/
     input/dragDrop.ts  makeDraggable() + DropZone magnets
     scenes/BaseScene.ts  every scene extends this
     ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop),
-                     Chef.ts (interface + createChef) → PuppetChef (shaded vector puppet pieces moved
-                     by springs every frame; mouth follows VoicePlayer.onSpeaking)
+                     Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
+                     pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
     parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
                      gate + settings, parent.css), PlayTimer (session/today minutes, break state
@@ -83,16 +83,20 @@ src/
   come from `manifests/images.ts` and juice animations know the base scale.
   New art: add the file under `src/assets/images/<group>/` + an entry in `IMAGES`.
   A `.png/.webp` with the same name automatically overrides the `.svg`.
-- **The chef** is drawn in code: `npm run draw-art` (scripts/draw-art.ts) writes his puppet pieces
-  to src/assets/images/chef/ (keys `chef.*`), their sizes to manifests/drawnImages.ts and the joints
-  to core/ui/puppetChefRig.ts. core/ui/PuppetChef.ts animates them (springs, breathing, look-around,
-  blink, smooth talking mouth, wave/cheer/surprised/tickle/sleep). Change the drawing in draw-art.ts,
-  re-run, done. (The owner chose this over Gemini poses and a Blender 3D test, Nov 2026.)
-- **Painted art workflow** (ASSETS.md is the art guide): a `.png` next to an `.svg` with the same
-  name replaces it. The bear can switch from SVG parts to whole-body **pose PNGs**
-  (`chars/bear-idle.png` etc., fixed canvas) via `PoseCharacter`. `?gallery` opens GalleryScene:
-  every asset at in-game size + checks for fake transparency, wrong shape and size; JPGs are
-  ignored and listed. Manifest entries marked `optional` (poses) don't warn when missing.
+- **ART IS CODE-DRAWN, ONE STYLE** (owner's choice, Nov 2026): `npm run draw-art` runs two steps:
+  1. scripts/restyle.ts, the *style pass*: reads the flat drawings in art/flat/<group>/*.svg (the
+     editable source) and writes shaded copies to src/assets/images/<group>/ (soft 3D-ish shading:
+     dark base + blurred lit copy toward the top-left + shine + outline; backgrounds get a gentler
+     version). Never edit the generated SVGs in src/assets/images; edit art/flat and re-run.
+  2. scripts/draw-art.ts: the PUPPETS drawn in code: chef pieces → images/chef/, bear pieces →
+     images/bear/ (sizes → manifests/drawnImages.ts, joints → core/ui/puppetRigs.ts), plus
+     pizza/topping-pepperoni and pizza/dough-flat.
+  PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). ServeStep
+  uses PuppetBear (watches the carried slice, reaches, chomps, claps, licks). `?lab` = puppet test
+  bench. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
+- **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
+  `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
+  shape and size; JPGs are ignored and listed.
 - **Art import** (`npm run art-import`, scripts/art.ts + scripts/art_import.py, Pillow in the
   tools/voicegen venv): images in git-ignored `art-inbox/` named by PROMPTS.md "Save as" names
   (or an asset name) are background-removed (alpha kept / chroma key on magenta / edge flood fill

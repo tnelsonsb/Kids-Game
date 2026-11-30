@@ -138,30 +138,14 @@ export interface CutStepConfig extends StepBase {
   sound: string;
 }
 
-export interface CustomerParts {
-  body: string;
-  head: string;
-  eyesOpen: string;
-  eyesClosed: string;
-  mouthClosed: string;
-  mouthOpen: string;
-  mouthHappy: string;
-  /**
-   * Painted whole-body poses (idle required; blink/chomp/happy optional). Used instead of
-   * the parts above as soon as the idle picture exists.
-   */
-  poses?: { idle: string; blink?: string; chomp?: string; happy?: string };
-  /** Where the bottom of the pose pictures sits, relative to the customer's center. */
-  poseFootY?: number;
-  /** Positions relative to the customer's center. */
-  headAt: Point;
-  eyesAt: Point;
-  mouthAt: Point;
-}
 
 export interface ServeStepConfig extends StepBase {
   type: 'serve';
-  customer: CustomerParts & { x: number; y: number };
+  /** Where the customer (the puppet bear) sits: his middle; the table hides him below. */
+  customer: { x: number; y: number };
+  /** Stage y of the table's front edge: the backdrop below it is drawn again in front of the
+   *  customer, so he sits behind the table (no floating, no missing legs). */
+  tableY: number;
   plate: { key: string; x: number; y: number };
   /** Where the sliced food waits. */
   foodAt: Point;

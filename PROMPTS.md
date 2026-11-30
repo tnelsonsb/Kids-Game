@@ -24,63 +24,7 @@ Tips:
 
 ---
 
-## 1. Bear: sitting (idle)
-
-**Save as:** `bear-idle.png`
-
-**Upload first:** your Gemini chef picture (art-inbox/gemini-chef/chef-idle.png), as a style reference
-
-**Prompt:**
-
-```text
-A cute brown bear cub in exactly the same art style as the uploaded image, wearing a white bib with red polka dots. Sitting facing us, upper body only from the tummy up, paws resting at his sides, hungry happy expression, mouth closed, eyes open. Portrait picture, centered, the bottom edge cuts across his tummy. Cute cartoon children's game art, chibi proportions, thick smooth dark-brown outlines, soft cel shading with gentle highlights, light from the top-left, warm bright friendly colors, simple shapes, no text, no letters, no logos, no drop shadow. Place everything on a solid, flat, pure magenta background (#FF00FF) with nothing else on it, no shadow and no gradient on the background.
-```
-
----
-
-## 2. Bear: blink (edit of idle)
-
-**Save as:** `bear-blink.png`
-
-**Upload first:** the bear-idle picture
-
-**Prompt:**
-
-```text
-Edit this image: keep absolutely everything identical, only close his eyes into happy curved lines.
-```
-
----
-
-## 3. Bear: chomp (edit of idle)
-
-**Save as:** `bear-chomp.png`
-
-**Upload first:** the bear-idle picture
-
-**Prompt:**
-
-```text
-Edit this image: keep absolutely everything identical, only open his mouth very wide, about to take a big bite.
-```
-
----
-
-## 4. Bear: yummy (edit of idle)
-
-**Save as:** `bear-happy.png`
-
-**Upload first:** the bear-idle picture
-
-**Prompt:**
-
-```text
-Edit this image: keep everything identical, only change his face to pure bliss: eyes closed in happy curves, big wide grin, rosy pink cheeks.
-```
-
----
-
-## 5. 8 pizza toppings (one sheet)
+## 1. 8 pizza toppings (one sheet)
 
 **Save as:** `sheet-toppings.png`
 
@@ -96,7 +40,7 @@ Eight pizza toppings seen from directly above, each one a single piece, in this 
 
 ---
 
-## 6. Dough: ball, half-stretched, flat base
+## 2. Dough: ball, half-stretched, flat base
 
 **Save as:** `sheet-dough.png`
 
@@ -112,7 +56,7 @@ Three stages of pizza dough seen from above, left to right: a plump soft round d
 
 ---
 
-## 7. Sauce and cheese pieces
+## 3. Sauce and cheese pieces
 
 **Save as:** `sheet-sauce-cheese.png`
 
@@ -128,7 +72,7 @@ Six items. Row 1: a wooden ladle seen from the front with its scoop full of red 
 
 ---
 
-## 8. Board, plate and pizza cutter
+## 4. Board, plate and pizza cutter
 
 **Save as:** `sheet-tools.png`
 
@@ -144,7 +88,7 @@ Four items. Row 1: a round wooden pizza board seen from above; a round white ser
 
 ---
 
-## 9. Pizza oven
+## 5. Pizza oven
 
 **Save as:** `oven-body.png`
 
@@ -158,7 +102,7 @@ A big friendly brick pizza oven with a cute smiling face above the opening, fron
 
 ---
 
-## 10. Big round buttons + star
+## 6. Big round buttons + star
 
 **Save as:** `sheet-buttons.png`
 
@@ -174,7 +118,7 @@ Five glossy round cartoon buttons and a star, no text. Row 1: a red round button
 
 ---
 
-## 11. Step tracker icons
+## 7. Step tracker icons
 
 **Save as:** `sheet-step-icons.png`
 
@@ -190,7 +134,7 @@ Eight small round badge icons with a cream circle background and dark outline, n
 
 ---
 
-## 12. Reward stickers
+## 8. Reward stickers
 
 **Save as:** `sheet-stickers.png`
 
@@ -206,7 +150,7 @@ Six round die-cut stickers with a thick white sticker border, each with a cute s
 
 ---
 
-## 13. Title picture
+## 9. Title picture
 
 **Save as:** `title-logo.png`
 
@@ -220,7 +164,7 @@ A big happy round pepperoni pizza with a cute smiling face, wearing a tall white
 
 ---
 
-## 14. Background: kitchen
+## 10. Background: kitchen
 
 **Save as:** `bg-kitchen.png`
 
@@ -234,7 +178,7 @@ A cozy bright cartoon kitchen background, wide landscape. Cream tiled wall with 
 
 ---
 
-## 15. Background: oven corner
+## 11. Background: oven corner
 
 **Save as:** `bg-kitchen-oven.png`
 
@@ -248,7 +192,7 @@ The same kitchen style, wide landscape: a warm orange brick wall with pots and p
 
 ---
 
-## 16. Background: dining corner
+## 12. Background: dining corner
 
 **Save as:** `bg-dining.png`
 

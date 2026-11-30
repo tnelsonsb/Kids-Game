@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff4e2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px">
+<script>
+const q = new URLSearchParams(location.search);
+const h = q.get('h') || 200;
+for (const n of (q.get('n') || '').split(',')) { if (!n) continue; const i = document.createElement('img'); i.src = '/src/assets/images/' + n + '.svg?' + Date.now(); i.style.height = h + 'px'; document.body.appendChild(i); }
+</script>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-162 -92 324 308" width="324" height="308">
+<clipPath id="f47c"><path d="M -150 60 a 150 140 0 1 0 300 0 a 150 140 0 1 0 -300 0 Z"/></clipPath>
+<filter id="f47b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="25.2"/></filter>
+<path d="M -150 60 a 150 140 0 1 0 300 0 a 150 140 0 1 0 -300 0 Z" fill="#7a4220"/>
+<g clip-path="url(#f47c)">
+  <path d="M -150 60 a 150 140 0 1 0 300 0 a 150 140 0 1 0 -300 0 Z" fill="#d8995e" filter="url(#f47b)" transform="translate(-18.9 -21.6) translate(0 60) scale(0.9) translate(0 -60)"/>
+  <ellipse cx="-51" cy="-10" rx="45" ry="25.2" fill="#fff" opacity="0.35" filter="url(#f47b)"/>
+  
+</g>
+<path d="M -150 60 a 150 140 0 1 0 300 0 a 150 140 0 1 0 -300 0 Z" fill="none" stroke="#4a2c1d" stroke-width="6" stroke-linejoin="round"/>
+<clipPath id="f48c"><path d="M -92 96 a 92 88 0 1 0 184 0 a 92 88 0 1 0 -184 0 Z"/></clipPath>
+<filter id="f48b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="15.8"/></filter>
+<path d="M -92 96 a 92 88 0 1 0 184 0 a 92 88 0 1 0 -184 0 Z" fill="#d9a271"/>
+<g clip-path="url(#f48c)">
+  <path d="M -92 96 a 92 88 0 1 0 184 0 a 92 88 0 1 0 -184 0 Z" fill="#fff0d8" filter="url(#f48b)" transform="translate(-16.6 -19.4) translate(0 96) scale(0.9) translate(0 -96)"/>
+  <ellipse cx="-31.279999999999994" cy="52" rx="27.599999999999998" ry="15.84" fill="#fff" opacity="0.3" filter="url(#f48b)"/>
+  
+</g>
+<clipPath id="s49c"><path d="M -150 60 a 150 140 0 1 0 300 0 a 150 140 0 1 0 -300 0 Z"/></clipPath><filter id="s49b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+<g clip-path="url(#s49c)"><path d="M -100 -70 a 100 24 0 1 0 200 0 a 100 24 0 1 0 -200 0 Z" fill="#3a1c0c" opacity="0.45" filter="url(#s49b)"/></g>
+<clipPath id="f50c"><path d="M -98 -66 Q 0 -36 98 -66 Q 104 20 0 52 Q -104 20 -98 -66 Z"/></clipPath>
+<filter id="f50b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10.6"/></filter>
+<path d="M -98 -66 Q 0 -36 98 -66 Q 104 20 0 52 Q -104 20 -98 -66 Z" fill="#a7b4cb"/>
+<g clip-path="url(#f50c)">
+  <path d="M -98 -66 Q 0 -36 98 -66 Q 104 20 0 52 Q -104 20 -98 -66 Z" fill="#ffffff" filter="url(#f50b)" transform="translate(-18.7 -13.0) translate(0 -7) scale(0.9) translate(0 7)"/>
+  <ellipse cx="-35.36" cy="-36.5" rx="31.2" ry="10.62" fill="#fff" opacity="0.4" filter="url(#f50b)"/>
+  
+<clipPath id="f42c"><path d="M -61 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z"/></clipPath>
+<filter id="f42b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M -61 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#9e1d16"/>
+<g clip-path="url(#f42c)">
+  <path d="M -61 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#ff6a58" filter="url(#f42b)" transform="translate(-1.6 -2.0) translate(-52 -30) scale(0.9) translate(52 30)"/>
+  <ellipse cx="-55.06" cy="-34.5" rx="2.6999999999999997" ry="1.6199999999999999" fill="#fff" opacity="0.6" filter="url(#f42b)"/>
+  
+</g>
+
+<clipPath id="f43c"><path d="M -9 -16 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z"/></clipPath>
+<filter id="f43b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M -9 -16 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#9e1d16"/>
+<g clip-path="url(#f43c)">
+  <path d="M -9 -16 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#ff6a58" filter="url(#f43b)" transform="translate(-1.6 -2.0) translate(0 -16) scale(0.9) translate(0 16)"/>
+  <ellipse cx="-3.0599999999999996" cy="-20.5" rx="2.6999999999999997" ry="1.6199999999999999" fill="#fff" opacity="0.6" filter="url(#f43b)"/>
+  
+</g>
+
+<clipPath id="f44c"><path d="M 43 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z"/></clipPath>
+<filter id="f44b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M 43 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#9e1d16"/>
+<g clip-path="url(#f44c)">
+  <path d="M 43 -30 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#ff6a58" filter="url(#f44b)" transform="translate(-1.6 -2.0) translate(52 -30) scale(0.9) translate(-52 30)"/>
+  <ellipse cx="48.94" cy="-34.5" rx="2.6999999999999997" ry="1.6199999999999999" fill="#fff" opacity="0.6" filter="url(#f44b)"/>
+  
+</g>
+
+<clipPath id="f45c"><path d="M -35 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z"/></clipPath>
+<filter id="f45b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M -35 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#9e1d16"/>
+<g clip-path="url(#f45c)">
+  <path d="M -35 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#ff6a58" filter="url(#f45b)" transform="translate(-1.6 -2.0) translate(-26 12) scale(0.9) translate(26 -12)"/>
+  <ellipse cx="-29.06" cy="7.5" rx="2.6999999999999997" ry="1.6199999999999999" fill="#fff" opacity="0.6" filter="url(#f45b)"/>
+  
+</g>
+
+<clipPath id="f46c"><path d="M 17 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z"/></clipPath>
+<filter id="f46b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M 17 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#9e1d16"/>
+<g clip-path="url(#f46c)">
+  <path d="M 17 12 a 9 9 0 1 0 18 0 a 9 9 0 1 0 -18 0 Z" fill="#ff6a58" filter="url(#f46b)" transform="translate(-1.6 -2.0) translate(26 12) scale(0.9) translate(-26 -12)"/>
+  <ellipse cx="22.94" cy="7.5" rx="2.6999999999999997" ry="1.6199999999999999" fill="#fff" opacity="0.6" filter="url(#f46b)"/>
+  
+</g>
+
+</g>
+<path d="M -98 -66 Q 0 -36 98 -66 Q 104 20 0 52 Q -104 20 -98 -66 Z" fill="none" stroke="#4a2c1d" stroke-width="5" stroke-linejoin="round"/></svg>

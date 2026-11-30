@@ -71,19 +71,7 @@ export const IMAGES: Record<string, ImageEntry> = {
   'pizza.steam-wisp': { width: 90, height: 140 },
   'pizza.cheese-bubble': { width: 40, height: 40 },
 
-  // Bear poses (PNG only; until bear-idle exists, the SVG parts are used).
-  'chars.bear-idle': { width: 440, height: 540, optional: true },
-  'chars.bear-blink': { width: 440, height: 540, optional: true },
-  'chars.bear-chomp': { width: 440, height: 540, optional: true },
-  'chars.bear-happy': { width: 440, height: 540, optional: true },
 
-  'chars.bear-body': { width: 360, height: 360 },
-  'chars.bear-head': { width: 280, height: 250 },
-  'chars.bear-eyes-open': { width: 130, height: 50 },
-  'chars.bear-eyes-closed': { width: 130, height: 36 },
-  'chars.bear-mouth-closed': { width: 80, height: 40 },
-  'chars.bear-mouth-open': { width: 100, height: 80 },
-  'chars.bear-mouth-happy': { width: 110, height: 60 },
 
   'stickers.sticker-pizza': { width: 240, height: 240 },
   'stickers.sticker-bear': { width: 240, height: 240 },

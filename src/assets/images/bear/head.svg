@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-154 -314 308 278" width="308" height="278">
+<clipPath id="f67c"><path d="M -140 -178 a 140 122 0 1 0 280 0 a 140 122 0 1 0 -280 0 Z"/></clipPath>
+<filter id="f67b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22.0"/></filter>
+<path d="M -140 -178 a 140 122 0 1 0 280 0 a 140 122 0 1 0 -280 0 Z" fill="#7a4220"/>
+<g clip-path="url(#f67c)">
+  <path d="M -140 -178 a 140 122 0 1 0 280 0 a 140 122 0 1 0 -280 0 Z" fill="#d8995e" filter="url(#f67b)" transform="translate(-17.6 -18.8) translate(0 -178) scale(0.9) translate(0 178)"/>
+  <ellipse cx="-47.599999999999994" cy="-239" rx="42" ry="21.96" fill="#fff" opacity="0.4" filter="url(#f67b)"/>
+  
+</g>
+<path d="M -140 -178 a 140 122 0 1 0 280 0 a 140 122 0 1 0 -280 0 Z" fill="none" stroke="#4a2c1d" stroke-width="6" stroke-linejoin="round"/><filter id="s68b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<g ><path d="M -114 -150 a 26 16 0 1 0 52 0 a 26 16 0 1 0 -52 0 Z" fill="#ff7f78" opacity="0.5" filter="url(#s68b)"/></g><filter id="s69b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<g ><path d="M 62 -150 a 26 16 0 1 0 52 0 a 26 16 0 1 0 -52 0 Z" fill="#ff7f78" opacity="0.5" filter="url(#s69b)"/></g>
+<clipPath id="f70c"><path d="M -68 -140 a 68 52 0 1 0 136 0 a 68 52 0 1 0 -136 0 Z"/></clipPath>
+<filter id="f70b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9.4"/></filter>
+<path d="M -68 -140 a 68 52 0 1 0 136 0 a 68 52 0 1 0 -136 0 Z" fill="#d9a271"/>
+<g clip-path="url(#f70c)">
+  <path d="M -68 -140 a 68 52 0 1 0 136 0 a 68 52 0 1 0 -136 0 Z" fill="#fff0d8" filter="url(#f70b)" transform="translate(-12.2 -11.4) translate(0 -140) scale(0.9) translate(0 140)"/>
+  <ellipse cx="-23.119999999999997" cy="-166" rx="20.4" ry="9.36" fill="#fff" opacity="0.4" filter="url(#f70b)"/>
+  
+</g>
+<path d="M -68 -140 a 68 52 0 1 0 136 0 a 68 52 0 1 0 -136 0 Z" fill="none" stroke="#4a2c1d" stroke-width="5" stroke-linejoin="round"/>
+<clipPath id="f71c"><path d="M -24 -166 a 24 17 0 1 0 48 0 a 24 17 0 1 0 -48 0 Z"/></clipPath>
+<filter id="f71b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.1"/></filter>
+<path d="M -24 -166 a 24 17 0 1 0 48 0 a 24 17 0 1 0 -48 0 Z" fill="#1e0d06"/>
+<g clip-path="url(#f71c)">
+  <path d="M -24 -166 a 24 17 0 1 0 48 0 a 24 17 0 1 0 -48 0 Z" fill="#6b3a24" filter="url(#f71b)" transform="translate(-4.3 -3.7) translate(0 -166) scale(0.9) translate(0 166)"/>
+  <ellipse cx="-8.16" cy="-174.5" rx="7.199999999999999" ry="3.06" fill="#fff" opacity="0.9" filter="url(#f71b)"/>
+  
+</g>
+<path d="M -24 -166 a 24 17 0 1 0 48 0 a 24 17 0 1 0 -48 0 Z" fill="none" stroke="#4a2c1d" stroke-width="4" stroke-linejoin="round"/><path d="M 0 -150 L 0 -132" stroke="#3a1c0c" stroke-width="5" stroke-linecap="round"/></svg>

@@ -15,7 +15,7 @@
     "art-import": "node scripts/art.ts import",
     "art-prompts": "node scripts/art.ts prompts",
     "blender-lab": "node scripts/blender.ts",
-    "draw-art": "node scripts/draw-art.ts"
+    "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts"
   },
   "dependencies": {
     "phaser": "^4.2.1"

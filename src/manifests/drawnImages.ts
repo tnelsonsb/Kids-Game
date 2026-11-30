@@ -64,12 +64,48 @@ export const DRAWN_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 388,
     "height": 264
   },
-  "lab.pepperoni": {
-    "width": 118,
-    "height": 118
+  "bear.body": {
+    "width": 324,
+    "height": 308
   },
-  "lab.dough-flat": {
-    "width": 648,
-    "height": 648
+  "bear.arm-l": {
+    "width": 96,
+    "height": 204
+  },
+  "bear.ear-l": {
+    "width": 108,
+    "height": 104
+  },
+  "bear.arm-r": {
+    "width": 96,
+    "height": 204
+  },
+  "bear.ear-r": {
+    "width": 108,
+    "height": 104
+  },
+  "bear.head": {
+    "width": 308,
+    "height": 278
+  },
+  "bear.eye": {
+    "width": 52,
+    "height": 60
+  },
+  "bear.eye-happy": {
+    "width": 56,
+    "height": 38
+  },
+  "bear.mouth-smile": {
+    "width": 76,
+    "height": 38
+  },
+  "bear.mouth-open": {
+    "width": 80,
+    "height": 68
+  },
+  "bear.tongue": {
+    "width": 48,
+    "height": 48
   }
 };

@@ -1,11 +1,12 @@
 // Draws art in code: the CHEF (puppet pieces with soft 3D-style shading, animated by
-// core/ui/PuppetChef.ts) and food experiments for ?lab. Run: npm run draw-art
+// core/ui/PuppetChef.ts), the BEAR (PuppetBear.ts) and a few foods. Run: npm run draw-art
 //
 // Writes:
 //   src/assets/images/chef/*.svg    the chef's pieces (keys chef.<piece>)
-//   src/assets/images/lab/*.svg     food experiments shown at ?lab (keys lab.<name>)
-//   src/manifests/drawnImages.ts    their sizes (added to the image list)
-//   src/core/ui/puppetChefRig.ts    where each chef piece sits and turns (its "joint")
+//   src/assets/images/bear/*.svg    the bear's pieces (keys bear.<piece>)
+//   src/assets/images/pizza/        topping-pepperoni + dough-flat (drawn here, not in art/flat)
+//   src/manifests/drawnImages.ts    the puppet pieces' sizes (added to the image list)
+//   src/core/ui/puppetRigs.ts       where each piece sits and turns (its "joint")
 //
 // Every piece is drawn in one shared coordinate space (origin = the chef's tummy,
 // feet at y = 170), so the pieces line up exactly when the game puts them together.
@@ -264,7 +265,101 @@ for (const side of ['l', 'r'] as const) {
   );
 }
 
-// ---------- food ----------------------------------------------------------------------
+
+// ---------- the bear (the customer) ----------------------------------------------------------
+// Bear coordinates: (0,0) = his middle; the table hides him from about y 150 down.
+{
+  const FUR = { light: '#d8995e', dark: '#7a4220' };
+  const MUZ = { light: '#fff0d8', dark: '#d9a271' };
+  const PINK = { light: '#ffc2b0', dark: '#d9776a' };
+  const body = ell(0, 60, 150, 140);
+  const bib = 'M -98 -66 Q 0 -36 98 -66 Q 104 20 0 52 Q -104 20 -98 -66 Z';
+  const dots = [
+    [-52, -30],
+    [0, -16],
+    [52, -30],
+    [-26, 12],
+    [26, 12],
+  ]
+    .map(([x, y]) => form({ d: ell(x, y, 9, 9), box: [x - 9, y - 9, 18, 18], ...RED, spec: 0.6, outline: 0 }))
+    .join('');
+  add(
+    'bear-body',
+    [-158, -88, 316, 300],
+    [0, 200],
+    form({ d: body, box: [-150, -80, 300, 280], ...FUR, spec: 0.35, shift: 0.7 }) +
+      form({ d: ell(0, 96, 92, 88), box: [-92, 8, 184, 176], ...MUZ, spec: 0.3, outline: 0 }) +
+      soft(ell(0, -70, 100, 24), '#3a1c0c', 0.45, 9, body) +
+      form({ d: bib, box: [-104, -66, 208, 118], ...COAT, spec: 0.4, outline: 5, extra: dots }),
+  );
+  for (const side of ['l', 'r'] as const) {
+    const s = side === 'l' ? -1 : 1;
+    add(
+      `bear-arm-${side}`,
+      [-44, -42, 88, 196],
+      [0, 0],
+      form({ d: rrect(-34, -34, 68, 140, 34), box: [-34, -34, 68, 140], ...FUR, spec: 0.35 }) +
+        form({ d: ell(0, 108, 40, 36), box: [-40, 72, 80, 72], ...FUR, spec: 0.4 }) +
+        form({ d: ell(0, 116, 20, 16), box: [-20, 100, 40, 32], ...PINK, spec: 0.5, outline: 0 }) +
+        [-18, 0, 18].map((x) => form({ d: ell(x, 92 - Math.abs(x) * 0.2, 7, 6), box: [x - 7, 86, 14, 12], ...PINK, spec: 0, outline: 0 })).join(''),
+    );
+    const ex = s * 104;
+    add(
+      `bear-ear-${side}`,
+      [ex - 50, -330, 100, 96],
+      [s * 92, -248],
+      form({ d: ell(ex, -284, 44, 42), box: [ex - 44, -326, 88, 84], ...FUR, spec: 0.4 }) +
+        form({ d: ell(ex, -280, 24, 22), box: [ex - 24, -302, 48, 44], ...PINK, spec: 0.3, outline: 0 }),
+    );
+  }
+  const head = ell(0, -178, 140, 122);
+  add(
+    'bear-head',
+    [-150, -310, 300, 270],
+    [0, -70],
+    form({ d: head, box: [-140, -300, 280, 244], ...FUR, spec: 0.4, shift: 0.7 }) +
+      soft(ell(-88, -150, 26, 16), '#ff7f78', 0.5, 6) +
+      soft(ell(88, -150, 26, 16), '#ff7f78', 0.5, 6) +
+      form({ d: ell(0, -140, 68, 52), box: [-68, -192, 136, 104], ...MUZ, spec: 0.4, outline: 5 }) +
+      form({ d: ell(0, -166, 24, 17), box: [-24, -183, 48, 34], light: '#6b3a24', dark: '#1e0d06', spec: 0.9, outline: 4 }) +
+      `<path d="M 0 -150 L 0 -132" stroke="#3a1c0c" stroke-width="5" stroke-linecap="round"/>`,
+  );
+  const eid = `be${uid++}`;
+  add(
+    'bear-eye',
+    [-22, -26, 44, 52],
+    [0, 0],
+    `<defs><radialGradient id="${eid}" cx="0.5" cy="0.6" r="0.6"><stop offset="0" stop-color="#5a3220"/><stop offset="1" stop-color="#140904"/></radialGradient></defs>
+<ellipse cx="0" cy="0" rx="17" ry="21" fill="url(#${eid})"/>
+<circle cx="-6" cy="-8" r="6.5" fill="#fff"/><circle cx="6" cy="8" r="3" fill="#fff" opacity="0.9"/>`,
+  );
+  add('bear-eye-happy', [-24, -16, 48, 30], [0, 0], `<path d="M -16 6 Q 0 -14 16 6" fill="none" stroke="#1e0d06" stroke-width="7" stroke-linecap="round"/>`);
+  add(
+    'bear-mouth-smile',
+    [-34, -12, 68, 30],
+    [0, 0],
+    `<path d="M -26 -2 Q -13 14 0 -2 Q 13 14 26 -2" fill="none" stroke="#3a1c0c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`,
+  );
+  const m = 'M -30 0 Q 0 -6 30 0 Q 28 40 0 44 Q -28 40 -30 0 Z';
+  const mid = `bm${uid++}`;
+  add(
+    'bear-mouth-open',
+    [-36, -10, 72, 60],
+    [0, 0],
+    `<clipPath id="${mid}"><path d="${m}"/></clipPath><path d="${m}" fill="#6b1a14"/>
+<g clip-path="url(#${mid})"><ellipse cx="0" cy="44" rx="22" ry="15" fill="#ff7d7a"/></g>
+<path d="${m}" fill="none" stroke="#3a1c0c" stroke-width="5" stroke-linejoin="round"/>`,
+  );
+  add(
+    'bear-tongue',
+    [-20, -4, 40, 40],
+    [0, 0],
+    form({ d: 'M -15 0 L 15 0 Q 17 30 0 32 Q -17 30 -15 0 Z', box: [-17, 0, 34, 32], light: '#ff9a94', dark: '#d2504c', spec: 0.6, outline: 4 }) +
+      `<path d="M 0 6 L 0 20" stroke="#c0423f" stroke-width="3" stroke-linecap="round"/>`,
+  );
+}
+
+// ---------- food (these replace the game's pepperoni and flat dough) -------------------------
 const food: Part[] = [];
 {
   // Pepperoni: a thick slice (you can see its edge), shiny top, fat speckles.
@@ -282,7 +377,7 @@ const food: Part[] = [];
     )
     .join('');
   food.push({
-    name: 'pepperoni',
+    name: 'topping-pepperoni',
     box: [0, 0, 110, 110],
     pivot: [55, 55],
     svg:
@@ -332,24 +427,28 @@ const food: Part[] = [];
 
 // ---------- write files -----------------------------------------------------------------
 const PAD = 4;
-mkdirSync('src/assets/images/lab', { recursive: true });
 const sizes: Record<string, { width: number; height: number }> = {};
-const rig: Record<string, { ox: number; oy: number; px: number; py: number }> = {};
+const rigs: Record<string, Record<string, { ox: number; oy: number; px: number; py: number }>> = {};
+// Puppet pieces go to images/<character>/ (chef-hat -> chef/hat). Food replaces pizza pictures
+// at exactly the size the game already uses for them (no padding, not in drawnImages).
 const all = [
-  ...parts.map((p) => ({ ...p, group: 'chef', name: p.name.replace(/^chef-/, '') })),
-  ...food.map((p) => ({ ...p, group: 'lab' })),
+  ...parts.map((p) => {
+    const [group, ...rest] = p.name.split('-');
+    return { ...p, group, name: rest.join('-'), exact: false };
+  }),
+  ...food.map((p) => ({ ...p, group: 'pizza', exact: true })),
 ];
 for (const p of all) {
   const [x, y, w, h] = p.box;
-  const vb = [x - PAD, y - PAD, w + 2 * PAD, h + 2 * PAD];
+  const vb = p.exact ? [x, y, w, h] : [x - PAD, y - PAD, w + 2 * PAD, h + 2 * PAD];
   mkdirSync(`src/assets/images/${p.group}`, { recursive: true });
   writeFileSync(
     `src/assets/images/${p.group}/${p.name}.svg`,
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}" width="${vb[2]}" height="${vb[3]}">${p.svg}</svg>\n`,
   );
+  if (p.exact) continue;
   sizes[`${p.group}.${p.name}`] = { width: vb[2], height: vb[3] };
-  if (p.group !== 'chef') continue;
-  rig[p.name] = {
+  (rigs[p.group] ??= {})[p.name] = {
     ox: +((p.pivot[0] - vb[0]) / vb[2]).toFixed(4),
     oy: +((p.pivot[1] - vb[1]) / vb[3]).toFixed(4),
     px: p.pivot[0],
@@ -361,7 +460,7 @@ writeFileSync(
   `// GENERATED by scripts/draw-art.ts: sizes of the pictures drawn in code. Plain data, no imports.\nexport const DRAWN_IMAGES: Record<string, { width: number; height: number }> = ${JSON.stringify(sizes, null, 2)};\n`,
 );
 writeFileSync(
-  'src/core/ui/puppetChefRig.ts',
-  `// GENERATED by scripts/draw-art.ts. For each chef piece: its joint (px, py) in chef\n// coordinates (tummy = 0,0; feet at y 170) and where that joint is inside the picture (ox, oy).\nexport const RIG = ${JSON.stringify(rig, null, 2)} as const;\nexport type RigPart = keyof typeof RIG;\n`,
+  'src/core/ui/puppetRigs.ts',
+  `// GENERATED by scripts/draw-art.ts. For each puppet piece: its joint (px, py) in the\n// character's coordinates (chef: tummy = 0,0, feet at y 170; bear: middle = 0,0) and where\n// that joint is inside the picture (ox, oy).\nexport const RIGS = ${JSON.stringify(rigs, null, 2)} as const;\nexport type ChefPart = keyof typeof RIGS.chef;\nexport type BearPart = keyof typeof RIGS.bear;\n`,
 );
 console.log(`drew ${all.length} pictures`);

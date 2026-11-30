@@ -2,8 +2,8 @@ import Phaser from 'phaser';
 import { addArt } from '../core/art';
 import { DESIGN } from '../core/layout';
 import { createChef } from '../core/ui/Chef';
-import { PoseCharacter } from '../core/ui/PoseCharacter';
-import { IMAGES, ignoredImageFiles, resolveImages, type ResolvedImage } from '../manifests/images';
+import { PuppetBear } from '../core/ui/PuppetBear';
+import { ignoredImageFiles, resolveImages, type ResolvedImage } from '../manifests/images';
 
 /**
  * ART GALLERY (for grown-ups making art): open the game with ?gallery.
@@ -132,35 +132,29 @@ export class GalleryScene extends Phaser.Scene {
       }),
     );
 
-    // Bear: cycle through its poses (painted), or say what's needed.
-    const bearPoses = { idle: 'chars.bear-idle', blink: 'chars.bear-blink', chomp: 'chars.bear-chomp', happy: 'chars.bear-happy' };
-    if (this.textures.exists(bearPoses.idle)) {
-      const bear = new PoseCharacter(this, 1150, 640, 1, bearPoses, 180);
-      this.layer!.add(bear.container);
-      const names = Object.keys(bearPoses);
-      const now = label(1150, 1000, '');
-      let j = 0;
-      this.pageTimers.push(
-        this.time.addEvent({
-          delay: 1200,
-          loop: true,
-          callback: () => {
-            const pose = names[j++ % names.length];
-            bear.show(pose, true);
-            now.setText(`pose: ${pose}${bear.has(pose) ? '' : ' (missing, shows idle)'}`);
-          },
-        }),
-      );
-      label(1150, 960, 'Bear (painted poses)');
-    } else {
-      label(1150, 600, 'Bear: built-in SVG parts.\nAdd chars/bear-idle.png (and blink / chomp / happy) to switch.');
-    }
-
-    // Pose files present / missing
-    const poseKeys = Object.keys(IMAGES).filter((k) => IMAGES[k].optional);
-    const status = poseKeys.map((k) => `${this.textures.exists(k) ? '✓' : '·'} ${k.replace('chars.', '')}`).join('   ');
-    const t = this.add.text(DESIGN.cx, 1060, status, { ...TEXT, fontSize: '18px', wordWrap: { width: 1500 } }).setOrigin(0.5, 1);
-    this.layer!.add(t);
+    // Bear: the puppet customer, acting out his moves.
+    const bear = new PuppetBear(this, 1150, 640);
+    this.layer!.add(bear.container);
+    label(1150, 960, 'Bear (puppet: npm run draw-art)');
+    const bearActs: Array<[string, () => void]> = [
+      ['reach + watch', () => (bear.reach(true), bear.watch(900, 500))],
+      ['chomp', () => (bear.reach(false), bear.stopWatching(), bear.mouthOpen(), bear.nod(), this.time.delayedCall(200, () => bear.mouthClosed()))],
+      ['happy', () => bear.happy()],
+      ['normal', () => bear.normal()],
+    ];
+    const bearNow = label(1150, 1000, '');
+    let j = 0;
+    this.pageTimers.push(
+      this.time.addEvent({
+        delay: 1800,
+        loop: true,
+        callback: () => {
+          const [name, act] = bearActs[j++ % bearActs.length];
+          bearNow.setText(`now: ${name}`);
+          act();
+        },
+      }),
+    );
   }
 
   /** A grid of assets, each at its in-game size (shrunk only if it can't fit the cell). */

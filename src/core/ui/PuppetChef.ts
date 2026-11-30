@@ -3,32 +3,10 @@ import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
 import { sparkleBurst } from '../fx/particles';
 import type { Chef } from './Chef';
-import { RIG, type RigPart } from './puppetChefRig';
+import { Spring } from './spring';
+import { RIGS, type ChefPart as RigPart } from './puppetRigs';
 
-/**
- * A "spring": a number that chases its target smoothly, overshoots a little and
- * settles, like a real wobbly thing. Every joint of the puppet chef is one, which
- * is what makes his movement fluid instead of jumping between poses.
- */
-class Spring {
-  v = 0;
-  target: number;
-  constructor(
-    public value: number,
-    /** higher = snappier */
-    private stiffness = 170,
-    /** lower = bouncier (1 = no overshoot) */
-    private damping = 0.55,
-  ) {
-    this.target = value;
-  }
-  step(dt: number): void {
-    const k = this.stiffness;
-    const c = 2 * Math.sqrt(k) * this.damping;
-    this.v += (k * (this.target - this.value) - c * this.v) * dt;
-    this.value += this.v * dt;
-  }
-}
+const RIG = RIGS.chef;
 
 /** Resting arm angles (degrees): arms hang slightly out, elbows a little bent. */
 const REST = { lu: 12, ll: -10, ru: -12, rl: 10 };

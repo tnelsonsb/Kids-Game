@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 330" width="440" height="330">
+  <defs>
+    <radialGradient id="dish" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e7eef4"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="226" cy="186" rx="206" ry="136" fill="#4a2c1d" opacity="0.15"/>
+  <ellipse cx="220" cy="164" rx="206" ry="146" fill="#ffffff" stroke="#4a2c1d" stroke-width="9"/>
+  <ellipse cx="220" cy="164" rx="150" ry="104" fill="url(#dish)" stroke="#c9d6e0" stroke-width="6"/>
+  <path d="M60 110 Q110 40 220 32" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.9"/>
+  <path d="M62 128 Q68 120 72 112" fill="none" stroke="#7fc9ff" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+  <ellipse cx="220" cy="164" rx="184" ry="128" fill="none" stroke="#7fc9ff" stroke-width="5" stroke-dasharray="2 22" stroke-linecap="round"/>
+</svg>

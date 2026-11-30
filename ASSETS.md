@@ -4,6 +4,11 @@ Every picture the game uses, and **how to make replacements** in an image tool (
 The game always uses your PNG if one exists, and falls back to the built-in SVG if not, so you
 can replace art one piece at a time and the game keeps working.
 
+> **Current plan (Nov 2026): all art is drawn in code, in one shaded style.** The flat drawings
+> live in `art/flat/`; `npm run draw-art` adds the soft 3D-style shading and draws the chef and
+> bear puppets. To change a picture, ask Claude to edit its drawing and re-run that command.
+> Everything below (Gemini, PNG replacements) still works, but is optional.
+
 ## How to make a replacement (step by step)
 
 **Easiest way: use the Gemini prompt pack, [PROMPTS.md](PROMPTS.md).** It has ready-to-paste
@@ -114,28 +119,12 @@ at about 70% of the height. No characters in backgrounds.
 | ⭐ kitchen-oven.svg | bg | Kitchen wall for the bake step (oven pieces sit on top) | 2000 × 1400 | No |
 | ⭐ dining.svg | bg | Cozy dining corner: table, tablecloth, window, for serving | 2000 × 1400 | No |
 
-## 3. Chef: drawn in code (no pictures needed)
+## 3. Chef and 4. Bear: puppets drawn in code (no pictures needed)
 
-The chef is a **puppet drawn in code** (scripts/draw-art.ts): separate shaded pieces (body, apron,
-arms, head, eyes, brows, mouths, hat) that the game moves smoothly every frame. To change how he
-looks, ask Claude to change the drawing and run `npm run draw-art`. Your Gemini chef pictures are
-kept in `art-inbox/gemini-chef/` as a style reference.
-
-## 4. ⭐ Customer (serve step): a hungry bear cub, poses
-
-Same idea as the chef. **Every bear pose: 880 × 1080 px PNG** (target 440 × 540). The bear
-**sits facing us, centered; the bottom of the picture is his tummy/lap** (the table and plate
-cover his lower half in the game). Same size and spot in every pose.
-
-| Filename | Folder | What it is | PNG size | Needed? |
-|---|---|---|---|---|
-| bear-idle.png | chars | Sitting, looking hungry and happy, mouth closed, eyes open | 880 × 1080 | ⭐ required for the new bear |
-| bear-blink.png | chars | Exactly idle with eyes closed | 880 × 1080 | Optional |
-| bear-chomp.png | chars | Mouth wide open, about to bite | 880 × 1080 | Optional (chewing) |
-| bear-happy.png | chars | Eyes closed in bliss, big grin, rosy cheeks ("yum!") | 880 × 1080 | Optional |
-| crumb.png | chars | A crust crumb (falls while chomping) | 48 × 40 | Optional |
-
-Until `bear-idle.png` exists the game uses the built-in SVG bear parts.
+The chef and the bear customer are **puppets drawn in code** (scripts/draw-art.ts): separate
+shaded pieces that the game moves smoothly every frame. To change how they look, ask Claude to
+change the drawing and run `npm run draw-art`. Your Gemini chef pictures are kept in
+`art-inbox/gemini-chef/` as a style reference.
 
 ## 5. Dough step
 
