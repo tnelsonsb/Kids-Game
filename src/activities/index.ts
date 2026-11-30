@@ -7,3 +7,4 @@ import './test-kitchen';
 import './pizza';
 import './rainbow-pizza';
 import './cupcake';
+import './smoothie';

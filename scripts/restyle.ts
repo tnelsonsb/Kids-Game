@@ -19,7 +19,7 @@ const OUT = 'src/assets/images';
  */
 const KEEP_FLAT = new Set(['pizza/sauce-splat', 'rainbow/sauce-splat', 'cupcake/frosting-blob']);
 /** Backgrounds get a gentler version (they sit behind everything and should stay calm). */
-const GENTLE = (name: string) => name.startsWith('bg/') || name.startsWith('rainbow/bg-') || name.startsWith('cupcake/bg-') || name === 'ui/book';
+const GENTLE = (name: string) => name.startsWith('bg/') || name.startsWith('rainbow/bg-') || name.startsWith('cupcake/bg-') || name.startsWith('smoothie/bg-') || name === 'ui/book';
 
 // ---------- a tiny SVG reader --------------------------------------------------------
 interface Node {

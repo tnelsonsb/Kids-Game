@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { addArt, baseScale } from '../core/art';
+import { addArt, baseScale, setBaseScale } from '../core/art';
 import { bob, breathe, popIn, stretch } from '../core/fx/juice';
 import { sparkleBurst } from '../core/fx/particles';
 import { DESIGN } from '../core/layout';
@@ -9,7 +9,7 @@ import { createChef } from '../core/ui/Chef';
 import { app } from './context';
 import { hubActivities } from './registry';
 
-const TILE_Y = 500;
+const TILE_Y = 520;
 const TILE_GAP = 380;
 
 /**
@@ -57,18 +57,20 @@ export class HubScene extends BaseScene {
       });
     };
 
-    // One tile per food, centered in a row (two rows if there are many).
+    // One tile per food: a single row for up to 3, then a grid (2 x 2 for four foods).
     const foods = hubActivities();
-    const perRow = Math.min(3, foods.length);
+    const perRow = foods.length <= 3 ? foods.length : Math.min(3, Math.ceil(foods.length / 2));
+    const rows = Math.ceil(foods.length / Math.max(1, perRow));
+    const shrink = rows > 2 ? 0.8 : 1;
     const tiles: Phaser.GameObjects.Image[] = [];
     foods.forEach((a, i) => {
       const row = Math.floor(i / perRow);
       const inRow = Math.min(perRow, foods.length - row * perRow);
       const col = i % perRow;
-      const x = DESIGN.cx + 120 + (col - (inRow - 1) / 2) * TILE_GAP;
-      const y = TILE_Y + row * 380;
+      const x = DESIGN.cx + 120 + (col - (inRow - 1) / 2) * TILE_GAP * shrink;
+      const y = TILE_Y - (rows - 1) * 180 + row * 360 * shrink;
       const tile = addArt(this, x, y, a.icon).setDepth(10);
-      if (foods.length > 3) tile.setScale(tile.scaleX * 0.85);
+      if (shrink !== 1) setBaseScale(tile, tile.scaleX * shrink);
       popIn(this, tile, 250 + i * 150, 600);
       this.time.delayedCall(900 + i * 150, () => {
         bob(this, tile, 10, 1300 + i * 170);

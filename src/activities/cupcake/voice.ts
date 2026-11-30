@@ -6,7 +6,7 @@
  */
 export const CUPCAKE_VOICE: Record<string, string> = {
   'cupcake.name': 'Cupcakes!',
-  'cupcake.intro': "Let's bake some cupcakes! Yay!",
+  'cupcake.intro': "Let's bake some cupcakes!",
 
   'cupcake.mix.intro': "Let's stir the batter... round and round!",
   'cupcake.mix.hint': 'Stir, stir, stir with the spoon!',
@@ -52,8 +52,8 @@ export const CUPCAKE_VOICE: Record<string, string> = {
 
   'cupcake.serve.intro': 'Bear is hungry! Which cupcake will you give him?',
   'cupcake.serve.hint': "Put a cupcake... on Bear's plate!",
-  'cupcake.serve.yum': 'Mmm, yummy! Thank you, {name}!',
+  'cupcake.serve.yum': 'Yummy! Thank you, {name}!',
 
-  'cupcake.sticker': 'You got a sticker! Yay!',
+  'cupcake.sticker': 'You got a sticker!',
   'cupcake.again': 'Should we bake more cupcakes?',
 };

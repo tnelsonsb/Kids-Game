@@ -74,6 +74,11 @@ src/
                      (types.ts); Pan/Cupcake (each with its own frosting/sprinkle layers and
                      treats), prepSteps (Mix, Pour, Bake), decorateSteps (Frost, Sprinkle,
                      Treats, BakeryServeStep)
+    drinks/          DRINK ENGINE (blender drinks): DrinkScene plays a DrinkRecipe (types.ts);
+                     Vessel (see-through jar/glass with a drawn liquid: any level/color, wavy top),
+                     steps.ts (Fruit, Milk, Blend = hold button, color = mix of fruit colors,
+                     PourGlass = very forgiving, Decorate, Sip). Fruit colors mix like paint on a
+                     red-yellow-blue wheel (mixFruitColors). Steps extend scenes/GameStep
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
                      steps/ Stretch, Cover (paint|sprinkle), Place, Cook, Cut, Serve
@@ -82,6 +87,7 @@ src/
                      rainbow-pizza/ = the pizza recipe re-skinned (only differences: art keys
                      rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
                      cupcake/ = a BakeryRecipe played by the bakery engine
+                     smoothie/ = a DrinkRecipe played by the drink engine
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -170,5 +176,7 @@ src/
    sundae), on the new BAKERY engine (core/bakery): mix in a bowl with a spoon under the finger →
    pour into a 4-cup pan (drag or tap) → bake → frost each cupcake in any of 6 colors (white art
    tinted) → sprinkles → treats on any cupcake → drag whichever cupcake to Bear. Art by
-   scripts/make-cupcake-art.py. (The cooking engine also gained `under` overlays and serving an
+   scripts/make-cupcake-art.py. Then SMOOTHIES on the DRINK engine (core/drinks): fruits into the
+   blender → milk → hold to blend (color from the fruits) → pour into a glass → decorate → Bear
+   sips. Art by scripts/make-smoothie-art.py. Hub shows a 2 x 2 grid for four foods. (The cooking engine also gained `under` overlays and serving an
    unsliced dish whole; nothing uses them yet.)

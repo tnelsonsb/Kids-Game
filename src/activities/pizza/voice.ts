@@ -5,7 +5,7 @@
  */
 export const PIZZA_VOICE: Record<string, string> = {
   'pizza.name': 'Pizza!',
-  'pizza.intro': "Let's make a pizza! Yay!",
+  'pizza.intro': "Let's make a pizza!",
 
   'pizza.dough.intro': "Let's rub the dough... to make it big!",
   'pizza.dough.hint': 'Rub, rub, rub the dough!',
@@ -45,8 +45,8 @@ export const PIZZA_VOICE: Record<string, string> = {
 
   'pizza.serve.intro': 'Bear is hungry! Can you give Bear a slice?',
   'pizza.serve.hint': "Put a slice... on Bear's plate!",
-  'pizza.serve.yum': 'Mmm, yummy! Thank you, {name}!',
+  'pizza.serve.yum': 'Yummy! Thank you, {name}!',
 
-  'pizza.sticker': 'You got a sticker! Yay!',
+  'pizza.sticker': 'You got a sticker!',
   'pizza.again': 'Should we make another pizza?',
 };

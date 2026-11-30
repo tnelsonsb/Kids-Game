@@ -6,7 +6,7 @@
  */
 export const RAINBOW_VOICE: Record<string, string> = {
   'rainbow.name': 'Rainbow pizza!',
-  'rainbow.intro': "Let's make a rainbow sparkle pizza! Yay!",
+  'rainbow.intro': "Let's make a rainbow sparkle pizza!",
 
   'rainbow.dough.intro': "Let's rub the rainbow dough... to make it big!",
   'rainbow.dough.hint': 'Rub, rub, rub the rainbow dough!',
@@ -46,8 +46,8 @@ export const RAINBOW_VOICE: Record<string, string> = {
 
   'rainbow.serve.intro': 'Bear wants to try the rainbow pizza! Can you give Bear a slice?',
   'rainbow.serve.hint': "Put a slice... on Bear's plate!",
-  'rainbow.serve.yum': 'Mmm, magical! Thank you, {name}!',
+  'rainbow.serve.yum': 'Magical! Thank you, {name}!',
 
-  'rainbow.sticker': 'You got a sparkly sticker! Yay!',
+  'rainbow.sticker': 'You got a sparkly sticker!',
   'rainbow.again': 'Should we make another rainbow pizza?',
 };

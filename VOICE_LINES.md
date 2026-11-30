@@ -13,7 +13,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "Kristin" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 142.
+Recorded by you so far: **0** of 181.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -22,10 +22,9 @@ Recorded by you so far: **0** of 142.
 |---|---|---|
 | 🤖 | `common.tapToPlay.m4a` | Tap the big button... to play! |
 | 🤖 | `common.letsCook.m4a` | Let's cook together, {name}! |
-| 🤖 | `common.greatJob.m4a` | Great job, {name}! Yay! |
-| 🤖 | `common.yay.m4a` | Yay! |
+| 🤖 | `common.greatJob.m4a` | Great job, {name}! |
 | 🤖 | `common.wow.m4a` | Wow! |
-| 🤖 | `common.youDidIt.m4a` | You did it! Hooray! |
+| 🤖 | `common.youDidIt.m4a` | You did it! |
 | 🤖 | `common.again.m4a` | Let's do it again! |
 | 🤖 | `common.breakTime.m4a` | Time for a little rest now. You did so much cooking today, {name}! |
 | 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
@@ -34,7 +33,7 @@ Recorded by you so far: **0** of 142.
 | 🤖 | `hub.stickers.m4a` | Ooh, look at all your stickers! |
 | 🤖 | `chef.hello.m4a` | Hi, friend! I'm Chef! Let's cook! |
 | 🤖 | `chef.giggle.m4a` | Hee hee hee! That tickles! |
-| 🤖 | `chef.yum.m4a` | Mmm... yummy! |
+| 🤖 | `chef.yum.m4a` | Yummy! |
 | 🤖 | `chef.wow.m4a` | Ooh, wow! |
 | 🤖 | `number.1.m4a` | One! |
 | 🤖 | `number.2.m4a` | Two! |
@@ -52,7 +51,7 @@ Recorded by you so far: **0** of 142.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `pizza.name.m4a` | Pizza! |
-| 🤖 | `pizza.intro.m4a` | Let's make a pizza! Yay! |
+| 🤖 | `pizza.intro.m4a` | Let's make a pizza! |
 | 🤖 | `pizza.dough.intro.m4a` | Let's rub the dough... to make it big! |
 | 🤖 | `pizza.dough.hint.m4a` | Rub, rub, rub the dough! |
 | 🤖 | `pizza.dough.done.m4a` | Wow! Look how big! |
@@ -84,8 +83,8 @@ Recorded by you so far: **0** of 142.
 | 🤖 | `pizza.slice.quarters.m4a` | Four slices! One, two, three, four! |
 | 🤖 | `pizza.serve.intro.m4a` | Bear is hungry! Can you give Bear a slice? |
 | 🤖 | `pizza.serve.hint.m4a` | Put a slice... on Bear's plate! |
-| 🤖 | `pizza.serve.yum.m4a` | Mmm, yummy! Thank you, {name}! |
-| 🤖 | `pizza.sticker.m4a` | You got a sticker! Yay! |
+| 🤖 | `pizza.serve.yum.m4a` | Yummy! Thank you, {name}! |
+| 🤖 | `pizza.sticker.m4a` | You got a sticker! |
 | 🤖 | `pizza.again.m4a` | Should we make another pizza? |
 
 ## Rainbow sparkle pizza
@@ -93,7 +92,7 @@ Recorded by you so far: **0** of 142.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `rainbow.name.m4a` | Rainbow pizza! |
-| 🤖 | `rainbow.intro.m4a` | Let's make a rainbow sparkle pizza! Yay! |
+| 🤖 | `rainbow.intro.m4a` | Let's make a rainbow sparkle pizza! |
 | 🤖 | `rainbow.dough.intro.m4a` | Let's rub the rainbow dough... to make it big! |
 | 🤖 | `rainbow.dough.hint.m4a` | Rub, rub, rub the rainbow dough! |
 | 🤖 | `rainbow.dough.done.m4a` | Ooh! A big rainbow pizza! |
@@ -125,8 +124,8 @@ Recorded by you so far: **0** of 142.
 | 🤖 | `rainbow.slice.quarters.m4a` | Four sparkly slices! One, two, three, four! |
 | 🤖 | `rainbow.serve.intro.m4a` | Bear wants to try the rainbow pizza! Can you give Bear a slice? |
 | 🤖 | `rainbow.serve.hint.m4a` | Put a slice... on Bear's plate! |
-| 🤖 | `rainbow.serve.yum.m4a` | Mmm, magical! Thank you, {name}! |
-| 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! Yay! |
+| 🤖 | `rainbow.serve.yum.m4a` | Magical! Thank you, {name}! |
+| 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! |
 | 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
 
 ## Cupcakes
@@ -134,7 +133,7 @@ Recorded by you so far: **0** of 142.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `cupcake.name.m4a` | Cupcakes! |
-| 🤖 | `cupcake.intro.m4a` | Let's bake some cupcakes! Yay! |
+| 🤖 | `cupcake.intro.m4a` | Let's bake some cupcakes! |
 | 🤖 | `cupcake.mix.intro.m4a` | Let's stir the batter... round and round! |
 | 🤖 | `cupcake.mix.hint.m4a` | Stir, stir, stir with the spoon! |
 | 🤖 | `cupcake.mix.done.m4a` | Ooh, nice and smooth! |
@@ -171,9 +170,54 @@ Recorded by you so far: **0** of 142.
 | 🤖 | `treat.star.m4a` | A candy star! |
 | 🤖 | `cupcake.serve.intro.m4a` | Bear is hungry! Which cupcake will you give him? |
 | 🤖 | `cupcake.serve.hint.m4a` | Put a cupcake... on Bear's plate! |
-| 🤖 | `cupcake.serve.yum.m4a` | Mmm, yummy! Thank you, {name}! |
-| 🤖 | `cupcake.sticker.m4a` | You got a sticker! Yay! |
+| 🤖 | `cupcake.serve.yum.m4a` | Yummy! Thank you, {name}! |
+| 🤖 | `cupcake.sticker.m4a` | You got a sticker! |
 | 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
+
+## Smoothies
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `smoothie.name.m4a` | Smoothies! |
+| 🤖 | `smoothie.intro.m4a` | Let's make a smoothie! |
+| 🤖 | `smoothie.fruits.intro.m4a` | Put some fruit... in the blender! |
+| 🤖 | `smoothie.fruits.hint.m4a` | Drag a fruit... into the blender! |
+| 🤖 | `smoothie.fruits.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `smoothie.fruits.done.m4a` | Ooh, yummy fruit! |
+| 🤖 | `fruit.banana.m4a` | A yellow banana! |
+| 🤖 | `fruit.strawberry.m4a` | A red strawberry! |
+| 🤖 | `fruit.blueberry.m4a` | Blueberries! |
+| 🤖 | `fruit.mango.m4a` | An orange mango! |
+| 🤖 | `fruit.kiwi.m4a` | A green kiwi! |
+| 🤖 | `fruit.peach.m4a` | A soft peach! |
+| 🤖 | `fruit.watermelon.m4a` | Watermelon! |
+| 🤖 | `fruit.pineapple.m4a` | A pineapple! |
+| 🤖 | `smoothie.milk.intro.m4a` | Now pour in the milk! |
+| 🤖 | `smoothie.milk.hint.m4a` | Pour the milk... into the blender! |
+| 🤖 | `smoothie.milk.done.m4a` | Splish, splash! Milk! |
+| 🤖 | `smoothie.blend.intro.m4a` | Press the green button... to blend! |
+| 🤖 | `smoothie.blend.hint.m4a` | Hold the button... whirr, whirr, whirr! |
+| 🤖 | `smoothie.blend.done.m4a` | Wow! Look at that color! |
+| 🤖 | `smoothie.pour.intro.m4a` | Let's pour it... into the glass! |
+| 🤖 | `smoothie.pour.hint.m4a` | Tip the blender... over the glass! |
+| 🤖 | `smoothie.pour.done.m4a` | A yummy smoothie! |
+| 🤖 | `smoothie.decorate.intro.m4a` | Let's make it pretty! |
+| 🤖 | `smoothie.decorate.hint.m4a` | Put something fun... on the smoothie! |
+| 🤖 | `smoothie.decorate.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `smoothie.decorate.done.m4a` | So fancy! |
+| 🤖 | `deco.straw.m4a` | A stripy straw! |
+| 🤖 | `deco.umbrella.m4a` | A little umbrella! |
+| 🤖 | `deco.cream.m4a` | Whipped cream! |
+| 🤖 | `deco.cherry.m4a` | A red cherry! |
+| 🤖 | `deco.orange-slice.m4a` | An orange slice! |
+| 🤖 | `deco.strawberry-slice.m4a` | A strawberry slice! |
+| 🤖 | `deco.mint.m4a` | Mint leaves! |
+| 🤖 | `deco.sprinkle-dots.m4a` | Sprinkles! |
+| 🤖 | `smoothie.serve.intro.m4a` | Bear is thirsty! Give Bear the smoothie! |
+| 🤖 | `smoothie.serve.hint.m4a` | Put the smoothie... in front of Bear! |
+| 🤖 | `smoothie.serve.yum.m4a` | Slurp! Yummy! Thank you, {name}! |
+| 🤖 | `smoothie.sticker.m4a` | You got a sticker! |
+| 🤖 | `smoothie.again.m4a` | Should we make another smoothie? |
 
 ## Test kitchen (developer check)
 
