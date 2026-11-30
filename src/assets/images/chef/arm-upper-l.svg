@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-42 -42 84 144" width="84" height="144">
+<clipPath id="f19c"><path d="M 0 -30 H 0 Q 30 -30 30 0 V 60 Q 30 90 0 90 H 0 Q -30 90 -30 60 V 0 Q -30 -30 0 -30 Z"/></clipPath>
+<filter id="f19b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5.4"/></filter>
+<path d="M 0 -30 H 0 Q 30 -30 30 0 V 60 Q 30 90 0 90 H 0 Q -30 90 -30 60 V 0 Q -30 -30 0 -30 Z" fill="#a7b4cb"/>
+<g clip-path="url(#f19c)">
+  <path d="M 0 -30 H 0 Q 30 -30 30 0 V 60 Q 30 90 0 90 H 0 Q -30 90 -30 60 V 0 Q -30 -30 0 -30 Z" fill="#ffffff" filter="url(#f19b)" transform="translate(-5.4 -13.2) translate(0 30) scale(0.9) translate(0 -30)"/>
+  <ellipse cx="-10.2" cy="0" rx="9" ry="10.799999999999999" fill="#fff" opacity="0.4" filter="url(#f19b)"/>
+  
+</g>
+<path d="M 0 -30 H 0 Q 30 -30 30 0 V 60 Q 30 90 0 90 H 0 Q -30 90 -30 60 V 0 Q -30 -30 0 -30 Z" fill="none" stroke="#4a2c1d" stroke-width="6" stroke-linejoin="round"/></svg>

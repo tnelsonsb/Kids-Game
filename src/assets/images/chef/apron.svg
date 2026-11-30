@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-134 -20 268 146" width="268" height="146"><filter id="s16b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+<g ><path d="M -110 -10 H 110 Q 118 -10 118 -2 V 2 Q 118 10 110 10 H -110 Q -118 10 -118 2 V -2 Q -118 -10 -110 -10 Z" fill="#2b1a10" opacity="0.35" filter="url(#s16b)"/></g>
+<clipPath id="f17c"><path d="M -112 -4 L 112 -4 L 120 96 Q 120 112 104 112 L -104 112 Q -120 112 -120 96 Z"/></clipPath>
+<filter id="f17b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10.4"/></filter>
+<path d="M -112 -4 L 112 -4 L 120 96 Q 120 112 104 112 L -104 112 Q -120 112 -120 96 Z" fill="#9e1d16"/>
+<g clip-path="url(#f17c)">
+  <path d="M -112 -4 L 112 -4 L 120 96 Q 120 112 104 112 L -104 112 Q -120 112 -120 96 Z" fill="#ff6a58" filter="url(#f17b)" transform="translate(-15.1 -8.9) translate(0 54) scale(0.9) translate(0 -54)"/>
+  <ellipse cx="-40.8" cy="25" rx="36" ry="10.44" fill="#fff" opacity="0.35" filter="url(#f17b)"/>
+  
+</g>
+<path d="M -112 -4 L 112 -4 L 120 96 Q 120 112 104 112 L -104 112 Q -120 112 -120 96 Z" fill="none" stroke="#4a2c1d" stroke-width="6" stroke-linejoin="round"/>
+<clipPath id="f18c"><path d="M -106 -10 H 106 Q 116 -10 116 0 V 2 Q 116 12 106 12 H -106 Q -116 12 -116 2 V 0 Q -116 -10 -106 -10 Z"/></clipPath>
+<filter id="f18b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.0"/></filter>
+<path d="M -106 -10 H 106 Q 116 -10 116 0 V 2 Q 116 12 106 12 H -106 Q -116 12 -116 2 V 0 Q -116 -10 -106 -10 Z" fill="#9c1f18"/>
+<g clip-path="url(#f18c)">
+  <path d="M -106 -10 H 106 Q 116 -10 116 0 V 2 Q 116 12 106 12 H -106 Q -116 12 -116 2 V 0 Q -116 -10 -106 -10 Z" fill="#e04a3c" filter="url(#f18b)" transform="translate(-20.9 -2.4) translate(0 1) scale(0.9) translate(0 -1)"/>
+  <ellipse cx="-39.44" cy="-4.5" rx="34.8" ry="1.98" fill="#fff" opacity="0.3" filter="url(#f18b)"/>
+  
+</g>
+<path d="M -106 -10 H 106 Q 116 -10 116 0 V 2 Q 116 12 106 12 H -106 Q -116 12 -116 2 V 0 Q -116 -10 -106 -10 Z" fill="none" stroke="#4a2c1d" stroke-width="5" stroke-linejoin="round"/><path d="M -22 40 H 22 Q 34 40 34 52 V 70 Q 34 82 22 82 H -22 Q -34 82 -34 70 V 52 Q -34 40 -22 40 Z" fill="none" stroke="#9c1f18" stroke-width="5" opacity="0.8"/><path d="M -30 44 Q 0 52 30 44" fill="none" stroke="#ff8a7a" stroke-width="4" opacity="0.6"/></svg>

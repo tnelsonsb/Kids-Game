@@ -6,3 +6,5 @@ dev-dist/
 Thumbs.db
 .claude/settings.local.json
 tools/voicegen/
+art-inbox/
+tools/blender/

@@ -3,7 +3,7 @@ import { app } from '../../app/context';
 import { sparkleBurst } from '../fx/particles';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { BaseScene } from '../scenes/BaseScene';
-import { Chef } from '../ui/Chef';
+import { createChef } from '../ui/Chef';
 
 /**
  * "Time for a break": shown when the play-time limit is reached.
@@ -58,7 +58,7 @@ export class BreakScene extends BaseScene {
     hill.fillEllipse(DESIGN.cx, 1220, 2600, 560);
 
     // The chef, fast asleep
-    const chef = new Chef(this, DESIGN.cx, 860, 0.85);
+    const chef = createChef(this, DESIGN.cx, 860, 0.85);
     chef.sleep();
 
     // Floating Zzz

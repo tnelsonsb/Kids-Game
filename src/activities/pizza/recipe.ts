@@ -155,6 +155,8 @@ export const PIZZA: Recipe = {
         mouthClosed: 'chars.bear-mouth-closed',
         mouthOpen: 'chars.bear-mouth-open',
         mouthHappy: 'chars.bear-mouth-happy',
+        poses: { idle: 'chars.bear-idle', blink: 'chars.bear-blink', chomp: 'chars.bear-chomp', happy: 'chars.bear-happy' },
+        poseFootY: 180,
         headAt: { x: 0, y: -175 },
         eyesAt: { x: 0, y: -5 },
         mouthAt: { x: 0, y: 62 },

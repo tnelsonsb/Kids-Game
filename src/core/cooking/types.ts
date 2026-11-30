@@ -146,6 +146,13 @@ export interface CustomerParts {
   mouthClosed: string;
   mouthOpen: string;
   mouthHappy: string;
+  /**
+   * Painted whole-body poses (idle required; blink/chomp/happy optional). Used instead of
+   * the parts above as soon as the idle picture exists.
+   */
+  poses?: { idle: string; blink?: string; chomp?: string; happy?: string };
+  /** Where the bottom of the pose pictures sits, relative to the customer's center. */
+  poseFootY?: number;
   /** Positions relative to the customer's center. */
   headAt: Point;
   eyesAt: Point;

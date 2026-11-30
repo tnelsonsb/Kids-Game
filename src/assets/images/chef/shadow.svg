@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-144 136 288 68" width="288" height="68"><filter id="s0b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+<g ><path d="M -118 170 a 118 20 0 1 0 236 0 a 118 20 0 1 0 -236 0 Z" fill="#2b1a10" opacity="0.35" filter="url(#s0b)"/></g></svg>

@@ -1,27 +1,80 @@
-# Pizza Game: Image Asset List
+# Art Guide & Asset List
 
-Every picture the pizza game needs, for Milestones 2–3. Whoever makes the art (me now, a
-professional later) works from this list.
+Every picture the game uses, and **how to make replacements** in an image tool (AI or drawing).
+The game always uses your PNG if one exists, and falls back to the built-in SVG if not, so you
+can replace art one piece at a time and the game keeps working.
+
+## How to make a replacement (step by step)
+
+**Easiest way: use the Gemini prompt pack, [PROMPTS.md](PROMPTS.md).** It has ready-to-paste
+prompts for everything, in order, with the exact file name to save each result as.
+
+1. In Gemini, **upload** the reference picture the prompt names, **paste** the prompt, and keep
+   regenerating / asking for changes until you like it.
+2. **Download** it into the **`art-inbox/`** folder (inside the project) with the *Save as* name.
+   Any format works (PNG, JPG, WebP). Several items on one "sheet" are fine; that's what the
+   sheet prompts do.
+3. Run **`npm run art-import`**. It does all the fiddly work:
+   - removes the background: the solid **magenta** backdrop the prompts ask for, a white/grey
+     one, a fake painted checkerboard, or keeps real transparency
+   - cleans up stray specks and leftover bits
+   - cuts sheets into single pictures
+   - trims, resizes and centers each one on its exact canvas (2x the in-game size; character
+     poses all at the same scale with feet in the same spot)
+   - saves it with the right name in the right folder (backgrounds as compact `.webp`)
+   - moves the original to `art-inbox/done/`
+4. **Check it** in the art gallery: run `npm run dev`, open `http://<PC-IP>:5173/?gallery` on the
+   iPad. Every asset is shown at its real game size; ⚠ marks problems. Tap the bottom left/right to
+   change page; page 1 shows the characters acting out their poses.
+5. Play it in the game, then ask Claude to commit & publish.
+
+**Doing it by hand instead** (any tool): make a PNG with a truly transparent background at the
+**PNG size** in the tables (2x the target size, same shape), and save it next to the SVG with the
+same name, e.g. `src/assets/images/pizza/topping-olive.png`. To make a background transparent:
+- **iPad:** open it in Photos, press and hold the subject, **Copy** (or *Lift Subject*), paste as a new image.
+- **Windows 11:** **Paint** → **Remove background** → **Save as → PNG**.
+Or just drop it in `art-inbox/` and let `npm run art-import` handle it.
+
+### Style prompt (paste this every time, then add the asset description)
+
+> Cute cartoon children's game art, chibi proportions, thick smooth dark-brown outlines,
+> soft cel shading with gentle highlights, warm bright friendly colors, simple shapes,
+> front view, single centered subject, isolated, plain background, no text, no letters,
+> no logos, no drop shadow.
+
+Add for characters: *"same character as the reference image, full body, feet at the bottom
+of the picture"*. Add for food: *"top-down view"* for things that lie on the pizza
+(toppings, dough, sauce, cheese), *"front view"* for containers (bins, pot, bowl, oven).
+
+### Rules that keep everything consistent
+- Outlines dark brown (not black), roughly the same thickness on everything.
+- Light comes from the **top-left** (highlights top-left, shading bottom-right).
+- No text, numbers or letters anywhere a child sees (except the parent gear).
+- Things that sit **on the pizza** are drawn **from above**; everything else from the front.
+- Keep file sizes sensible: under ~1 MB per PNG (backgrounds up to ~2.5 MB).
+- Check your tool's terms allow use in an app you might publish one day.
+
+### Pieces that must line up
+Some items are two files stacked (bin back + front, sauce pot back + front, oven body + door).
+Make both from **one** picture: export the whole thing twice and erase the part that doesn't
+belong in each, so they match exactly. If that's too fiddly, replace the pair together or
+leave it as SVG for now.
+
+---
+
+## Asset list
 
 **How to read it**
-- **Folder** is inside `src/assets/images/`. The game finds each file by folder + name:
-  `pizza/topping-pepperoni.svg` → key `pizza.topping-pepperoni`.
-- **Target size** = how big it appears on the game's 1600 × 1200 stage, width × height.
-  Replacement art made as PNG should be **2× that size** (e.g. 110 × 110 → 220 × 220 px), with a
-  transparent background.
-- **Separate piece?** "Yes" means the item is split into parts that move on their own, so each
-  part is its own file (listed on its own row). Those parts must line up exactly when stacked.
-- **Style for all art:** warm cartoon, thick dark-brown outlines (`#4a2c1d`), soft shading,
-  white highlight shapes, bright warm colors, no text anywhere.
-- Things drawn by code (not files): confetti, sparkles, tap ripples, the sauce "paint", the
-  cut lines, and the finished pizza (it's assembled live from the layers below).
-
-> Status after Milestone 3: made (in our own placeholder-plus style): everything the game
-> uses, including the chef (all parts), title logo + hat, kitchen-oven and dining backgrounds,
-> 6 stickers, steam wisp, cheese bubble, crumb. Still not made (not needed by the game yet):
-> parent-button, tile-pizza (Milestone 4/5), heaps, peel, oven glow/inside/glass-shine/smoke,
-> cut-guide, flour/sauce extras, bear cheeks/arms, sticker-shine. The game draws simple
-> stand-ins where these would go.
+- **Folder** is inside `src/assets/images/`. Key = folder + name: `pizza/topping-olive.png` ->
+  `pizza.topping-olive`.
+- **Target size** = how big it appears on the game's 1600 × 1200 stage (width × height).
+  **PNG size = 2 × target size** (e.g. 110 × 110 -> **220 × 220 px**).
+- **Separate piece?** "Yes" = it moves on its own (see *Pieces that must line up*).
+- ⭐ = biggest visual impact, do these first.
+- Drawn by code, no file needed: confetti, sparkles, tap ripples, sauce/cheese "paint" (made
+  from the splat/shred pictures), cut lines, the finished pizza.
+- Rows for items the game doesn't use yet (heaps, peel, oven glow/inside/shine/smoke, cut-guide,
+  sauce-full/drip, cheese-layer, sticker-shine, tile-pizza) can be skipped for now.
 
 ---
 
@@ -44,51 +97,45 @@ professional later) works from this list.
 | step-slice.svg | ui | Step tracker icon: pizza cutter | 90 × 90 | No |
 | step-serve.svg | ui | Step tracker icon: slice on a plate | 90 × 90 | No |
 | step-check.svg | ui | Green tick badge placed on a finished step icon | 44 × 44 | No |
-| title-logo.svg | ui | Title picture: a big happy pizza wearing a chef hat (no words) | 760 × 520 | Yes: hat bounces separately → see next row |
+| ⭐ title-logo.svg | ui | Title picture: a big happy pizza wearing a chef hat (no words) | 760 × 520 | Hat bounces separately (next row). If you make the logo as one PNG with the hat drawn in, skip the hat file: the game then hides the separate hat |
 | title-logo-hat.svg | ui | The chef hat from the title picture | 300 × 220 | (part of title-logo) |
 | tile-pizza.svg | ui | Kitchen-hub tile for this game (Milestone 5) | 360 × 360 | No |
 
 ## 2. Backgrounds
 
-| Filename | Folder | What it is | Target size | Separate piece? |
-|---|---|---|---|---|
-| kitchen.svg | bg | Main kitchen: tiled wall, bunting, window, countertop (exists) | 2000 × 1400 | No |
-| kitchen-oven.svg | bg | Kitchen wall for the bake step (oven pieces sit on top) | 2000 × 1400 | No |
-| dining.svg | bg | Cozy dining corner: table, tablecloth, window, for serving | 2000 × 1400 | No |
-
-## 3. Chef character (appears in every step)
-
-Built from parts so the chef can blink, talk, bob, and react.
+Any wide landscape picture works (the import crops it to the right shape and saves a 2800 px
+wide WebP). Only the middle ~80% is always visible (the edges show on wider iPads), so keep important things in the middle and keep the **lower-middle area plain**
+(that's where the pizza, oven and table sit). The countertop/table front edge should run across
+at about 70% of the height. No characters in backgrounds.
 
 | Filename | Folder | What it is | Target size | Separate piece? |
 |---|---|---|---|---|
-| chef-body.svg | chars | Chef's body: white coat, red neckerchief | 300 × 340 | Yes (base layer, bobs) |
-| chef-head.svg | chars | Round friendly face without eyes/mouth | 240 × 230 | Yes (tilts) |
-| chef-hat.svg | chars | Tall puffy chef hat | 220 × 190 | Yes (bounces late, "follow-through") |
-| chef-eyes-open.svg | chars | Big shiny eyes | 130 × 60 | Yes (swaps for blink) |
-| chef-eyes-closed.svg | chars | Happy closed-eye curves (blink / laugh) | 130 × 40 | Yes |
-| chef-mouth-smile.svg | chars | Gentle smile | 90 × 40 | Yes (swaps when talking) |
-| chef-mouth-open.svg | chars | Open "talking/cheering" mouth | 90 × 60 | Yes |
-| chef-mouth-oh.svg | chars | Small round "ooh!" mouth (surprise, oven opening) | 50 × 50 | Yes |
-| chef-arm-left.svg | chars | Left arm with mitt, pivot at shoulder | 110 × 200 | Yes (waves, points) |
-| chef-arm-right.svg | chars | Right arm with thumbs-up hand, pivot at shoulder | 110 × 200 | Yes (thumbs-up, claps) |
-| chef-mustache.svg | chars | Curly mustache (wiggles when talking) | 120 × 40 | Yes |
+| ⭐ kitchen.svg | bg | Main kitchen: tiled wall, bunting, window, countertop (exists) | 2000 × 1400 | No |
+| ⭐ kitchen-oven.svg | bg | Kitchen wall for the bake step (oven pieces sit on top) | 2000 × 1400 | No |
+| ⭐ dining.svg | bg | Cozy dining corner: table, tablecloth, window, for serving | 2000 × 1400 | No |
 
-## 4. Customer (serve step): a hungry bear cub
+## 3. Chef: drawn in code (no pictures needed)
 
-| Filename | Folder | What it is | Target size | Separate piece? |
+The chef is a **puppet drawn in code** (scripts/draw-art.ts): separate shaded pieces (body, apron,
+arms, head, eyes, brows, mouths, hat) that the game moves smoothly every frame. To change how he
+looks, ask Claude to change the drawing and run `npm run draw-art`. Your Gemini chef pictures are
+kept in `art-inbox/gemini-chef/` as a style reference.
+
+## 4. ⭐ Customer (serve step): a hungry bear cub, poses
+
+Same idea as the chef. **Every bear pose: 880 × 1080 px PNG** (target 440 × 540). The bear
+**sits facing us, centered; the bottom of the picture is his tummy/lap** (the table and plate
+cover his lower half in the game). Same size and spot in every pose.
+
+| Filename | Folder | What it is | PNG size | Needed? |
 |---|---|---|---|---|
-| bear-body.svg | chars | Bear cub sitting at the table, with bib | 360 × 360 | Yes (bounces on cheers) |
-| bear-head.svg | chars | Bear head with ears, no eyes/mouth | 280 × 250 | Yes (tilts, nods while chewing) |
-| bear-eyes-open.svg | chars | Eyes looking at the pizza | 130 × 50 | Yes (blink swap) |
-| bear-eyes-closed.svg | chars | Blissful closed eyes ("yum!") | 130 × 36 | Yes |
-| bear-mouth-closed.svg | chars | Closed smiling mouth (chewing frame 1) | 80 × 40 | Yes (chomp animation) |
-| bear-mouth-open.svg | chars | Wide open mouth (chomp frame 2) | 100 × 80 | Yes |
-| bear-mouth-happy.svg | chars | Big grin for the cheer | 110 × 60 | Yes |
-| bear-cheeks.svg | chars | Pink blush circles (appear when happy) | 200 × 50 | Yes (fade in) |
-| bear-arm-left.svg | chars | Left paw, pivot at shoulder | 100 × 160 | Yes (holds slice, waves) |
-| bear-arm-right.svg | chars | Right paw, pivot at shoulder | 100 × 160 | Yes (rubs tummy, cheers) |
-| crumb.svg | chars | A crust crumb (falls while chomping) | 24 × 20 | No (particle) |
+| bear-idle.png | chars | Sitting, looking hungry and happy, mouth closed, eyes open | 880 × 1080 | ⭐ required for the new bear |
+| bear-blink.png | chars | Exactly idle with eyes closed | 880 × 1080 | Optional |
+| bear-chomp.png | chars | Mouth wide open, about to bite | 880 × 1080 | Optional (chewing) |
+| bear-happy.png | chars | Eyes closed in bliss, big grin, rosy cheeks ("yum!") | 880 × 1080 | Optional |
+| crumb.png | chars | A crust crumb (falls while chomping) | 48 × 40 | Optional |
+
+Until `bear-idle.png` exists the game uses the built-in SVG bear parts.
 
 ## 5. Dough step
 
@@ -186,7 +233,5 @@ bin front drawn over it so the pieces look like they're inside.
 
 ---
 
-**Total:** 99 image files: 18 shared UI, 3 backgrounds, 11 chef, 11 bear, 48 pizza-step
-pieces and 8 stickers. 4 already exist (play button, hand, star, kitchen background). The cooking pieces (sections 5–10) are
-the ones a future food (tacos, sundaes) would replace; the chef, buttons, step tracker and
-sticker system are reused as they are.
+The cooking pieces (sections 5–10) are the ones a future food (tacos, sundaes) would replace;
+the chef, bear, buttons, step tracker and sticker system are reused as they are.

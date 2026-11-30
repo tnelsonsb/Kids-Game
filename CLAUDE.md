@@ -56,7 +56,8 @@ src/
     input/dragDrop.ts  makeDraggable() + DropZone magnets
     scenes/BaseScene.ts  every scene extends this
     ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop),
-                     Chef (multi-part animated character; mouth syncs to VoicePlayer.onSpeaking)
+                     Chef.ts (interface + createChef) → PuppetChef (shaded vector puppet pieces moved
+                     by springs every frame; mouth follows VoicePlayer.onSpeaking)
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
     parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
                      gate + settings, parent.css), PlayTimer (session/today minutes, break state
@@ -82,6 +83,27 @@ src/
   come from `manifests/images.ts` and juice animations know the base scale.
   New art: add the file under `src/assets/images/<group>/` + an entry in `IMAGES`.
   A `.png/.webp` with the same name automatically overrides the `.svg`.
+- **The chef** is drawn in code: `npm run draw-art` (scripts/draw-art.ts) writes his puppet pieces
+  to src/assets/images/chef/ (keys `chef.*`), their sizes to manifests/drawnImages.ts and the joints
+  to core/ui/puppetChefRig.ts. core/ui/PuppetChef.ts animates them (springs, breathing, look-around,
+  blink, smooth talking mouth, wave/cheer/surprised/tickle/sleep). Change the drawing in draw-art.ts,
+  re-run, done. (The owner chose this over Gemini poses and a Blender 3D test, Nov 2026.)
+- **Painted art workflow** (ASSETS.md is the art guide): a `.png` next to an `.svg` with the same
+  name replaces it. The bear can switch from SVG parts to whole-body **pose PNGs**
+  (`chars/bear-idle.png` etc., fixed canvas) via `PoseCharacter`. `?gallery` opens GalleryScene:
+  every asset at in-game size + checks for fake transparency, wrong shape and size; JPGs are
+  ignored and listed. Manifest entries marked `optional` (poses) don't warn when missing.
+- **Art import** (`npm run art-import`, scripts/art.ts + scripts/art_import.py, Pillow in the
+  tools/voicegen venv): images in git-ignored `art-inbox/` named by PROMPTS.md "Save as" names
+  (or an asset name) are background-removed (alpha kept / chroma key on magenta / edge flood fill
+  for white-grey-checkerboard), despeckled, sheet-split (grids in scripts/art-prompts.ts),
+  fitted to 2x canvases (poses share a scale stored in chars/_pose-scale.json, feet anchored),
+  backgrounds to 2800px WebP. `npm run art-prompts` regenerates PROMPTS.md. The image list lives
+  in src/manifests/imageList.ts (import-free so scripts can read it).
+- **Art lab**: `?lab` = LabScene: the chef with action buttons, current vs experimental food
+  (experiments drawn by draw-art.ts into images/lab/). 3D experiment (not in the game):
+  `npm run blender-lab` (scripts/blender.ts → portable Blender 5.2 in git-ignored tools/blender;
+  scripts/blender/chef3d.py renders a toy chef + food with Cycles; output stays in tools/blender).
 - **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
   gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
 - **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.

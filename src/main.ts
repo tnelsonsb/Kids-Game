@@ -11,6 +11,8 @@ import { registerSW } from 'virtual:pwa-register';
 import pkg from '../package.json';
 import './activities';
 import { BootScene } from './app/BootScene';
+import { GalleryScene } from './app/GalleryScene';
+import { LabScene } from './app/LabScene';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
 import { StartScene } from './app/StartScene';
@@ -88,7 +90,7 @@ async function start(): Promise<void> {
     fps: { target: 60 },
     banner: false,
     // ParentLayer is last so it is always drawn on top of everything.
-    scene: [BootScene, StartScene, ...activityScenes, BreakScene, ParentLayer],
+    scene: [BootScene, StartScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
   });
 
   installDebugOverlay(game, () => ({

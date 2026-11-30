@@ -4,7 +4,19 @@ import { addArt, baseScale, setBaseScale } from '../../art';
 import { bob, popIn, stretch } from '../../fx/juice';
 import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../../fx/particles';
 import type { ServeStepConfig } from '../types';
+import { PoseCharacter } from '../../ui/PoseCharacter';
 import { Step } from './Step';
+
+/** The customer's face moods, for either the SVG-parts bear or the painted-poses bear. */
+interface CustomerFace {
+  blink(): void;
+  mouthOpen(): void;
+  mouthClosed(): void;
+  happy(): void;
+  normal(): void;
+  /** A little head nod while chewing. */
+  nod(): void;
+}
 
 /**
  * SERVE: drag a slice to the hungry animal's plate. It chomps it up
@@ -13,9 +25,7 @@ import { Step } from './Step';
  */
 export class ServeStep extends Step<ServeStepConfig> {
   private customer!: Phaser.GameObjects.Container;
-  private head!: Phaser.GameObjects.Container;
-  private eyes!: Phaser.GameObjects.Image;
-  private mouth!: Phaser.GameObjects.Image;
+  private face!: CustomerFace;
   private plate!: Phaser.GameObjects.Image;
   private slices: Phaser.GameObjects.Container[] = [];
   private homes = new Map<Phaser.GameObjects.Container, { x: number; y: number }>();
@@ -75,9 +85,7 @@ export class ServeStep extends Step<ServeStepConfig> {
       delay: 3200,
       loop: true,
       callback: () => {
-        if (this.eating) return;
-        this.eyes.setTexture(cfg.customer.eyesClosed);
-        scene.time.delayedCall(140, () => this.eyes.setTexture(cfg.customer.eyesOpen));
+        if (!this.eating && !this.held) this.face.blink();
       },
     });
     this.onCleanup(() => blink.remove());
@@ -86,17 +94,66 @@ export class ServeStep extends Step<ServeStepConfig> {
   private buildCustomer(): void {
     const { scene, cfg } = this;
     const c = cfg.customer;
-    const body = addArt(scene, 0, 0, c.body);
-    const head = addArt(scene, 0, 0, c.head);
-    this.eyes = addArt(scene, c.eyesAt.x, c.eyesAt.y, c.eyesOpen);
-    this.mouth = addArt(scene, c.mouthAt.x, c.mouthAt.y, c.mouthClosed);
-    this.head = scene.add.container(c.headAt.x, c.headAt.y, [head, this.eyes, this.mouth]);
-    setBaseScale(this.head, 1);
-    this.customer = scene.add.container(c.x, c.y, [body, this.head]).setDepth(90);
-    setBaseScale(this.customer, 1);
+    if (c.poses && scene.textures.exists(c.poses.idle)) this.buildPoseCustomer();
+    else this.buildPartsCustomer();
+    this.customer.setDepth(90);
     popIn(scene, this.customer, 0, 600);
-    scene.time.delayedCall(700, () => bob(scene, this.head, 6, 1100));
     app.audio.playSfx('boing');
+  }
+
+  /** Painted bear: whole-body poses (see ASSETS.md section 4). */
+  private buildPoseCustomer(): void {
+    const { scene, cfg } = this;
+    const c = cfg.customer;
+    const char = new PoseCharacter(scene, c.x, c.y, 1, c.poses!, c.poseFootY ?? 180);
+    this.customer = char.container;
+    scene.time.delayedCall(700, () =>
+      scene.tweens.add({ targets: char.image, scaleY: char.image.scaleY * 1.02, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }),
+    );
+    this.face = {
+      blink: () => {
+        if (!char.has('blink')) return;
+        char.show('blink');
+        scene.time.delayedCall(140, () => char.pose === 'blink' && char.show('idle'));
+      },
+      mouthOpen: () => char.show('chomp'),
+      mouthClosed: () => char.show('idle'),
+      happy: () => char.show('happy', true),
+      normal: () => char.show('idle', true),
+      nod: () => scene.tweens.add({ targets: char.image, angle: 4, duration: 120, yoyo: true }),
+    };
+  }
+
+  /** Built-in SVG bear made of parts. */
+  private buildPartsCustomer(): void {
+    const { scene, cfg } = this;
+    const c = cfg.customer;
+    const body = addArt(scene, 0, 0, c.body);
+    const headImg = addArt(scene, 0, 0, c.head);
+    const eyes = addArt(scene, c.eyesAt.x, c.eyesAt.y, c.eyesOpen);
+    const mouth = addArt(scene, c.mouthAt.x, c.mouthAt.y, c.mouthClosed);
+    const head = scene.add.container(c.headAt.x, c.headAt.y, [headImg, eyes, mouth]);
+    setBaseScale(head, 1);
+    this.customer = scene.add.container(c.x, c.y, [body, head]);
+    setBaseScale(this.customer, 1);
+    scene.time.delayedCall(700, () => bob(scene, head, 6, 1100));
+    this.face = {
+      blink: () => {
+        eyes.setTexture(c.eyesClosed);
+        scene.time.delayedCall(140, () => eyes.setTexture(c.eyesOpen));
+      },
+      mouthOpen: () => mouth.setTexture(c.mouthOpen),
+      mouthClosed: () => mouth.setTexture(c.mouthClosed),
+      happy: () => {
+        eyes.setTexture(c.eyesClosed);
+        mouth.setTexture(c.mouthHappy);
+      },
+      normal: () => {
+        eyes.setTexture(c.eyesOpen);
+        mouth.setTexture(c.mouthClosed);
+      },
+      nod: () => scene.tweens.add({ targets: head, angle: 8, duration: 120, yoyo: true }),
+    };
   }
 
   private press(pointer: Phaser.Input.Pointer): void {
@@ -125,7 +182,7 @@ export class ServeStep extends Step<ServeStepConfig> {
     const b = baseScale(best);
     best.setDepth(500);
     this.scene.tweens.add({ targets: best, scale: b.x * 1.15, duration: 140, ease: 'Back.easeOut' });
-    this.mouth.setTexture(this.cfg.customer.mouthOpen); // "ooh, for me?"
+    this.face.mouthOpen(); // "ooh, for me?"
     app.audio.playSfx('pickup');
     this.ctx.hand.hide();
   }
@@ -150,7 +207,7 @@ export class ServeStep extends Step<ServeStepConfig> {
       s.setDepth(130);
       app.audio.playSfx('pop');
     } else {
-      this.mouth.setTexture(cfg.customer.mouthClosed);
+      this.face.mouthClosed();
       const home = this.homes.get(s)!;
       app.audio.playSfx('dropBack');
       this.scene.tweens.add({
@@ -168,14 +225,13 @@ export class ServeStep extends Step<ServeStepConfig> {
   private eat(slice: Phaser.GameObjects.Container): void {
     const { scene, cfg } = this;
     this.eating = true;
-    const c = cfg.customer;
     const chompGap = 520;
     for (let i = 0; i < cfg.chomps; i++) {
       scene.time.delayedCall(250 + i * chompGap, () => {
-        this.mouth.setTexture(c.mouthOpen);
-        scene.tweens.add({ targets: this.head, angle: 8, duration: 120, yoyo: true });
+        this.face.mouthOpen();
+        this.face.nod();
         scene.time.delayedCall(180, () => {
-          this.mouth.setTexture(c.mouthClosed);
+          this.face.mouthClosed();
           app.audio.playSfx('chomp', { pitch: 0.9 + Math.random() * 0.2 });
           app.haptics.play('light');
           const left = 1 - (i + 1) / cfg.chomps;
@@ -193,9 +249,7 @@ export class ServeStep extends Step<ServeStepConfig> {
 
   private yum(): void {
     const { scene, cfg } = this;
-    const c = cfg.customer;
-    this.eyes.setTexture(c.eyesClosed);
-    this.mouth.setTexture(c.mouthHappy);
+    this.face.happy();
     stretch(scene, this.customer, 0.15, 600);
     app.audio.playSfx('yum');
     scene.time.delayedCall(500, () => app.audio.playSfx('cheer'));
@@ -205,8 +259,7 @@ export class ServeStep extends Step<ServeStepConfig> {
     app.voice.say(cfg.yumVoice);
     this.fed++;
     scene.time.delayedCall(1800, () => {
-      this.eyes.setTexture(c.eyesOpen);
-      this.mouth.setTexture(c.mouthClosed);
+      this.face.normal();
       this.eating = false;
       if (this.fed === 1) this.finish();
     });

@@ -50,7 +50,7 @@ No code needed: just drop files in with the right name.
 | Your voice | `src/assets/voice/` | the line id, e.g. `common.greatJob.m4a`: full list in [VOICE_LINES.md](VOICE_LINES.md) |
 | Sound effects | `src/assets/audio/sfx/` | the sound id, e.g. `pop.mp3` (see `src/manifests/audio.ts`) |
 | Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
-| Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `test/tomato.png` |
+| Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `pizza/topping-olive.png`: full guide, sizes and style prompt in [ASSETS.md](ASSETS.md); check them at `?gallery` |
 
 **The voice:** every line is pre-made as a small MP3 in the friendly "Kristin" voice (public domain),
 so it sounds the same on every device and works offline. After changing any words in a voice-line
@@ -74,6 +74,9 @@ records .m4a.
 | `npm run preview` | Try the final version (with offline support) on this PC |
 | `npm run icons` | Rebuild the home-screen icons from `art/icon.svg` |
 | `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox) |
+| `npm run art-import` | Clean up pictures in `art-inbox/` (from Gemini) and put them in the game |
+| `npm run art-prompts` | Refresh PROMPTS.md (the Gemini prompt pack) |
+| `npm run draw-art` | Redraw the chef (and food experiments) from scripts/draw-art.ts |
 | `npm run voice-list` | Refresh VOICE_LINES.md (what to record, and which you've done) |
 
 How the code is organized: see [CLAUDE.md](CLAUDE.md).

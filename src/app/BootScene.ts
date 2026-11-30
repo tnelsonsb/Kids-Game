@@ -36,7 +36,12 @@ export class BootScene extends Phaser.Scene {
     makeFxTextures(this);
     // If a break was in progress when the app closed, it continues.
     this.scene.launch('ParentLayer');
-    this.scene.start(app.playTimer.onBreak ? 'Break' : 'Start');
+    // ?gallery in the address opens the art gallery (for checking new art).
+    // ?lab opens the art test bench (old vs new art side by side).
+    const q = new URLSearchParams(location.search);
+    if (q.has('gallery')) this.scene.start('Gallery');
+    else if (q.has('lab')) this.scene.start('Lab');
+    else this.scene.start(app.playTimer.onBreak ? 'Break' : 'Start');
   }
 
   private drawLoadingDots(): void {

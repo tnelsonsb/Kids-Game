@@ -6,7 +6,7 @@ import { confettiRain, sparkleBurst } from '../fx/particles';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { BaseScene } from '../scenes/BaseScene';
 import { addBackdrop, switchBackdrop } from '../ui/Backdrop';
-import { Chef } from '../ui/Chef';
+import { createChef, type Chef } from '../ui/Chef';
 import { Dish } from './Dish';
 import { StepTracker } from './StepTracker';
 import { CookStep } from './steps/CookStep';
@@ -72,7 +72,7 @@ export class CookingScene extends BaseScene {
 
     // The chef keeps the child company (drawn behind the topping bins).
     if (r.chef) {
-      this.chef = new Chef(this, r.chef.x, r.chef.y, r.chef.scale).setDepth(60);
+      this.chef = createChef(this, r.chef.x, r.chef.y, r.chef.scale).setDepth(60);
       popIn(this, this.chef.container, 200, 600);
       this.time.delayedCall(800, () => this.chef?.wave());
       // A tap on the chef makes him giggle (the steps ignore taps up there).

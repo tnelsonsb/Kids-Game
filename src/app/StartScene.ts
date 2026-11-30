@@ -5,8 +5,9 @@ import { sparkleBurst } from '../core/fx/particles';
 import { DESIGN } from '../core/layout';
 import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
-import { Chef } from '../core/ui/Chef';
+import { createChef } from '../core/ui/Chef';
 import { createPlayButton } from '../core/ui/PlayButton';
+import { isRasterArt } from '../manifests/images';
 import { app } from './context';
 import { START_SCENE } from './startConfig';
 
@@ -27,6 +28,8 @@ export class StartScene extends BaseScene {
     // Logo: the pizza, plus its hat as a separate piece that bounces.
     const logo = addArt(this, DESIGN.cx, 370, 'ui.title-logo').setDepth(10);
     const hat = addArt(this, DESIGN.cx, 232, 'ui.title-logo-hat').setDepth(11).setOrigin(0.5, 0.85);
+    // A painted logo with its hat drawn in doesn't need our separate SVG hat.
+    if (isRasterArt('ui.title-logo') && !isRasterArt('ui.title-logo-hat')) hat.setVisible(false);
     popIn(this, logo, 100, 600);
     popIn(this, hat, 450, 600);
     this.time.delayedCall(1100, () => {
@@ -36,7 +39,7 @@ export class StartScene extends BaseScene {
       this.tweens.add({ targets: hat, scaleY: hb.y * 1.08, duration: 450, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     });
 
-    const chef = new Chef(this, 330, 830, 0.72).setDepth(20);
+    const chef = createChef(this, 330, 830, 0.72).setDepth(20);
     popIn(this, chef.container, 300, 600);
     this.time.delayedCall(900, () => chef.wave());
 
