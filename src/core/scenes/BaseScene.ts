@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
+import { CURRENT_WORLD, getWorld } from '../../app/registry';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { IdleHinter, type IdleHinterOptions } from '../ui/IdleHinter';
 import { PointingHand } from '../ui/PointingHand';
@@ -53,6 +54,16 @@ export abstract class BaseScene extends Phaser.Scene {
       },
     });
     return this.hinter;
+  }
+
+  /**
+   * Go to a world's mini-hub (the kitchen, the garage...): its pictures load first
+   * (instantly if they're already there). With no id: the world the child is in now.
+   */
+  protected goToWorld(id?: string): void {
+    const world = getWorld(id ?? (this.registry.get(CURRENT_WORLD) as string | undefined) ?? '');
+    this.registry.set(CURRENT_WORLD, world.id);
+    this.goTo('Loading', { target: 'Hub', groups: world.art });
   }
 
   /** Fade out and switch to another scene. */

@@ -5,6 +5,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 2000,
     "height": 1400
   },
+  "bg.home": {
+    "width": 2000,
+    "height": 1400
+  },
   "bg.kitchen-oven": {
     "width": 2000,
     "height": 1400
@@ -188,6 +192,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "cupcake.topping-strawberry": {
     "width": 100,
     "height": 100
+  },
+  "garage.bg-room": {
+    "width": 2000,
+    "height": 1400
   },
   "pizza.bin-back": {
     "width": 260,
@@ -697,6 +705,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 1440,
     "height": 960
   },
+  "ui.cone": {
+    "width": 120,
+    "height": 140
+  },
   "ui.done-button": {
     "width": 220,
     "height": 220
@@ -712,10 +724,6 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "ui.parent-button": {
     "width": 72,
     "height": 72
-  },
-  "ui.play-button": {
-    "width": 360,
-    "height": 360
   },
   "ui.star": {
     "width": 90,
@@ -761,7 +769,23 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-fire-truck": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-monster-truck": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-pizza": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-police-car": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-race-car": {
     "width": 340,
     "height": 340
   },
@@ -773,12 +797,12 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
-  "ui.title-logo-hat": {
-    "width": 300,
-    "height": 220
+  "ui.world-garage": {
+    "width": 460,
+    "height": 460
   },
-  "ui.title-logo": {
-    "width": 760,
-    "height": 520
+  "ui.world-kitchen": {
+    "width": 460,
+    "height": 460
   }
 };

@@ -1,10 +1,10 @@
 import type Phaser from 'phaser';
 import { RENDER_SCALE } from '../core/layout';
-import { isBackground, isSharedImage, resolveImages, type ResolvedImage } from '../manifests/images';
+import { imageGroup, isBackground, isSharedImage, resolveImages, type ResolvedImage } from '../manifests/images';
 
 /**
  * Loading and releasing pictures. Only what's needed is kept in memory: the shared
- * pictures always, and one food's pictures while it's being played. (Older iPads can
+ * pictures always, plus one world's and one game's pictures while they're in use. (Older iPads can
  * reload the page if too many big pictures are in memory at once.)
  */
 
@@ -34,11 +34,15 @@ export function startupImages(everything: boolean): ResolvedImage[] {
  */
 const PAINTED = /^(cooking\.final|bakery\.|[\w-]+\.layer\.)/;
 
-/** Release every food picture (back at the hub): frees their memory. */
-export function releaseFoodImages(scene: Phaser.Scene): number {
+/**
+ * Release every game picture (back at a hub or the home screen) to free their memory,
+ * except the groups listed in `keep` (the open world's own pictures).
+ */
+export function releaseGameImages(scene: Phaser.Scene, keep: string[] = []): number {
   let n = 0;
+  const kept = new Set(keep);
   for (const img of resolveImages()) {
-    if (isSharedImage(img.key) || !scene.textures.exists(img.key)) continue;
+    if (isSharedImage(img.key) || kept.has(imageGroup(img.key)) || !scene.textures.exists(img.key)) continue;
     scene.textures.remove(img.key);
     n++;
   }

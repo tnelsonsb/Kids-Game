@@ -1,15 +1,50 @@
 import type Phaser from 'phaser';
 
 /**
- * ACTIVITY REGISTRY: the list of games the kitchen hub can launch.
+ * THE REGISTRY: the WORLDS on the home screen (the kitchen, the garage...) and the
+ * ACTIVITIES (games) inside each world.
  *
- * Each activity (pizza, tacos, sundaes...) lives in its own folder under
- * src/activities/ and describes itself with one of these. Registering it is
- * all it takes for the game to load its scenes, voice lines and art.
+ * Each world is described once in src/worlds/index.ts. Each activity (pizza, fire
+ * truck...) lives in its own folder under src/activities/ and says which world it
+ * belongs to. Registering is all it takes: the home screen, the world's mini-hub,
+ * the loader and the sticker book pick them up by themselves.
  */
+
+/** A world: one big tile on the home screen that opens its own mini-hub of games. */
+export interface WorldDefinition {
+  /** Unique id, e.g. "kitchen". Activities name it in their `world`. */
+  id: string;
+  /** For parents / developers only. Kids never see text. */
+  title: string;
+  /** Image key of its home-screen tile. */
+  tile: string;
+  /** Accent color (sparkles when its tile is tapped). */
+  color: number;
+  /** Voice line said when its tile is tapped ("The garage!"). */
+  nameVoice: string;
+  /** Said when its mini-hub opens, and as the idle hint there. */
+  hello: string;
+  pick: string;
+  /** The mini-hub's room and music. */
+  backdrop: string;
+  music: string;
+  /** Who keeps the child company in the mini-hub. */
+  companion: 'chef' | 'none';
+  /** Picture groups the mini-hub needs (loaded when it opens; kept while playing there). */
+  art: string[];
+  /**
+   * Tiles of games that aren't built yet (shown with a little cone; a tap says "soon").
+   * One disappears by itself once an activity uses the same tile picture.
+   */
+  comingSoon?: string[];
+  comingSoonVoice?: string;
+}
+
 export interface ActivityDefinition {
   /** Unique id, e.g. "pizza". Also used as a prefix for its scenes and assets. */
   id: string;
+  /** The world it belongs to, e.g. "kitchen" (its tile shows in that world's mini-hub). */
+  world: string;
   /** For parents / developers only. Kids never see text. */
   title: string;
   /** Image key of its hub tile (the whole tile picture). */
@@ -36,7 +71,27 @@ export interface ActivityDefinition {
   hidden?: boolean;
 }
 
+/** Where the world the child is in is remembered (Phaser's shared registry). */
+export const CURRENT_WORLD = 'currentWorld';
+
+const worlds: WorldDefinition[] = [];
 const activities: ActivityDefinition[] = [];
+
+export function registerWorld(def: WorldDefinition): void {
+  if (worlds.some((w) => w.id === def.id)) throw new Error(`World "${def.id}" registered twice`);
+  worlds.push(def);
+}
+
+/** The worlds on the home screen, in the order they were registered. */
+export function allWorlds(): readonly WorldDefinition[] {
+  return worlds;
+}
+
+export function getWorld(id: string): WorldDefinition {
+  const w = worlds.find((x) => x.id === id) ?? worlds[0];
+  if (!w) throw new Error('No worlds registered');
+  return w;
+}
 
 export function registerActivity(def: ActivityDefinition): void {
   if (activities.some((a) => a.id === def.id)) throw new Error(`Activity "${def.id}" registered twice`);
@@ -51,9 +106,9 @@ export function getActivity(id: string): ActivityDefinition | undefined {
   return activities.find((a) => a.id === id);
 }
 
-/** The activities shown on the hub, in the order they were registered. */
-export function hubActivities(): ActivityDefinition[] {
-  return activities.filter((a) => !a.hidden);
+/** The activities shown in one world's mini-hub, in the order they were registered. */
+export function worldActivities(worldId: string): ActivityDefinition[] {
+  return activities.filter((a) => !a.hidden && a.world === worldId);
 }
 
 /** Every sticker any activity can award, in order, without repeats (for the sticker book). */

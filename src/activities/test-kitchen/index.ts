@@ -5,6 +5,7 @@ import { TestKitchenScene } from './TestKitchenScene';
 /** Milestone 1 test activity. Hidden from the hub; it's for checking core systems. */
 registerActivity({
   id: 'test-kitchen',
+  world: 'kitchen',
   title: 'Test Kitchen (developer check)',
   icon: 'test.tomato',
   color: 0xff6b5a,

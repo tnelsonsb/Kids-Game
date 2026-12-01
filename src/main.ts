@@ -9,16 +9,17 @@
 import Phaser from 'phaser';
 import { registerSW } from 'virtual:pwa-register';
 import pkg from '../package.json';
+import './worlds';
 import './activities';
 import { BootScene } from './app/BootScene';
 import { GalleryScene } from './app/GalleryScene';
 import { LabScene } from './app/LabScene';
+import { HomeScene } from './app/HomeScene';
 import { HubScene } from './app/HubScene';
 import { LoadingScene } from './app/LoadingScene';
 import { StickerBookScene } from './app/StickerBookScene';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
-import { StartScene } from './app/StartScene';
 import { DESIGN, RENDER_SCALE } from './core/layout';
 import { BreakScene } from './core/parental/BreakScene';
 import { ParentLayer } from './core/parental/ParentLayer';
@@ -96,7 +97,7 @@ async function start(): Promise<void> {
     fps: { target: 60 },
     banner: false,
     // ParentLayer is last so it is always drawn on top of everything.
-    scene: [BootScene, StartScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
+    scene: [BootScene, HomeScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
   });
 
   installDebugOverlay(game, () => ({

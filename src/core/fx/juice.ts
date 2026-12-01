@@ -83,10 +83,12 @@ export function bob(scene: Phaser.Scene, obj: Obj, distance = 12, duration = 140
 /** Gently grows and shrinks forever, like breathing. */
 export function breathe(scene: Phaser.Scene, obj: Obj, amount = 0.05, duration = 900): Phaser.Tweens.Tween {
   const b = baseScale(obj);
+  // Always breathe around the normal size (even if a pop-in hasn't quite finished,
+  // e.g. on a slow frame), so nothing can get stuck pulsing from tiny.
   return scene.tweens.add({
     targets: obj,
-    scaleX: b.x * (1 + amount),
-    scaleY: b.y * (1 + amount),
+    scaleX: { from: b.x, to: b.x * (1 + amount) },
+    scaleY: { from: b.y, to: b.y * (1 + amount) },
     duration,
     yoyo: true,
     repeat: -1,

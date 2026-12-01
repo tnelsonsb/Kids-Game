@@ -1,0 +1,73 @@
+import Phaser from 'phaser';
+import { popIn } from '../core/fx/juice';
+import { DESIGN } from '../core/layout';
+import { BaseScene } from '../core/scenes/BaseScene';
+import { addBackdrop } from '../core/ui/Backdrop';
+import { createChef } from '../core/ui/Chef';
+import { app } from './context';
+import { releaseGameImages } from './artLoader';
+import { allWorlds } from './registry';
+import { addStickerBook, TileGrid } from './tiles';
+
+/**
+ * THE HOME SCREEN: one big tile per WORLD (the kitchen, the garage... from the
+ * registry, so a new world appears by itself) and the shared sticker book.
+ * Each tile opens that world's mini-hub. The game starts here (no title screen).
+ */
+export class HomeScene extends BaseScene {
+  constructor() {
+    super('Home');
+  }
+
+  create(): void {
+    this.setupScene({ music: 'title' });
+    // Nothing from any world or game is needed here: free it all.
+    releaseGameImages(this);
+    addBackdrop(this, 'bg.home');
+
+    const chef = createChef(this, 200, 870, 0.6).setDepth(20);
+    popIn(this, chef.container, 200, 600);
+    this.time.delayedCall(700, () => chef.wave());
+    // The game opens straight onto this screen. iPads only allow sound after the first
+    // touch, so until then the hello waits: a first tap on empty space says it (a tap
+    // on a tile just goes there, and that world says its own name).
+    if (app.audio.unlocked) this.time.delayedCall(400, () => app.voice.say('home.hello', { interrupt: false }));
+    else {
+      const greetOnTap = (pointer: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
+        this.input.off(Phaser.Input.Events.POINTER_UP, greetOnTap);
+        const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+        if (!over.length && !chef.hitTest(p.x, p.y)) app.voice.say('home.hello'); // (the chef giggles instead)
+      };
+      this.input.on(Phaser.Input.Events.POINTER_UP, greetOnTap);
+    }
+    this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
+      const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+      if (chef.hitTest(p.x, p.y)) chef.tickle();
+    });
+
+    const grid = new TileGrid(this);
+    const worlds = allWorlds();
+    const spots = TileGrid.layout(worlds.length, DESIGN.cx + 90, 540, 500);
+    worlds.forEach((w, i) => {
+      grid.add(w.tile, spots[i], i, () => {
+        this.goToWorld(w.id); // (goTo stops any voice, so speak after it)
+        app.voice.say(w.nameVoice);
+      }, { onDown: () => chef.cheer() });
+    });
+
+    addStickerBook(this, grid, () => {
+      this.goTo('Stickers');
+      app.voice.say('hub.stickers');
+    });
+
+    this.useIdleHint({
+      firstDelayMs: 5000,
+      repeatMs: 8000,
+      onHint: (count) => {
+        const t = grid.tiles[count % Math.max(1, worlds.length)];
+        if (t) this.hand.showTap(t.x + 70, t.y + 70);
+        if (count % 2 === 1) app.voice.say('home.pick');
+      },
+    });
+  }
+}

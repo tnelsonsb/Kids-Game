@@ -39,7 +39,7 @@ export class StickerBookScene extends BaseScene {
     const home = addArt(this, 120, 110, 'ui.home-button').setDepth(50);
     home.setScale(home.scaleX * 0.62);
     popIn(this, home, 300);
-    this.tap(home, () => this.goTo('Hub'));
+    this.tap(home, () => this.goTo('Home'));
 
     const prev = addArt(this, 70, BOOK_Y, 'ui.arrow').setDepth(50).setFlipX(true);
     const next = addArt(this, DESIGN.width - 70, BOOK_Y, 'ui.arrow').setDepth(50);

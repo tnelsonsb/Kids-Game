@@ -16,9 +16,10 @@ export interface FinaleOptions {
   hand: PointingHand;
   /** Replace the scene's idle hint. */
   setHint(fn: ((count: number) => void) | undefined): void;
-  /** "Again" starts this scene; "home" goes to the hub. */
+  /** "Again" starts this scene; "home" goes back to the world's mini-hub. */
   againScene: string;
   goTo(key: string): void;
+  goHome(): void;
 }
 
 /**
@@ -78,7 +79,7 @@ function showEndButtons(scene: Phaser.Scene, o: FinaleOptions): void {
     scene.time.delayedCall(350, go);
   };
   again.on('pointerup', () => choose(again, () => o.goTo(o.againScene)));
-  home.on('pointerup', () => choose(home, () => o.goTo('Hub')));
+  home.on('pointerup', () => choose(home, () => o.goHome()));
 
   app.voice.say(o.voice.again, { interrupt: false });
   o.setHint((count) => {

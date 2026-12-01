@@ -16,17 +16,28 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 293.
+Recorded by you so far: **0** of 304.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
 
 | Voice | File name | Words |
 |---|---|---|
-| 🤖 | `common.tapToPlay.m4a` | Tap the big button... to play! |
-| 🤖 | `common.letsCook.m4a` | Let's cook together, {name}! |
 | 🤖 | `common.breakTime.m4a` | Time for a little rest now. You did so much cooking today, {name}! |
 | 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
+| 🤖 | `home.hello.m4a` | Hi, friend! Where should we play today, {name}? |
+| 🤖 | `home.hello~2.m4a` | Hello, {name}! Where should we go today? |
+| 🤖 | `home.pick.m4a` | Tap a picture... to pick a place to play! |
+| 🤖 | `home.pick~2.m4a` | Where should we go? Tap a picture! |
+| 🤖 | `world.kitchen.m4a` | The kitchen! |
+| 🤖 | `world.garage.m4a` | The garage! |
+| 🤖 | `garage.hello.m4a` | Vroom, vroom! Welcome to the garage! |
+| 🤖 | `garage.hello~2.m4a` | Beep, beep! Welcome to the garage, {name}! |
+| 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
+| 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
+| 🤖 | `garage.soon.m4a` | Ooh, that one is almost ready... come back soon! |
+| 🤖 | `garage.soon~2.m4a` | Beep, beep! We are still building that one! |
+| 🤖 | `garage.soon~3.m4a` | Not yet... the garage is getting ready! |
 | 🤖 | `hub.hello.m4a` | Hi, friend! What should we make today, {name}? |
 | 🤖 | `hub.pick.m4a` | Tap a picture... to start cooking! |
 | 🤖 | `hub.pick~2.m4a` | Which one should we make? Tap a picture! |

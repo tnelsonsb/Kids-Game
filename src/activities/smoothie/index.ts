@@ -12,6 +12,7 @@ class SmoothieScene extends DrinkScene {
 
 registerActivity({
   id: 'smoothie',
+  world: 'kitchen',
   title: 'Smoothies',
   icon: 'ui.tile-smoothie',
   color: 0xffd166,

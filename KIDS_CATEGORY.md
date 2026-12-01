@@ -20,8 +20,8 @@ change from time to time.
 | Works without network (nice to have) | ✅ | Fully offline after install. |
 | No requests for permissions | ✅ | No camera/mic/location/notifications. (Do not add push notifications.) |
 | Sign in / accounts | ✅ | None. |
-| Third-party fonts/art/audio licenses | ✅ | All art is original. Music and sounds are generated in code. Voice: Piper TTS with the public-domain "Kristin" voice. Keep a note of any CC0 assets added later. |
-| Native-port items | ☐ Milestone 6 | Replace web services with native ones (`src/services/index.ts`): Preferences storage, native audio session, Haptics. Make sure the native build has no network permission needs beyond none. |
+| Third-party fonts/art/audio licenses | ✅ | All art is original. Music and sounds are generated in code. Voice: generated offline with Kokoro (Apache-2.0 model and voices; an original blended "teacher" voice, not a clone of any real person). Keep a note of any CC0 assets added later. |
+| Native-port items | ☐ Milestone 10 | Replace web services with native ones (`src/services/index.ts`): Preferences storage, native audio session, Haptics. Make sure the native build has no network permission needs beyond none. |
 
 ## Before submitting
 1. Run through the game in airplane mode on a real device.

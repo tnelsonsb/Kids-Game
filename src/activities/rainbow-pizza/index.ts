@@ -12,6 +12,7 @@ class RainbowPizzaScene extends CookingScene {
 
 registerActivity({
   id: 'rainbow-pizza',
+  world: 'kitchen',
   title: 'Rainbow Sparkle Pizza',
   icon: 'ui.tile-rainbow-pizza',
   color: 0xb98cff,

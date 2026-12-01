@@ -1,6 +1,7 @@
 # Kids Kitchen: notes for Claude
 
-A toddler cooking game (ages 2–5) for iPad, built as an offline PWA, later wrapped
+A toddler play-and-make game (ages 2–5): several WORLDS (the Kitchen with its foods, the
+Garage car builder, more later) for iPad, built as an offline PWA, later wrapped
 with Capacitor for the App Store (Kids Category). The owner is **not a professional
 developer**: explain decisions in plain language, keep things organized, and work in
 milestones that can be tested on the real iPad (an **iPad 8**, 2020: plan performance for it).
@@ -47,12 +48,17 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 ## Architecture
 ```
 src/
-  main.ts            startup: page guards → services → load saves → register activities → Phaser
-  app/               BootScene (loads only the SHARED pictures), StartScene (play button / audio
-                     unlock), HubScene (one tile per registered activity + sticker book; releases
-                     the last food's pictures), LoadingScene (loads a food's picture groups, then
+  main.ts            startup: page guards → services → load saves → register worlds + activities → Phaser
+  worlds/index.ts    THE WORLDS on the home screen (kitchen, garage): tile, room, music, greeting,
+                     companion, art groups, "coming soon" tiles. A new game mode = a new world here
+  app/               BootScene (loads only the SHARED pictures), HomeScene (the first screen: one
+                     tile per WORLD + the shared sticker book; its hello waits for the first tap,
+                     which unlocks iPad audio), HubScene
+                     (a world's MINI-HUB: one tile per activity of that world + coming-soon tiles,
+                     house → Home; releases the last game's pictures, keeps the world's own),
+                     tiles.ts (TileGrid: bouncy tiles + grid layout for both), LoadingScene (loads a food's picture groups, then
                      starts it), StickerBookScene, artLoader.ts (queue/release pictures),
-                     context.ts (`app` singleton), registry.ts (activity registry), startConfig.ts
+                     context.ts (`app` singleton), registry.ts (worlds + activities; CURRENT_WORLD)
   services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
     storage/ settings/ audio/ speech/ haptics/
     audio/synth/     procedural sfx + music placeholders
@@ -66,7 +72,7 @@ src/
     scenes/ActivityScene.ts  SHARED PLAYER for every food: room, step tracker, chef, idle hints,
                      runs steps in order (room/music per step), sticker finale. Engines only say
                      buildWorld(), steps() and makeStep(). scenes/GameStep.ts = shared step base
-    ui/              PointingHand, IdleHinter, PlayButton, TapFeedback, Backdrop (switchBackdrop,
+    ui/              PointingHand, IdleHinter, TapFeedback, Backdrop (switchBackdrop,
                      addTableFront), shared kitchen WIDGETS: DoneButton, Bins (bins of things to
                      drag), Oven (bake animation), ServeTable (BearTable + Feeder: drag OR tap
                      food to Bear; eat / celebrate), Finale (sticker + again/home),
@@ -106,7 +112,9 @@ src/
 
 ### Conventions
 - **Scenes** extend `BaseScene` and call `this.setupScene({ music })` first in `create()`.
-  Use `this.goTo(key)` to change scenes (fades, stops voice). Use `this.useIdleHint(...)` and
+  Use `this.goTo(key)` to change scenes (fades, stops voice); `this.goToWorld(id?)` opens a
+  world's mini-hub (through LoadingScene, so its art is there). Every "home" inside a game
+  (finale house, hold-to-quit house) goes back to the CURRENT world's mini-hub. Use `this.useIdleHint(...)` and
   `this.hand.showTap/showDrag` for hints.
 - **Coordinates**: always the 1600×1200 design stage (`DESIGN`). Never use screen pixels.
   Keep interactive things well inside the stage; the background bleeds beyond it.
@@ -151,7 +159,10 @@ src/
   A new food = new recipe + voice lines + art; add a new step mechanic in core/cooking/steps/
   only if no existing one fits (register it in `STEP_TYPES` in CookingScene.ts).
   Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
-- **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity`,
+- **Worlds**: `registerWorld` in src/worlds/index.ts. Tile art `ui.world-<id>` (460x460), words
+  in manifests/voiceLines.ts, art groups loaded when its mini-hub opens. Activities pick a world
+  with `world: '<id>'`. Hub tiles listed in `comingSoon` vanish once an activity uses that icon.
+- **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity` (with `world`),
   a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
   Scene keys should be prefixed/unique. Then add one import to `activities/index.ts` (voice
   files are found automatically by scripts/voiceSources.ts: export `<NAME>_VOICE` from voice.ts).
@@ -204,4 +215,23 @@ offline packaging, before going native):
    scripts/make-cupcake-art.py. Then SMOOTHIES on the DRINK engine (core/drinks): fruits into the
    blender → milk → hold to blend (color from the fruits) → pour into a glass → decorate → Bear
    sips. Art by scripts/make-smoothie-art.py. Hub shows a 2 x 2 grid for four foods. (The cooking engine also gained `under` overlays and serving an
-   unsliced dish whole; nothing uses them yet.)
+   unsliced dish whole; nothing uses them yet.) ✅ Kid-testing fixes + review checkpoint done.
+6. ✅ HOME SCREEN AND WORLDS (owner's pivot, Nov 2026): the game opens on Home (the old
+   title screen with its play button and pizza logo was removed as redundant; one tile per world +
+   the shared sticker book) → a world's mini-hub. Kitchen = the 4 foods. Garage = 4 vehicle
+   tiles marked "coming soon" (cones). World art by scripts/make-world-art.py (also holds the
+   vehicle side-view drawings the car builder reuses).
+7. GARAGE PART 1: a VEHICLE engine (core/garage, extends ActivityScene) + the FIRE TRUCK:
+   assembly (body, wheels, its special part snap onto a frame on a lift; ghost outlines,
+   magnets, ratchet sound) → paint (drag a paint can onto the car: whole body changes color
+   at once, change any time, check to finish) → accessories (bins both sides, stick on as many
+   as liked, check) → drive finale (Bear drives along a scrolling road; tap to honk/siren;
+   fire truck sprays water on a little pretend fire) → sticker. New sfx (ratchet, engine, honk,
+   siren, spray, splash), garage + driving music, voice with variations, garage stickers.
+8. GARAGE PART 2: monster truck (jumps a ramp over cars), race car (checkered flag + confetti),
+   police car (lights + siren) on the same engine. Review checkpoint.
+9. More variety: more foods (cookies on the bakery engine, tacos), random Bear surprises,
+   different stickers each time, sticker-book extras.
+10. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
+   Kids Category checklist (KIDS_CATEGORY.md). Needs the owner's Apple Developer account and a Mac.
+Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

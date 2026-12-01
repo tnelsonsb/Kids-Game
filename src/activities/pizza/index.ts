@@ -12,6 +12,7 @@ class PizzaScene extends CookingScene {
 
 registerActivity({
   id: 'pizza',
+  world: 'kitchen',
   title: 'Pizza Kitchen',
   icon: 'ui.tile-pizza',
   color: 0xff6b5a,

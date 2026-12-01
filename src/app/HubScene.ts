@@ -1,22 +1,20 @@
 import Phaser from 'phaser';
-import { addArt, baseScale, setBaseScale } from '../core/art';
-import { bob, breathe, popIn, stretch } from '../core/fx/juice';
-import { sparkleBurst } from '../core/fx/particles';
+import { addArt, setBaseScale } from '../core/art';
+import { popIn, wobble } from '../core/fx/juice';
 import { DESIGN } from '../core/layout';
 import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
-import { createChef } from '../core/ui/Chef';
+import { createChef, type Chef } from '../core/ui/Chef';
 import { app } from './context';
-import { releaseFoodImages } from './artLoader';
-import { hubActivities } from './registry';
-
-const TILE_Y = 520;
-const TILE_GAP = 380;
+import { releaseGameImages } from './artLoader';
+import { CURRENT_WORLD, getWorld, worldActivities } from './registry';
+import { TileGrid } from './tiles';
 
 /**
- * THE KITCHEN HUB: one big bouncing picture tile per food (from the activity
- * registry, so a new food appears here by itself), plus the sticker book.
- * The chef keeps the child company and asks what to make.
+ * A WORLD'S MINI-HUB (the kitchen, the garage...): one big bouncing tile per game in
+ * that world (from the registry, so a new game appears here by itself), plus tiles
+ * of games still to come. The little house (top left) goes back to the home screen.
+ * Which world: the one remembered by goToWorld().
  */
 export class HubScene extends BaseScene {
   constructor() {
@@ -24,89 +22,67 @@ export class HubScene extends BaseScene {
   }
 
   create(): void {
-    this.setupScene({ music: 'title' });
-    // Back at the hub: free the last food's pictures (they reload when it's picked again).
-    releaseFoodImages(this);
-    addBackdrop(this);
+    const world = getWorld((this.registry.get(CURRENT_WORLD) as string | undefined) ?? '');
+    this.setupScene({ music: world.music });
+    // Free the last game's pictures (they reload when it's picked again); keep this world's.
+    releaseGameImages(this, world.art);
+    addBackdrop(this, world.backdrop);
 
-    const chef = createChef(this, 200, 860, 0.62).setDepth(20);
-    popIn(this, chef.container, 200, 600);
-    this.time.delayedCall(700, () => chef.wave());
-    this.time.delayedCall(400, () => app.voice.say('hub.hello', { interrupt: false }));
+    let chef: Chef | undefined;
+    if (world.companion === 'chef') {
+      chef = createChef(this, 200, 860, 0.62).setDepth(20);
+      popIn(this, chef.container, 200, 600);
+      this.time.delayedCall(700, () => chef?.wave());
+      this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
+        const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
+        if (chef?.hitTest(p.x, p.y)) chef.tickle();
+      });
+    }
+    this.time.delayedCall(400, () => app.voice.say(world.hello, { interrupt: false }));
 
-    let leaving = false;
-    const pressable = (img: Phaser.GameObjects.Image, onPress: () => void) => {
-      img.setInteractive({
-        hitArea: new Phaser.Geom.Rectangle(-img.width * 0.1, -img.height * 0.1, img.width * 1.2, img.height * 1.2),
-        hitAreaCallback: Phaser.Geom.Rectangle.Contains,
-      });
-      img.on('pointerdown', () => {
-        const b = baseScale(img);
-        this.tweens.add({ targets: img, scaleX: b.x * 1.1, scaleY: b.y * 0.9, duration: 90 });
-        app.haptics.play('light');
-      });
-      img.on('pointerup', () => {
-        if (leaving) return;
-        leaving = true;
-        stretch(this, img, 0.2);
-        app.audio.playSfx('pop');
-        sparkleBurst(this, img.x, img.y, 20);
-        chef.cheer();
-        this.time.delayedCall(450, onPress);
-      });
-      img.on('pointerout', () => {
-        const b = baseScale(img);
-        if (!leaving) this.tweens.add({ targets: img, scaleX: b.x, scaleY: b.y, duration: 120 });
-      });
-    };
+    const grid = new TileGrid(this);
+    const games = worldActivities(world.id);
+    // Games not built yet: their tiles show with a cone, until a game uses that picture.
+    const soon = (world.comingSoon ?? []).filter((key) => !games.some((g) => g.icon === key));
+    const spots = TileGrid.layout(games.length + soon.length, DESIGN.cx + (chef ? 120 : 0), 520, 380);
 
-    // One tile per food: a single row for up to 3, then a grid (2 x 2 for four foods).
-    const foods = hubActivities();
-    const perRow = foods.length <= 3 ? foods.length : Math.min(3, Math.ceil(foods.length / 2));
-    const rows = Math.ceil(foods.length / Math.max(1, perRow));
-    const shrink = rows > 2 ? 0.8 : 1;
-    const tiles: Phaser.GameObjects.Image[] = [];
-    foods.forEach((a, i) => {
-      const row = Math.floor(i / perRow);
-      const inRow = Math.min(perRow, foods.length - row * perRow);
-      const col = i % perRow;
-      const x = DESIGN.cx + 120 + (col - (inRow - 1) / 2) * TILE_GAP * shrink;
-      const y = TILE_Y - (rows - 1) * 180 + row * 360 * shrink;
-      const tile = addArt(this, x, y, a.icon).setDepth(10);
-      if (shrink !== 1) setBaseScale(tile, tile.scaleX * shrink);
-      popIn(this, tile, 250 + i * 150, 600);
-      this.time.delayedCall(900 + i * 150, () => {
-        bob(this, tile, 10, 1300 + i * 170);
-        breathe(this, tile, 0.03, 900 + i * 120);
-      });
-      pressable(tile, () => {
+    games.forEach((a, i) => {
+      grid.add(a.icon, spots[i], i, () => {
         this.goTo('Loading', { target: a.entryScene, groups: a.art }); // (goTo stops any voice, so speak after it)
         if (a.nameVoice) app.voice.say(a.nameVoice);
-      });
-      tiles.push(tile);
+      }, { onDown: () => chef?.cheer() });
+    });
+    soon.forEach((key, j) => {
+      const i = games.length + j;
+      const tile = grid.add(key, spots[i], i, () => {
+        wobble(this, tile, 8);
+        if (world.comingSoonVoice) app.voice.say(world.comingSoonVoice);
+      }, { leaves: false });
+      const cone = addArt(this, tile.x + 110 * spots[i].scale, tile.y + 100 * spots[i].scale, 'ui.cone').setDepth(11);
+      setBaseScale(cone, cone.scaleX * spots[i].scale);
+      popIn(this, cone, 500 + i * 150, 500);
+      // The cone rides along with its tile's bobbing.
+      const follow = () => cone.setY(tile.y + 100 * spots[i].scale);
+      this.events.on(Phaser.Scenes.Events.UPDATE, follow);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.events.off(Phaser.Scenes.Events.UPDATE, follow));
     });
 
-    // The sticker book, bottom right.
-    const book = addArt(this, DESIGN.width - 170, 1000, 'ui.sticker-book').setDepth(10);
-    popIn(this, book, 700, 600);
-    this.time.delayedCall(1400, () => this.tweens.add({ targets: book, angle: { from: -4, to: 4 }, duration: 1100, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' }));
-    pressable(book, () => {
-      this.goTo('Stickers');
-      app.voice.say('hub.stickers');
-    });
-
-    this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
-      const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
-      if (chef.hitTest(p.x, p.y)) chef.tickle();
-    });
+    // Back to the home screen.
+    const home = addArt(this, 110, 110, 'ui.home-button').setDepth(50);
+    home.setScale(home.scaleX * 0.55);
+    setBaseScale(home, home.scaleX);
+    popIn(this, home, 500);
+    grid.pressable(home, () => this.goTo('Home'));
 
     this.useIdleHint({
       firstDelayMs: 5000,
       repeatMs: 8000,
       onHint: (count) => {
-        const t = tiles[count % Math.max(1, tiles.length)];
-        if (t) this.hand.showTap(t.x + 60, t.y + 60);
-        if (count % 2 === 1) app.voice.say('hub.pick');
+        const playable = grid.tiles.slice(0, games.length);
+        // Nothing to play here yet: point at the house instead.
+        const t = playable.length ? playable[count % playable.length] : home;
+        this.hand.showTap(t.x + 60, t.y + 60);
+        if (count % 2 === 1) app.voice.say(playable.length ? world.pick : (world.comingSoonVoice ?? world.pick));
       },
     });
   }

@@ -35,7 +35,7 @@ export class BootScene extends Phaser.Scene {
     const q = new URLSearchParams(location.search);
     if (q.has('gallery')) this.scene.start('Gallery');
     else if (q.has('lab')) this.scene.start('Lab');
-    else this.scene.start(app.playTimer.onBreak ? 'Break' : 'Start');
+    else this.scene.start(app.playTimer.onBreak ? 'Break' : 'Home');
   }
 
   private drawLoadingDots(): void {

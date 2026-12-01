@@ -72,7 +72,7 @@ export function imageSize(key: string): ImageEntry {
  * and are released back at the hub.
  */
 const SHARED_GROUPS = new Set(['ui', 'chef', 'bear', 'chars', 'stickers']);
-const SHARED_KEYS = new Set(['bg.kitchen']);
+const SHARED_KEYS = new Set(['bg.kitchen', 'bg.home']);
 
 /** "pizza.oven-body" -> "pizza" */
 export function imageGroup(key: string): string {

@@ -125,7 +125,7 @@ export class ParentLayer extends Phaser.Scene {
     // (It may still count as "paused" here: resuming happens on the next frame.)
     if (!this.scene.isActive('Break') && !this.scene.isPaused('Break')) return;
     this.scene.stop('Break');
-    this.scene.launch('Start');
+    this.scene.launch('Home');
     this.scene.bringToTop();
   }
 }

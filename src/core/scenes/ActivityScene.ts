@@ -79,7 +79,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
       'ui.step-check',
     );
     // Hold the little house (top left) for a second to leave mid-game.
-    this.home = new HoldHomeButton(this, () => this.goTo('Hub'));
+    this.home = new HoldHomeButton(this, () => this.goToWorld());
     this.useIdleHint({ firstDelayMs: 6000, repeatMs: 9000, onHint: (n) => this.hintFn?.(n) });
 
     // The chef keeps the child company (a tap makes him giggle; steps ignore taps up there).
@@ -138,6 +138,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
           setHint: (fn) => (this.hintFn = fn),
           againScene: r.sceneKey,
           goTo: (key) => this.goTo(key),
+          goHome: () => this.goToWorld(),
         }),
       );
       return;

@@ -12,6 +12,7 @@ class CupcakeScene extends BakeryScene {
 
 registerActivity({
   id: 'cupcake',
+  world: 'kitchen',
   title: 'Cupcakes',
   icon: 'ui.tile-cupcake',
   color: 0x8fe0b8,

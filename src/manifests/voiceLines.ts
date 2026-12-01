@@ -10,10 +10,22 @@
  * (This file must stay plain data with no imports, so the voice-list script can read it.)
  */
 export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
-  'common.tapToPlay': 'Tap the big button... to play!',
-  'common.letsCook': "Let's cook together, {name}!",
   'common.breakTime': 'Time for a little rest now. You did so much cooking today, {name}!',
   'common.sleepy': 'Shhh... Chef is sleeping.',
+  'home.hello': [
+    'Hi, friend! Where should we play today, {name}?',
+    'Hello, {name}! Where should we go today?',
+  ],
+  'home.pick': ['Tap a picture... to pick a place to play!', 'Where should we go? Tap a picture!'],
+  'world.kitchen': 'The kitchen!',
+  'world.garage': 'The garage!',
+  'garage.hello': ['Vroom, vroom! Welcome to the garage!', 'Beep, beep! Welcome to the garage, {name}!'],
+  'garage.pick': ['Which one should we build? Tap a picture!', 'Tap a truck... or a car!'],
+  'garage.soon': [
+    'Ooh, that one is almost ready... come back soon!',
+    'Beep, beep! We are still building that one!',
+    'Not yet... the garage is getting ready!',
+  ],
   'hub.hello': 'Hi, friend! What should we make today, {name}?',
   'hub.pick': [
     'Tap a picture... to start cooking!',
