@@ -65,6 +65,9 @@ async function start(): Promise<void> {
     services.speech.unlock();
   });
 
+  // The developer's test kitchen exists only on the dev server, never in the real game.
+  if (import.meta.env.DEV) await import('./activities/test-kitchen');
+
   voice.register(COMMON_VOICE_LINES);
   const activityScenes: Array<new () => Phaser.Scene> = [];
   for (const a of allActivities()) {

@@ -34,6 +34,7 @@ export const CUPCAKE: BakeryRecipe = {
   },
 
   mix: {
+    at: { x: 800, y: 640 },
     bowl: C('bowl-top'),
     stages: [C('mix-1'), C('mix-2'), C('mix-3')],
     spoon: C('spoon'),
@@ -42,7 +43,7 @@ export const CUPCAKE: BakeryRecipe = {
     puff: 'pizza.flour-puff',
     voice: v('mix'),
   },
-  pour: { bowl: C('bowl-side'), voice: v('pour') },
+  pour: { bowl: C('bowl-side'), home: { x: 1330, y: 520 }, panAt: { x: 640, y: 690 }, voice: v('pour') },
   pan: {
     key: C('pan'),
     x: 800,
@@ -88,6 +89,7 @@ export const CUPCAKE: BakeryRecipe = {
       { id: 'green', color: 0x8fe8a8, voice: 'color.green' },
       { id: 'chocolate', color: 0xa8673f, voice: 'color.chocolate' },
     ],
+    bagsAt: { columns: [1370, 1510], top: 300, bottom: 940 },
     voice: v('frost'),
   },
   sprinkles: {

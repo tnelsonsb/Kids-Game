@@ -2,8 +2,8 @@
  * Every activity folder is imported here once. Importing it registers it.
  * To add a new activity: create src/activities/<name>/index.ts that calls
  * registerActivity(...), then add one import line below.
+ * (The hidden test kitchen is only loaded on the dev server: see main.ts.)
  */
-import './test-kitchen';
 import './pizza';
 import './rainbow-pizza';
 import './cupcake';

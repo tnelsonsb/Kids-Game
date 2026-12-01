@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 305.
+Recorded by you so far: **0** of 293.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -25,14 +25,6 @@ Recorded by you so far: **0** of 305.
 |---|---|---|
 | 🤖 | `common.tapToPlay.m4a` | Tap the big button... to play! |
 | 🤖 | `common.letsCook.m4a` | Let's cook together, {name}! |
-| 🤖 | `common.greatJob.m4a` | Great job, {name}! |
-| 🤖 | `common.greatJob~2.m4a` | Super job, {name}! |
-| 🤖 | `common.greatJob~3.m4a` | You are such a good cook, {name}! |
-| 🤖 | `common.wow.m4a` | Wow! |
-| 🤖 | `common.youDidIt.m4a` | You did it! |
-| 🤖 | `common.youDidIt~2.m4a` | Look what you made! |
-| 🤖 | `common.youDidIt~3.m4a` | All by yourself! |
-| 🤖 | `common.again.m4a` | Let's do it again! |
 | 🤖 | `common.breakTime.m4a` | Time for a little rest now. You did so much cooking today, {name}! |
 | 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
 | 🤖 | `hub.hello.m4a` | Hi, friend! What should we make today, {name}? |
@@ -41,10 +33,6 @@ Recorded by you so far: **0** of 305.
 | 🤖 | `hub.stickers.m4a` | Ooh, look at all your stickers! |
 | 🤖 | `chef.hello.m4a` | Hi, friend! I'm Chef! Let's cook! |
 | 🤖 | `chef.giggle.m4a` | Hee hee hee! That tickles! |
-| 🤖 | `chef.yum.m4a` | Yummy! |
-| 🤖 | `chef.yum~2.m4a` | Yummy, yummy! |
-| 🤖 | `chef.yum~3.m4a` | Delicious! |
-| 🤖 | `chef.wow.m4a` | Ooh, wow! |
 | 🤖 | `number.1.m4a` | One! |
 | 🤖 | `number.2.m4a` | Two! |
 | 🤖 | `number.3.m4a` | Three! |

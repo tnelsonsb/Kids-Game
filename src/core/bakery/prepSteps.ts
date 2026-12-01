@@ -7,8 +7,6 @@ import { Oven } from '../ui/Oven';
 import { BakeryStep } from './BakeryStep';
 import type { Cupcake } from './Pan';
 
-const BOWL = { x: 800, y: 640 };
-
 /**
  * MIX: a big bowl of lumpy batter (seen from above) with a wooden spoon. The
  * spoon's round end follows the finger; stirring round and round makes the
@@ -24,19 +22,24 @@ export class MixStep extends BakeryStep {
   private last?: { x: number; y: number };
   private lastSound = 0;
 
+  /** Where the bowl sits (from the recipe). */
+  private get bowlAt(): { x: number; y: number } {
+    return this.recipe.mix.at;
+  }
+
   start(): void {
     const { scene } = this;
     const m = this.recipe.mix;
     this.pan.container.setVisible(false);
-    this.bowl = addArt(scene, BOWL.x, BOWL.y, m.bowl).setDepth(90);
-    this.batter = addArt(scene, BOWL.x, BOWL.y, m.stages[0]).setDepth(91);
-    this.spoon = addArt(scene, BOWL.x + 150, BOWL.y + 40, m.spoon).setOrigin(m.spoonTip.x, m.spoonTip.y).setDepth(95).setAngle(25);
+    this.bowl = addArt(scene, this.bowlAt.x, this.bowlAt.y, m.bowl).setDepth(90);
+    this.batter = addArt(scene, this.bowlAt.x, this.bowlAt.y, m.stages[0]).setDepth(91);
+    this.spoon = addArt(scene, this.bowlAt.x + 150, this.bowlAt.y + 40, m.spoon).setOrigin(m.spoonTip.x, m.spoonTip.y).setDepth(95).setAngle(25);
     [this.bowl, this.batter, this.spoon].forEach((o, i) => popIn(scene, o, i * 120, 500));
     if (m.voice.intro) app.voice.say(m.voice.intro, { interrupt: false });
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       const pt = this.stagePoint(p);
-      if (this.isEnding || Phaser.Math.Distance.Between(pt.x, pt.y, BOWL.x, BOWL.y) > 340) return;
+      if (this.isEnding || Phaser.Math.Distance.Between(pt.x, pt.y, this.bowlAt.x, this.bowlAt.y) > 340) return;
       this.stirring = true;
       this.last = this.clamp(pt);
       this.ctx.hand.hide();
@@ -56,7 +59,7 @@ export class MixStep extends BakeryStep {
       this.last = undefined;
     });
     this.ctx.setHint((count) => {
-      this.ctx.hand.showDrag({ x: BOWL.x - 150, y: BOWL.y }, { x: BOWL.x + 150, y: BOWL.y });
+      this.ctx.hand.showDrag({ x: this.bowlAt.x - 150, y: this.bowlAt.y }, { x: this.bowlAt.x + 150, y: this.bowlAt.y });
       if (m.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(m.voice.hint);
     });
     this.onCleanup(() => [this.bowl, this.batter, this.spoon].forEach((o) => o.destroy()));
@@ -64,17 +67,17 @@ export class MixStep extends BakeryStep {
 
   /** Keep the spoon inside the bowl. */
   private clamp(p: { x: number; y: number }): { x: number; y: number } {
-    const dx = p.x - BOWL.x;
-    const dy = p.y - BOWL.y;
+    const dx = p.x - this.bowlAt.x;
+    const dy = p.y - this.bowlAt.y;
     const d = Math.hypot(dx, dy);
     const max = 220;
-    return d > max ? { x: BOWL.x + (dx * max) / d, y: BOWL.y + (dy * max) / d } : p;
+    return d > max ? { x: this.bowlAt.x + (dx * max) / d, y: this.bowlAt.y + (dy * max) / d } : p;
   }
 
   private moveSpoon(p: { x: number; y: number }): void {
     this.spoon.setPosition(p.x, p.y);
     // The handle leans the way it's moving, like a real spoon being pushed round.
-    const lean = Phaser.Math.Clamp((p.x - BOWL.x) * 0.08, -18, 18);
+    const lean = Phaser.Math.Clamp((p.x - this.bowlAt.x) * 0.08, -18, 18);
     this.spoon.angle = Phaser.Math.Linear(this.spoon.angle, 20 + lean, 0.25);
   }
 
@@ -95,7 +98,7 @@ export class MixStep extends BakeryStep {
       this.stage = stage;
       this.batter.setTexture(m.stages[stage]);
       squash(this.scene, this.batter, 0.12);
-      sparkleBurst(this.scene, BOWL.x, BOWL.y, 10);
+      sparkleBurst(this.scene, this.bowlAt.x, this.bowlAt.y, 10);
       app.audio.playSfx('pop');
     }
     if (p >= 1) this.done();
@@ -106,11 +109,11 @@ export class MixStep extends BakeryStep {
     this.stirring = false;
     this.ctx.hand.hide();
     stretch(this.scene, this.batter, 0.15);
-    sparkleBurst(this.scene, BOWL.x, BOWL.y, 26);
+    sparkleBurst(this.scene, this.bowlAt.x, this.bowlAt.y, 26);
     app.audio.playSfx('sparkle');
     app.haptics.play('success');
     if (this.recipe.mix.voice.done) app.voice.say(this.recipe.mix.voice.done);
-    this.scene.tweens.add({ targets: this.spoon, x: BOWL.x + 330, y: BOWL.y - 160, angle: 40, duration: 500, ease: 'Back.easeIn' });
+    this.scene.tweens.add({ targets: this.spoon, x: this.bowlAt.x + 330, y: this.bowlAt.y - 160, angle: 40, duration: 500, ease: 'Back.easeIn' });
     this.scene.time.delayedCall(1500, () => this.finish());
   }
 }
@@ -122,7 +125,6 @@ export class MixStep extends BakeryStep {
  */
 export class PourStep extends BakeryStep {
   private bowl!: Phaser.GameObjects.Image;
-  private home = { x: 1330, y: 520 };
   private holding = false;
   private grab = { x: 0, y: 0 };
   private pouring = false;
@@ -131,9 +133,9 @@ export class PourStep extends BakeryStep {
   start(): void {
     const { scene, pan } = this;
     const v = this.recipe.pour.voice;
-    pan.container.setVisible(true).setPosition(640, 690);
+    pan.container.setVisible(true).setPosition(this.recipe.pour.panAt.x, this.recipe.pour.panAt.y);
     popIn(scene, pan.container, 0, 600);
-    this.bowl = addArt(scene, this.home.x, this.home.y, this.recipe.pour.bowl).setDepth(300);
+    this.bowl = addArt(scene, this.recipe.pour.home.x, this.recipe.pour.home.y, this.recipe.pour.bowl).setDepth(300);
     popIn(scene, this.bowl, 300, 500);
     if (v.intro) app.voice.say(v.intro, { interrupt: false });
 
@@ -245,7 +247,7 @@ export class PourStep extends BakeryStep {
   }
 
   private goHome(): void {
-    this.scene.tweens.add({ targets: this.bowl, x: this.home.x, y: this.home.y, angle: 0, duration: 450, ease: 'Sine.easeInOut' });
+    this.scene.tweens.add({ targets: this.bowl, x: this.recipe.pour.home.x, y: this.recipe.pour.home.y, angle: 0, duration: 450, ease: 'Sine.easeInOut' });
   }
 
   private done(): void {

@@ -12,18 +12,6 @@
 export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'common.tapToPlay': 'Tap the big button... to play!',
   'common.letsCook': "Let's cook together, {name}!",
-  'common.greatJob': [
-    'Great job, {name}!',
-    'Super job, {name}!',
-    'You are such a good cook, {name}!',
-  ],
-  'common.wow': 'Wow!',
-  'common.youDidIt': [
-    'You did it!',
-    'Look what you made!',
-    'All by yourself!',
-  ],
-  'common.again': "Let's do it again!",
   'common.breakTime': 'Time for a little rest now. You did so much cooking today, {name}!',
   'common.sleepy': 'Shhh... Chef is sleeping.',
   'hub.hello': 'Hi, friend! What should we make today, {name}?',
@@ -34,12 +22,6 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'hub.stickers': 'Ooh, look at all your stickers!',
   'chef.hello': "Hi, friend! I'm Chef! Let's cook!",
   'chef.giggle': 'Hee hee hee! That tickles!',
-  'chef.yum': [
-    'Yummy!',
-    'Yummy, yummy!',
-    'Delicious!',
-  ],
-  'chef.wow': 'Ooh, wow!',
   'number.1': 'One!',
   'number.2': 'Two!',
   'number.3': 'Three!',

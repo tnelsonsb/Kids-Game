@@ -2,7 +2,13 @@ import { addArt } from '../art';
 import { popIn } from '../fx/juice';
 import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
-import { BlendStep, DecorateStep, type DrinkContext, FruitStep, MilkStep, PourGlassStep, SipStep } from './steps';
+import { BlendStep } from './steps/BlendStep';
+import { DecorateStep } from './steps/DecorateStep';
+import type { DrinkContext } from './steps/DrinkStep';
+import { FruitStep } from './steps/FruitStep';
+import { MilkStep } from './steps/MilkStep';
+import { PourGlassStep } from './steps/PourGlassStep';
+import { SipStep } from './steps/SipStep';
 import type { DrinkRecipe, Fruit } from './types';
 import { Vessel } from './Vessel';
 

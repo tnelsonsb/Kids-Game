@@ -21,6 +21,8 @@ export interface BakeryRecipe extends ActivityBasics {
   icons: { mix: string; pour: string; bake: string; frost: string; sprinkles: string; treats: string; serve: string };
 
   mix: {
+    /** Where the mixing bowl sits (stage center of the bowl). */
+    at: Point;
     bowl: string;
     /** Batter pictures from lumpy to smooth (inside the bowl). */
     stages: string[];
@@ -35,6 +37,10 @@ export interface BakeryRecipe extends ActivityBasics {
   pour: {
     /** The bowl seen from the side (spout on the left). */
     bowl: string;
+    /** Where the bowl waits while not pouring. */
+    home: Point;
+    /** Where the pan sits while being filled (moved left, to make room for the bowl). */
+    panAt: Point;
     voice: StepVoice;
   };
   pan: {
@@ -79,6 +85,8 @@ export interface BakeryRecipe extends ActivityBasics {
     /** Where the bag's tip is relative to its picture center. */
     bagTip: Point;
     colors: FrostingColor[];
+    /** Where the bags stand: columns (stage x) and the top/bottom rows (stage y). */
+    bagsAt: { columns: number[]; top: number; bottom: number };
     voice: StepVoice;
   };
   sprinkles: {

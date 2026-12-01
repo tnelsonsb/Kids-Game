@@ -86,7 +86,7 @@ src/
                      Treats, BakeryServeStep)
     drinks/          DRINK ENGINE (blender drinks): DrinkScene plays a DrinkRecipe (types.ts);
                      Vessel (see-through jar/glass with a drawn liquid: any level/color, wavy top),
-                     steps.ts (Fruit, Milk, Blend = hold button, color = mix of fruit colors,
+                     steps/ one file per step (DrinkStep base; Fruit, Milk, Blend = hold button, color = mix of fruit colors,
                      PourGlass = very forgiving, Decorate, Sip). Fruit colors mix like paint on a
                      red-yellow-blue wheel (mixFruitColors).
                      All three engines extend scenes/ActivityScene and use the shared widgets.
@@ -115,6 +115,8 @@ src/
   New art: add a flat drawing to `art/flat/<group>/` and run `npm run draw-art`; its size comes
   from the drawing's width/height (manifests/artImages.ts + drawnImages.ts are GENERATED; the
   IMAGES list has no hand entries). A `.png/.webp` with the same name overrides the `.svg`.
+- **Layout is recipe data**: engines never hard-code where things stand (bowl, bags, pan spots
+  live in the recipe), so a second food on the same engine is data only.
 - **Memory (iPad 8)**: only shared groups (ui, chef, bear, chars, stickers, every `*.sticker-*`,
   bg.kitchen) load at startup. Each activity lists its picture groups in `art` (registry);
   LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
@@ -180,7 +182,7 @@ offline packaging, before going native):
 5. Once approved, remind the owner to commit to git.
 
 ## Milestones
-1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden).
+1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden; loaded only on the dev server by main.ts).
 2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
 3. ✅ Chef character, title logo, per-step backgrounds + music (title/kitchen/oven/party),
    new sfx (tick, clunk, slice, yum, rise), steam/bubbles/crumbs/drag trails, 6 stickers,

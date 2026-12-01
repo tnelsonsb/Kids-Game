@@ -34,9 +34,12 @@ export class FrostStep extends BakeryStep {
     const f = this.recipe.frost;
     this.color = f.colors[0];
     this.fillSpots = new CoverageGrid(this.recipe.pan.innerRadius, 18).uncovered();
-    const rows = Math.ceil(f.colors.length / 2);
+    const at = f.bagsAt;
+    const cols = at.columns.length;
+    const rows = Math.ceil(f.colors.length / cols);
     f.colors.forEach((color, i) => {
-      const home = { x: i % 2 ? 1510 : 1370, y: 300 + (Math.floor(i / 2) * 640) / Math.max(1, rows - 1) };
+      const row = Math.floor(i / cols);
+      const home = { x: at.columns[i % cols], y: at.top + (row * (at.bottom - at.top)) / Math.max(1, rows - 1) };
       const parts = this.makeBag(color, home.x, home.y, 0.68).setDepth(300);
       popIn(scene, parts, 100 + i * 80);
       this.onCleanup(idleWiggle(scene, parts, 1800, 5000));
@@ -195,6 +198,8 @@ export class SprinkleStep extends BakeryStep {
   private lastSound = 0;
   private dropped = 0;
   private button?: Phaser.GameObjects.Image;
+  /** Cupcakes with new sprinkles waiting to be drawn. */
+  private dirty = new Set<Cupcake>();
 
   start(): void {
     const { scene } = this;
@@ -228,6 +233,7 @@ export class SprinkleStep extends BakeryStep {
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     this.onCleanup(() => {
       scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this);
+      this.flush();
       this.jar.destroy();
       this.button?.destroy();
     });
@@ -242,7 +248,14 @@ export class SprinkleStep extends BakeryStep {
     });
   }
 
+  /** Draw the sprinkles that landed since last frame: one redraw per cupcake per frame. */
+  private flush(): void {
+    for (const c of this.dirty) c.commit('sprinkles');
+    this.dirty.clear();
+  }
+
   private update(time: number): void {
+    this.flush();
     if (!this.holding || this.isEnding || time - this.lastDrop < 50) return;
     this.lastDrop = time;
     this.jar.angle = 150 + Math.sin(time / 45) * 10; // upside down, shaking
@@ -262,7 +275,7 @@ export class SprinkleStep extends BakeryStep {
         const d = Math.hypot(l.x, l.y);
         const k = d > lim ? lim / d : 1;
         c.stamp('sprinkles', key, l.x * k, l.y * k, { angle: Math.random() * 360 });
-        c.commit('sprinkles');
+        this.dirty.add(c); // drawn on the next frame, together with the others
         c.grids.sprinkles.mark(l.x * k, l.y * k, 22);
         this.landed();
       });
