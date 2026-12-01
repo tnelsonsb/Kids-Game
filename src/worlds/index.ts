@@ -32,7 +32,7 @@ registerWorld({
   hello: 'garage.hello',
   pick: 'garage.pick',
   backdrop: 'garage.bg-room',
-  music: 'title',
+  music: 'garage',
   companion: 'none',
   art: ['garage'],
   // The four vehicles arrive in milestones 7 and 8; until then their tiles say "soon".

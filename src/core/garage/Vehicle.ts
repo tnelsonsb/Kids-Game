@@ -1,0 +1,117 @@
+import Phaser from 'phaser';
+import { addArt, setBaseScale } from '../art';
+import { PuppetBear } from '../ui/PuppetBear';
+import type { VehiclePiece, VehicleRecipe } from './types';
+
+/**
+ * THE VEHICLE being built: one container (its middle = 0, 0) holding every piece put
+ * on so far. Pieces stack in the order they're added; accessories go in a layer on
+ * top. Painting tints every "paint" piece at once. Bear can sit in the driver's seat
+ * (just in front of the "seat" piece, behind the body, so he shows through the window).
+ */
+export class Vehicle {
+  readonly container: Phaser.GameObjects.Container;
+  readonly wheels: Phaser.GameObjects.Image[] = [];
+  readonly flashers: Array<{ img: Phaser.GameObjects.Image; colors: number[] }> = [];
+  /** Hose / water point etc. can be found by piece key. */
+  readonly byKey = new Map<string, Phaser.GameObjects.Image>();
+  private paintables: Phaser.GameObjects.Image[] = [];
+  private seat?: Phaser.GameObjects.Image;
+  private stickers?: Phaser.GameObjects.Container;
+  driver?: PuppetBear;
+  color: number;
+  painted = false;
+
+  constructor(
+    private scene: Phaser.Scene,
+    private recipe: VehicleRecipe,
+  ) {
+    const at = recipe.build.at;
+    this.container = scene.add.container(at.x, at.y).setDepth(100);
+    setBaseScale(this.container, 1);
+    this.color = recipe.primer;
+    for (const p of recipe.frame) this.add(p);
+  }
+
+  get x(): number {
+    return this.container.x;
+  }
+  get y(): number {
+    return this.container.y;
+  }
+
+  /** Put a piece on (no animation). */
+  add(p: VehiclePiece): Phaser.GameObjects.Image {
+    const img = addArt(this.scene, p.at.x, p.at.y, p.key);
+    this.container.add(img);
+    if (p.paint) {
+      img.setTint(this.color);
+      this.paintables.push(img);
+    }
+    if (p.wheel) this.wheels.push(img);
+    if (p.flash) this.flashers.push({ img, colors: p.flash });
+    if (p.seat) this.seat = img;
+    this.byKey.set(p.key, img);
+    // Stickers always stay on top of the parts.
+    if (this.stickers) this.container.bringToTop(this.stickers);
+    return img;
+  }
+
+  /** The whole body becomes this color at once. */
+  paint(color: number): void {
+    this.color = color;
+    this.painted = true;
+    for (const img of this.paintables) img.setTint(color);
+  }
+
+  /** Stick an accessory on at a spot relative to the vehicle's middle. */
+  stick(key: string, x: number, y: number, scale: number, angle = 0): Phaser.GameObjects.Image {
+    if (!this.stickers) {
+      this.stickers = this.scene.add.container(0, 0);
+      this.container.add(this.stickers);
+    }
+    const img = addArt(this.scene, x, y, key).setAngle(angle);
+    img.setScale(img.scaleX * scale);
+    setBaseScale(img, img.scaleX);
+    this.stickers.add(img);
+    return img;
+  }
+
+  /** A stage point in the vehicle's own coordinates. */
+  toLocal(x: number, y: number): { x: number; y: number } {
+    const c = this.container;
+    const s = c.scaleX || 1;
+    return { x: (x - c.x) / s, y: (y - c.y) / s };
+  }
+
+  /** A point in the vehicle's coordinates on the stage. */
+  toWorld(x: number, y: number): { x: number; y: number } {
+    const c = this.container;
+    return { x: c.x + x * c.scaleX, y: c.y + y * c.scaleY };
+  }
+
+  /** Is this stage point on the vehicle (its touch box)? `pad` makes the box bigger. */
+  hits(x: number, y: number, pad = 0): boolean {
+    const l = this.toLocal(x, y);
+    const b = this.recipe.build.hitBox;
+    return l.x > b.x - pad && l.x < b.x + b.w + pad && l.y > b.y - pad && l.y < b.y + b.h + pad;
+  }
+
+  /** Bear climbs into the driver's seat. */
+  seatDriver(): PuppetBear {
+    const d = this.recipe.driver;
+    const bear = new PuppetBear(this.scene, d.at.x, d.at.y);
+    bear.container.setScale(d.scale);
+    setBaseScale(bear.container, d.scale);
+    const i = this.seat ? this.container.getIndex(this.seat) + 1 : 0;
+    this.container.addAt(bear.container, i);
+    this.driver = bear;
+    return bear;
+  }
+
+  /** Wheels turn (call every frame while moving; `dist` = stage px moved). */
+  roll(dist: number): void {
+    const r = 70;
+    for (const w of this.wheels) w.angle += (dist / (r * this.container.scaleX)) * (180 / Math.PI);
+  }
+}

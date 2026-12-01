@@ -129,6 +129,53 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     });
   },
 
+  // --- the garage -------------------------------------------------------------------
+
+  /** A wrench ratchet: quick clicky turns as a part snaps on. */
+  ratchet(s, t, p) {
+    for (let i = 0; i < 6; i++) {
+      noiseBurst(s, t + i * 0.055, { dur: 0.03, peak: 0.3, filter: 'bandpass', freq: 3200 * p, q: 4 });
+      tone(s, t + i * 0.055, { type: 'square', f0: 900 * p, dur: 0.02, peak: 0.04, attack: 0.001 });
+    }
+    tone(s, t + 0.36, { f0: 520 * p, f1: 780 * p, dur: 0.12, peak: 0.18 });
+  },
+
+  /** A friendly engine "vroom": a low rumble that revs up. */
+  vroom(s, t, p) {
+    tone(s, t, { type: 'sawtooth', f0: 55 * p, f1: 120 * p, dur: 0.9, peak: 0.12, attack: 0.05, vibrato: { rate: 28, depth: 12 } });
+    tone(s, t, { type: 'triangle', f0: 110 * p, f1: 240 * p, dur: 0.9, peak: 0.1, attack: 0.05 });
+    noiseBurst(s, t, { dur: 0.9, peak: 0.1, filter: 'lowpass', freq: 400, freqEnd: 900, attack: 0.05 });
+  },
+
+  /** A gentle "wee-woo" siren (two rounds). */
+  siren(s, t, p) {
+    for (let i = 0; i < 2; i++) {
+      tone(s, t + i * 0.5, { type: 'triangle', f0: 740 * p, dur: 0.25, peak: 0.16, attack: 0.02, vibrato: { rate: 9, depth: 6 } });
+      tone(s, t + i * 0.5 + 0.25, { type: 'triangle', f0: 590 * p, dur: 0.25, peak: 0.16, attack: 0.02, vibrato: { rate: 9, depth: 6 } });
+    }
+  },
+
+  /** A cheerful two-note toot. */
+  honk(s, t, p) {
+    for (const [d, f] of [[0, 392], [0.18, 494]] as const) {
+      tone(s, t + d, { type: 'square', f0: f * p, dur: 0.16, peak: 0.07, attack: 0.01 });
+      tone(s, t + d, { type: 'triangle', f0: f * p, dur: 0.16, peak: 0.16, attack: 0.01 });
+    }
+  },
+
+  /** A hose spraying: a soft hissing whoosh. */
+  spray(s, t) {
+    noiseBurst(s, t, { dur: 2, peak: 0.16, filter: 'bandpass', freq: 2600, freqEnd: 1800, q: 0.8, attack: 0.15 });
+  },
+
+  /** Water landing: a splashy patter. */
+  splash(s, t, p) {
+    noiseBurst(s, t, { dur: 0.45, peak: 0.3, filter: 'lowpass', freq: 2400, freqEnd: 500, q: 1 });
+    for (let i = 0; i < 8; i++) {
+      tone(s, t + rand(0, 0.4), { f0: rand(700, 1300) * p, f1: rand(300, 500) * p, dur: 0.06, peak: 0.06 });
+    }
+  },
+
   /** A marimba note. Used for counting: pass a rising pitch for each number. */
   note(s, t, p) {
     const f = midiToFreq(72) * p;

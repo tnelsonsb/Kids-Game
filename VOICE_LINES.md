@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 304.
+Recorded by you so far: **0** of 355.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -133,6 +133,62 @@ Recorded by you so far: **0** of 304.
 | 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
 | 🤖 | `cupcake.again~2.m4a` | Want to bake more cupcakes? |
 | 🤖 | `cupcake.again~3.m4a` | Should we make more cupcakes? |
+
+## Fire truck
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `firetruck.name.m4a` | Fire truck! |
+| 🤖 | `firetruck.intro.m4a` | Let's build a fire truck! |
+| 🤖 | `firetruck.build.intro.m4a` | Put the parts... on the fire truck! |
+| 🤖 | `firetruck.build.hint.m4a` | Drag the part... onto the truck! |
+| 🤖 | `firetruck.build.hint~2.m4a` | Where does it go? Put it on the truck! |
+| 🤖 | `firetruck.build.done.m4a` | Ta-da! We built a fire truck! |
+| 🤖 | `firetruck.build.done~2.m4a` | Look! A fire truck! |
+| 🤖 | `firetruck.part.body.m4a` | The truck! |
+| 🤖 | `firetruck.part.wheel.m4a` | A wheel! |
+| 🤖 | `firetruck.part.wheel~2.m4a` | Round and round! |
+| 🤖 | `firetruck.part.ladder.m4a` | The ladder! |
+| 🤖 | `firetruck.paint.intro.m4a` | Let's paint the fire truck! Pick a color! |
+| 🤖 | `firetruck.paint.hint.m4a` | Drag a paint can... onto the truck! |
+| 🤖 | `firetruck.paint.hint~2.m4a` | Which color? Drag it onto the truck! |
+| 🤖 | `firetruck.paint.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `firetruck.paint.done.m4a` | What a beautiful truck! |
+| 🤖 | `firetruck.paint.done~2.m4a` | Ooh, so shiny! |
+| 🤖 | `firetruck.paint.red.m4a` | Red! |
+| 🤖 | `firetruck.paint.orange.m4a` | Orange! |
+| 🤖 | `firetruck.paint.yellow.m4a` | Yellow! |
+| 🤖 | `firetruck.paint.green.m4a` | Green! |
+| 🤖 | `firetruck.paint.blue.m4a` | Blue! |
+| 🤖 | `firetruck.paint.purple.m4a` | Purple! |
+| 🤖 | `firetruck.paint.pink.m4a` | Pink! |
+| 🤖 | `firetruck.paint.white.m4a` | White! |
+| 🤖 | `firetruck.acc.intro.m4a` | Now let's add some fun things! |
+| 🤖 | `firetruck.acc.hint.m4a` | Put a sticker... on the truck! |
+| 🤖 | `firetruck.acc.hint~2.m4a` | Drag something fun... onto the truck! |
+| 🤖 | `firetruck.acc.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `firetruck.acc.done.m4a` | What a cool fire truck! |
+| 🤖 | `firetruck.acc.done~2.m4a` | So fancy! |
+| 🤖 | `firetruck.acc.star.m4a` | Star! |
+| 🤖 | `firetruck.acc.heart.m4a` | Heart! |
+| 🤖 | `firetruck.acc.flame.m4a` | Flames! |
+| 🤖 | `firetruck.acc.bolt.m4a` | Lightning! |
+| 🤖 | `firetruck.acc.smiley.m4a` | Smiley face! |
+| 🤖 | `firetruck.acc.flag.m4a` | Flag! |
+| 🤖 | `firetruck.acc.horn.m4a` | Horn! |
+| 🤖 | `firetruck.acc.light.m4a` | Light! |
+| 🤖 | `firetruck.drive.intro.m4a` | Bear wants to drive! Hop in, Bear! |
+| 🤖 | `firetruck.drive.intro~2.m4a` | Here comes Bear! Let's go! |
+| 🤖 | `firetruck.drive.hint.m4a` | Tap the truck... for the siren! |
+| 🤖 | `firetruck.drive.hint~2.m4a` | Wee-woo! Tap the truck! |
+| 🤖 | `firetruck.drive.special.m4a` | Oh! A little fire! Tap to spray the water! |
+| 🤖 | `firetruck.drive.special~2.m4a` | Quick! Tap to spray the fire! |
+| 🤖 | `firetruck.drive.cheer.m4a` | You did it! The fire is out! |
+| 🤖 | `firetruck.drive.cheer~2.m4a` | Splash! The fire is all gone! Thank you, {name}! |
+| 🤖 | `firetruck.sticker.m4a` | You got a sticker! |
+| 🤖 | `firetruck.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `firetruck.again.m4a` | Should we build another fire truck? |
+| 🤖 | `firetruck.again~2.m4a` | Want to build one more? |
 
 ## Pizza
 

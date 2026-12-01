@@ -193,9 +193,153 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 100,
     "height": 100
   },
+  "firetruck.body": {
+    "width": 677,
+    "height": 302
+  },
+  "firetruck.details": {
+    "width": 696,
+    "height": 206
+  },
+  "firetruck.frame": {
+    "width": 677,
+    "height": 86
+  },
+  "firetruck.glass": {
+    "width": 139,
+    "height": 125
+  },
+  "firetruck.interior": {
+    "width": 149,
+    "height": 134
+  },
+  "firetruck.ladder": {
+    "width": 427,
+    "height": 96
+  },
+  "firetruck.siren": {
+    "width": 101,
+    "height": 67
+  },
+  "garage.acc-bolt": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-flag": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-flame": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-heart": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-horn": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-light": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-smiley": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.acc-star": {
+    "width": 120,
+    "height": 120
+  },
+  "garage.bg-road": {
+    "width": 2000,
+    "height": 1400
+  },
   "garage.bg-room": {
     "width": 2000,
     "height": 1400
+  },
+  "garage.bin-back": {
+    "width": 260,
+    "height": 170
+  },
+  "garage.bin-front": {
+    "width": 260,
+    "height": 130
+  },
+  "garage.can-body": {
+    "width": 160,
+    "height": 180
+  },
+  "garage.can-paint": {
+    "width": 160,
+    "height": 180
+  },
+  "garage.fire-logs": {
+    "width": 240,
+    "height": 110
+  },
+  "garage.flame": {
+    "width": 160,
+    "height": 200
+  },
+  "garage.house": {
+    "width": 260,
+    "height": 260
+  },
+  "garage.lift": {
+    "width": 880,
+    "height": 220
+  },
+  "garage.step-build": {
+    "width": 90,
+    "height": 90
+  },
+  "garage.step-decorate": {
+    "width": 90,
+    "height": 90
+  },
+  "garage.step-drive": {
+    "width": 90,
+    "height": 90
+  },
+  "garage.step-paint": {
+    "width": 90,
+    "height": 90
+  },
+  "garage.sticker-fire-truck": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-helmet": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-hose": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-ladder": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-siren": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-wrench": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.tree": {
+    "width": 220,
+    "height": 300
+  },
+  "garage.wheel": {
+    "width": 173,
+    "height": 173
   },
   "pizza.bin-back": {
     "width": 260,

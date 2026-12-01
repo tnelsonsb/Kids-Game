@@ -6,7 +6,7 @@ import { midiToFreq, noiseBurst, tone, type SynthContext } from './tools';
  * Each bar has 8 steps (eighth notes).
  *
  * Moods: title (bouncy), kitchen (calm, for cooking), oven (playful tick-tock),
- * party (celebration).
+ * party (celebration), garage (a toe-tapping workshop shuffle), drive (zippy road trip).
  *
  * These are placeholders. Drop a real music file named after the music id
  * (e.g. src/assets/audio/music/kitchen.mp3) and it replaces the loop automatically.
@@ -127,6 +127,47 @@ export const SONGS: Record<string, Song> = {
     ],
     lead: 'flute',
     bell: true,
+  },
+  garage: {
+    bpm: 112,
+    chords: [G, C, D, G, Em, C, D, G],
+    bassRoots: [43, 36, 38, 43, 40, 36, 38, 43],
+    bassPattern: [1, 0, 1, 1, 1, 0, 1, 0],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      79, _, 79, 81, 83, _, 79, _,
+      76, _, 76, 79, 84, _, _, _,
+      81, _, 78, _, 74, _, 78, 81,
+      79, _, _, _, 74, _, _, _,
+      76, _, 79, _, 83, _, 81, 79,
+      76, _, 72, _, 76, 79, 84, _,
+      81, _, 83, _, 81, _, 78, _,
+      79, _, _, _, 67, _, _, _,
+    ],
+    wood: [0.5, 0, 0.3, 0, 0.5, 0, 0.3, 0.2],
+    kick: [0.7, 0, 0, 0, 0.6, 0, 0, 0],
+    clap: [0, 0, 0.45, 0, 0, 0, 0.45, 0],
+  },
+  drive: {
+    bpm: 140,
+    chords: [C, F, C, G, Am, F, G, C],
+    bassRoots: [36, 41, 36, 43, 45, 41, 43, 36],
+    bassPattern: [1, 0, 1, 0, 1, 0, 1, 1],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      72, 76, 79, _, 79, _, 76, _,
+      77, _, 81, _, 84, _, 81, _,
+      79, 76, 72, _, 76, _, 79, _,
+      74, _, 79, _, 83, _, _, _,
+      81, _, 76, _, 81, _, 84, _,
+      81, _, 77, _, 72, _, 77, _,
+      79, _, 83, _, 86, _, 83, _,
+      84, _, 79, _, 72, _, _, _,
+    ],
+    bell: true,
+    shaker: [0.5, 0.3, 0.5, 0.3, 0.5, 0.3, 0.5, 0.3],
+    kick: [0.8, 0, 0.5, 0, 0.8, 0, 0.5, 0],
+    clap: [0, 0, 0.6, 0, 0, 0, 0.6, 0],
   },
   party: {
     bpm: 132,
