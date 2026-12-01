@@ -7,7 +7,20 @@ import { COMMON_VOICE_LINES } from '../src/manifests/voiceLines.ts';
 
 export interface VoiceGroup {
   title: string;
-  lines: Record<string, string>;
+  /** id -> words, or a list of ways to say it (the game picks one at random). */
+  lines: Record<string, string | string[]>;
+}
+
+/**
+ * One entry per clip: a line with three ways of saying it becomes "id", "id~2", "id~3"
+ * (must match variantId() in src/core/voice/VoicePlayer.ts).
+ */
+export function clipLines(lines: Record<string, string | string[]>): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const [id, text] of Object.entries(lines)) {
+    (Array.isArray(text) ? text : [text]).forEach((t, i) => (out[i === 0 ? id : `${id}~${i + 1}`] = t));
+  }
+  return out;
 }
 
 /** "rainbow-pizza" -> "Rainbow pizza" */
@@ -25,13 +38,13 @@ export async function voiceGroups(): Promise<VoiceGroup[]> {
     if (!file) continue;
     const mod = (await import(pathToFileURL(file).href)) as Record<string, unknown>;
     for (const [name, value] of Object.entries(mod)) {
-      if (name.endsWith('_VOICE') && value && typeof value === 'object') groups.push({ title: titleOf(dir), lines: value as Record<string, string> });
+      if (name.endsWith('_VOICE') && value && typeof value === 'object') groups.push({ title: titleOf(dir), lines: value as Record<string, string | string[]> });
     }
   }
   return groups;
 }
 
-/** Every line in one object (id -> text). */
+/** Every clip to make, in one object (clip id -> text). */
 export async function allVoiceLines(): Promise<Record<string, string>> {
-  return Object.assign({}, ...(await voiceGroups()).map((g) => g.lines));
+  return Object.assign({}, ...(await voiceGroups()).map((g) => clipLines(g.lines)));
 }

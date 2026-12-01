@@ -83,7 +83,10 @@ export class FruitStep extends DrinkStep {
     this.held = undefined;
     const { img, fruit } = held;
     const jar = this.ctx.jar;
-    const near = Math.abs(img.x - jar.x) < 220 && img.y > jar.y - 380 && img.y < jar.y + 260;
+    // Very generous: anywhere over the blender (jar, base, or the air above it) counts,
+    // checked at the fruit and at the finger just under it. Only the baskets' columns don't.
+    const over = (x: number, y: number) => Math.abs(x - jar.x) < 420 && y < jar.y + 420;
+    const near = over(img.x, img.y) || over(img.x, img.y + 60);
     if (!near || this.isEnding || this.ctx.fruits.length >= this.recipe.fruits.maxPieces) {
       app.audio.playSfx('dropBack');
       this.scene.tweens.add({ targets: img, x: fruit.bin.x, y: fruit.bin.y, alpha: 0, scale: baseScale(img).x * 0.4, duration: 400, onComplete: () => img.destroy() });

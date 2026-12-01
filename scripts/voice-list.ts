@@ -1,9 +1,10 @@
 // Writes VOICE_LINES.md: every line the game says, with the exact file name to
 // record it as. Run with:  npm run voice-list
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { voiceGroups } from './voiceSources.ts';
+import { clipLines, voiceGroups } from './voiceSources.ts';
 
-const groups: Array<[string, Record<string, string>]> = (await voiceGroups()).map((g) => [g.title, g.lines]);
+// Lines with several ways of saying them get one row (and one file) per way: id, id~2, id~3.
+const groups: Array<[string, Record<string, string>]> = (await voiceGroups()).map((g) => [g.title, clipLines(g.lines)]);
 
 const dir = 'src/assets/voice';
 // Clips made by `npm run make-voice` are listed in _generated.json; anything else is yours.
@@ -29,10 +30,13 @@ Everything the game says out loud. To replace the robot voice with yours:
 2. Save/share it as **exactly** the file name shown (e.g. \`pizza.intro.m4a\`).
 3. Put it in \`src/assets/voice/\`. That's it. The game uses it automatically.
 
+Some lines have a few ways of saying them (\`id.m4a\`, \`id~2.m4a\`, ...): the game picks one at
+random each time, so it doesn't sound the same over and over. Record as many as you like.
+
 \`{name}\` = your child's name (set in the parent settings). When you record those lines, just
 say the name, or leave it out to keep them usable for any child.
 
-Lines without your own recording use the generated "Kristin" voice (\`npm run make-voice\`).
+Lines without your own recording use the generated "teacher" voice (\`npm run make-voice\`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
 Recorded by you so far: **${recorded.size}** of ${groups.reduce((n, [, g]) => n + Object.keys(g).length, 0)}.

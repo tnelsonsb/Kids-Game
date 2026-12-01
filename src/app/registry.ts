@@ -21,7 +21,7 @@ export interface ActivityDefinition {
   /** The scene key to start when the tile is tapped. */
   entryScene: string;
   /** Voice lines this activity adds (id -> text). */
-  voiceLines?: Record<string, string>;
+  voiceLines?: Record<string, string | string[]>;
   /**
    * The picture groups this activity uses (folders in src/assets/images), loaded when
    * it starts and released back at the hub, e.g. ["cupcake", "pizza"] (it borrows the

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { addArt } from '../art';
+import { addArt, setBaseScale } from '../art';
 import { idleWiggle, popIn, squash } from '../fx/juice';
 
 export interface BinItem {
@@ -25,22 +25,27 @@ export class Bins<T extends BinItem> {
     onCleanup: (fn: () => void) => void,
     opts: { samples?: number; sampleScale?: number } = {},
   ) {
+    // Samples sit high in the bin and the front panel is low and short, so little
+    // ones can see what's inside each bin.
     const spots = [
-      { x: -55, y: -18 },
-      { x: 0, y: -30 },
-      { x: 55, y: -16 },
-      { x: -25, y: -2 },
-      { x: 30, y: 0 },
+      { x: -55, y: -42 },
+      { x: 0, y: -56 },
+      { x: 55, y: -40 },
+      { x: -25, y: -22 },
+      { x: 30, y: -20 },
     ].slice(0, opts.samples ?? 5);
     items.forEach((item, i) => {
       const { x, y } = item.bin;
       const back = addArt(scene, x, y, art.back).setDepth(140);
       const samples = spots.map((o) => {
         const s = addArt(scene, x + o.x, y + o.y, item.key).setDepth(145).setAngle(Phaser.Math.Between(-25, 25));
-        if (opts.sampleScale) s.setScale(s.scaleX * opts.sampleScale);
+        s.setScale(s.scaleX * 1.1 * (opts.sampleScale ?? 1));
+        setBaseScale(s, s.scaleX);
         return s;
       });
-      const front = addArt(scene, x, y + 38, art.front).setDepth(150);
+      const front = addArt(scene, x, y + 56, art.front).setDepth(150);
+      front.setScale(front.scaleX, front.scaleY * 0.7);
+      setBaseScale(front, front.scaleX, front.scaleY);
       const all = [back, ...samples, front];
       all.forEach((p) => popIn(scene, p, 80 + i * 70));
       this.parts.push(...all);

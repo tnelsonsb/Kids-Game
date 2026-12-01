@@ -2,6 +2,12 @@ import type { AudioService } from '../../services/audio/AudioService';
 import type { SettingsService } from '../../services/settings/SettingsService';
 import type { SpeechService } from '../../services/speech/SpeechService';
 
+/** A line's words: one sentence, or a few ways of saying it (one is picked at random). */
+export type VoiceText = string | string[];
+
+/** The clip id of a line's n-th way of saying it: "pizza.done", "pizza.done~2", ... */
+export const variantId = (id: string, i: number): string => (i === 0 ? id : `${id}~${i + 1}`);
+
 export interface SayOptions {
   /** Stop whatever is being said and say this now (default true). */
   interrupt?: boolean;
@@ -12,7 +18,9 @@ export interface SayOptions {
  * falls back to the device's text-to-speech. Music dips while it talks.
  */
 export class VoicePlayer {
-  private lines: Record<string, string> = {};
+  private lines: Record<string, string[]> = {};
+  /** Which way of saying each line was used last, so the same one isn't picked twice in a row. */
+  private lastPick: Record<string, number> = {};
   private token = 0;
   private queue: Promise<void> = Promise.resolve();
   private speakingListeners = new Set<(speaking: boolean) => void>();
@@ -26,8 +34,8 @@ export class VoicePlayer {
   ) {}
 
   /** Activities call this to add their own lines. */
-  register(lines: Record<string, string>): void {
-    Object.assign(this.lines, lines);
+  register(lines: Record<string, VoiceText>): void {
+    for (const [id, text] of Object.entries(lines)) this.lines[id] = Array.isArray(text) ? text : [text];
   }
 
   has(id: string): boolean {
@@ -36,7 +44,11 @@ export class VoicePlayer {
 
   /** The text that would be spoken for a line (with the name filled in). */
   text(id: string): string {
-    const raw = this.lines[id] ?? '';
+    return this.textOf(id, 0);
+  }
+
+  private textOf(id: string, i: number): string {
+    const raw = this.lines[id]?.[i] ?? '';
     return fillName(raw, this.settings.get().childName.trim());
   }
 
@@ -88,22 +100,39 @@ export class VoicePlayer {
   }
 
   /** The clip for a line: the version with the child's name if there is one. */
-  private fileFor(id: string): string | undefined {
+  private fileFor(id: string, i: number): string | undefined {
+    const vid = variantId(id, i);
     const name = this.settings.get().childName.trim();
-    if (name && (this.lines[id] ?? '').includes('{name}')) {
-      const named = this.files[`${id}@${nameSlug(name)}`];
+    if (name && (this.lines[id]?.[i] ?? '').includes('{name}')) {
+      const named = this.files[`${vid}@${nameSlug(name)}`];
       if (named) return named;
     }
-    return this.files[id];
+    return this.files[vid];
+  }
+
+  /**
+   * Picks one way of saying a line at random (never the same one twice in a row).
+   * Only ways that have a clip are picked, unless none do (then the device voice reads one).
+   */
+  private pick(id: string): number {
+    const count = this.lines[id]?.length ?? 1;
+    let choices = [...Array(count).keys()];
+    const withClips = choices.filter((i) => this.fileFor(id, i));
+    if (withClips.length) choices = withClips;
+    if (choices.length > 1) choices = choices.filter((i) => i !== this.lastPick[id]);
+    const i = choices[Math.floor(Math.random() * choices.length)] ?? 0;
+    this.lastPick[id] = i;
+    return i;
   }
 
   private async play(id: string, token: number): Promise<void> {
     this.audio.duckMusic(true);
     this.setSpeaking(true);
     try {
-      const file = this.fileFor(id);
+      const i = this.pick(id);
+      const file = this.fileFor(id, i);
       if (file) await this.audio.playClip(file);
-      else await this.speech.speak(this.text(id));
+      else await this.speech.speak(this.textOf(id, i));
     } finally {
       if (token === this.token) {
         this.audio.duckMusic(false);

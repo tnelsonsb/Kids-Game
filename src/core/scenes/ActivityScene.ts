@@ -4,6 +4,7 @@ import { StepTracker } from '../cooking/StepTracker';
 import { popIn } from '../fx/juice';
 import { addBackdrop, switchBackdrop } from '../ui/Backdrop';
 import { createChef, type Chef } from '../ui/Chef';
+import { HoldHomeButton } from '../ui/HoldHomeButton';
 import { runFinale } from '../ui/Finale';
 import { BaseScene } from './BaseScene';
 import type { GameStep, GameStepContext } from './GameStep';
@@ -49,6 +50,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
   private tracker!: StepTracker;
   private hintFn?: (count: number) => void;
   private backdrop!: Phaser.GameObjects.Image;
+  private home!: HoldHomeButton;
 
   constructor(protected basics: ActivityBasics) {
     super(basics.sceneKey);
@@ -76,6 +78,8 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
       this.steps().map((s) => s.icon),
       'ui.step-check',
     );
+    // Hold the little house (top left) for a second to leave mid-game.
+    this.home = new HoldHomeButton(this, () => this.goTo('Hub'));
     this.useIdleHint({ firstDelayMs: 6000, repeatMs: 9000, onHint: (n) => this.hintFn?.(n) });
 
     // The chef keeps the child company (a tap makes him giggle; steps ignore taps up there).
@@ -109,6 +113,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
       chef: this.chef,
       setHint: (fn) => (this.hintFn = fn),
       complete: () => this.stepComplete(),
+      ignoreTouch: (x, y) => this.home.hits(x, y),
     });
     this.current.start();
   }
@@ -121,6 +126,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
       // The last step (serving) stays alive so the child can keep playing, but
       // its hints stop: the sticker is the focus now.
       this.hintFn = undefined;
+      this.home.hide(); // the finale has its own home button
       const r = this.basics;
       this.time.delayedCall(600, () =>
         runFinale(this, {

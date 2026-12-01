@@ -9,14 +9,15 @@ import { Bins } from '../ui/Bins';
 import { doneButton } from '../ui/DoneButton';
 import { BearTable, Feeder } from '../ui/ServeTable';
 import { BakeryStep } from './BakeryStep';
+import { CoverageGrid } from '../cooking/CoverageGrid';
 import type { Cupcake } from './Pan';
 import type { FrostingColor } from './types';
 import type { PlaceItem } from '../cooking/types';
 
 /**
- * FROST: big piping bags in different colors (two columns on the right). Tap a
- * color, then frost any cupcake: each one can be a different color (or several!).
- * A cupcake that's mostly frosted fills in the rest by itself. After two, a green
+ * FROST: big piping bags in different colors (two columns on the right). Drag a
+ * bag onto a cupcake (or tap a color, then a cupcake): its whole top fills with that
+ * color at once. Another color replaces it (colors never mix). After two, a green
  * check appears: tapping it frosts the others in cheerful colors. All frosted = done.
  */
 export class FrostStep extends BakeryStep {
@@ -24,14 +25,15 @@ export class FrostStep extends BakeryStep {
   private tool?: Phaser.GameObjects.Container;
   private color!: FrostingColor;
   private holding = false;
-  private last?: { x: number; y: number };
-  private lastSound = 0;
   private button?: Phaser.GameObjects.Image;
+  /** Spots that cover a whole cupcake top with frosting blobs. */
+  private fillSpots: Array<{ x: number; y: number }> = [];
 
   start(): void {
     const { scene } = this;
     const f = this.recipe.frost;
     this.color = f.colors[0];
+    this.fillSpots = new CoverageGrid(this.recipe.pan.innerRadius, 18).uncovered();
     const rows = Math.ceil(f.colors.length / 2);
     f.colors.forEach((color, i) => {
       const home = { x: i % 2 ? 1510 : 1370, y: 300 + (Math.floor(i / 2) * 640) / Math.max(1, rows - 1) };
@@ -47,9 +49,12 @@ export class FrostStep extends BakeryStep {
       if (!this.holding || !p.isDown || !this.tool) return;
       const pt = this.stagePoint(p);
       this.placeTool(pt);
-      this.paintAlong(pt);
+      this.frostUnder(pt, false);
     });
-    this.onInput('pointerup', () => this.release());
+    this.onInput('pointerup', (p: Phaser.Input.Pointer) => {
+      if (this.holding) this.frostUnder(this.stagePoint(p), true);
+      this.release();
+    });
     this.ctx.setHint((count) => {
       const c = this.pan.cupcakes.find((x) => !x.frosted);
       if (!c) return;
@@ -89,10 +94,9 @@ export class FrostStep extends BakeryStep {
     this.tool = this.makeBag(this.color, pt.x, pt.y, 0.8).setDepth(450).setAngle(-10);
     popIn(this.scene, this.tool, 0, 200);
     this.holding = true;
-    this.last = undefined;
     this.placeTool(pt);
     this.ctx.hand.hide();
-    this.paintAlong(pt);
+    this.frostUnder(pt, true);
   }
 
   private placeTool(pt: { x: number; y: number }): void {
@@ -109,31 +113,16 @@ export class FrostStep extends BakeryStep {
     if (tool) this.scene.tweens.add({ targets: tool, scale: 0, alpha: 0, duration: 200, onComplete: () => tool.destroy() });
   }
 
-  /** Paint frosting from the last point to this one, on whichever cupcake it's over. */
-  private paintAlong(pt: { x: number; y: number }): void {
-    const from = this.last ?? pt;
-    const dist = Phaser.Math.Distance.Between(from.x, from.y, pt.x, pt.y);
-    const steps = Math.max(1, Math.ceil(dist / 12));
-    const touched = new Set<Cupcake>();
-    for (let i = 1; i <= steps; i++) {
-      const x = Phaser.Math.Linear(from.x, pt.x, i / steps);
-      const y = Phaser.Math.Linear(from.y, pt.y, i / steps);
-      const c = this.pan.cupcakeAt(x, y, 1.05);
-      if (!c || c.frosted) continue;
-      const l = this.pan.toLocal(c, x, y);
-      this.blob(c, l.x, l.y, this.color.color);
-      touched.add(c);
-    }
-    this.last = pt;
-    for (const c of touched) {
-      c.commit('frost');
-      c.frostColor = this.color.color;
-      if (c.grids.frost.fraction >= this.recipe.frost.target) this.cupcakeDone(c);
-    }
-    if (touched.size && this.scene.time.now - this.lastSound > 180) {
-      this.lastSound = this.scene.time.now;
-      app.audio.playSfx('splat', { pitch: 0.9 + Math.random() * 0.3, volume: 0.5 });
-    }
+  /**
+   * The bag's tip is over a cupcake: the whole top fills with this color at once.
+   * Passing over only fills plain cupcakes; letting go (or pressing) on a frosted one
+   * swaps its color (colors never mix), so a drag across the pan doesn't repaint them all.
+   */
+  private frostUnder(pt: { x: number; y: number }, recolor: boolean): void {
+    const c = this.pan.cupcakeAt(pt.x, pt.y, 1.2);
+    if (!c || (c.frosted && (!recolor || c.frostColor === this.color.color))) return;
+    app.audio.playSfx('splat', { pitch: 0.9 + Math.random() * 0.3, volume: 0.6 });
+    this.cupcakeDone(c, this.color.color);
   }
 
   private blob(c: Cupcake, x: number, y: number, tint: number): void {
@@ -148,15 +137,20 @@ export class FrostStep extends BakeryStep {
     c.grids.frost.mark(x, y, r * 0.95);
   }
 
-  private cupcakeDone(c: Cupcake): void {
+  /** Fill a cupcake's whole top with one frosting color. */
+  private cupcakeDone(c: Cupcake, color: number): void {
+    const again = c.frosted;
     c.frosted = true;
-    for (const g of c.grids.frost.uncovered()) this.blob(c, g.x, g.y, c.frostColor);
+    c.frostColor = color;
+    c.clearLayer('frost');
+    for (const g of this.fillSpots) this.blob(c, g.x, g.y, color);
     c.commit('frost');
     const w = this.pan.worldOf(c);
     squash(this.scene, c.container, 0.15);
     sparkleBurst(this.scene, w.x, w.y, 14);
     app.audio.playSfx('sparkle');
     app.haptics.play('medium');
+    if (again) return; // just a new color on a cupcake that was already frosted
     const frosted = this.pan.cupcakes.filter((x) => x.frosted).length;
     if (frosted >= this.pan.cupcakes.length) this.done();
     else if (frosted === 2 && !this.button) this.button = doneButton(this.scene, () => this.frostTheRest());
@@ -171,8 +165,7 @@ export class FrostStep extends BakeryStep {
     left.forEach((c, i) =>
       this.scene.time.delayedCall(i * 300, () => {
         if (c.frosted) return;
-        c.frostColor = colors[(c.index + i + 1) % colors.length].color;
-        this.cupcakeDone(c);
+        this.cupcakeDone(c, colors[(c.index + i + 1) % colors.length].color);
       }),
     );
   }
@@ -192,7 +185,7 @@ export class FrostStep extends BakeryStep {
 /**
  * SPRINKLES: shake the sprinkle jar over the cupcakes; sprinkles land on
  * whichever cupcake is underneath. A check button appears after a little
- * shaking; lots of sprinkles finishes by itself.
+ * shaking; the child keeps sprinkling until they tap it.
  */
 export class SprinkleStep extends BakeryStep {
   private jar!: Phaser.GameObjects.Image;
@@ -241,6 +234,7 @@ export class SprinkleStep extends BakeryStep {
     this.ctx.setHint((count) => {
       if (this.button && count % 2 === 0) {
         this.ctx.hand.showTap(this.button.x, this.button.y);
+        app.voice.say(s.doneHint);
         return;
       }
       this.ctx.hand.showDrag(s.jarHome, { x: this.pan.x, y: this.pan.y - 120 });
@@ -281,11 +275,11 @@ export class SprinkleStep extends BakeryStep {
 
   private landed(): void {
     this.dropped++;
+    // The check appears after a little shaking; sprinkling goes on as long as the child
+    // likes, until they tap it.
     if (this.dropped === 40) {
       this.button = doneButton(this.scene, () => this.done());
     }
-    const avg = this.pan.cupcakes.reduce((a, c) => a + c.grids.sprinkles.fraction, 0) / this.pan.cupcakes.length;
-    if (avg >= this.recipe.sprinkles.target) this.done();
   }
 
   private done(): void {

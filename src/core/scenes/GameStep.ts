@@ -11,6 +11,8 @@ export interface GameStepContext {
   setHint(fn: ((count: number) => void) | undefined): void;
   /** Call once when the step is finished. */
   complete(): void;
+  /** True for a touch the step should ignore (it's on the hold-to-go-home button). */
+  ignoreTouch?(x: number, y: number): boolean;
 }
 
 /**
@@ -32,8 +34,16 @@ export abstract class GameStep<C extends GameStepContext = GameStepContext> {
   }
 
   protected onInput(event: string, fn: (...args: any[]) => void): void {
-    this.scene.input.on(event, fn);
-    this.cleanups.push(() => this.scene.input.off(event, fn));
+    // A press that starts on the home button belongs to it, not to the game.
+    const handler =
+      event === 'pointerdown'
+        ? (p: Phaser.Input.Pointer, ...rest: unknown[]) => {
+            const pt = this.stagePoint(p);
+            if (!this.ctx.ignoreTouch?.(pt.x, pt.y)) fn(p, ...rest);
+          }
+        : fn;
+    this.scene.input.on(event, handler);
+    this.cleanups.push(() => this.scene.input.off(event, handler));
   }
 
   protected onCleanup(fn: () => void): void {

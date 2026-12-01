@@ -88,14 +88,13 @@ export const CUPCAKE: BakeryRecipe = {
       { id: 'green', color: 0x8fe8a8, voice: 'color.green' },
       { id: 'chocolate', color: 0xa8673f, voice: 'color.chocolate' },
     ],
-    target: 0.6,
     voice: v('frost'),
   },
   sprinkles: {
     jar: C('sprinkle-jar'),
     jarHome: { x: 1400, y: 640 },
     brushes: [C('sprinkle-1'), C('sprinkle-2'), C('sprinkle-3'), C('sprinkle-4')],
-    target: 0.45,
+    doneHint: 'cupcake.sprinkles.doneHint',
     voice: v('sprinkles'),
   },
   treats: {

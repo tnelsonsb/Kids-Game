@@ -20,7 +20,7 @@ export const TEST_KITCHEN = {
   maxShelfStars: 8,
 } as const;
 
-export const TEST_KITCHEN_VOICE: Record<string, string> = {
+export const TEST_KITCHEN_VOICE: Record<string, string | string[]> = {
   'test.dragTomato': 'Put the tomatoes on the plate!',
   'test.tomato': 'Tomato!',
   'test.allDone': 'Three tomatoes! You did it, {name}!',

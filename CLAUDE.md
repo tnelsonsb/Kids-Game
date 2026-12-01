@@ -70,6 +70,8 @@ src/
                      addTableFront), shared kitchen WIDGETS: DoneButton, Bins (bins of things to
                      drag), Oven (bake animation), ServeTable (BearTable + Feeder: drag OR tap
                      food to Bear; eat / celebrate), Finale (sticker + again/home),
+                     HoldHomeButton (small house top-left in every food: hold 1 s to go home;
+                     steps ignore touches on it via ctx.ignoreTouch),
                      Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
                      pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
@@ -138,6 +140,9 @@ src/
 - **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.
   A file `src/assets/audio/sfx/<id>.mp3` (or music/) overrides the synth automatically.
 - **Voice**: `app.voice.say('line.id')`; lines are registered per activity (`voiceLines`).
+  A line can be a LIST of ways to say it (praise, hints, Bear's thanks...): one is picked at
+  random, never the same twice in a row. Their clips are `<id>`, `<id>~2`, `<id>~3`.
+  Item lines (fruits, toppings, treats) are just the name ("Blueberry!").
   `{name}` is the child's name (settings.childName; removed neatly when empty).
   `src/assets/voice/<id>.m4a` overrides TTS automatically.
 - **Cooking activities** are a `Recipe` (core/cooking/types.ts) played by `CookingScene`.

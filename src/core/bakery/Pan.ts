@@ -73,6 +73,11 @@ export class Cupcake {
     });
   }
 
+  /** Wipe one paint layer clean (a new frosting color replaces the old one). */
+  clearLayer(layer: Layer): void {
+    this.layers[layer].tex.clear();
+  }
+
   commit(layer: Layer): void {
     this.layers[layer].tex.render();
   }

@@ -4,26 +4,58 @@
  * ({name} = the child's name from parent settings; left out if not set.)
  * (Plain data with no imports, so the voice scripts can read it.)
  */
-export const CUPCAKE_VOICE: Record<string, string> = {
-  'cupcake.name': 'Cupcakes!',
+export const CUPCAKE_VOICE: Record<string, string | string[]> = {
+  'cupcake.name': 'Cupcake!',
   'cupcake.intro': "Let's bake some cupcakes!",
 
   'cupcake.mix.intro': "Let's stir the batter... round and round!",
-  'cupcake.mix.hint': 'Stir, stir, stir with the spoon!',
-  'cupcake.mix.done': 'Ooh, nice and smooth!',
+  'cupcake.mix.hint': [
+    'Stir, stir, stir with the spoon!',
+    'Round and round... stir the batter!',
+    'Use your finger... to stir with the spoon!',
+  ],
+  'cupcake.mix.done': [
+    'Ooh, nice and smooth!',
+    'Great stirring!',
+    'All mixed up! Nice job!',
+  ],
 
   'cupcake.pour.intro': "Now let's pour the batter... into the cups!",
-  'cupcake.pour.hint': 'Pour the batter... into a cup!',
-  'cupcake.pour.done': 'All the cups are full!',
+  'cupcake.pour.hint': [
+    'Pour the batter... into a cup!',
+    'Drag the bowl... over a cup!',
+    'Fill up the cups... with batter!',
+  ],
+  'cupcake.pour.done': [
+    'All the cups are full!',
+    'Full, full, full! Great pouring!',
+    'Look! Every cup is full!',
+  ],
 
   'cupcake.bake.intro': 'Into the oven they go!',
-  'cupcake.bake.hint': 'Slide the cupcakes... into the oven!',
+  'cupcake.bake.hint': [
+    'Slide the cupcakes... into the oven!',
+    'Push the cupcakes... into the oven!',
+    'In they go... slide them in!',
+  ],
   'cupcake.bake.baking': "Ooh, they're getting warm! Let's watch them rise.",
-  'cupcake.bake.done': 'Ding! Golden cupcakes!',
+  'cupcake.bake.done': [
+    'Ding! Golden cupcakes!',
+    'Ding! Look how they grew!',
+    'Ding! Warm and golden!',
+  ],
 
   'cupcake.frost.intro': 'Pick a frosting color!',
-  'cupcake.frost.hint': 'Tap a color... then frost a cupcake!',
-  'cupcake.frost.done': 'Ooh, so many colors!',
+  'cupcake.frost.hint': [
+    'Drag a color... onto a cupcake!',
+    'Pick a color... and drag it to a cupcake!',
+    'Which color? Drag it... onto a cupcake!',
+  ],
+  'cupcake.frost.done': [
+    'Ooh, so many colors!',
+    'So pretty!',
+    'What pretty frosting!',
+  ],
 
   'color.pink': 'Pink!',
   'color.blue': 'Blue!',
@@ -33,27 +65,60 @@ export const CUPCAKE_VOICE: Record<string, string> = {
   'color.chocolate': 'Chocolate!',
 
   'cupcake.sprinkles.intro': 'Time for sprinkles!',
-  'cupcake.sprinkles.hint': 'Shake, shake, shake the sprinkles!',
-  'cupcake.sprinkles.done': 'Wow! Rainbow sprinkles!',
+  'cupcake.sprinkles.hint': [
+    'Shake, shake, shake the sprinkles!',
+    'Wiggle your finger... to shake the sprinkles!',
+    'Sprinkle, sprinkle... all over!',
+  ],
+  'cupcake.sprinkles.doneHint': 'All done? Tap the green check!',
+  'cupcake.sprinkles.done': [
+    'Wow! Rainbow sprinkles!',
+    'So many sprinkles!',
+    'Sparkly sprinkles! Great job!',
+  ],
 
   'cupcake.treats.intro': "Let's add some treats on top!",
-  'cupcake.treats.hint': 'Put a treat... on a cupcake!',
+  'cupcake.treats.hint': [
+    'Put a treat... on a cupcake!',
+    'Pick a treat... and put it on top!',
+    'Drag a treat... onto a cupcake!',
+  ],
   'cupcake.treats.doneHint': 'All done? Tap the green check!',
-  'cupcake.treats.done': 'Wow! What yummy cupcakes!',
+  'cupcake.treats.done': [
+    'Wow! What yummy cupcakes!',
+    'What fancy cupcakes!',
+    'Ooh, so many treats!',
+  ],
 
-  'treat.cherry': 'Ooh... a red cherry!',
-  'treat.strawberry': 'A strawberry!',
-  'treat.blueberry': 'A blueberry!',
-  'treat.chip': 'A chocolate chip!',
-  'treat.heart': 'A candy heart!',
-  'treat.gummy': 'A gummy bear!',
-  'treat.marshmallow': 'A soft marshmallow!',
-  'treat.star': 'A candy star!',
+  'treat.cherry': 'Cherry!',
+  'treat.strawberry': 'Strawberry!',
+  'treat.blueberry': 'Blueberry!',
+  'treat.chip': 'Chocolate chip!',
+  'treat.heart': 'Candy heart!',
+  'treat.gummy': 'Gummy bear!',
+  'treat.marshmallow': 'Marshmallow!',
+  'treat.star': 'Candy star!',
 
   'cupcake.serve.intro': 'Bear is hungry! Which cupcake will you give him?',
-  'cupcake.serve.hint': "Put a cupcake... on Bear's plate!",
-  'cupcake.serve.yum': 'Yummy! Thank you, {name}!',
+  'cupcake.serve.hint': [
+    "Put a cupcake... on Bear's plate!",
+    'Bear is waiting... give Bear a cupcake!',
+    "Drag a cupcake... to Bear's plate!",
+  ],
+  'cupcake.serve.yum': [
+    'Yummy! Thank you, {name}!',
+    'Delicious! Thank you, {name}!',
+    'Yummy, yummy cupcake! Thank you, {name}!',
+  ],
 
-  'cupcake.sticker': 'You got a sticker!',
-  'cupcake.again': 'Should we bake more cupcakes?',
+  'cupcake.sticker': [
+    'You got a sticker!',
+    'A sticker for you!',
+    'Look! A brand new sticker!',
+  ],
+  'cupcake.again': [
+    'Should we bake more cupcakes?',
+    'Want to bake more cupcakes?',
+    'Should we make more cupcakes?',
+  ],
 };

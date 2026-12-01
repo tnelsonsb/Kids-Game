@@ -79,16 +79,14 @@ export interface BakeryRecipe extends ActivityBasics {
     /** Where the bag's tip is relative to its picture center. */
     bagTip: Point;
     colors: FrostingColor[];
-    /** Fraction of a cupcake that counts as frosted (the rest fills itself in). */
-    target: number;
     voice: StepVoice;
   };
   sprinkles: {
     jar: string;
     jarHome: Point;
     brushes: string[];
-    /** Average coverage that finishes the step. */
-    target: number;
+    /** Said with the hint once the green check is there (sprinkling goes on until it's tapped). */
+    doneHint: string;
     voice: StepVoice;
   };
   treats: {
