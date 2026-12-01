@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 355.
+Recorded by you so far: **0** of 450.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -35,9 +35,23 @@ Recorded by you so far: **0** of 355.
 | 🤖 | `garage.hello~2.m4a` | Beep, beep! Welcome to the garage, {name}! |
 | 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
 | 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
-| 🤖 | `garage.soon.m4a` | Ooh, that one is almost ready... come back soon! |
-| 🤖 | `garage.soon~2.m4a` | Beep, beep! We are still building that one! |
-| 🤖 | `garage.soon~3.m4a` | Not yet... the garage is getting ready! |
+| 🤖 | `garage.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `garage.paint.red.m4a` | Red! |
+| 🤖 | `garage.paint.orange.m4a` | Orange! |
+| 🤖 | `garage.paint.yellow.m4a` | Yellow! |
+| 🤖 | `garage.paint.green.m4a` | Green! |
+| 🤖 | `garage.paint.blue.m4a` | Blue! |
+| 🤖 | `garage.paint.purple.m4a` | Purple! |
+| 🤖 | `garage.paint.pink.m4a` | Pink! |
+| 🤖 | `garage.paint.white.m4a` | White! |
+| 🤖 | `garage.acc.star.m4a` | Star! |
+| 🤖 | `garage.acc.heart.m4a` | Heart! |
+| 🤖 | `garage.acc.flame.m4a` | Flames! |
+| 🤖 | `garage.acc.bolt.m4a` | Lightning! |
+| 🤖 | `garage.acc.smiley.m4a` | Smiley face! |
+| 🤖 | `garage.acc.flag.m4a` | Flag! |
+| 🤖 | `garage.acc.horn.m4a` | Horn! |
+| 🤖 | `garage.acc.light.m4a` | Light! |
 | 🤖 | `hub.hello.m4a` | Hi, friend! What should we make today, {name}? |
 | 🤖 | `hub.pick.m4a` | Tap a picture... to start cooking! |
 | 🤖 | `hub.pick~2.m4a` | Which one should we make? Tap a picture! |
@@ -152,31 +166,13 @@ Recorded by you so far: **0** of 355.
 | 🤖 | `firetruck.paint.intro.m4a` | Let's paint the fire truck! Pick a color! |
 | 🤖 | `firetruck.paint.hint.m4a` | Drag a paint can... onto the truck! |
 | 🤖 | `firetruck.paint.hint~2.m4a` | Which color? Drag it onto the truck! |
-| 🤖 | `firetruck.paint.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `firetruck.paint.done.m4a` | What a beautiful truck! |
 | 🤖 | `firetruck.paint.done~2.m4a` | Ooh, so shiny! |
-| 🤖 | `firetruck.paint.red.m4a` | Red! |
-| 🤖 | `firetruck.paint.orange.m4a` | Orange! |
-| 🤖 | `firetruck.paint.yellow.m4a` | Yellow! |
-| 🤖 | `firetruck.paint.green.m4a` | Green! |
-| 🤖 | `firetruck.paint.blue.m4a` | Blue! |
-| 🤖 | `firetruck.paint.purple.m4a` | Purple! |
-| 🤖 | `firetruck.paint.pink.m4a` | Pink! |
-| 🤖 | `firetruck.paint.white.m4a` | White! |
 | 🤖 | `firetruck.acc.intro.m4a` | Now let's add some fun things! |
 | 🤖 | `firetruck.acc.hint.m4a` | Put a sticker... on the truck! |
 | 🤖 | `firetruck.acc.hint~2.m4a` | Drag something fun... onto the truck! |
-| 🤖 | `firetruck.acc.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `firetruck.acc.done.m4a` | What a cool fire truck! |
 | 🤖 | `firetruck.acc.done~2.m4a` | So fancy! |
-| 🤖 | `firetruck.acc.star.m4a` | Star! |
-| 🤖 | `firetruck.acc.heart.m4a` | Heart! |
-| 🤖 | `firetruck.acc.flame.m4a` | Flames! |
-| 🤖 | `firetruck.acc.bolt.m4a` | Lightning! |
-| 🤖 | `firetruck.acc.smiley.m4a` | Smiley face! |
-| 🤖 | `firetruck.acc.flag.m4a` | Flag! |
-| 🤖 | `firetruck.acc.horn.m4a` | Horn! |
-| 🤖 | `firetruck.acc.light.m4a` | Light! |
 | 🤖 | `firetruck.drive.intro.m4a` | Bear wants to drive! Hop in, Bear! |
 | 🤖 | `firetruck.drive.intro~2.m4a` | Here comes Bear! Let's go! |
 | 🤖 | `firetruck.drive.hint.m4a` | Tap the truck... for the siren! |
@@ -189,6 +185,44 @@ Recorded by you so far: **0** of 355.
 | 🤖 | `firetruck.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `firetruck.again.m4a` | Should we build another fire truck? |
 | 🤖 | `firetruck.again~2.m4a` | Want to build one more? |
+
+## Monster truck
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `monstertruck.name.m4a` | Monster truck! |
+| 🤖 | `monstertruck.intro.m4a` | Let's build a big monster truck! |
+| 🤖 | `monstertruck.build.intro.m4a` | Put the parts... on the monster truck! |
+| 🤖 | `monstertruck.build.hint.m4a` | Drag the part... onto the truck! |
+| 🤖 | `monstertruck.build.hint~2.m4a` | Where does it go? Put it on the truck! |
+| 🤖 | `monstertruck.build.done.m4a` | Ta-da! A monster truck! |
+| 🤖 | `monstertruck.build.done~2.m4a` | Wow! Look at those big wheels! |
+| 🤖 | `monstertruck.part.body.m4a` | The truck! |
+| 🤖 | `monstertruck.part.wheel.m4a` | A giant wheel! |
+| 🤖 | `monstertruck.part.wheel~2.m4a` | Big, bouncy wheel! |
+| 🤖 | `monstertruck.part.lights.m4a` | The lights! |
+| 🤖 | `monstertruck.paint.intro.m4a` | Let's paint the monster truck! Pick a color! |
+| 🤖 | `monstertruck.paint.hint.m4a` | Drag a paint can... onto the truck! |
+| 🤖 | `monstertruck.paint.hint~2.m4a` | Which color? Drag it onto the truck! |
+| 🤖 | `monstertruck.paint.done.m4a` | What a cool color! |
+| 🤖 | `monstertruck.paint.done~2.m4a` | Ooh, so shiny! |
+| 🤖 | `monstertruck.acc.intro.m4a` | Now let's add some fun things! |
+| 🤖 | `monstertruck.acc.hint.m4a` | Put a sticker... on the truck! |
+| 🤖 | `monstertruck.acc.hint~2.m4a` | Drag something fun... onto the truck! |
+| 🤖 | `monstertruck.acc.done.m4a` | What a wild monster truck! |
+| 🤖 | `monstertruck.acc.done~2.m4a` | So cool! |
+| 🤖 | `monstertruck.drive.intro.m4a` | Bear wants to drive! Hop in, Bear! |
+| 🤖 | `monstertruck.drive.intro~2.m4a` | Here comes Bear! Vroom, vroom! |
+| 🤖 | `monstertruck.drive.hint.m4a` | Tap the truck... to honk the horn! |
+| 🤖 | `monstertruck.drive.hint~2.m4a` | Beep, beep! Tap the truck! |
+| 🤖 | `monstertruck.drive.special.m4a` | A big ramp! Tap to jump! |
+| 🤖 | `monstertruck.drive.special~2.m4a` | Ready? Tap to jump over the cars! |
+| 🤖 | `monstertruck.drive.cheer.m4a` | Whoa! What a big jump! |
+| 🤖 | `monstertruck.drive.cheer~2.m4a` | Boing! We jumped over the cars! Thank you, {name}! |
+| 🤖 | `monstertruck.sticker.m4a` | You got a sticker! |
+| 🤖 | `monstertruck.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `monstertruck.again.m4a` | Should we build another monster truck? |
+| 🤖 | `monstertruck.again~2.m4a` | Want to build one more? |
 
 ## Pizza
 
@@ -258,6 +292,82 @@ Recorded by you so far: **0** of 355.
 | 🤖 | `pizza.again.m4a` | Should we make another pizza? |
 | 🤖 | `pizza.again~2.m4a` | Want to make another pizza? |
 | 🤖 | `pizza.again~3.m4a` | Should we make one more pizza? |
+
+## Police car
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `policecar.name.m4a` | Police car! |
+| 🤖 | `policecar.intro.m4a` | Let's build a police car! |
+| 🤖 | `policecar.build.intro.m4a` | Put the parts... on the police car! |
+| 🤖 | `policecar.build.hint.m4a` | Drag the part... onto the car! |
+| 🤖 | `policecar.build.hint~2.m4a` | Where does it go? Put it on the car! |
+| 🤖 | `policecar.build.done.m4a` | Ta-da! A police car! |
+| 🤖 | `policecar.build.done~2.m4a` | Look! We built a police car! |
+| 🤖 | `policecar.part.body.m4a` | The car! |
+| 🤖 | `policecar.part.wheel.m4a` | A wheel! |
+| 🤖 | `policecar.part.wheel~2.m4a` | Round and round! |
+| 🤖 | `policecar.part.lights.m4a` | The lights! |
+| 🤖 | `policecar.paint.intro.m4a` | Let's paint the police car! Pick a color! |
+| 🤖 | `policecar.paint.hint.m4a` | Drag a paint can... onto the car! |
+| 🤖 | `policecar.paint.hint~2.m4a` | Which color? Drag it onto the car! |
+| 🤖 | `policecar.paint.done.m4a` | What a great color! |
+| 🤖 | `policecar.paint.done~2.m4a` | Ooh, so shiny! |
+| 🤖 | `policecar.acc.intro.m4a` | Now let's add some fun things! |
+| 🤖 | `policecar.acc.hint.m4a` | Put a sticker... on the car! |
+| 🤖 | `policecar.acc.hint~2.m4a` | Drag something fun... onto the car! |
+| 🤖 | `policecar.acc.done.m4a` | What a super police car! |
+| 🤖 | `policecar.acc.done~2.m4a` | So cool! |
+| 🤖 | `policecar.drive.intro.m4a` | Bear is on patrol! Hop in, Bear! |
+| 🤖 | `policecar.drive.intro~2.m4a` | Here comes Officer Bear! |
+| 🤖 | `policecar.drive.hint.m4a` | Tap the car... for the lights! |
+| 🤖 | `policecar.drive.hint~2.m4a` | Wee-woo! Tap the car! |
+| 🤖 | `policecar.drive.special.m4a` | Oh! Ducks want to cross! Tap to turn on the lights! |
+| 🤖 | `policecar.drive.special~2.m4a` | Quack, quack! Tap to help the ducks! |
+| 🤖 | `policecar.drive.cheer.m4a` | The ducks are safe! You did it! |
+| 🤖 | `policecar.drive.cheer~2.m4a` | Quack, quack! Thank you, {name}! |
+| 🤖 | `policecar.sticker.m4a` | You got a sticker! |
+| 🤖 | `policecar.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `policecar.again.m4a` | Should we build another police car? |
+| 🤖 | `policecar.again~2.m4a` | Want to build one more? |
+
+## Race car
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `racecar.name.m4a` | Race car! |
+| 🤖 | `racecar.intro.m4a` | Let's build a race car! |
+| 🤖 | `racecar.build.intro.m4a` | Put the parts... on the race car! |
+| 🤖 | `racecar.build.hint.m4a` | Drag the part... onto the car! |
+| 🤖 | `racecar.build.hint~2.m4a` | Where does it go? Put it on the car! |
+| 🤖 | `racecar.build.done.m4a` | Ta-da! A race car! |
+| 🤖 | `racecar.build.done~2.m4a` | Zoom! We built a race car! |
+| 🤖 | `racecar.part.body.m4a` | The car! |
+| 🤖 | `racecar.part.wheel.m4a` | A wheel! |
+| 🤖 | `racecar.part.wheel~2.m4a` | Round and round! |
+| 🤖 | `racecar.part.wing.m4a` | The wing! |
+| 🤖 | `racecar.paint.intro.m4a` | Let's paint the race car! Pick a color! |
+| 🤖 | `racecar.paint.hint.m4a` | Drag a paint can... onto the car! |
+| 🤖 | `racecar.paint.hint~2.m4a` | Which color? Drag it onto the car! |
+| 🤖 | `racecar.paint.done.m4a` | What a speedy color! |
+| 🤖 | `racecar.paint.done~2.m4a` | Ooh, so shiny! |
+| 🤖 | `racecar.acc.intro.m4a` | Now let's add some fun things! |
+| 🤖 | `racecar.acc.hint.m4a` | Put a sticker... on the car! |
+| 🤖 | `racecar.acc.hint~2.m4a` | Drag something fun... onto the car! |
+| 🤖 | `racecar.acc.done.m4a` | What a fast-looking car! |
+| 🤖 | `racecar.acc.done~2.m4a` | So cool! |
+| 🤖 | `racecar.drive.intro.m4a` | Bear wants to race! Hop in, Bear! |
+| 🤖 | `racecar.drive.intro~2.m4a` | Here comes Bear! Ready, set... |
+| 🤖 | `racecar.drive.hint.m4a` | Tap the car... to rev the engine! |
+| 🤖 | `racecar.drive.hint~2.m4a` | Vroom, vroom! Tap the car! |
+| 🤖 | `racecar.drive.special.m4a` | The finish line! Tap to zoom! |
+| 🤖 | `racecar.drive.special~2.m4a` | Ready, set... tap to go! |
+| 🤖 | `racecar.drive.cheer.m4a` | We won the race! You did it! |
+| 🤖 | `racecar.drive.cheer~2.m4a` | Zoom! First place! Thank you, {name}! |
+| 🤖 | `racecar.sticker.m4a` | You got a sticker! |
+| 🤖 | `racecar.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `racecar.again.m4a` | Should we build another race car? |
+| 🤖 | `racecar.again~2.m4a` | Want to build one more? |
 
 ## Rainbow pizza
 

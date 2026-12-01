@@ -35,7 +35,6 @@ registerWorld({
   music: 'garage',
   companion: 'none',
   art: ['garage'],
-  // The four vehicles arrive in milestones 7 and 8; until then their tiles say "soon".
-  comingSoon: ['ui.tile-fire-truck', 'ui.tile-monster-truck', 'ui.tile-race-car', 'ui.tile-police-car'],
-  comingSoonVoice: 'garage.soon',
+  // (A world can show tiles of games still being built: comingSoon: ['ui.tile-...'] plus
+  // comingSoonVoice. The garage's four vehicles are all built now.)
 });

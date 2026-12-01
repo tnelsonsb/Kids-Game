@@ -277,6 +277,18 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 160,
     "height": 180
   },
+  "garage.duck": {
+    "width": 160,
+    "height": 150
+  },
+  "garage.finish-flag": {
+    "width": 200,
+    "height": 320
+  },
+  "garage.finish-line": {
+    "width": 76,
+    "height": 236
+  },
   "garage.fire-logs": {
     "width": 240,
     "height": 110
@@ -292,6 +304,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "garage.lift": {
     "width": 880,
     "height": 220
+  },
+  "garage.ramp": {
+    "width": 280,
+    "height": 150
   },
   "garage.step-build": {
     "width": 90,
@@ -309,6 +325,22 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 90,
     "height": 90
   },
+  "garage.sticker-badge": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-big-wheel": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-checkered-flag": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-duck": {
+    "width": 240,
+    "height": 240
+  },
   "garage.sticker-fire-truck": {
     "width": 240,
     "height": 240
@@ -321,7 +353,27 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "garage.sticker-jump": {
+    "width": 240,
+    "height": 240
+  },
   "garage.sticker-ladder": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-monster-truck": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-police-car": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-police-lights": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-race-car": {
     "width": 240,
     "height": 240
   },
@@ -329,17 +381,73 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "garage.sticker-stopwatch": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-toy-car": {
+    "width": 240,
+    "height": 240
+  },
+  "garage.sticker-trophy": {
+    "width": 240,
+    "height": 240
+  },
   "garage.sticker-wrench": {
     "width": 240,
     "height": 240
+  },
+  "garage.toy-car-blue": {
+    "width": 160,
+    "height": 110
+  },
+  "garage.toy-car-red": {
+    "width": 160,
+    "height": 110
+  },
+  "garage.toy-car-yellow": {
+    "width": 160,
+    "height": 110
   },
   "garage.tree": {
     "width": 220,
     "height": 300
   },
+  "garage.wheel-big": {
+    "width": 278,
+    "height": 278
+  },
   "garage.wheel": {
     "width": 173,
     "height": 173
+  },
+  "monstertruck.body": {
+    "width": 686,
+    "height": 221
+  },
+  "monstertruck.details": {
+    "width": 677,
+    "height": 106
+  },
+  "monstertruck.frame": {
+    "width": 566,
+    "height": 149
+  },
+  "monstertruck.glass": {
+    "width": 202,
+    "height": 82
+  },
+  "monstertruck.interior": {
+    "width": 216,
+    "height": 91
+  },
+  "monstertruck.lights": {
+    "width": 182,
+    "height": 53
+  },
+  "monstertruck.rollbar": {
+    "width": 298,
+    "height": 120
   },
   "pizza.bin-back": {
     "width": 260,
@@ -460,6 +568,62 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "pizza.topping-tomato": {
     "width": 110,
     "height": 110
+  },
+  "policecar.body": {
+    "width": 682,
+    "height": 283
+  },
+  "policecar.details": {
+    "width": 682,
+    "height": 173
+  },
+  "policecar.frame": {
+    "width": 667,
+    "height": 72
+  },
+  "policecar.glass": {
+    "width": 350,
+    "height": 91
+  },
+  "policecar.interior": {
+    "width": 360,
+    "height": 96
+  },
+  "policecar.light-blue": {
+    "width": 72,
+    "height": 53
+  },
+  "policecar.light-red": {
+    "width": 72,
+    "height": 53
+  },
+  "policecar.lightbar": {
+    "width": 154,
+    "height": 58
+  },
+  "racecar.body": {
+    "width": 710,
+    "height": 139
+  },
+  "racecar.details": {
+    "width": 686,
+    "height": 101
+  },
+  "racecar.frame": {
+    "width": 662,
+    "height": 62
+  },
+  "racecar.glass": {
+    "width": 91,
+    "height": 82
+  },
+  "racecar.seat": {
+    "width": 202,
+    "height": 67
+  },
+  "racecar.spoiler": {
+    "width": 158,
+    "height": 120
   },
   "rainbow.bg-dining": {
     "width": 2000,

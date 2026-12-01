@@ -52,10 +52,10 @@ export interface VehicleRecipe extends ActivityBasics {
   icons: { assemble: string; paint: string; accessories: string; drive: string };
 
   /**
-   * Where the vehicle is built (its middle), the lift under it, and the box (relative to
-   * the vehicle's middle) where touching counts as touching the vehicle.
+   * Where the vehicle is built (its middle), the lift (it sits right under the wheels),
+   * and the box (relative to the vehicle's middle) where touching counts as touching it.
    */
-  build: { at: Point; lift: string; liftAt: Point; hitBox: { x: number; y: number; w: number; h: number } };
+  build: { at: Point; lift: string; hitBox: { x: number; y: number; w: number; h: number } };
   /** On the lift from the start (the frame). */
   frame: VehiclePiece[];
   /** Put on in this order. */
@@ -98,8 +98,19 @@ export interface VehicleRecipe extends ActivityBasics {
     roadY: number;
     /** Tap while driving: this sound (honk / siren). */
     tapSound: string;
-    /** The vehicle's special moment on the road. */
-    special: { kind: 'fire'; logs: string; flame: string; /** Where the water comes out (relative to the vehicle). */ waterFrom: Point };
+    /** The vehicle's special moment on the road (see steps/specials.ts). */
+    special: DriveSpecialSpec;
     voice: StepVoice & { special?: string; cheer?: string };
   };
 }
+
+/** The special moment each vehicle has on the road (add new kinds in steps/specials.ts). */
+export type DriveSpecialSpec =
+  /** A little campfire on the grass; water from `waterFrom` (relative to the vehicle) puts it out. */
+  | { kind: 'fire'; logs: string; flame: string; waterFrom: Point }
+  /** A ramp and a row of toy cars to jump over. */
+  | { kind: 'jump'; ramp: string; cars: string[] }
+  /** A checkered finish line and flag to zoom across. */
+  | { kind: 'finish'; line: string; flag: string }
+  /** A duck family crossing the road while the lights flash. */
+  | { kind: 'ducks'; duck: string };

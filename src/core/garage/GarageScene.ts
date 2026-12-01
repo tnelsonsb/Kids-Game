@@ -30,7 +30,8 @@ export abstract class GarageScene extends ActivityScene<GarageContext> {
 
   protected buildWorld(): void {
     const b = this.recipe.build;
-    const lift = addArt(this, b.liftAt.x, b.liftAt.y, b.lift).setOrigin(0.5, 0).setDepth(90);
+    // The lift's top sits right under the wheels.
+    const lift = addArt(this, b.at.x + 10, b.at.y + Vehicle.groundOffset(this.recipe) - 4, b.lift).setOrigin(0.5, 0).setDepth(90);
     const vehicle = new Vehicle(this, this.recipe);
     popIn(this, lift, 100, 500);
     popIn(this, vehicle.container, 250, 500);

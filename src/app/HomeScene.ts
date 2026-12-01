@@ -6,7 +6,7 @@ import { addBackdrop } from '../core/ui/Backdrop';
 import { createChef } from '../core/ui/Chef';
 import { app } from './context';
 import { releaseGameImages } from './artLoader';
-import { allWorlds } from './registry';
+import { allStickers, allWorlds } from './registry';
 import { addStickerBook, TileGrid } from './tiles';
 
 /**
@@ -56,7 +56,8 @@ export class HomeScene extends BaseScene {
     });
 
     addStickerBook(this, grid, () => {
-      this.goTo('Stickers');
+      // The sticker book's pictures load first (stickers aren't kept in memory all the time).
+      this.goTo('Loading', { target: 'Stickers', groups: [], keys: allStickers() });
       app.voice.say('hub.stickers');
     });
 

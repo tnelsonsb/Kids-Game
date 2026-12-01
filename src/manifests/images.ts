@@ -71,7 +71,7 @@ export function imageSize(key: string): ImageEntry {
  * Each food's own groups (its `art` in the activity registry) load when it starts
  * and are released back at the hub.
  */
-const SHARED_GROUPS = new Set(['ui', 'chef', 'bear', 'chars', 'stickers']);
+const SHARED_GROUPS = new Set(['ui', 'chef', 'bear', 'chars']);
 const SHARED_KEYS = new Set(['bg.kitchen', 'bg.home']);
 
 /** "pizza.oven-body" -> "pizza" */
@@ -79,9 +79,19 @@ export function imageGroup(key: string): string {
   return key.split('.')[0];
 }
 
-/** Needed everywhere? (shared groups, the hub's kitchen, and every food's stickers for the book) */
+/** Needed everywhere? (the shared groups, the kitchen and home rooms) */
 export function isSharedImage(key: string): boolean {
-  return SHARED_GROUPS.has(imageGroup(key)) || SHARED_KEYS.has(key) || key.includes('.sticker-');
+  return SHARED_GROUPS.has(imageGroup(key)) || SHARED_KEYS.has(key);
+}
+
+/**
+ * The pictures with these keys (e.g. every sticker, for the sticker book). Stickers
+ * aren't loaded at startup: each game's stickers come with its own picture groups, and
+ * the sticker book loads them all when it opens.
+ */
+export function imagesWithKeys(keys: readonly string[]): ResolvedImage[] {
+  const want = new Set(keys);
+  return resolveImages().filter((i) => want.has(i.key));
 }
 
 /** Backgrounds sit behind everything and are soft, so they're drawn at normal (not extra-sharp) size. */

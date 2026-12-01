@@ -1,5 +1,5 @@
 import type { Recipe } from '../../core/cooking/types';
-import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
+import { CHEF_SPOT, SIDE_BINS } from '../sharedLayout';
 
 /**
  * THE PIZZA RECIPE: everything about the pizza game, as data.

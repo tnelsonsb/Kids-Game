@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { imageSize } from '../../manifests/images';
 import { addArt, setBaseScale } from '../art';
 import { PuppetBear } from '../ui/PuppetBear';
 import type { VehiclePiece, VehicleRecipe } from './types';
@@ -111,7 +112,18 @@ export class Vehicle {
 
   /** Wheels turn (call every frame while moving; `dist` = stage px moved). */
   roll(dist: number): void {
-    const r = 70;
-    for (const w of this.wheels) w.angle += (dist / (r * this.container.scaleX)) * (180 / Math.PI);
+    for (const w of this.wheels) {
+      const r = (w.displayWidth / 2) * this.container.scaleX;
+      w.angle += (dist / r) * (180 / Math.PI);
+    }
+  }
+
+  /** How far below the vehicle's middle its wheels touch the ground (its own units). */
+  static groundOffset(recipe: VehicleRecipe): number {
+    let bottom = 0;
+    for (const part of [...recipe.parts, { pieces: recipe.frame }]) {
+      for (const p of part.pieces) if (p.wheel) bottom = Math.max(bottom, p.at.y + imageSize(p.key).height / 2);
+    }
+    return bottom;
   }
 }

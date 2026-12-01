@@ -9,3 +9,6 @@ import './rainbow-pizza';
 import './cupcake';
 import './smoothie';
 import './fire-truck';
+import './monster-truck';
+import './race-car';
+import './police-car';

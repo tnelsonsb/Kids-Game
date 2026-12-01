@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
-import { imagesInGroups } from '../manifests/images';
+import { imagesInGroups, imagesWithKeys } from '../manifests/images';
 import { queueImages } from './artLoader';
 
 /**
@@ -15,9 +15,11 @@ export class LoadingScene extends Phaser.Scene {
     super('Loading');
   }
 
-  init(data: { target: string; groups: string[] }): void {
+  /** `groups` = picture groups to load; `keys` = single pictures too (e.g. every sticker). */
+  init(data: { target: string; groups: string[]; keys?: string[] }): void {
     this.target = data.target;
     this.registry.set('loadingGroups', data.groups);
+    this.registry.set('loadingKeys', data.keys ?? []);
   }
 
   preload(): void {
@@ -29,7 +31,7 @@ export class LoadingScene extends Phaser.Scene {
       const dot = this.add.circle(DESIGN.cx - 70 + i * 70, DESIGN.cy, 22, c);
       this.tweens.add({ targets: dot, y: DESIGN.cy - 50, duration: 320, yoyo: true, repeat: -1, ease: 'Sine.easeOut', delay: i * 120 });
     });
-    queueImages(this, imagesInGroups(this.registry.get('loadingGroups') as string[]));
+    queueImages(this, [...imagesInGroups(this.registry.get('loadingGroups') as string[]), ...imagesWithKeys(this.registry.get('loadingKeys') as string[])]);
   }
 
   create(): void {

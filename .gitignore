@@ -9,3 +9,6 @@ tools/voicegen/
 art-inbox/
 tools/blender/
 tools/kokoro/
+
+# Python byte-code caches (made when the art scripts run)
+__pycache__/

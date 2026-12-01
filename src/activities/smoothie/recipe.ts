@@ -1,5 +1,5 @@
 import type { DrinkRecipe } from '../../core/drinks/types';
-import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
+import { CHEF_SPOT, SIDE_BINS } from '../sharedLayout';
 
 /**
  * THE SMOOTHIE RECIPE (played by the drink engine, core/drinks):

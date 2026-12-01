@@ -1,5 +1,5 @@
 import type { BakeryRecipe } from '../../core/bakery/types';
-import { CHEF_SPOT, SIDE_BINS } from '../kitchenLayout';
+import { CHEF_SPOT, SIDE_BINS } from '../sharedLayout';
 
 /**
  * THE CUPCAKE RECIPE (played by the bakery engine, core/bakery):
