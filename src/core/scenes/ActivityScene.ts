@@ -72,6 +72,14 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
     this.hintFn = undefined;
     this.chef = undefined;
 
+    // Leaving the game (again, home, a break): end the step that is still running. The
+    // last step stays alive behind the sticker, and without this its per-frame work kept
+    // going into the NEXT game (the drive's houses and trees rolled across the garage).
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      this.current?.destroy();
+      this.current = undefined;
+    });
+
     this.buildWorld();
     this.tracker = new StepTracker(
       this,

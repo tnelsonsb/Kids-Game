@@ -16,5 +16,8 @@ export const SIDE_BINS = [
   { x: 1410, y: 980 },
 ];
 
-/** Where the chef stands while cooking (top left, out of the way). */
-export const CHEF_SPOT = { x: 150, y: 340, scale: 0.42 };
+/**
+ * Where the chef stands while cooking: the top-left corner, between the little house and
+ * the row of step pictures, ABOVE the top bins (lower down, the bins' toppings hid him).
+ */
+export const CHEF_SPOT = { x: 255, y: 184, scale: 0.33 };
