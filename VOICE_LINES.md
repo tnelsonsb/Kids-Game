@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 450.
+Recorded by you so far: **0** of 561.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -25,6 +25,27 @@ Recorded by you so far: **0** of 450.
 |---|---|---|
 | 🤖 | `common.breakTime.m4a` | Time for a little rest now. You did so much cooking today, {name}! |
 | 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
+| 🤖 | `common.sticker.m4a` | You got a sticker! |
+| 🤖 | `common.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `common.sticker~3.m4a` | Look! A brand new sticker! |
+| 🤖 | `common.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `baking.flour.m4a` | Flour! |
+| 🤖 | `baking.egg.m4a` | Crack! An egg! |
+| 🤖 | `baking.milk.m4a` | Milk! Glug, glug! |
+| 🤖 | `baking.sugar.m4a` | Sugar! |
+| 🤖 | `baking.butter.m4a` | Butter! |
+| 🤖 | `bear.surprise.hat.m4a` | Ooh! A party hat for Bear! |
+| 🤖 | `bear.surprise.hat~2.m4a` | Look! Bear has a party hat! |
+| 🤖 | `bear.surprise.hiccups.m4a` | Hic! Hic! Oh my... Bear has the hiccups! |
+| 🤖 | `bear.surprise.hiccups~2.m4a` | Uh oh... Bear has the hiccups! Hic! |
+| 🤖 | `bear.surprise.dance.m4a` | Bear is doing a happy dance! |
+| 🤖 | `bear.surprise.dance~2.m4a` | Dance, Bear, dance! Wiggle, wiggle! |
+| 🤖 | `bear.surprise.butterfly.m4a` | Look! A butterfly... on Bear's nose! |
+| 🤖 | `bear.surprise.butterfly~2.m4a` | Hello, butterfly! It landed on Bear's nose! |
+| 🤖 | `bear.surprise.balloon.m4a` | A balloon! Up, up, up it goes! |
+| 🤖 | `bear.surprise.balloon~2.m4a` | Look, a balloon! Bye-bye, balloon! |
+| 🤖 | `stickers.pageDone.m4a` | You found all the stickers on this page! |
+| 🤖 | `stickers.pageDone~2.m4a` | A whole page of stickers! Super job, {name}! |
 | 🤖 | `home.hello.m4a` | Hi, friend! Where should we play today, {name}? |
 | 🤖 | `home.hello~2.m4a` | Hello, {name}! Where should we go today? |
 | 🤖 | `home.pick.m4a` | Tap a picture... to pick a place to play! |
@@ -35,7 +56,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `garage.hello~2.m4a` | Beep, beep! Welcome to the garage, {name}! |
 | 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
 | 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
-| 🤖 | `garage.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `garage.paint.red.m4a` | Red! |
 | 🤖 | `garage.paint.orange.m4a` | Orange! |
 | 🤖 | `garage.paint.yellow.m4a` | Yellow! |
@@ -75,6 +95,12 @@ Recorded by you so far: **0** of 450.
 |---|---|---|
 | 🤖 | `cupcake.name.m4a` | Cupcake! |
 | 🤖 | `cupcake.intro.m4a` | Let's bake some cupcakes! |
+| 🤖 | `cupcake.ingredients.intro.m4a` | Let's make cupcake batter! Put everything... in the bowl! |
+| 🤖 | `cupcake.ingredients.hint.m4a` | Drag it... into the bowl! |
+| 🤖 | `cupcake.ingredients.hint~2.m4a` | Put it in the bowl... plop! |
+| 🤖 | `cupcake.ingredients.hint~3.m4a` | What goes in next? Tap it! |
+| 🤖 | `cupcake.ingredients.done.m4a` | Everything is in the bowl! |
+| 🤖 | `cupcake.ingredients.done~2.m4a` | All in! Great job! |
 | 🤖 | `cupcake.mix.intro.m4a` | Let's stir the batter... round and round! |
 | 🤖 | `cupcake.mix.hint.m4a` | Stir, stir, stir with the spoon! |
 | 🤖 | `cupcake.mix.hint~2.m4a` | Round and round... stir the batter! |
@@ -114,7 +140,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `cupcake.sprinkles.hint.m4a` | Shake, shake, shake the sprinkles! |
 | 🤖 | `cupcake.sprinkles.hint~2.m4a` | Wiggle your finger... to shake the sprinkles! |
 | 🤖 | `cupcake.sprinkles.hint~3.m4a` | Sprinkle, sprinkle... all over! |
-| 🤖 | `cupcake.sprinkles.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `cupcake.sprinkles.done.m4a` | Wow! Rainbow sprinkles! |
 | 🤖 | `cupcake.sprinkles.done~2.m4a` | So many sprinkles! |
 | 🤖 | `cupcake.sprinkles.done~3.m4a` | Sparkly sprinkles! Great job! |
@@ -122,7 +147,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `cupcake.treats.hint.m4a` | Put a treat... on a cupcake! |
 | 🤖 | `cupcake.treats.hint~2.m4a` | Pick a treat... and put it on top! |
 | 🤖 | `cupcake.treats.hint~3.m4a` | Drag a treat... onto a cupcake! |
-| 🤖 | `cupcake.treats.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `cupcake.treats.done.m4a` | Wow! What yummy cupcakes! |
 | 🤖 | `cupcake.treats.done~2.m4a` | What fancy cupcakes! |
 | 🤖 | `cupcake.treats.done~3.m4a` | Ooh, so many treats! |
@@ -141,9 +165,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `cupcake.serve.yum.m4a` | Yummy! Thank you, {name}! |
 | 🤖 | `cupcake.serve.yum~2.m4a` | Delicious! Thank you, {name}! |
 | 🤖 | `cupcake.serve.yum~3.m4a` | Yummy, yummy cupcake! Thank you, {name}! |
-| 🤖 | `cupcake.sticker.m4a` | You got a sticker! |
-| 🤖 | `cupcake.sticker~2.m4a` | A sticker for you! |
-| 🤖 | `cupcake.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
 | 🤖 | `cupcake.again~2.m4a` | Want to bake more cupcakes? |
 | 🤖 | `cupcake.again~3.m4a` | Should we make more cupcakes? |
@@ -181,8 +202,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `firetruck.drive.special~2.m4a` | Quick! Tap to spray the fire! |
 | 🤖 | `firetruck.drive.cheer.m4a` | You did it! The fire is out! |
 | 🤖 | `firetruck.drive.cheer~2.m4a` | Splash! The fire is all gone! Thank you, {name}! |
-| 🤖 | `firetruck.sticker.m4a` | You got a sticker! |
-| 🤖 | `firetruck.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `firetruck.again.m4a` | Should we build another fire truck? |
 | 🤖 | `firetruck.again~2.m4a` | Want to build one more? |
 
@@ -219,10 +238,74 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `monstertruck.drive.special~2.m4a` | Ready? Tap to jump over the cars! |
 | 🤖 | `monstertruck.drive.cheer.m4a` | Whoa! What a big jump! |
 | 🤖 | `monstertruck.drive.cheer~2.m4a` | Boing! We jumped over the cars! Thank you, {name}! |
-| 🤖 | `monstertruck.sticker.m4a` | You got a sticker! |
-| 🤖 | `monstertruck.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `monstertruck.again.m4a` | Should we build another monster truck? |
 | 🤖 | `monstertruck.again~2.m4a` | Want to build one more? |
+
+## Pancake
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `pancake.name.m4a` | Pancakes! |
+| 🤖 | `pancake.intro.m4a` | Let's make pancakes! |
+| 🤖 | `pancake.ingredients.intro.m4a` | First, let's make the batter! Put everything... in the bowl! |
+| 🤖 | `pancake.ingredients.hint.m4a` | Drag it... into the bowl! |
+| 🤖 | `pancake.ingredients.hint~2.m4a` | Put it in the bowl... plop! |
+| 🤖 | `pancake.ingredients.hint~3.m4a` | What goes in next? Tap it! |
+| 🤖 | `pancake.ingredients.done.m4a` | Everything is in the bowl! |
+| 🤖 | `pancake.ingredients.done~2.m4a` | All in! Great job! |
+| 🤖 | `pancake.stir.intro.m4a` | Now let's stir... round and round! |
+| 🤖 | `pancake.stir.hint.m4a` | Stir, stir, stir the batter! |
+| 🤖 | `pancake.stir.hint~2.m4a` | Round and round... with the spoon! |
+| 🤖 | `pancake.stir.hint~3.m4a` | Use your finger... to stir! |
+| 🤖 | `pancake.stir.done.m4a` | Nice and smooth! |
+| 🤖 | `pancake.stir.done~2.m4a` | Super stirring! The batter is ready! |
+| 🤖 | `pancake.batter.intro.m4a` | Pour the batter on the hot pan... and swirl it round and round! |
+| 🤖 | `pancake.batter.hint.m4a` | Swirl, swirl, swirl the batter! |
+| 🤖 | `pancake.batter.hint~2.m4a` | Round and round... make it big! |
+| 🤖 | `pancake.batter.hint~3.m4a` | Use your finger... swirl the batter! |
+| 🤖 | `pancake.batter.done.m4a` | Wow! A big round pancake! |
+| 🤖 | `pancake.batter.done~2.m4a` | Look how big and round! |
+| 🤖 | `pancake.batter.done~3.m4a` | Nice swirling! What a big pancake! |
+| 🤖 | `pancake.flip.intro.m4a` | Sizzle, sizzle... Look at the little bubbles! |
+| 🤖 | `pancake.flip.ready.m4a` | Pop, pop, pop! It is ready... time to flip! |
+| 🤖 | `pancake.flip.hint.m4a` | Tap the pancake... to flip it! |
+| 🤖 | `pancake.flip.hint~2.m4a` | Flip it over! Tap the pancake! |
+| 🤖 | `pancake.flip.hint~3.m4a` | Ready, set... flip! |
+| 🤖 | `pancake.flip.done.m4a` | Flip! Up, up... and down! Golden and yummy! |
+| 🤖 | `pancake.flip.done~2.m4a` | Wow, what a flip! Look, it is golden! |
+| 🤖 | `pancake.flip.done~3.m4a` | Whee! Flip! Nice and golden! |
+| 🤖 | `pancake.syrup.intro.m4a` | Now... the sweet syrup! |
+| 🤖 | `pancake.syrup.hint.m4a` | Drizzle, drizzle... the syrup goes all around! |
+| 🤖 | `pancake.syrup.hint~2.m4a` | Squeeze the syrup... onto the pancake! |
+| 🤖 | `pancake.syrup.hint~3.m4a` | Round and round... with the syrup! |
+| 🤖 | `pancake.syrup.done.m4a` | Ooh, sticky and sweet! |
+| 🤖 | `pancake.syrup.done~2.m4a` | Look at all that syrup! |
+| 🤖 | `pancake.syrup.done~3.m4a` | Drippy, drippy syrup! Great job! |
+| 🤖 | `pancake.toppings.intro.m4a` | Let's put yummy things on top! |
+| 🤖 | `pancake.toppings.hint.m4a` | Pick a topping... and put it on the pancake! |
+| 🤖 | `pancake.toppings.hint~2.m4a` | Drag a topping... onto the pancake! |
+| 🤖 | `pancake.toppings.hint~3.m4a` | What should go on top? You pick! |
+| 🤖 | `pancake.toppings.done.m4a` | Wow! What a pancake! |
+| 🤖 | `pancake.toppings.done~2.m4a` | So many yummy toppings! |
+| 🤖 | `pancake.toppings.done~3.m4a` | What a beautiful pancake! |
+| 🤖 | `pancake.topping.strawberry.m4a` | Strawberry! |
+| 🤖 | `pancake.topping.blueberry.m4a` | Blueberry! |
+| 🤖 | `pancake.topping.banana.m4a` | Banana! |
+| 🤖 | `pancake.topping.cream.m4a` | Whipped cream! |
+| 🤖 | `pancake.topping.butter.m4a` | Butter! |
+| 🤖 | `pancake.topping.raspberry.m4a` | Raspberry! |
+| 🤖 | `pancake.topping.chip.m4a` | Chocolate chip! |
+| 🤖 | `pancake.topping.peach.m4a` | Peach! |
+| 🤖 | `pancake.serve.intro.m4a` | Bear is hungry for breakfast! Can you give Bear the pancake? |
+| 🤖 | `pancake.serve.hint.m4a` | Put the pancake... on Bear's plate! |
+| 🤖 | `pancake.serve.hint~2.m4a` | Bear is waiting... give Bear the pancake! |
+| 🤖 | `pancake.serve.hint~3.m4a` | Drag the pancake... to Bear's plate! |
+| 🤖 | `pancake.serve.yum.m4a` | Yummy! Thank you, {name}! |
+| 🤖 | `pancake.serve.yum~2.m4a` | Delicious pancake! Thank you, {name}! |
+| 🤖 | `pancake.serve.yum~3.m4a` | What a yummy breakfast! Thank you, {name}! |
+| 🤖 | `pancake.again.m4a` | Should we make more pancakes? |
+| 🤖 | `pancake.again~2.m4a` | Want to make another pancake? |
+| 🤖 | `pancake.again~3.m4a` | Should we flip one more pancake? |
 
 ## Pizza
 
@@ -255,7 +338,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `pizza.toppings.hint.m4a` | Put the toppings... on the pizza! |
 | 🤖 | `pizza.toppings.hint~2.m4a` | Pick a topping... and put it on! |
 | 🤖 | `pizza.toppings.hint~3.m4a` | Drag a topping... onto the pizza! |
-| 🤖 | `pizza.toppings.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `pizza.toppings.done.m4a` | Wow! What a pizza! |
 | 🤖 | `pizza.toppings.done~2.m4a` | What a yummy pizza! |
 | 🤖 | `pizza.toppings.done~3.m4a` | Ooh, so many toppings! |
@@ -286,9 +368,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `pizza.serve.yum.m4a` | Yummy! Thank you, {name}! |
 | 🤖 | `pizza.serve.yum~2.m4a` | Delicious! Thank you, {name}! |
 | 🤖 | `pizza.serve.yum~3.m4a` | Yummy, yummy pizza! Thank you, {name}! |
-| 🤖 | `pizza.sticker.m4a` | You got a sticker! |
-| 🤖 | `pizza.sticker~2.m4a` | A sticker for you! |
-| 🤖 | `pizza.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `pizza.again.m4a` | Should we make another pizza? |
 | 🤖 | `pizza.again~2.m4a` | Want to make another pizza? |
 | 🤖 | `pizza.again~3.m4a` | Should we make one more pizza? |
@@ -326,8 +405,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `policecar.drive.special~2.m4a` | Quack, quack! Tap to help the ducks! |
 | 🤖 | `policecar.drive.cheer.m4a` | The ducks are safe! You did it! |
 | 🤖 | `policecar.drive.cheer~2.m4a` | Quack, quack! Thank you, {name}! |
-| 🤖 | `policecar.sticker.m4a` | You got a sticker! |
-| 🤖 | `policecar.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `policecar.again.m4a` | Should we build another police car? |
 | 🤖 | `policecar.again~2.m4a` | Want to build one more? |
 
@@ -364,8 +441,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `racecar.drive.special~2.m4a` | Ready, set... tap to go! |
 | 🤖 | `racecar.drive.cheer.m4a` | We won the race! You did it! |
 | 🤖 | `racecar.drive.cheer~2.m4a` | Zoom! First place! Thank you, {name}! |
-| 🤖 | `racecar.sticker.m4a` | You got a sticker! |
-| 🤖 | `racecar.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `racecar.again.m4a` | Should we build another race car? |
 | 🤖 | `racecar.again~2.m4a` | Want to build one more? |
 
@@ -400,7 +475,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `rainbow.toppings.hint.m4a` | Put the magic toppings... on the pizza! |
 | 🤖 | `rainbow.toppings.hint~2.m4a` | Pick a magic topping... and put it on! |
 | 🤖 | `rainbow.toppings.hint~3.m4a` | Drag a magic topping... onto the pizza! |
-| 🤖 | `rainbow.toppings.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `rainbow.toppings.done.m4a` | Wow! What a magical pizza! |
 | 🤖 | `rainbow.toppings.done~2.m4a` | What a sparkly pizza! |
 | 🤖 | `rainbow.toppings.done~3.m4a` | Ooh, so much magic! |
@@ -438,6 +512,58 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `rainbow.again~2.m4a` | Want to make another rainbow pizza? |
 | 🤖 | `rainbow.again~3.m4a` | Should we make more magic pizza? |
 
+## Sandwich
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `sandwich.name.m4a` | Sandwich! |
+| 🤖 | `sandwich.intro.m4a` | Let's make a sandwich! |
+| 🤖 | `sandwich.spread.intro.m4a` | First, let's spread the butter... on the bread! |
+| 🤖 | `sandwich.spread.hint.m4a` | Spread, spread, spread the butter! |
+| 🤖 | `sandwich.spread.hint~2.m4a` | Use the knife... spread it all around! |
+| 🤖 | `sandwich.spread.hint~3.m4a` | Swish, swish... spread the butter! |
+| 🤖 | `sandwich.spread.done.m4a` | Ooh, nice and buttery! |
+| 🤖 | `sandwich.spread.done~2.m4a` | Great spreading! |
+| 🤖 | `sandwich.spread.done~3.m4a` | Look at all that butter! |
+| 🤖 | `sandwich.fillings.intro.m4a` | What goes in our sandwich? You pick! |
+| 🤖 | `sandwich.fillings.hint.m4a` | Put something yummy... on the bread! |
+| 🤖 | `sandwich.fillings.hint~2.m4a` | Pick a filling... and put it on! |
+| 🤖 | `sandwich.fillings.hint~3.m4a` | Drag it... onto the bread! |
+| 🤖 | `sandwich.fillings.done.m4a` | Wow! What a big sandwich! |
+| 🤖 | `sandwich.fillings.done~2.m4a` | So many yummy things! |
+| 🤖 | `sandwich.fillings.done~3.m4a` | What a super sandwich! |
+| 🤖 | `sandwich.fill.cheese.m4a` | Cheese! |
+| 🤖 | `sandwich.fill.ham.m4a` | Ham! |
+| 🤖 | `sandwich.fill.lettuce.m4a` | Lettuce! |
+| 🤖 | `sandwich.fill.tomato.m4a` | Tomato! |
+| 🤖 | `sandwich.fill.cucumber.m4a` | Cucumber! |
+| 🤖 | `sandwich.fill.egg.m4a` | Egg! |
+| 🤖 | `sandwich.fill.pickle.m4a` | Pickle! |
+| 🤖 | `sandwich.fill.avocado.m4a` | Avocado! |
+| 🤖 | `sandwich.lid.intro.m4a` | Now the top bread... to close it up! |
+| 🤖 | `sandwich.lid.hint.m4a` | Put the bread... on top! |
+| 🤖 | `sandwich.lid.hint~2.m4a` | Tap the bread... to put it on top! |
+| 🤖 | `sandwich.lid.hint~3.m4a` | Drag the bread... onto the sandwich! |
+| 🤖 | `sandwich.lid.done.m4a` | Squish! A sandwich! |
+| 🤖 | `sandwich.lid.done~2.m4a` | Squish, squish! All closed up! |
+| 🤖 | `sandwich.lid.done~3.m4a` | Squish! What a sandwich! |
+| 🤖 | `sandwich.cut.intro.m4a` | Now let's cut the sandwich! |
+| 🤖 | `sandwich.cut.hint.m4a` | Swipe across the sandwich... to cut it! |
+| 🤖 | `sandwich.cut.hint~2.m4a` | Swipe your finger... across the sandwich! |
+| 🤖 | `sandwich.cut.hint~3.m4a` | Cut, cut! Swipe across! |
+| 🤖 | `sandwich.cut.halves.m4a` | Two halves! One, two! |
+| 🤖 | `sandwich.cut.quarters.m4a` | Four little squares! One, two, three, four! |
+| 🤖 | `sandwich.serve.intro.m4a` | Bear is hungry for lunch! Can you give Bear a piece? |
+| 🤖 | `sandwich.serve.hint.m4a` | Put a piece... on Bear's plate! |
+| 🤖 | `sandwich.serve.hint~2.m4a` | Bear is waiting... give Bear a piece! |
+| 🤖 | `sandwich.serve.hint~3.m4a` | Drag a piece... to Bear's plate! |
+| 🤖 | `sandwich.serve.yum.m4a` | Yummy! Thank you, {name}! |
+| 🤖 | `sandwich.serve.yum~2.m4a` | Delicious sandwich! Thank you, {name}! |
+| 🤖 | `sandwich.serve.yum~3.m4a` | What a yummy lunch! Thank you, {name}! |
+| 🤖 | `sandwich.again.m4a` | Should we make another sandwich? |
+| 🤖 | `sandwich.again~2.m4a` | Want to make one more sandwich? |
+| 🤖 | `sandwich.again~3.m4a` | Should we make a new sandwich? |
+
 ## Smoothie
 
 | Voice | File name | Words |
@@ -448,7 +574,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `smoothie.fruits.hint.m4a` | Drag a fruit... into the blender! |
 | 🤖 | `smoothie.fruits.hint~2.m4a` | Pick a fruit... and put it in the blender! |
 | 🤖 | `smoothie.fruits.hint~3.m4a` | Which fruit? Drag it... into the blender! |
-| 🤖 | `smoothie.fruits.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `smoothie.fruits.done.m4a` | Ooh, yummy fruit! |
 | 🤖 | `smoothie.fruits.done~2.m4a` | So much fruit! |
 | 🤖 | `smoothie.fruits.done~3.m4a` | Fruity, fruity! Great job! |
@@ -485,7 +610,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `smoothie.decorate.hint.m4a` | Put something fun... on the smoothie! |
 | 🤖 | `smoothie.decorate.hint~2.m4a` | Pick something fun... and put it on top! |
 | 🤖 | `smoothie.decorate.hint~3.m4a` | Drag a treat... onto the smoothie! |
-| 🤖 | `smoothie.decorate.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `smoothie.decorate.done.m4a` | So fancy! |
 | 🤖 | `smoothie.decorate.done~2.m4a` | So pretty! |
 | 🤖 | `smoothie.decorate.done~3.m4a` | What a fancy smoothie! |
@@ -504,9 +628,6 @@ Recorded by you so far: **0** of 450.
 | 🤖 | `smoothie.serve.yum.m4a` | Yummy! Thank you, {name}! |
 | 🤖 | `smoothie.serve.yum~2.m4a` | Delicious! Thank you, {name}! |
 | 🤖 | `smoothie.serve.yum~3.m4a` | Yummy, yummy smoothie! Thank you, {name}! |
-| 🤖 | `smoothie.sticker.m4a` | You got a sticker! |
-| 🤖 | `smoothie.sticker~2.m4a` | A sticker for you! |
-| 🤖 | `smoothie.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `smoothie.again.m4a` | Should we make another smoothie? |
 | 🤖 | `smoothie.again~2.m4a` | Want to make another smoothie? |
 | 🤖 | `smoothie.again~3.m4a` | Should we make one more smoothie? |

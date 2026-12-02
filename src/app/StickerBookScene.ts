@@ -1,28 +1,46 @@
 import Phaser from 'phaser';
-import { addArt, baseScale } from '../core/art';
-import { popIn, stretch, wobble } from '../core/fx/juice';
-import { sparkleBurst } from '../core/fx/particles';
+import { addArt, baseScale, setBaseScale } from '../core/art';
+import { bob, popIn, stretch, wobble } from '../core/fx/juice';
+import { confettiBurst, sparkleBurst } from '../core/fx/particles';
 import { DESIGN } from '../core/layout';
 import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
 import { app } from './context';
-import { allStickers } from './registry';
+import { allActivities, type ActivityDefinition } from './registry';
 
-/** Sticker spots per open book (two pages of 2 x 2). */
-const PER_SPREAD = 8;
-const SLOT = 230;
-const BOOK_Y = 640;
+/** Sticker spots per page: two pages of 2 x 2. */
+const PER_PAGE = 8;
+const SLOT = 220;
+const BOOK_Y = 590;
+const BOOK_SCALE = 0.92;
+const TAB_Y = 1122;
+/** Save counter: how many stickers the child had the last time the book was opened. */
+const SEEN = 'book.seen';
+
+interface Page {
+  activity: ActivityDefinition;
+  stickers: string[];
+}
 
 /**
- * THE STICKER BOOK: every sticker the games can award, with the ones the child
- * has earned stuck in, and faint outlines for the ones still to collect. Tapping a
- * sticker makes it wiggle and sparkle. Arrows turn the page; home goes back.
+ * THE STICKER BOOK: one page per game (pizza, cupcakes... fire truck...), with the
+ * game's picture as a tab along the bottom to jump straight to it. Earned stickers
+ * are stuck in; faint dashed circles show the ones still to collect.
+ *
+ * - It opens on the page of the NEWEST sticker, which flies in and lands on its spot.
+ * - A page with every sticker gets a gold star (and its tab a little one).
+ * - Tapping a sticker wiggles it and says the game's name ("Pizza!").
  * No text anywhere.
  */
 export class StickerBookScene extends BaseScene {
-  private spread = 0;
+  private page = 0;
+  private pages: Page[] = [];
   private layer?: Phaser.GameObjects.Container;
   private arrows: Phaser.GameObjects.Image[] = [];
+  private tabs: Phaser.GameObjects.Image[] = [];
+  private tabStars: Phaser.GameObjects.Image[] = [];
+  /** Stickers earned since the book was last opened (they fly in). */
+  private fresh = new Set<string>();
 
   constructor() {
     super('Stickers');
@@ -31,62 +49,109 @@ export class StickerBookScene extends BaseScene {
   create(): void {
     this.setupScene({ music: 'title' });
     addBackdrop(this);
-    this.spread = 0;
+    this.pages = allActivities()
+      .filter((a) => !a.hidden && a.stickers?.length)
+      .map((a) => ({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) }));
+
+    // What's new since last time? Open on the page of the newest one.
+    const earned = app.save.progress.stickers;
+    const seen = Math.min(app.save.count(SEEN), earned.length);
+    this.fresh = new Set(earned.slice(seen));
+    const newest = earned[earned.length - 1];
+    const newestPage = this.fresh.size ? this.pages.findIndex((p) => p.stickers.includes(newest)) : -1;
+    this.page = Math.max(0, newestPage);
+    void app.save.setCount(SEEN, earned.length);
 
     const book = addArt(this, DESIGN.cx, BOOK_Y, 'ui.book');
+    setBaseScale(book, book.scaleX * BOOK_SCALE);
     popIn(this, book, 0, 500);
 
-    const home = addArt(this, 120, 110, 'ui.home-button').setDepth(50);
-    home.setScale(home.scaleX * 0.62);
+    const home = addArt(this, 110, 100, 'ui.home-button').setDepth(50);
+    setBaseScale(home, home.scaleX * 0.55);
     popIn(this, home, 300);
     this.tap(home, () => this.goTo('Home'));
 
-    const prev = addArt(this, 70, BOOK_Y, 'ui.arrow').setDepth(50).setFlipX(true);
-    const next = addArt(this, DESIGN.width - 70, BOOK_Y, 'ui.arrow').setDepth(50);
+    const prev = addArt(this, 66, BOOK_Y, 'ui.arrow').setDepth(50).setFlipX(true);
+    const next = addArt(this, DESIGN.width - 66, BOOK_Y, 'ui.arrow').setDepth(50);
     this.arrows = [prev, next];
-    this.tap(prev, () => this.turn(-1));
-    this.tap(next, () => this.turn(1));
+    this.tap(prev, () => this.turnTo(this.page - 1));
+    this.tap(next, () => this.turnTo(this.page + 1));
 
-    this.showSpread(true);
+    this.makeTabs();
+    this.showPage(true);
 
     this.useIdleHint({
       firstDelayMs: 6000,
       repeatMs: 9000,
-      onHint: () => {
-        const n = this.arrows[1];
-        if (n.visible) this.hand.showTap(n.x, n.y);
+      onHint: (n) => {
+        const nextTab = this.tabs[(this.page + 1) % this.tabs.length];
+        if (n % 2 === 0 && nextTab) this.hand.showTap(nextTab.x, nextTab.y);
+        else if (this.arrows[1].visible) this.hand.showTap(this.arrows[1].x, this.arrows[1].y);
         else this.hand.showTap(home.x + 30, home.y + 30);
       },
     });
   }
 
-  private get spreads(): number {
-    return Math.max(1, Math.ceil(allStickers().length / PER_SPREAD));
+  // --- the tabs along the bottom: one small game picture per page ---------------------------
+
+  private makeTabs(): void {
+    const gap = Math.min(140, (DESIGN.width - 260) / Math.max(1, this.pages.length));
+    this.pages.forEach((p, i) => {
+      const x = DESIGN.cx + (i - (this.pages.length - 1) / 2) * gap;
+      const size = gap * 0.82;
+      const tab = addArt(this, x, TAB_Y, p.activity.icon).setDepth(40);
+      setBaseScale(tab, tab.scaleX * (size / tab.displayWidth));
+      popIn(this, tab, 400 + i * 50, 400);
+      this.tap(tab, () => this.turnTo(i), 1.05);
+      this.tabs.push(tab);
+      // A little gold star on the tab's corner once that game's page is full.
+      const star = addArt(this, x + size * 0.42, TAB_Y - size * 0.42, 'chars.gold-star').setDepth(41);
+      star.setScale(star.scaleX * 0.4);
+      star.setVisible(false);
+      this.tabStars.push(star);
+    });
+    this.updateTabs();
   }
 
-  private turn(dir: number): void {
-    const to = Phaser.Math.Clamp(this.spread + dir, 0, this.spreads - 1);
-    if (to === this.spread) return;
-    this.spread = to;
+  private updateTabs(): void {
+    const earned = new Set(app.save.progress.stickers);
+    this.tabs.forEach((tab, i) => {
+      const on = i === this.page;
+      const b = baseScale(tab);
+      this.tweens.killTweensOf(tab);
+      this.tweens.add({ targets: tab, y: on ? TAB_Y - 18 : TAB_Y, scaleX: b.x * (on ? 1.25 : 1), scaleY: b.y * (on ? 1.25 : 1), duration: 220, ease: 'Back.easeOut' });
+      tab.setAlpha(on ? 1 : 0.8);
+      this.tabStars[i].setVisible(this.pages[i].stickers.every((k) => earned.has(k)));
+    });
+  }
+
+  // --- pages ---------------------------------------------------------------------------------
+
+  private turnTo(to: number): void {
+    to = Phaser.Math.Clamp(to, 0, this.pages.length - 1);
+    if (to === this.page) return;
+    const dir = to > this.page ? 1 : -1;
+    this.page = to;
     app.audio.playSfx('whoosh');
     const old = this.layer;
     if (old) this.tweens.add({ targets: old, x: -dir * 300, alpha: 0, duration: 250, onComplete: () => old.destroy() });
-    this.showSpread(false, dir);
+    this.showPage(false, dir);
   }
 
-  private showSpread(first: boolean, dir = 1): void {
+  private showPage(first: boolean, dir = 1): void {
     const earned = new Set(app.save.progress.stickers);
-    const all = allStickers();
-    const items = all.slice(this.spread * PER_SPREAD, (this.spread + 1) * PER_SPREAD);
+    const page = this.pages[this.page];
     const layer = this.add.container(first ? 0 : dir * 300, 0).setDepth(10);
     if (!first) layer.setAlpha(0);
     this.layer = layer;
+    if (!page) return;
 
-    items.forEach((key, i) => {
+    let arriving = 0;
+    page.stickers.forEach((key, i) => {
       // Left page: spots 0-3, right page: 4-7, each page a 2 x 2 grid.
-      const page = Math.floor(i / 4);
+      const side = Math.floor(i / 4);
       const j = i % 4;
-      const x = DESIGN.cx + (page ? 1 : -1) * 345 + ((j % 2) - 0.5) * (SLOT + 30);
+      const x = DESIGN.cx + (side ? 1 : -1) * 320 + ((j % 2) - 0.5) * (SLOT + 30);
       const y = BOOK_Y + (Math.floor(j / 2) - 0.5) * (SLOT + 70);
       // The spot: a faint dashed circle.
       const spot = this.add.graphics();
@@ -94,16 +159,20 @@ export class StickerBookScene extends BaseScene {
       for (let a = 0; a < 24; a += 2) spot.beginPath().arc(x, y, SLOT * 0.46, (a / 24) * Math.PI * 2, ((a + 1) / 24) * Math.PI * 2).strokePath();
       layer.add(spot);
       if (!earned.has(key)) return;
+
       const s = addArt(this, x, y, key).setAngle(Phaser.Math.Between(-8, 8));
-      s.setScale(s.scaleX * 0.9);
+      setBaseScale(s, s.scaleX * 0.88);
       layer.add(s);
-      popIn(this, s, (first ? 500 : 150) + i * 90, 450);
+      if (first && this.fresh.has(key)) this.arrive(s, 900 + arriving++ * 700);
+      else popIn(this, s, (first ? 500 : 150) + i * 90, 450);
+
       s.setInteractive();
       s.on('pointerup', () => {
         stretch(this, s, 0.2);
         wobble(this, s, 12);
         app.audio.playSfx('sparkle');
         sparkleBurst(this, s.x, s.y, 14);
+        if (page.activity.nameVoice) app.voice.say(page.activity.nameVoice);
       });
       // Now and then a sticker wiggles to say hello.
       this.time.addEvent({
@@ -112,16 +181,60 @@ export class StickerBookScene extends BaseScene {
         callback: () => s.active && Math.random() < 0.3 && wobble(this, s, 6),
       });
     });
-    if (!first) this.tweens.add({ targets: layer, x: 0, alpha: 1, duration: 300, ease: 'Cubic.easeOut' });
 
-    this.arrows[0].setVisible(this.spread > 0);
-    this.arrows[1].setVisible(this.spread < this.spreads - 1);
+    // A whole page collected: a gold star at the top of the book.
+    if (page.stickers.every((k) => earned.has(k))) {
+      const justFinished = first && arriving > 0;
+      const star = addArt(this, DESIGN.cx, BOOK_Y - 405, 'chars.gold-star');
+      setBaseScale(star, star.scaleX * 1.5);
+      layer.add(star);
+      const delay = justFinished ? 900 + arriving * 700 + 300 : first ? 700 : 200;
+      popIn(this, star, delay, 600);
+      this.time.delayedCall(delay + 600, () => star.active && bob(this, star, 8, 1100));
+      if (justFinished) {
+        this.time.delayedCall(delay, () => {
+          app.audio.playSfx('cheer');
+          confettiBurst(this, DESIGN.cx, BOOK_Y - 380, 60);
+          app.voice.say('stickers.pageDone');
+        });
+      }
+    }
+
+    if (!first) this.tweens.add({ targets: layer, x: 0, alpha: 1, duration: 300, ease: 'Cubic.easeOut' });
+    this.arrows[0].setVisible(this.page > 0);
+    this.arrows[1].setVisible(this.page < this.pages.length - 1);
+    this.updateTabs();
+  }
+
+  /** A new sticker flies in big from the top, spinning, and lands on its spot. */
+  private arrive(s: Phaser.GameObjects.Image, delay: number): void {
+    const to = { x: s.x, y: s.y, angle: s.angle };
+    const b = baseScale(s);
+    s.setPosition(DESIGN.cx, 160).setScale(b.x * 1.6).setAngle(-30).setAlpha(0);
+    this.tweens.add({
+      targets: s,
+      ...to,
+      scaleX: b.x,
+      scaleY: b.y,
+      alpha: 1,
+      delay,
+      duration: 750,
+      ease: 'Back.easeOut',
+      onStart: () => app.audio.playSfx('whoosh'),
+      onComplete: () => {
+        app.audio.playSfx('pop');
+        app.audio.playSfx('sparkle');
+        app.haptics.play('light');
+        sparkleBurst(this, s.x, s.y, 24);
+        stretch(this, s, 0.2);
+      },
+    });
   }
 
   /** A big, forgiving tap target with a squish. */
-  private tap(img: Phaser.GameObjects.Image, onTap: () => void): void {
+  private tap(img: Phaser.GameObjects.Image, onTap: () => void, reach = 1.3): void {
     img.setInteractive({
-      hitArea: new Phaser.Geom.Circle(img.width / 2, img.height / 2, (img.width / 2) * 1.3),
+      hitArea: new Phaser.Geom.Circle(img.width / 2, img.height / 2, (img.width / 2) * reach),
       hitAreaCallback: Phaser.Geom.Circle.Contains,
     });
     img.on('pointerup', () => {

@@ -19,7 +19,7 @@ type Axis = 'across' | 'down';
  */
 export class CutStep extends Step<CutStepConfig> {
   private cutter!: Phaser.GameObjects.Container;
-  private wheel!: Phaser.GameObjects.Image;
+  private wheel?: Phaser.GameObjects.Image;
   private slices: Array<{ c: Phaser.GameObjects.Container; sx: number; sy: number }> = [];
   private done = new Set<Axis>();
   private holding = false;
@@ -34,8 +34,9 @@ export class CutStep extends Step<CutStepConfig> {
 
     const { home, wheelAt } = cfg.cutter;
     const handle = addArt(scene, 0, 0, cfg.cutter.handle);
-    this.wheel = addArt(scene, wheelAt.x, wheelAt.y, cfg.cutter.wheel);
-    this.cutter = scene.add.container(home.x, home.y, [handle, this.wheel]).setDepth(450);
+    // A pizza cutter has a wheel that spins; a knife doesn't.
+    this.wheel = cfg.cutter.wheel ? addArt(scene, wheelAt.x, wheelAt.y, cfg.cutter.wheel) : undefined;
+    this.cutter = scene.add.container(home.x, home.y, this.wheel ? [handle, this.wheel] : [handle]).setDepth(450);
     setBaseScale(this.cutter, 1);
     popIn(scene, this.cutter, 200);
     this.onCleanup(() => this.cutter.destroy());
@@ -100,7 +101,7 @@ export class CutStep extends Step<CutStepConfig> {
     const wx = p.x;
     const wy = p.y - this.lift;
     this.cutter.setPosition(wx - wheelAt.x * 1.1, wy - wheelAt.y * 1.1);
-    this.wheel.angle += Phaser.Math.Distance.Between(p.x, p.y, this.last.x, this.last.y) * 2;
+    if (this.wheel) this.wheel.angle += Phaser.Math.Distance.Between(p.x, p.y, this.last.x, this.last.y) * 2;
     this.last = p;
 
     const d = this.dish;

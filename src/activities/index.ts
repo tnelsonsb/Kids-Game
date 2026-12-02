@@ -8,6 +8,8 @@ import './pizza';
 import './rainbow-pizza';
 import './cupcake';
 import './smoothie';
+import './pancake';
+import './sandwich';
 import './fire-truck';
 import './monster-truck';
 import './race-car';

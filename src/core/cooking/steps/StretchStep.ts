@@ -20,6 +20,7 @@ export class StretchStep extends Step<StretchStepConfig> {
   start(): void {
     const { scene, dish } = this;
     dish.setGrowth(0);
+    dish.setVisible(true);
     popIn(scene, dish.baseImage, 150, 500);
     this.ctx.setBoardVisible(true);
     if (this.cfg.voice.intro) app.voice.say(this.cfg.voice.intro, { interrupt: false });

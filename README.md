@@ -1,8 +1,8 @@
 # Kids Kitchen 🍕
 
 A play-and-make game for little ones (ages 2–5), made for iPad. The home screen has
-"worlds": the **Kitchen** (pizza, rainbow pizza, cupcakes, smoothies) and the **Garage**
-(a car builder, coming next). It works offline and has no ads, tracking or internet use
+"worlds": the **Kitchen** (pizza, rainbow pizza, cupcakes, smoothies, pancakes, sandwiches) and the **Garage**
+(a car builder: fire truck, monster truck, race car, police car). It works offline and has no ads, tracking or internet use
 during play.
 
 ## Run it on your PC and play on the iPad (same Wi-Fi)

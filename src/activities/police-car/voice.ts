@@ -24,6 +24,5 @@ export const POLICE_CAR_VOICE: Record<string, string | string[]> = {
   'policecar.drive.hint': ['Tap the car... for the lights!', 'Wee-woo! Tap the car!'],
   'policecar.drive.special': ['Oh! Ducks want to cross! Tap to turn on the lights!', 'Quack, quack! Tap to help the ducks!'],
   'policecar.drive.cheer': ['The ducks are safe! You did it!', 'Quack, quack! Thank you, {name}!'],
-  'policecar.sticker': ['You got a sticker!', 'A sticker for you!'],
   'policecar.again': ['Should we build another police car?', 'Want to build one more?'],
 };

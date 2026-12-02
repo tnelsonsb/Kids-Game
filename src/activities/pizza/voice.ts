@@ -49,7 +49,6 @@ export const PIZZA_VOICE: Record<string, string | string[]> = {
     'Pick a topping... and put it on!',
     'Drag a topping... onto the pizza!',
   ],
-  'pizza.toppings.doneHint': 'All done? Tap the green check!',
   'pizza.toppings.done': [
     'Wow! What a pizza!',
     'What a yummy pizza!',
@@ -95,11 +94,6 @@ export const PIZZA_VOICE: Record<string, string | string[]> = {
     'Yummy, yummy pizza! Thank you, {name}!',
   ],
 
-  'pizza.sticker': [
-    'You got a sticker!',
-    'A sticker for you!',
-    'Look! A brand new sticker!',
-  ],
   'pizza.again': [
     'Should we make another pizza?',
     'Want to make another pizza?',

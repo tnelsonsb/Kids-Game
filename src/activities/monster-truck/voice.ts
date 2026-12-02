@@ -24,6 +24,5 @@ export const MONSTER_TRUCK_VOICE: Record<string, string | string[]> = {
   'monstertruck.drive.hint': ['Tap the truck... to honk the horn!', 'Beep, beep! Tap the truck!'],
   'monstertruck.drive.special': ['A big ramp! Tap to jump!', 'Ready? Tap to jump over the cars!'],
   'monstertruck.drive.cheer': ['Whoa! What a big jump!', 'Boing! We jumped over the cars! Thank you, {name}!'],
-  'monstertruck.sticker': ['You got a sticker!', 'A sticker for you!'],
   'monstertruck.again': ['Should we build another monster truck?', 'Want to build one more?'],
 };

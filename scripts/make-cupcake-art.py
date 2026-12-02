@@ -2,7 +2,7 @@
 # After running it, `npm run draw-art` adds the shading. Run from the project folder:
 #   python scripts/make-cupcake-art.py
 #
-# Mix batter in a bowl (seen from above) with a spoon, pour it into a 4-cup pan, bake,
+# Pour the batter (mixed in the shared bowl: make-baking-art.py) into a 4-cup pan, bake,
 # then decorate each cupcake separately (frosting color, sprinkles, treats).
 import math
 import re
@@ -16,35 +16,8 @@ SPRINKLES = ['#ff5fa2', '#ffa64d', '#ffe14d', '#6fdc8c', '#5cb8ff', '#a77bff']
 
 
 
-# ---- mixing bowl (seen from above), spoon, pouring bowl (side), pan and cups -------------
+# ---- pouring bowl, pan and cups (the mixing bowl, spoon and batter are shared: make-baking-art.py)
 BATTER = '#fff0b8'
-write('bowl-top', svg(640, 640, f'<circle cx="326" cy="334" r="306" fill="{INK}" opacity="0.2"/>'
-                     f'<circle cx="320" cy="320" r="304" fill="#7cc8ff" stroke="{INK}" stroke-width="9"/>'
-                     f'<circle cx="320" cy="320" r="262" fill="#d9eeff" stroke="{INK}" stroke-width="6"/>'
-                     f'<path d="M 120 190 Q 170 110 270 80" fill="none" stroke="#ffffff" stroke-width="16" stroke-linecap="round" opacity="0.6"/>'))
-
-
-def batter_disk(extra):
-    return svg(500, 500, f'<circle cx="250" cy="250" r="236" fill="{BATTER}" stroke="#e8c870" stroke-width="5"/>{extra}')
-
-
-def ring_dots(n, base, spread, rmin, rstep, color, op, step=2.1, mod=170):
-    return ''.join(
-        f'<circle cx="{250 + math.cos(i * step) * (base + i * spread % mod):.0f}" cy="{250 + math.sin(i * step) * (base + i * spread % mod):.0f}" '
-        f'r="{rmin + i % 4 * rstep}" fill="{color}" opacity="{op}"/>' for i in range(n))
-
-
-egg = f'<ellipse cx="300" cy="200" rx="44" ry="36" fill="#ffd23d" stroke="{INK}" stroke-width="4"/><ellipse cx="290" cy="192" rx="14" ry="10" fill="#fff6c8"/>'
-chips = ''.join(f'<path d="M {170 + i * 40} {300 + (i % 2) * 30} l 10 -14 l 10 14 Z" fill="#6b3a1e"/>' for i in range(4))
-write('mix-1', batter_disk(ring_dots(14, 40, 29, 14, 5, '#ffffff', 0.95) + egg + chips))
-swirl = ''.join(f'<path d="M {250 + r} 250 A {r} {r * 0.9} 0 1 1 {250 - r} 250" fill="none" stroke="#f2d488" stroke-width="10" stroke-linecap="round" opacity="0.9"/>' for r in (60, 120, 180))
-write('mix-2', batter_disk(swirl + ring_dots(7, 60, 31, 9, 4, '#ffffff', 0.9, 2.4, 150)))
-write('mix-3', batter_disk('<path d="M 330 250 A 80 72 0 1 1 170 250 A 50 45 0 1 1 270 250" fill="none" stroke="#f2d488" stroke-width="10" stroke-linecap="round"/>'
-                           '<path d="M 110 150 Q 150 100 220 84" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" opacity="0.6"/>'))
-# Wooden spoon, seen from above: the round end is at the bottom (that's where the finger is).
-write('spoon', svg(140, 460, f'<rect x="58" y="10" width="26" height="320" rx="13" fill="#d9a066" stroke="{INK}" stroke-width="7"/>'
-                     f'<ellipse cx="70" cy="380" rx="54" ry="70" fill="#d9a066" stroke="{INK}" stroke-width="8"/>'
-                     '<ellipse cx="70" cy="384" rx="34" ry="48" fill="#c7884a"/>'))
 # Pouring bowl, seen from the side, spout on the left.
 write('bowl-side', svg(380, 260, f'<ellipse cx="196" cy="58" rx="168" ry="34" fill="{BATTER}" stroke="{INK}" stroke-width="8"/>'
                          f'<path d="M 28 58 Q 34 236 196 240 Q 358 236 364 58 Q 196 112 28 58 Z" fill="#7cc8ff" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
@@ -129,8 +102,6 @@ def icon(name, body, bg='#fff6ea'):
 
 icon('pour', f'<g transform="rotate(-30 42 45)"><path d="M 18 30 Q 20 58 42 60 Q 64 58 66 30 Q 42 42 18 30 Z" fill="#7cc8ff" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/></g>'
              f'<path d="M 30 50 Q 34 64 40 72" fill="none" stroke="#fff0b8" stroke-width="7" stroke-linecap="round"/><ellipse cx="44" cy="76" rx="18" ry="6" fill="#ff9ad5" stroke="{INK}" stroke-width="3"/>')
-icon('stir', f'<path d="M 20 44 L 70 44 Q 68 70 45 72 Q 22 70 20 44 Z" fill="#7cc8ff" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
-             f'<ellipse cx="45" cy="44" rx="25" ry="6" fill="#fff0b8" stroke="{INK}" stroke-width="3"/><path d="M 50 42 L 66 14" stroke="#c98a3c" stroke-width="6" stroke-linecap="round"/>')
 icon('frost', f'<path d="M 28 16 L 62 16 L 50 62 L 40 62 Z" fill="#ff9ccf" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/><path d="M 40 62 L 50 62 L 45 74 Z" fill="#c7d3e0" stroke="{INK}" stroke-width="3"/>')
 icon('sprinkle', ''.join(f'<rect x="{x}" y="{y}" width="14" height="5" rx="2.5" fill="{c}" transform="rotate({r} {x + 7} {y + 2})"/>'
                          for (x, y, r), c in zip([(22, 26, -20), (48, 22, 30), (30, 46, 60), (54, 44, -40), (36, 62, 10), (58, 62, 70)], SPRINKLES)))

@@ -44,7 +44,9 @@ export class HubScene extends BaseScene {
     const games = worldActivities(world.id);
     // Games not built yet: their tiles show with a cone, until a game uses that picture.
     const soon = (world.comingSoon ?? []).filter((key) => !games.some((g) => g.icon === key));
-    const spots = TileGrid.layout(games.length + soon.length, DESIGN.cx + (chef ? 120 : 0), 520, 380);
+    const count = games.length + soon.length;
+    // Two rows (more than three games) sit a little lower, away from the top edge.
+    const spots = TileGrid.layout(count, DESIGN.cx + (chef ? 120 : 0), count > 3 ? 555 : 520, 380);
 
     games.forEach((a, i) => {
       grid.add(a.icon, spots[i], i, () => {

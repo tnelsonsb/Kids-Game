@@ -4,6 +4,7 @@ import { addArt, baseScale } from '../art';
 import { popIn, stretch } from '../fx/juice';
 import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../fx/particles';
 import { addTableFront } from './Backdrop';
+import { maybeSurprise } from './bearSurprises';
 import { PuppetBear } from './PuppetBear';
 
 type Point = { x: number; y: number };
@@ -49,7 +50,8 @@ export class BearTable {
     });
   }
 
-  /** Yum! Bear claps, confetti, the thank-you line. `done` when he's settled again. */
+  /** Yum! Bear claps, confetti, the thank-you line, and sometimes a surprise
+   *  (core/ui/bearSurprises.ts). `done` when he's settled again. */
   celebrate(scene: Phaser.Scene, voice: string, done: () => void): void {
     const b = this.bear;
     b.happy();
@@ -62,7 +64,7 @@ export class BearTable {
     app.voice.say(voice);
     scene.time.delayedCall(1800, () => {
       b.normal();
-      done();
+      maybeSurprise(scene, b, done);
     });
   }
 }

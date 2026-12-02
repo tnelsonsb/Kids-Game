@@ -22,7 +22,7 @@ export interface ActivityBasics {
   chef?: { x: number; y: number; scale: number };
   /** Save-data counter, e.g. "pizza.made". */
   counter: string;
-  /** Sticker image keys, awarded in turn. */
+  /** Sticker image keys (a new one each time, see Finale.pickSticker). */
   stickers: string[];
   voice: { intro: string; sticker: string; again: string };
 }

@@ -12,6 +12,23 @@
 export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'common.breakTime': 'Time for a little rest now. You did so much cooking today, {name}!',
   'common.sleepy': 'Shhh... Chef is sleeping.',
+  // Said by every game (each game can still use its own words instead, like the rainbow pizza's sparkly sticker).
+  'common.sticker': ['You got a sticker!', 'A sticker for you!', 'Look! A brand new sticker!'],
+  'common.doneHint': 'All done? Tap the green check!',
+  // Ingredients going into a mixing bowl (pancakes, cupcakes...).
+  'baking.flour': 'Flour!',
+  'baking.egg': 'Crack! An egg!',
+  'baking.milk': 'Milk! Glug, glug!',
+  'baking.sugar': 'Sugar!',
+  'baking.butter': 'Butter!',
+  // Bear's surprises after he eats (core/ui/bearSurprises.ts).
+  'bear.surprise.hat': ['Ooh! A party hat for Bear!', 'Look! Bear has a party hat!'],
+  'bear.surprise.hiccups': ['Hic! Hic! Oh my... Bear has the hiccups!', 'Uh oh... Bear has the hiccups! Hic!'],
+  'bear.surprise.dance': ['Bear is doing a happy dance!', 'Dance, Bear, dance! Wiggle, wiggle!'],
+  'bear.surprise.butterfly': ["Look! A butterfly... on Bear's nose!", "Hello, butterfly! It landed on Bear's nose!"],
+  'bear.surprise.balloon': ['A balloon! Up, up, up it goes!', 'Look, a balloon! Bye-bye, balloon!'],
+  // The sticker book: a whole page of stickers collected.
+  'stickers.pageDone': ['You found all the stickers on this page!', 'A whole page of stickers! Super job, {name}!'],
   'home.hello': [
     'Hi, friend! Where should we play today, {name}?',
     'Hello, {name}! Where should we go today?',
@@ -22,7 +39,6 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'garage.hello': ['Vroom, vroom! Welcome to the garage!', 'Beep, beep! Welcome to the garage, {name}!'],
   'garage.pick': ['Which one should we build? Tap a picture!', 'Tap a truck... or a car!'],
   // The garage: words every vehicle shares.
-  'garage.doneHint': 'All done? Tap the green check!',
   'garage.paint.red': 'Red!',
   'garage.paint.orange': 'Orange!',
   'garage.paint.yellow': 'Yellow!',

@@ -34,7 +34,7 @@ function garagePaint(voice: StepVoice): VehicleRecipe['paint'] {
     canPaint: G('can-paint'),
     colors: COLORS.map(([id, color]) => ({ id, color, voice: `garage.paint.${id}` })),
     cansAt: { columns: [1330, 1480], top: 300, bottom: 960 },
-    doneHint: 'garage.doneHint',
+    doneHint: 'common.doneHint',
     voice,
   };
 }
@@ -50,7 +50,7 @@ function garageAccessories(voice: StepVoice, area: VehicleRecipe['accessories'][
     pieceScale: 1.1,
     minPieces: 2,
     maxPieces: 12,
-    doneHint: 'garage.doneHint',
+    doneHint: 'common.doneHint',
     voice,
   };
 }
@@ -110,7 +110,7 @@ export function makeVehicle(s: VehicleSpec): VehicleRecipe {
     backdrop: G('bg-room'),
     counter: `${s.voice}.made`,
     stickers: s.stickers,
-    voice: { intro: `${s.voice}.intro`, sticker: `${s.voice}.sticker`, again: `${s.voice}.again` },
+    voice: { intro: `${s.voice}.intro`, sticker: 'common.sticker', again: `${s.voice}.again` },
     icons: GARAGE_ICONS,
 
     build: { at: s.at, lift: G('lift'), hitBox: s.hitBox },

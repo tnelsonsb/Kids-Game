@@ -24,6 +24,5 @@ export const RACE_CAR_VOICE: Record<string, string | string[]> = {
   'racecar.drive.hint': ['Tap the car... to rev the engine!', 'Vroom, vroom! Tap the car!'],
   'racecar.drive.special': ['The finish line! Tap to zoom!', 'Ready, set... tap to go!'],
   'racecar.drive.cheer': ['We won the race! You did it!', 'Zoom! First place! Thank you, {name}!'],
-  'racecar.sticker': ['You got a sticker!', 'A sticker for you!'],
   'racecar.again': ['Should we build another race car?', 'Want to build one more?'],
 };

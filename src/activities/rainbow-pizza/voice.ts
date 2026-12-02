@@ -50,7 +50,6 @@ export const RAINBOW_VOICE: Record<string, string | string[]> = {
     'Pick a magic topping... and put it on!',
     'Drag a magic topping... onto the pizza!',
   ],
-  'rainbow.toppings.doneHint': 'All done? Tap the green check!',
   'rainbow.toppings.done': [
     'Wow! What a magical pizza!',
     'What a sparkly pizza!',

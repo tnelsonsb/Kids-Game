@@ -28,6 +28,5 @@ export const FIRE_TRUCK_VOICE: Record<string, string | string[]> = {
   'firetruck.drive.special': ['Oh! A little fire! Tap to spray the water!', 'Quick! Tap to spray the fire!'],
   'firetruck.drive.cheer': ['You did it! The fire is out!', 'Splash! The fire is all gone! Thank you, {name}!'],
 
-  'firetruck.sticker': ['You got a sticker!', 'A sticker for you!'],
   'firetruck.again': ['Should we build another fire truck?', 'Want to build one more?'],
 };

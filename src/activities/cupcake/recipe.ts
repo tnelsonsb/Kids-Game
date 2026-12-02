@@ -3,11 +3,13 @@ import { CHEF_SPOT, SIDE_BINS } from '../sharedLayout';
 
 /**
  * THE CUPCAKE RECIPE (played by the bakery engine, core/bakery):
- * mix the batter in a bowl with a spoon → pour it into a 4-cup pan → bake →
+ * put flour, egg, sugar and butter in the bowl → stir with a spoon → pour it into a 4-cup pan → bake →
  * frost each cupcake in any color → sprinkles → treats on top → give Bear
  * whichever cupcake you like. Art: art/flat/cupcake (images "cupcake.*").
  */
 const C = (name: string) => `cupcake.${name}`;
+/** The shared mixing bowl, spoon, batter and ingredients (scripts/make-baking-art.py). */
+const B = (name: string) => `baking.${name}`;
 
 const TREATS = ['cherry', 'strawberry', 'blueberry', 'chip', 'heart', 'gummy', 'marshmallow', 'star'];
 const v = (step: string, keys = ['intro', 'hint', 'done']) =>
@@ -22,9 +24,10 @@ export const CUPCAKE: BakeryRecipe = {
   chef: CHEF_SPOT,
   counter: 'cupcake.made',
   stickers: [C('sticker-cupcake'), C('sticker-cherry'), C('sticker-sprinkles'), C('sticker-gummy'), C('sticker-strawberry'), C('sticker-candle')],
-  voice: { intro: 'cupcake.intro', sticker: 'cupcake.sticker', again: 'cupcake.again' },
+  voice: { intro: 'cupcake.intro', sticker: 'common.sticker', again: 'cupcake.again' },
   icons: {
-    mix: C('step-stir'),
+    ingredients: B('step-ingredients'),
+    mix: B('step-stir'),
     pour: C('step-pour'),
     bake: 'ui.step-bake',
     frost: C('step-frost'),
@@ -35,13 +38,17 @@ export const CUPCAKE: BakeryRecipe = {
 
   mix: {
     at: { x: 800, y: 640 },
-    bowl: C('bowl-top'),
-    stages: [C('mix-1'), C('mix-2'), C('mix-3')],
-    spoon: C('spoon'),
+    bowl: B('bowl-top'),
+    stages: [B('mix-1'), B('mix-2'), B('mix-3')],
+    spoon: B('spoon'),
     spoonTip: { x: 0.5, y: 0.826 },
     rubDistance: 3600,
-    puff: 'pizza.flour-puff',
+    puff: true,
     voice: v('mix'),
+    ingredients: {
+      items: (['flour', 'egg', 'sugar', 'butter'] as const).map((id) => ({ id, key: B(id), landed: B(`in-${id}`), voice: `baking.${id}` })),
+      voice: v('ingredients'),
+    },
   },
   pour: { bowl: C('bowl-side'), home: { x: 1330, y: 520 }, panAt: { x: 640, y: 690 }, voice: v('pour') },
   pan: {
@@ -96,7 +103,7 @@ export const CUPCAKE: BakeryRecipe = {
     jar: C('sprinkle-jar'),
     jarHome: { x: 1400, y: 640 },
     brushes: [C('sprinkle-1'), C('sprinkle-2'), C('sprinkle-3'), C('sprinkle-4')],
-    doneHint: 'cupcake.sprinkles.doneHint',
+    doneHint: 'common.doneHint',
     voice: v('sprinkles'),
   },
   treats: {
@@ -105,7 +112,7 @@ export const CUPCAKE: BakeryRecipe = {
     minPieces: 3,
     maxPieces: 20,
     pieceScale: 0.55,
-    doneHint: 'cupcake.treats.doneHint',
+    doneHint: 'common.doneHint',
     voice: v('treats'),
   },
   serve: {

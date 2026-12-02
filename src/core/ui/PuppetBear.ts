@@ -141,6 +141,27 @@ export class PuppetBear {
     this.s.mouth.target = 0;
   }
 
+  /** Puts something on his head (the party hat): its bottom sits on top of his head, and it moves with him. */
+  wear(key: string): Phaser.GameObjects.Image {
+    const img = addArt(this.scene, 0, -232, key).setOrigin(0.5, 0.9).setAngle(-8);
+    this.head.add(img);
+    return img;
+  }
+
+  /** Where his nose is on the stage (for bubbles and butterflies). */
+  nose(): { x: number; y: number } {
+    const m = this.head.getWorldTransformMatrix();
+    return { x: m.tx, y: m.ty - 88 * this.container.scaleY };
+  }
+
+  /** A little hop in his seat. */
+  hop(height = 28): void {
+    const y = this.container.y;
+    this.scene.tweens.add({ targets: this.container, y: y - height, duration: 140, yoyo: true, ease: 'Quad.easeOut', onComplete: () => this.container.setY(y) });
+    this.s.earL.v += 140;
+    this.s.earR.v -= 140;
+  }
+
   /** Blinks happen by themselves; this asks for an extra one now. */
   blinkNow(): void {
     if (this.happyEyes) return;

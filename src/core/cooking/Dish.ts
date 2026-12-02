@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { baseScale, setBaseScale } from '../art';
+import { addArt, baseScale, setBaseScale } from '../art';
 import { RENDER_SCALE } from '../layout';
 import type { DishConfig } from './types';
 
@@ -20,6 +20,7 @@ export interface StampOptions {
  *   layers     "paint" surfaces you can stamp onto (sauce, cheese)
  *   overlays   pictures that fade in later (melted cheese)
  *   pieces     things placed on top (toppings)
+ *   tops       a lid over everything (the top slice of a sandwich)
  *
  * It's a Phaser Container, so the whole thing moves/scales as one.
  * Coordinates passed in are "dish-local": (0, 0) is the dish's center.
@@ -27,6 +28,7 @@ export interface StampOptions {
 export class Dish {
   readonly container: Phaser.GameObjects.Container;
   readonly pieces: Phaser.GameObjects.Container;
+  private tops: Phaser.GameObjects.Container;
   private base: Phaser.GameObjects.Image;
   private layers = new Map<string, { tex: Phaser.Textures.DynamicTexture; img: Phaser.GameObjects.Image; radius: number }>();
   private overlays = new Map<string, Phaser.GameObjects.Image>();
@@ -63,7 +65,8 @@ export class Dish {
       this.overlays.set(o.id, img);
     }
     this.pieces = scene.add.container(0, 0);
-    this.container.add(this.pieces);
+    this.tops = scene.add.container(0, 0);
+    this.container.add([this.pieces, this.tops]);
     this.setGrowth(0);
   }
 
@@ -98,6 +101,21 @@ export class Dish {
     this.base.setDisplaySize(w, w * (s.height / s.width));
     setBaseScale(this.base, this.base.scaleX, this.base.scaleY);
     return changed;
+  }
+
+  /** Show a different picture for the base at the same size (e.g. the pancake's cooked side). */
+  setBaseKey(key: string): void {
+    const w = this.base.displayWidth;
+    const h = this.base.displayHeight;
+    this.base.setTexture(key).setDisplaySize(w, h);
+    setBaseScale(this.base, this.base.scaleX, this.base.scaleY);
+  }
+
+  /** Put a lid over everything (the top slice of bread), centered, at its manifest size. */
+  addTop(key: string): Phaser.GameObjects.Image {
+    const img = addArt(this.scene, 0, 0, key);
+    this.tops.add(img);
+    return img;
   }
 
   get baseImage(): Phaser.GameObjects.Image {
@@ -181,7 +199,7 @@ export class Dish {
     for (const img of this.overlays.values()) {
       if (img.alpha > 0) tex.stamp(img.texture.key, undefined, c, c, { scaleX: img.scaleX * R, scaleY: img.scaleY * R, alpha: img.alpha });
     }
-    for (const p of this.pieces.list as Phaser.GameObjects.Image[]) {
+    for (const p of [...this.pieces.list, ...this.tops.list] as Phaser.GameObjects.Image[]) {
       tex.stamp(p.texture.key, undefined, c + p.x * R, c + p.y * R, {
         angle: p.angle,
         scaleX: p.scaleX * R,

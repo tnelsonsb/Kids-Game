@@ -3,23 +3,30 @@ import { addArt } from '../art';
 import { popIn } from '../fx/juice';
 import { twinkle } from '../fx/particles';
 import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
-import type { GameStepContext } from '../scenes/GameStep';
+import type { GameStep, GameStepContext } from '../scenes/GameStep';
 import { Dish } from './Dish';
 import { CookStep } from './steps/CookStep';
 import { CoverStep } from './steps/CoverStep';
 import { CutStep } from './steps/CutStep';
+import { FlipStep } from './steps/FlipStep';
+import { LidStep } from './steps/LidStep';
+import { CookingIngredientsStep, CookingStirStep } from './steps/MixSteps';
 import { PlaceStep } from './steps/PlaceStep';
 import { ServeStep } from './steps/ServeStep';
-import type { Step, StepContext } from './steps/Step';
+import type { StepContext } from './steps/Step';
 import { StretchStep } from './steps/StretchStep';
 import type { Recipe, StepConfig } from './types';
 
 /** Which mechanic runs each kind of step. */
-const STEP_TYPES: Record<StepConfig['type'], new (ctx: StepContext, cfg: any) => Step> = {
+const STEP_TYPES: Record<StepConfig['type'], new (ctx: StepContext, cfg: any) => GameStep<StepContext>> = {
+  ingredients: CookingIngredientsStep,
+  stir: CookingStirStep,
   stretch: StretchStep,
   cover: CoverStep,
   place: PlaceStep,
   cook: CookStep,
+  flip: FlipStep,
+  lid: LidStep,
   cut: CutStep,
   serve: ServeStep,
 };
@@ -44,11 +51,15 @@ export class CookingScene extends ActivityScene<StepContext> {
     const r = this.recipe;
     this.shared = {};
     this.board = undefined;
+    // A recipe that starts in the mixing bowl shows its dish (and board) only later.
+    const bowlFirst = r.steps[0].type === 'ingredients' || r.steps[0].type === 'stir';
     if (r.dish.board) {
       this.board = addArt(this, r.dish.board.x, r.dish.board.y, r.dish.board.key).setDepth(80);
-      popIn(this, this.board, 0, 500);
+      if (bowlFirst) this.board.setVisible(false);
+      else popIn(this, this.board, 0, 500);
     }
     this.dish = new Dish(this, r.dish, r.id);
+    if (bowlFirst) this.dish.setVisible(false);
 
     // Sparkly food twinkles while it's being made.
     if (r.twinkle) {
@@ -70,8 +81,9 @@ export class CookingScene extends ActivityScene<StepContext> {
     return this.recipe.steps.map((s) => ({ icon: s.icon, backdrop: s.backdrop, music: s.music }));
   }
 
-  protected makeStep(i: number, base: GameStepContext): Step {
+  protected makeStep(i: number, base: GameStepContext): GameStep<StepContext> {
     const cfg = this.recipe.steps[i];
+    if (cfg.board) this.swapBoard(cfg.board);
     const ctx: StepContext = {
       ...base,
       dish: this.dish,
@@ -89,5 +101,15 @@ export class CookingScene extends ActivityScene<StepContext> {
       },
     };
     return new STEP_TYPES[cfg.type](ctx, cfg);
+  }
+
+  /** A step asked for a different board (the pancake moves from the griddle to a plate). */
+  private swapBoard(key: string): void {
+    const spot = this.recipe.dish.board ?? { x: this.recipe.dish.x, y: this.recipe.dish.y };
+    const old = this.board;
+    if (old?.texture.key === key) return;
+    if (old) this.tweens.add({ targets: old, alpha: 0, duration: 250, onComplete: () => old.destroy() });
+    this.board = addArt(this, spot.x, spot.y, key).setDepth(80);
+    popIn(this, this.board, 150, 450);
   }
 }

@@ -1,3 +1,4 @@
+import type { IngredientsSpec, StirSpec } from '../mixing/types';
 import type { ActivityBasics } from '../scenes/ActivityScene';
 
 /**
@@ -6,10 +7,14 @@ import type { ActivityBasics } from '../scenes/ActivityScene';
  * A recipe = a dish (what's being made) + a list of steps. Each step uses one
  * of the reusable mechanics in core/cooking/steps/:
  *
+ *   ingredients : drag each ingredient into a mixing bowl (core/mixing; pancake batter)
+ *   stir    : stir the batter in the bowl until it's smooth (core/mixing)
  *   stretch : rub/swipe to grow something (pizza dough, cookie dough)
  *   cover   : paint or sprinkle until covered enough (sauce, cheese, frosting, sprinkles)
  *   place   : drag pieces from bins onto the dish (toppings, taco fillings, candles)
  *   cook    : put it in an appliance and watch (oven, fridge, griddle)
+ *   flip    : wait for the bubbles, then flip it over (pancakes)
+ *   lid     : put the top on (the top slice of a sandwich)
  *   cut     : swipe to cut into halves/quarters (pizza, sandwich, cake)
  *   serve   : feed a slice to a hungry animal friend
  *
@@ -41,6 +46,16 @@ interface StepBase {
   music?: string;
   /** Background picture for this step (else the recipe's backdrop). */
   backdrop?: string;
+  /** Swap the board under the dish from this step on (e.g. griddle -> plate). */
+  board?: string;
+}
+
+export interface IngredientsStepConfig extends StepBase, Omit<IngredientsSpec, 'voice'> {
+  type: 'ingredients';
+}
+
+export interface StirStepConfig extends StepBase, Omit<StirSpec, 'voice'> {
+  type: 'stir';
 }
 
 export interface StretchStepConfig extends StepBase {
@@ -98,6 +113,8 @@ export interface PlaceStepConfig extends StepBase {
   minPieces: number;
   /** Finish automatically at this many. */
   maxPieces: number;
+  /** Pieces land this much bigger (or smaller) than their picture's size (default 1). */
+  pieceScale?: number;
   /** Voice line for "tap the check when you're done". */
   doneHint: string;
 }
@@ -131,9 +148,35 @@ export interface CookStepConfig extends StepBase {
   glow: number;
 }
 
+export interface FlipStepConfig extends StepBase {
+  type: 'flip';
+  /** The cooked side, shown after the flip (same size as the last base stage). */
+  cooked: string;
+  /** A little bubble that rises and pops in the batter while it cooks. */
+  bubble: string;
+  /** How long it cooks (bubbling) before it can be flipped, ms. */
+  cookMs: number;
+  /** The spatula, waiting at `home` once it's ready. */
+  spatula: { key: string; home: Point };
+  /** Said when it's ready to flip, and when it lands. */
+  readyVoice: string;
+  flipVoice: string;
+}
+
+export interface LidStepConfig extends StepBase {
+  type: 'lid';
+  /** The top piece (same size as the dish's base), waiting small at `home`. */
+  lid: string;
+  home: Point;
+  homeScale: number;
+  sound: string;
+}
+
 export interface CutStepConfig extends StepBase {
   type: 'cut';
-  cutter: { handle: string; wheel: string; home: Point; wheelAt: Point };
+  /** The cutter picture, with an optional spinning wheel (pizza cutter). `wheelAt` = where it
+   *  cuts (the wheel, or a knife's blade), relative to the handle picture's center. */
+  cutter: { handle: string; wheel?: string; home: Point; wheelAt: Point };
   /** Voice after the first cut (halves) and the second (quarters). */
   halvesVoice: string;
   quartersVoice: string;
@@ -157,10 +200,14 @@ export interface ServeStepConfig extends StepBase {
 }
 
 export type StepConfig =
+  | IngredientsStepConfig
+  | StirStepConfig
   | StretchStepConfig
   | CoverStepConfig
   | PlaceStepConfig
   | CookStepConfig
+  | FlipStepConfig
+  | LidStepConfig
   | CutStepConfig
   | ServeStepConfig;
 

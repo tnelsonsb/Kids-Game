@@ -14,7 +14,6 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
     'Pick a fruit... and put it in the blender!',
     'Which fruit? Drag it... into the blender!',
   ],
-  'smoothie.fruits.doneHint': 'All done? Tap the green check!',
   'smoothie.fruits.done': [
     'Ooh, yummy fruit!',
     'So much fruit!',
@@ -72,7 +71,6 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
     'Pick something fun... and put it on top!',
     'Drag a treat... onto the smoothie!',
   ],
-  'smoothie.decorate.doneHint': 'All done? Tap the green check!',
   'smoothie.decorate.done': [
     'So fancy!',
     'So pretty!',
@@ -100,11 +98,6 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
     'Yummy, yummy smoothie! Thank you, {name}!',
   ],
 
-  'smoothie.sticker': [
-    'You got a sticker!',
-    'A sticker for you!',
-    'Look! A brand new sticker!',
-  ],
   'smoothie.again': [
     'Should we make another smoothie?',
     'Want to make another smoothie?',

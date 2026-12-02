@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
-import { addArt, baseScale } from '../../art';
+import { addArt, baseScale, setBaseScale } from '../../art';
 import { squash, stretch } from '../../fx/juice';
 import { sparkleBurst, trailSparkle } from '../../fx/particles';
 import { imageSize } from '../../../manifests/images';
@@ -121,15 +121,18 @@ export class PlaceStep extends Step<PlaceStepConfig> {
       return;
     }
 
-    const spot = this.findSpot(img.x, img.y, imageSize(item.key).width / 2);
+    // Pieces can land bigger than their base size (e.g. toppings on a big pancake).
+    const size = this.cfg.pieceScale ?? 1;
+    const spot = this.findSpot(img.x, img.y, (imageSize(item.key).width / 2) * size);
     this.placed.push(spot);
     const target = d.toStage(spot.x, spot.y);
+    if (size !== 1) setBaseScale(img, b.x * size, b.y * size);
     this.scene.tweens.add({
       targets: img,
       x: target.x,
       y: target.y,
-      scaleX: b.x,
-      scaleY: b.y,
+      scaleX: b.x * size,
+      scaleY: b.y * size,
       angle: Phaser.Math.Between(-30, 30),
       duration: 200,
       ease: 'Back.easeOut',

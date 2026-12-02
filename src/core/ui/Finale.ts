@@ -7,9 +7,9 @@ import { DESIGN, RENDER_SCALE } from '../layout';
 import type { PointingHand } from './PointingHand';
 
 export interface FinaleOptions {
-  /** Save-data counter, e.g. "pizza.made" (picks which sticker comes next). */
+  /** Save-data counter, e.g. "pizza.made" (for the parents' stats). */
   counter: string;
-  /** Sticker image keys, awarded in turn. */
+  /** This game's sticker image keys (see pickSticker). */
   stickers: string[];
   music: string;
   voice: { sticker: string; again: string };
@@ -28,8 +28,8 @@ export interface FinaleOptions {
  * Shared by the cooking scenes (pizza) and the bakery scenes (cupcakes).
  */
 export async function runFinale(scene: Phaser.Scene, o: FinaleOptions): Promise<void> {
-  const made = await app.save.increment(o.counter);
-  const stickerKey = o.stickers[(made - 1) % o.stickers.length];
+  await app.save.increment(o.counter);
+  const stickerKey = pickSticker(o.stickers);
   await app.save.addSticker(stickerKey);
 
   app.audio.playMusic(o.music);
@@ -53,6 +53,21 @@ export async function runFinale(scene: Phaser.Scene, o: FinaleOptions): Promise<
     scene.tweens.add({ targets: sticker, x: DESIGN.width - 120, y: 150, scaleX: b.x * 0.4, scaleY: b.y * 0.4, angle: -12, duration: 700, ease: 'Cubic.easeInOut' });
     showEndButtons(scene, o);
   });
+}
+
+/**
+ * Which sticker this time: one the child doesn't have yet (picked at random), so the
+ * collection grows every time. Once they have them all, any of them at random, but
+ * never the same one twice in a row.
+ */
+function pickSticker(stickers: string[]): string {
+  const earned = app.save.progress.stickers;
+  const have = new Set(earned);
+  const missing = stickers.filter((k) => !have.has(k));
+  if (missing.length) return Phaser.Utils.Array.GetRandom(missing);
+  const last = [...earned].reverse().find((k) => stickers.includes(k));
+  const others = stickers.filter((k) => k !== last);
+  return Phaser.Utils.Array.GetRandom(others.length ? others : stickers);
 }
 
 function showEndButtons(scene: Phaser.Scene, o: FinaleOptions): void {

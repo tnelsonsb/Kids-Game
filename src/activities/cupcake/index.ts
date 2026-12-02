@@ -17,7 +17,7 @@ registerActivity({
   icon: 'ui.tile-cupcake',
   color: 0x8fe0b8,
   scenes: [CupcakeScene],
-  art: ['cupcake', 'pizza'],
+  art: ['cupcake', 'baking', 'pizza'],
   entryScene: CUPCAKE.sceneKey,
   voiceLines: CUPCAKE_VOICE,
   nameVoice: 'cupcake.name',

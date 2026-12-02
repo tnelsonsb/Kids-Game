@@ -43,7 +43,7 @@ export const SMOOTHIE: DrinkRecipe = {
   chef: CHEF_SPOT,
   counter: 'smoothie.made',
   stickers: [S('sticker-smoothie'), S('sticker-banana'), S('sticker-blender'), S('sticker-watermelon'), S('sticker-umbrella'), S('sticker-kiwi')],
-  voice: { intro: 'smoothie.intro', sticker: 'smoothie.sticker', again: 'smoothie.again' },
+  voice: { intro: 'smoothie.intro', sticker: 'common.sticker', again: 'smoothie.again' },
   icons: {
     fruit: S('step-fruit'),
     milk: S('step-milk'),
@@ -69,7 +69,7 @@ export const SMOOTHIE: DrinkRecipe = {
     scaleInJar: 0.75,
     minPieces: 2,
     maxPieces: 9,
-    doneHint: 'smoothie.fruits.doneHint',
+    doneHint: 'common.doneHint',
     voice: v('fruits'),
   },
   milk: { key: S('milk'), home: { x: 1330, y: 520 }, color: 0xfff1d6, voice: v('milk') },
@@ -91,7 +91,7 @@ export const SMOOTHIE: DrinkRecipe = {
     bin: { back: S('bin-back'), front: S('bin-front') },
     minPieces: 1,
     maxPieces: 10,
-    doneHint: 'smoothie.decorate.doneHint',
+    doneHint: 'common.doneHint',
     voice: v('decorate'),
   },
   serve: {

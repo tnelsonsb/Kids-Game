@@ -1,5 +1,6 @@
 import type { ActivityBasics } from '../scenes/ActivityScene';
 import type { PlaceItem, Point, StepVoice } from '../cooking/types';
+import type { MixIngredient, StirSpec } from '../mixing/types';
 
 /** A frosting color the child can pick. White frosting art is tinted to `color`. */
 export interface FrostingColor {
@@ -12,28 +13,17 @@ export interface FrostingColor {
 /**
  * A BAKERY RECIPE: several small treats made together in a pan (cupcakes, later
  * muffins or cookies). The steps always run in this order:
- *   mix (bowl + spoon) → pour (into the pan's cups) → bake → frost (pick a color for
+ *   [ingredients into the bowl] → mix (bowl + spoon) → pour (into the pan's cups) → bake → frost (pick a color for
  *   each one) → sprinkles → treats on top → serve (drag any one to the customer).
  * Everything here is data; the BakeryScene plays it.
  */
 export interface BakeryRecipe extends ActivityBasics {
   /** Step tracker pictures, one per step in the order above. */
-  icons: { mix: string; pour: string; bake: string; frost: string; sprinkles: string; treats: string; serve: string };
+  icons: { ingredients?: string; mix: string; pour: string; bake: string; frost: string; sprinkles: string; treats: string; serve: string };
 
-  mix: {
-    /** Where the mixing bowl sits (stage center of the bowl). */
-    at: Point;
-    bowl: string;
-    /** Batter pictures from lumpy to smooth (inside the bowl). */
-    stages: string[];
-    spoon: string;
-    /** Where the spoon's round end is in its picture (0-1), so it sits under the finger. */
-    spoonTip: Point;
-    /** Total stirring (stage px of finger travel) to finish. */
-    rubDistance: number;
-    puff?: string;
-    voice: StepVoice;
-  };
+  /** Stirring the batter in the big bowl (core/mixing). With `ingredients`, the child first
+   *  drags each ingredient into the bowl (an extra step before stirring). */
+  mix: StirSpec & { ingredients?: { items: MixIngredient[]; spots?: Point[]; voice: StepVoice } };
   pour: {
     /** The bowl seen from the side (spout on the left). */
     bowl: string;

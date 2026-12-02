@@ -27,7 +27,7 @@ export const PIZZA: Recipe = {
   ],
   voice: {
     intro: 'pizza.intro',
-    sticker: 'pizza.sticker',
+    sticker: 'common.sticker',
     again: 'pizza.again',
   },
 
@@ -92,7 +92,7 @@ export const PIZZA: Recipe = {
       bin: { back: 'pizza.bin-back', front: 'pizza.bin-front' },
       minPieces: 5,
       maxPieces: 24,
-      doneHint: 'pizza.toppings.doneHint',
+      doneHint: 'common.doneHint',
       items: [
         { id: 'pepperoni', key: 'pizza.topping-pepperoni', voice: 'topping.pepperoni', bin: SIDE_BINS[0] },
         { id: 'mushroom', key: 'pizza.topping-mushroom', voice: 'topping.mushroom', bin: SIDE_BINS[1] },

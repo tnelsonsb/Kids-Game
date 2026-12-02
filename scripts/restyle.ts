@@ -17,9 +17,9 @@ const OUT = 'src/assets/images';
  * Drawings that stay flat: the sauce splat is stamped many times to paint the sauce, and
  * shading each stamp made the sauce look spotty.
  */
-const KEEP_FLAT = new Set(['pizza/sauce-splat', 'rainbow/sauce-splat', 'cupcake/frosting-blob']);
+const KEEP_FLAT = new Set(['pizza/sauce-splat', 'rainbow/sauce-splat', 'cupcake/frosting-blob', 'pancake/syrup-splat', 'sandwich/spread-splat']);
 /** Backgrounds get a gentler version (they sit behind everything and should stay calm). */
-const GENTLE = (name: string) => name.startsWith('bg/') || name.startsWith('rainbow/bg-') || name.startsWith('cupcake/bg-') || name.startsWith('smoothie/bg-') || name.startsWith('garage/bg-') || name === 'ui/book';
+const GENTLE = (name: string) => name.startsWith('bg/') || /^[a-z]+\/bg-/.test(name) || name === 'ui/book';
 
 // ---------- a tiny SVG reader --------------------------------------------------------
 interface Node {
@@ -169,6 +169,9 @@ let uid = 0;
 const SKIP_INSIDE = new Set(['defs', 'clipPath', 'pattern', 'filter', 'mask', 'linearGradient', 'radialGradient']);
 
 function styleFile(svg: string, gentle = false): string {
+  // Ids only need to be unique inside one picture: restarting them per file means adding a
+  // new drawing doesn't renumber (and so "change") every picture after it.
+  uid = 0;
   const root = parse(svg);
   const grads: Record<string, number[][]> = {};
   const collect = (n: Node) => {

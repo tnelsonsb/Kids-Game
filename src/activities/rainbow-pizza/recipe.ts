@@ -72,7 +72,7 @@ export const RAINBOW_PIZZA: Recipe = {
     step('toppings', 'place', {
       icon: R('step-toppings'),
       bin: { back: R('bin-back'), front: R('bin-front') },
-      doneHint: 'rainbow.toppings.doneHint',
+      doneHint: 'common.doneHint',
       // Same bin spots as the pizza's toppings, magic toppings in them.
       items: MAGIC.map((m, i) => ({ ...m, voice: `magic.${m.id}`, bin: pizzaToppings.items[i].bin })),
       voice: voice('toppings'),
