@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
-import { PuppetBear } from '../ui/PuppetBear';
+import type { PuppetBear } from '../ui/PuppetBear';
 import { EXCAVATOR as RIG } from './rigs';
 
 const K = 'construction.';
 /** Bear's size in the cab. */
 const BEAR_SCALE = 0.34;
+/** Where Bear sits among the excavator's pieces: just in front of the cab's inside. */
+const SEAT_INDEX = 1;
 /** How quickly the bucket catches up with where it should be (per frame, 0..1). */
 const FOLLOW = 0.35;
 
@@ -20,7 +22,6 @@ type P = { x: number; y: number };
  */
 export class Excavator {
   readonly container: Phaser.GameObjects.Container;
-  readonly bear: PuppetBear;
   private boom: Phaser.GameObjects.Image;
   private stick: Phaser.GameObjects.Image;
   private bucket: Phaser.GameObjects.Container;
@@ -34,16 +35,11 @@ export class Excavator {
     private scene: Phaser.Scene,
     x: number,
     y: number,
-    hardHat: string,
   ) {
     this.container = scene.add.container(x, y).setDepth(100);
     setBaseScale(this.container, 1);
     const at = (p: P, key: string) => addArt(scene, p.x, p.y, K + key);
     const interior = at(RIG.interior, 'exc-interior');
-    this.bear = new PuppetBear(scene, RIG.driver.x, RIG.driver.y);
-    this.bear.container.setScale(BEAR_SCALE);
-    setBaseScale(this.bear.container, BEAR_SCALE);
-    this.bear.wear(hardHat).setPosition(0, -196).setAngle(-4);
     const body = at(RIG.body, 'exc-body');
     const glass = at(RIG.glass, 'exc-glass');
     this.boom = addArt(scene, RIG.pivot.x, RIG.pivot.y, K + 'exc-boom').setOrigin(RIG.boomOrigin.x, RIG.boomOrigin.y);
@@ -52,13 +48,36 @@ export class Excavator {
     this.bucketDirt = addArt(scene, 0, 0, K + 'exc-bucket-dirt').setOrigin(RIG.bucketOrigin.x, RIG.bucketOrigin.y).setVisible(false);
     // Dirt sits inside the scoop, so it goes in front of the bucket's back.
     this.bucket = scene.add.container(0, 0, [b, this.bucketDirt]);
-    this.container.add([interior, this.bear.container, body, glass, this.boom, this.stick, this.bucket]);
+    this.container.add([interior, body, glass, this.boom, this.stick, this.bucket]);
 
     this.goal = this.rest;
     this.pin = { ...this.goal };
     this.solve();
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this));
+  }
+
+  /** Bear climbs into the cab. */
+  seat(bear: PuppetBear): void {
+    this.container.addAt(bear.container, SEAT_INDEX);
+    bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(BEAR_SCALE);
+    setBaseScale(bear.container, BEAR_SCALE);
+  }
+
+  /** Trundle away (or back) to x in `ms`, rocking a little on its tracks. */
+  driveTo(x: number, ms: number, done?: () => void): void {
+    const y = this.container.y;
+    this.scene.tweens.add({
+      targets: this.container,
+      x,
+      duration: ms,
+      ease: 'Sine.easeInOut',
+      onUpdate: () => (this.container.y = y + Math.sin(this.container.x / 18) * 2),
+      onComplete: () => {
+        this.container.y = y;
+        done?.();
+      },
+    });
   }
 
   /** Where the bucket waits when nobody is using it (out in front, a bit up). */

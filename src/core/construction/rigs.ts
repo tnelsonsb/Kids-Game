@@ -86,3 +86,49 @@ export const DUMP_TRUCK = {
     "y": -38
   }
 } as const;
+export const MIXER = {
+  "body": {
+    "x": -8,
+    "y": -15
+  },
+  "interior": {
+    "x": 180,
+    "y": -54
+  },
+  "glass": {
+    "x": 180,
+    "y": -54
+  },
+  "drum": {
+    "x": -92,
+    "y": -64
+  },
+  "wheels": [
+    {
+      "x": -200,
+      "y": 86
+    },
+    {
+      "x": -66,
+      "y": 86
+    },
+    {
+      "x": 180,
+      "y": 86
+    }
+  ],
+  "wheelRadius": 62,
+  "chutePivot": {
+    "x": -292,
+    "y": -82
+  },
+  "chuteLength": 205,
+  "chuteOrigin": {
+    "x": 0.1176,
+    "y": 0.5
+  },
+  "driver": {
+    "x": 178,
+    "y": -38
+  }
+} as const;

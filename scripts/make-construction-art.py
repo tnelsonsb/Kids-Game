@@ -227,6 +227,94 @@ RIGS['DUMP_TRUCK'] = {
     'driver': {'x': 178, 'y': -38},
 }
 
+# ---- the cement mixer (facing right, same size as the dump truck; (0, 0) = its middle) ------
+# It uses the dump truck's cab window pieces (truck-interior, truck-glass) and wheels.
+CAB_BLUE = '#5bb8f5'
+CEMENT = '#b8bec6'
+CEMENT_DARK = '#8f969f'
+MX_WHEELS = (-200, -66, 180)
+mx = {}
+mx['body'] = piece('mixer-body', (-310, -122, 604, 214), (
+    f'<rect x="-300" y="28" width="562" height="44" rx="14" fill="{STEEL}" stroke="{INK}" stroke-width="8"/>'
+    f'<path d="M-280 74 Q-133 -10 14 74" fill="{CAB_BLUE}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    f'<path d="M94 74 Q180 -6 266 74" fill="{CAB_BLUE}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    # The drum's two stands.
+    f'<path d="M40 30 L58 -40 L92 -40 L104 30 Z" fill="{STEEL}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+    f'<path d="M-250 30 L-240 -60 L-206 -60 L-200 30 Z" fill="{STEEL}" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+    f'<path d="M108 74 L108 -66 Q108 -112 156 -112 L198 -112 Q230 -112 242 -80 L266 0 L266 74 Z {TR_WINDOW_HOLE}" fill="{CAB_BLUE}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+    f'<rect x="250" y="22" width="34" height="40" rx="10" fill="{GREY}" stroke="{INK}" stroke-width="7"/>'
+    f'<circle cx="254" cy="6" r="11" fill="#fff3a0" stroke="{INK}" stroke-width="6"/>'
+    f'<rect x="146" y="6" width="44" height="10" rx="5" fill="{INK}"/>'))
+# The drum, tilted up at the back. Four pictures with the stripes a quarter further round
+# each time: shown one after another, the drum looks like it's turning.
+DRUM_C, DRUM_RX, DRUM_RY, DRUM_TILT = (-92, -64), 200, 96, 10
+drum_box = (DRUM_C[0] - 216, DRUM_C[1] - 136, 432, 272)
+
+
+def drum(phase):
+    def edge(x, sign):
+        return sign * DRUM_RY * max(0.0, 1 - (x / DRUM_RX) ** 2) ** 0.5
+    period, lean, half = 96, 34, 18
+    bands = ''
+    for k in range(-4, 5):
+        x0 = k * period + phase
+        xt, xb = x0 + lean, x0 - lean
+        if max(abs(xt), abs(xb)) + half > DRUM_RX - 14:
+            continue
+        pts = [(xt - half, edge(xt - half, -1)), (xt + half, edge(xt + half, -1)), (xb + half, edge(xb + half, 1)), (xb - half, edge(xb - half, 1))]
+        bands += '<path d="M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts) + f' Z" fill="{ORANGE}"/>'
+    return (f'<g transform="translate({DRUM_C[0]} {DRUM_C[1]}) rotate({DRUM_TILT})">'
+            f'<ellipse cx="0" cy="0" rx="{DRUM_RX}" ry="{DRUM_RY}" fill="#f6f1e6"/>{bands}'
+            f'<path d="M-150 -58 Q0 -96 150 -58" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity="0.7"/>'
+            f'<ellipse cx="0" cy="0" rx="{DRUM_RX}" ry="{DRUM_RY}" fill="none" stroke="{INK}" stroke-width="9"/>'
+            f'<ellipse cx="{-DRUM_RX + 8}" cy="0" rx="14" ry="44" fill="{CEMENT_DARK}" stroke="{INK}" stroke-width="6"/></g>')
+
+
+for f in range(4):
+    mx['drum'] = piece(f'drum-{f + 1}', drum_box, drum(f * 96 / 4))
+# The chute hangs from the back of the drum and swings to point where the cement goes.
+# Drawn pointing right from its pivot (0, 0); the game turns it.
+CHUTE_LEN = 205
+chute_box = (-30, -34, CHUTE_LEN + 50, 68)
+piece('chute', chute_box, (
+    f'<path d="M-14 -22 L{CHUTE_LEN} -16 Q{CHUTE_LEN + 22} 0 {CHUTE_LEN} 16 L-14 22 Q-28 0 -14 -22 Z" fill="{GREY}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    f'<path d="M10 -6 L{CHUTE_LEN - 6} -4" stroke="{CEMENT_DARK}" stroke-width="10" stroke-linecap="round"/>'
+    + pin(0, 0)))
+MX_PIVOT = (-292, -82)
+RIGS['MIXER'] = {
+    'body': rel(mx['body'], (0, 0)), 'interior': rel(tr['interior'], (0, 0)), 'glass': rel(tr['glass'], (0, 0)),
+    'drum': rel(mx['drum'], (0, 0)),
+    'wheels': [{'x': x, 'y': 86} for x in MX_WHEELS], 'wheelRadius': WHEEL_R,
+    'chutePivot': rel(MX_PIVOT, (0, 0)), 'chuteLength': CHUTE_LEN, 'chuteOrigin': origin(chute_box),
+    'driver': {'x': 178, 'y': -38},
+}
+
+# The big button that lifts the dump truck's bed (hold it down).
+C('lift-button', svg(230, 220, (
+    f'<rect x="22" y="118" width="186" height="92" rx="18" fill="{STEEL}" stroke="{INK}" stroke-width="9"/>'
+    f'<rect x="34" y="168" width="162" height="28" fill="{TIRE}"/>'
+    + ''.join(f'<path d="M{x} 168 L{x + 18} 168 L{x + 2} 196 L{x - 16} 196 Z" fill="{YELLOW}"/>' for x in range(44, 200, 34))
+    + f'<rect x="34" y="168" width="162" height="28" fill="none" stroke="{INK}" stroke-width="6"/>'
+    f'<path d="M40 128 Q40 34 115 30 Q190 34 190 128 Z" fill="#5cd65c" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+    '<path d="M74 92 Q78 60 110 50" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" opacity="0.6"/>')))
+
+# Cement in the pit, from a first puddle to the smooth floor of the house.
+def pit_with(inside):
+    return plot(f'<ellipse cx="300" cy="288" rx="272" ry="58" fill="{DIRT}" stroke="{INK}" stroke-width="8"/>'
+                f'<ellipse cx="300" cy="292" rx="232" ry="40" fill="{DIRT_DARK}" stroke="{INK}" stroke-width="7"/>' + inside
+                + ''.join(f'<rect x="{x}" y="226" width="14" height="70" rx="4" fill="{DIRT_LIGHT}" stroke="{INK}" stroke-width="5"/>'
+                          f'<path d="M{x - 4} 232 L{x + 18} 232" stroke="{ORANGE}" stroke-width="10" stroke-linecap="round"/>' for x in (30, 556)))
+
+
+C('pour-1', pit_with(f'<path d="M190 296 Q210 276 280 278 Q360 272 400 290 Q380 310 300 312 Q210 312 190 296 Z" fill="{CEMENT}" stroke="{INK}" stroke-width="6"/>'))
+C('pour-2', pit_with(f'<path d="M104 294 Q130 262 260 262 Q420 258 492 288 Q470 324 300 328 Q130 326 104 294 Z" fill="{CEMENT}" stroke="{INK}" stroke-width="6"/>'
+                     '<path d="M200 282 Q260 270 330 274" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity="0.5"/>'))
+C('foundation', pit_with(f'<ellipse cx="300" cy="290" rx="238" ry="44" fill="{CEMENT}" stroke="{INK}" stroke-width="7"/>'
+                         '<path d="M150 280 Q250 258 380 266" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.6"/>'
+                         '<path d="M420 300 Q450 294 470 286" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.45"/>'))
+C('cement-blob', svg(110, 60, f'<path d="M10 34 Q14 14 40 16 Q56 4 74 14 Q100 12 100 34 Q96 52 64 50 Q40 56 22 50 Q6 46 10 34 Z" fill="{CEMENT}" stroke="{INK}" stroke-width="6"/>'
+                              '<path d="M30 26 Q44 20 58 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.5"/>'))
+
 # ---- Bear's hard hat (worn with PuppetBear.wear) --------------------------------------------
 C('hard-hat', svg(300, 170, (
     f'<path d="M44 142 Q40 34 150 26 Q260 34 256 142 Z" fill="{YELLOW}" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'

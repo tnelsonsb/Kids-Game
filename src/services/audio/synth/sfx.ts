@@ -200,6 +200,24 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     noiseBurst(s, t, { dur: 0.2, peak: 0.22, filter: 'lowpass', freq: 700, freqEnd: 200 });
   },
 
+  /** The dump truck's bed lifting: a soft rising hydraulic hum. */
+  lift(s, t, p) {
+    tone(s, t, { type: 'sawtooth', f0: 170 * p, f1: 260 * p, dur: 0.4, peak: 0.04, attack: 0.05 });
+    tone(s, t, { type: 'triangle', f0: 170 * p, f1: 260 * p, dur: 0.4, peak: 0.09, attack: 0.05 });
+  },
+
+  /** The cement drum turning: a deep, gloopy slosh. */
+  churn(s, t, p) {
+    noiseBurst(s, t, { dur: 0.35, peak: 0.16, filter: 'lowpass', freq: 520 * p, freqEnd: 240 * p, attack: 0.04 });
+    tone(s, t, { f0: 95 * p, f1: 70 * p, dur: 0.3, peak: 0.16, attack: 0.03 });
+  },
+
+  /** A dollop of wet cement landing: glop! */
+  glop(s, t, p) {
+    tone(s, t, { f0: 320 * p, f1: 110 * p, dur: 0.14, peak: 0.26 });
+    noiseBurst(s, t, { dur: 0.1, peak: 0.12, filter: 'lowpass', freq: 900 });
+  },
+
   /** A marimba note. Used for counting: pass a rising pitch for each number. */
   note(s, t, p) {
     const f = midiToFreq(72) * p;

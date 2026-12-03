@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 587.
+Recorded by you so far: **0** of 603.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -117,6 +117,22 @@ Recorded by you so far: **0** of 587.
 | 🤖 | `house.load.hint~2.m4a` | Tap the dirt pile... and fill the truck! |
 | 🤖 | `house.load.done.m4a` | The truck is full! Great scooping! |
 | 🤖 | `house.load.done~2.m4a` | All full! What a strong digger! |
+| 🤖 | `house.dump.intro.m4a` | Bye bye, digger! Bear hops in the dump truck... |
+| 🤖 | `house.dump.hint.m4a` | Push the big green button... and hold it! |
+| 🤖 | `house.dump.hint~2.m4a` | Hold the button... up goes the dirt! |
+| 🤖 | `house.dump.done.m4a` | Whoosh! All the dirt slid out! |
+| 🤖 | `house.dump.done~2.m4a` | Dump, dump, dump! Great job, {name}! |
+| 🤖 | `house.mix.intro.m4a` | Here comes the cement mixer! Beep, beep, beep! |
+| 🤖 | `house.mix.arrive.m4a` | Spin the drum! Swirl your finger round and round! |
+| 🤖 | `house.mix.hint.m4a` | Round and round and round... spin the drum! |
+| 🤖 | `house.mix.hint~2.m4a` | Swirl, swirl, swirl the cement! |
+| 🤖 | `house.mix.done.m4a` | The cement is all mixed! Super spinning! |
+| 🤖 | `house.mix.done~2.m4a` | Mixed and ready! Great job! |
+| 🤖 | `house.pour.intro.m4a` | Now let's pour the cement... into the hole! |
+| 🤖 | `house.pour.hint.m4a` | Touch the hole... and pour the cement! |
+| 🤖 | `house.pour.hint~2.m4a` | Slide your finger... to fill the hole! |
+| 🤖 | `house.pour.done.m4a` | All smooth and flat! Now we can build! |
+| 🤖 | `house.pour.done~2.m4a` | What a perfect floor for Bear's house! |
 | 🤖 | `house.again.m4a` | Should we build another house? |
 | 🤖 | `house.again~2.m4a` | Want to build one more? |
 

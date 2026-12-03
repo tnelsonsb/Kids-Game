@@ -59,6 +59,9 @@ const SFX: Record<string, AudioEntry> = {
   beep: { synth: 'beep', volume: 0.6 },
   rumble: { synth: 'rumble', volume: 0.7 },
   thud: { synth: 'thud' },
+  lift: { synth: 'lift', volume: 0.6 },
+  churn: { synth: 'churn', volume: 0.8 },
+  glop: { synth: 'glop', volume: 0.8 },
 };
 
 const MUSIC: Record<string, AudioEntry> = {

@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { baseScale } from '../../art';
-import { breathe, stretch } from '../../fx/juice';
+import { stretch } from '../../fx/juice';
+import { HoldButton } from '../../ui/HoldButton';
 import { puff, sparkleBurst } from '../../fx/particles';
 import { lerpColor, mixFruitColors } from '../Vessel';
 import { DrinkStep } from './DrinkStep';
@@ -12,9 +13,7 @@ import { DrinkStep } from './DrinkStep';
  * Letting go pauses; every tap blends a little.
  */
 export class BlendStep extends DrinkStep {
-  private holding = false;
-  private progress = 0;
-  private burstUntil = 0;
+  private hold!: HoldButton;
   private lastSound = 0;
   private target = 0xffffff;
   private start0 = 0xffffff;
@@ -25,27 +24,21 @@ export class BlendStep extends DrinkStep {
     this.start0 = jar.color;
     const fruitMix = mixFruitColors(this.ctx.fruits.map((f) => f.color));
     this.target = this.ctx.fruits.length ? lerpColor(fruitMix, this.recipe.milk.color, b.milkiness) : this.recipe.milk.color;
-    breathe(this.scene, button, 0.1, 600);
+    this.hold = new HoldButton(this.scene, button, b.needMs);
     if (b.voice.intro) app.voice.say(b.voice.intro, { interrupt: false });
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.isEnding) return;
       const pt = this.stagePoint(p);
-      const onButton = Phaser.Math.Distance.Between(pt.x, pt.y, button.x, button.y) < 130;
       const onJar = Math.abs(pt.x - jar.x) < 200 && Math.abs(pt.y - jar.y) < 280;
-      if (!onButton && !onJar) return;
-      this.holding = true;
-      this.burstUntil = this.scene.time.now + 700; // a quick tap still blends a bit
-      const bs = baseScale(button);
-      this.scene.tweens.add({ targets: button, scaleX: bs.x * 1.1, scaleY: bs.y * 0.8, duration: 80, yoyo: true });
-      app.haptics.play('medium');
+      if (!this.hold.hits(pt) && !onJar) return;
+      this.hold.press(); // (a quick tap still blends a bit)
       this.ctx.hand.hide();
     });
-    this.onInput('pointerup', () => (this.holding = false));
+    this.onInput('pointerup', () => this.hold.release());
     this.scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     this.onCleanup(() => {
       this.scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this);
-      this.scene.tweens.killTweensOf(button);
-      button.setScale(baseScale(button).x);
+      this.hold.reset();
       jar.container.setPosition(this.recipe.blender.x, this.recipe.blender.y).setAngle(0);
     });
     this.ctx.setHint((count) => {
@@ -58,14 +51,12 @@ export class BlendStep extends DrinkStep {
     if (this.isEnding) return;
     const { jar } = this.ctx;
     const bl = this.recipe.blender;
-    const on = this.holding || time < this.burstUntil;
-    if (!on) {
+    if (!this.hold.tick(delta)) {
       jar.wave = Math.max(0, jar.wave - delta / 400);
       jar.container.setPosition(bl.x, bl.y).setAngle(0);
       return;
     }
-    this.progress += delta;
-    const p = Math.min(1, this.progress / this.recipe.blend.needMs);
+    const p = this.hold.progress;
     // Shake, whir, swirl.
     jar.container.setPosition(bl.x + Phaser.Math.Between(-5, 5), bl.y + Phaser.Math.Between(-3, 3)).setAngle(Phaser.Math.FloatBetween(-1.5, 1.5));
     jar.wave = 1;

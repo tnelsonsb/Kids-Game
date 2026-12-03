@@ -24,6 +24,8 @@ export interface SiteLayout {
   excavator: Point;
   /** Where the dump truck parks to be loaded: its middle. */
   truckPark: Point;
+  /** Where the cement mixer parks (its middle), just behind the plot so its chute reaches over it. */
+  mixerPark: Point;
 }
 
 interface JobStepBase {
@@ -60,7 +62,54 @@ export interface LoadStepConfig extends JobStepBase {
   arrive?: string;
 }
 
-export type JobStepConfig = DigStepConfig | LoadStepConfig;
+/**
+ * DUMP: the excavator drives away, the full dump truck comes round to the corner of
+ * the lot, and holding the big button (or the truck) tips its bed: the dirt slides
+ * out into a heap. Then the truck drives off.
+ */
+export interface DumpStepConfig extends JobStepBase {
+  type: 'dump';
+  /** Where the truck stands to dump (its middle, across; it stays on its own road). Its back (the hinge) is on the left. */
+  parkX: number;
+  /** Where the heap of dumped dirt grows (its middle). */
+  heap: Point;
+  /** The heap's pictures, from small to big. */
+  heapStages: string[];
+  /** The big button's picture and where it stands. */
+  button: string;
+  buttonAt: Point;
+  /** How long to hold (in total, ms) to dump it all. */
+  holdMs: number;
+  /** How far the bed tips (degrees). */
+  tilt: number;
+  /** Dirt to show in the bed if the truck arrives empty (a job without loading). */
+  fullDirt: string;
+}
+
+/** MIX: the cement mixer backs in; swirling the finger spins its drum to mix the cement. */
+export interface MixStepConfig extends JobStepBase {
+  type: 'mix';
+  /** How much swirling (finger px) mixes it. */
+  spinDistance: number;
+  /** Said when the mixer has backed in. */
+  arrive?: string;
+}
+
+/**
+ * POUR: touch the hole and cement pours from the mixer's chute to there (it follows
+ * the finger). Holding, sliding or tapping all pour; the hole fills up into a smooth floor.
+ */
+export interface PourStepConfig extends JobStepBase {
+  type: 'pour';
+  /** Plot pictures from the empty hole to the finished floor. */
+  stages: string[];
+  /** A splat of cement where the stream lands. */
+  blob: string;
+  /** How long to pour (in total, ms of touching). */
+  pourMs: number;
+}
+
+export type JobStepConfig = DigStepConfig | LoadStepConfig | DumpStepConfig | MixStepConfig | PourStepConfig;
 
 export interface JobRecipe extends ActivityBasics {
   site: SiteLayout;

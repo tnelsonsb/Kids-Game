@@ -129,9 +129,33 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 2000,
     "height": 1400
   },
+  "construction.cement-blob": {
+    "width": 110,
+    "height": 60
+  },
+  "construction.chute": {
+    "width": 255,
+    "height": 68
+  },
   "construction.clod": {
     "width": 70,
     "height": 56
+  },
+  "construction.drum-1": {
+    "width": 432,
+    "height": 272
+  },
+  "construction.drum-2": {
+    "width": 432,
+    "height": 272
+  },
+  "construction.drum-3": {
+    "width": 432,
+    "height": 272
+  },
+  "construction.drum-4": {
+    "width": 432,
+    "height": 272
   },
   "construction.exc-body": {
     "width": 410,
@@ -161,9 +185,21 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 492,
     "height": 80
   },
+  "construction.foundation": {
+    "width": 600,
+    "height": 340
+  },
   "construction.hard-hat": {
     "width": 300,
     "height": 170
+  },
+  "construction.lift-button": {
+    "width": 230,
+    "height": 220
+  },
+  "construction.mixer-body": {
+    "width": 604,
+    "height": 214
   },
   "construction.mound-1": {
     "width": 600,
@@ -190,6 +226,14 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 200
   },
   "construction.pit": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.pour-1": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.pour-2": {
     "width": 600,
     "height": 340
   },

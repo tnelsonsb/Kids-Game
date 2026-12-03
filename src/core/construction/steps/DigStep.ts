@@ -146,7 +146,7 @@ export class DigStep extends ConstructionStep<DigStepConfig> {
     puff(scene, this.moundMiddle.x, this.moundMiddle.y, 0xc9935a, 14);
     app.audio.playSfx('sparkle');
     app.haptics.play('success');
-    this.site.excavator.bear.happy();
+    this.site.bear.happy();
     this.site.excavator.goRest();
     if (cfg.voice.done) app.voice.say(cfg.voice.done);
     scene.time.delayedCall(1800, () => this.finish());

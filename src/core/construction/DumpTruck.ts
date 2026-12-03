@@ -1,27 +1,22 @@
-import Phaser from 'phaser';
-import { addArt, setBaseScale } from '../art';
+import type Phaser from 'phaser';
+import { addArt } from '../art';
 import { DUMP_TRUCK as RIG } from './rigs';
+import { Truck } from './Truck';
 
 const K = 'construction.';
 type P = { x: number; y: number };
 
 /**
  * THE DUMP TRUCK (facing right): body, two wheels that turn when it moves, and the
- * bed, which tips up around its hinge at the back. Dirt shows in the bed in stages.
+ * bed, which tips up around its hinge at the back. Dirt shows in the bed in stages,
+ * and slides out of the back when the bed is tipped.
  */
-export class DumpTruck {
-  readonly container: Phaser.GameObjects.Container;
-  private wheels: Phaser.GameObjects.Image[] = [];
+export class DumpTruck extends Truck {
   private bed: Phaser.GameObjects.Container;
   private dirt: Phaser.GameObjects.Image;
 
-  constructor(
-    private scene: Phaser.Scene,
-    x: number,
-    y: number,
-  ) {
-    this.container = scene.add.container(x, y).setDepth(90);
-    setBaseScale(this.container, 1);
+  constructor(scene: Phaser.Scene, x: number, y: number) {
+    super(scene, x, y, 90, RIG.wheelRadius, RIG.driver);
     const at = (p: P, key: string) => addArt(scene, p.x, p.y, K + key);
     // The dirt sits behind the bed's side wall, so only the heap on top shows.
     this.dirt = at(RIG.dirtAt, 'bed-dirt-1').setVisible(false);
@@ -30,17 +25,21 @@ export class DumpTruck {
     const interior = at(RIG.interior, 'truck-interior');
     const body = at(RIG.body, 'truck-body');
     const glass = at(RIG.glass, 'truck-glass');
-    for (const w of RIG.wheels) this.wheels.push(at(w, 'wheel'));
-    this.container.add([interior, this.bed, body, glass, ...this.wheels]);
-  }
-
-  get x(): number {
-    return this.container.x;
+    this.container.add([interior, this.bed, body, glass, ...this.addWheels(RIG.wheels)]);
   }
 
   /** The middle of the bed's opening on the stage (where scoops go). */
   get bedTop(): P {
     return { x: this.container.x + RIG.hinge.x + RIG.bedTop.x, y: this.container.y + RIG.hinge.y + RIG.bedTop.y };
+  }
+
+  /** The bed's hinge at the back on the stage (where dirt pours out when it tips). */
+  get hinge(): P {
+    return { x: this.container.x + RIG.hinge.x, y: this.container.y + RIG.hinge.y };
+  }
+
+  get hasDirt(): boolean {
+    return this.dirt.visible;
   }
 
   /** Show the dirt in the bed (a picture key), or none. */
@@ -49,26 +48,7 @@ export class DumpTruck {
       this.dirt.setVisible(false);
       return;
     }
-    this.dirt.setTexture(key).setVisible(true);
-  }
-
-  /** Drive to x in `ms` (wheels turning), then call `done`. */
-  driveTo(x: number, ms: number, done?: () => void): void {
-    let last = this.container.x;
-    this.scene.tweens.add({
-      targets: this.container,
-      x,
-      duration: ms,
-      ease: 'Sine.easeInOut',
-      onUpdate: () => {
-        const moved = this.container.x - last;
-        last = this.container.x;
-        for (const w of this.wheels) w.angle += (moved / RIG.wheelRadius) * (180 / Math.PI);
-        // A little bounce on the bumpy ground.
-        this.container.y += Math.sin(this.container.x / 22) * 0.6;
-      },
-      onComplete: () => done?.(),
-    });
+    this.dirt.setTexture(key).setVisible(true).setPosition(RIG.dirtAt.x, RIG.dirtAt.y).setAlpha(1);
   }
 
   /** Tip the bed up to `degrees` (0 = down) in `ms`. */
@@ -76,8 +56,13 @@ export class DumpTruck {
     this.scene.tweens.add({ targets: this.bed, angle: -degrees, duration: ms, ease: 'Sine.easeInOut' });
   }
 
-  /** The bed bounces a little when something lands in it. */
-  bump(): void {
-    this.scene.tweens.add({ targets: this.container, y: this.container.y + 8, duration: 90, yoyo: true, ease: 'Sine.easeOut' });
+  /**
+   * Tip the bed to `degrees` right now, with `out` (0..1) of the dirt slid out of the
+   * back: it slides towards the hinge and gets smaller.
+   */
+  setTilt(degrees: number, out: number): void {
+    this.bed.setAngle(-degrees);
+    if (!this.dirt.visible) return;
+    this.dirt.setPosition(RIG.dirtAt.x - out * 230, RIG.dirtAt.y + out * 60).setAlpha(1 - out * out);
   }
 }

@@ -3,13 +3,19 @@ import type { GameStep, GameStepContext } from '../scenes/GameStep';
 import { Site } from './Site';
 import type { JobContext } from './steps/ConstructionStep';
 import { DigStep } from './steps/DigStep';
+import { DumpStep } from './steps/DumpStep';
 import { LoadStep } from './steps/LoadStep';
+import { MixStep } from './steps/MixStep';
+import { PourStep } from './steps/PourStep';
 import type { JobRecipe, JobStepConfig } from './types';
 
 /** The step library: a job's steps name one of these by `type`. */
 const STEP_TYPES: Record<JobStepConfig['type'], new (ctx: JobContext, cfg: any) => GameStep<JobContext>> = {
   dig: DigStep,
   load: LoadStep,
+  dump: DumpStep,
+  mix: MixStep,
+  pour: PourStep,
 };
 
 /**

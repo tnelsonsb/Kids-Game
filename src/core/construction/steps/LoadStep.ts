@@ -144,7 +144,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
     sparkleBurst(scene, truck.bedTop.x, truck.bedTop.y - 60, 24);
     app.audio.playSfx('sparkle');
     app.haptics.play('success');
-    this.site.excavator.bear.happy();
+    this.site.bear.happy();
     if (cfg.voice.done) app.voice.say(cfg.voice.done, { interrupt: false });
     scene.time.delayedCall(2000, () => this.finish());
   }
