@@ -5,6 +5,7 @@ import { popIn, squash, stretch } from '../../fx/juice';
 import { puff, sparkleBurst } from '../../fx/particles';
 import { HoldButton } from '../../ui/HoldButton';
 import type { DumpStepConfig } from '../types';
+import { OFF_STAGE } from '../Site';
 import { ConstructionStep } from './ConstructionStep';
 
 /** The dirt starts sliding out once the bed is this far up (0..1 of the whole hold). */
@@ -31,14 +32,16 @@ export class DumpStep extends ConstructionStep<DumpStepConfig> {
     const truck = site.getTruck();
     if (cfg.voice.intro) app.voice.say(cfg.voice.intro, { interrupt: false });
 
-    // The digger has done its job: Bear waves, and it trundles off to the left.
+    // The digger (if there is one) has done its job: Bear waves, and it trundles off to the left.
     site.bear.hop();
-    app.audio.playSfx('rumble');
-    site.excavator.goRest();
-    site.excavator.driveTo(-1000, 2600);
+    if (site.excavator) {
+      app.audio.playSfx('rumble');
+      site.excavator.goRest();
+      site.excavator.driveTo(OFF_STAGE.left, 2600);
+    }
     // The truck drives off to the right... and comes round from the left with Bear in it.
-    truck.driveTo(2100, 1300, () => {
-      truck.container.setX(-500);
+    truck.driveTo(OFF_STAGE.right, 1300, () => {
+      truck.container.setX(OFF_STAGE.left);
       truck.seat(site.bear);
       if (!truck.hasDirt) truck.setDirt(cfg.fullDirt);
       scene.time.delayedCall(700, () => {
@@ -158,7 +161,7 @@ export class DumpStep extends ConstructionStep<DumpStepConfig> {
     });
     scene.time.delayedCall(1500, () => {
       app.audio.playSfx('vroom');
-      truck.driveTo(2200, 1600, () => this.finish());
+      truck.driveTo(OFF_STAGE.right, 1600, () => this.finish());
     });
   }
 }

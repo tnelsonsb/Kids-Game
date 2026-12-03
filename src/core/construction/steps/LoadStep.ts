@@ -46,7 +46,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
       this.scoop();
     });
     this.onInput('pointermove', (p: Phaser.Input.Pointer) => {
-      if (this.carrying && p.isDown) this.site.excavator.reachTo(this.stagePoint(p));
+      if (this.carrying && p.isDown) this.site.getExcavator().reachTo(this.stagePoint(p));
     });
     this.onInput('pointerup', () => {
       if (!this.carrying) return;
@@ -59,7 +59,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
       this.ctx.hand.showDrag(this.pileTop, truck.bedTop);
       if (cfg.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(cfg.voice.hint);
     });
-    this.onCleanup(() => this.site.excavator.goRest());
+    this.onCleanup(() => this.site.getExcavator().goRest());
   }
 
   private get pileTop(): { x: number; y: number } {
@@ -70,7 +70,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
   /** The bucket dips into the pile and comes up full. */
   private scoop(): void {
     const { scene, cfg } = this;
-    const ex = this.site.excavator;
+    const ex = this.site.getExcavator();
     this.busy = true;
     this.queued = false;
     ex.swingTo(this.pileTop, 450, () => {
@@ -99,7 +99,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
   /** Over to the truck, tip, and count. */
   private deliver(): void {
     const { scene, cfg } = this;
-    const ex = this.site.excavator;
+    const ex = this.site.getExcavator();
     const truck = this.site.getTruck();
     const bed = truck.bedTop;
     ex.swingTo({ x: bed.x, y: bed.y - 70 }, 650, () => {
@@ -139,7 +139,7 @@ export class LoadStep extends ConstructionStep<LoadStepConfig> {
     const { scene, cfg } = this;
     const truck = this.site.getTruck();
     this.ctx.hand.hide();
-    this.site.excavator.goRest();
+    this.site.getExcavator().goRest();
     stretch(scene, truck.container, 0.06);
     sparkleBurst(scene, truck.bedTop.x, truck.bedTop.y - 60, 24);
     app.audio.playSfx('sparkle');

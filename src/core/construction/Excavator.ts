@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import type { PuppetBear } from '../ui/PuppetBear';
 import { EXCAVATOR as RIG } from './rigs';
+import { onStage } from './Truck';
 
 const K = 'construction.';
 /** Bear's size in the cab. */
@@ -66,6 +67,7 @@ export class Excavator {
 
   /** Trundle away (or back) to x in `ms`, rocking a little on its tracks. */
   driveTo(x: number, ms: number, done?: () => void): void {
+    this.container.setVisible(true);
     const y = this.container.y;
     this.scene.tweens.add({
       targets: this.container,
@@ -75,6 +77,8 @@ export class Excavator {
       onUpdate: () => (this.container.y = y + Math.sin(this.container.x / 18) * 2),
       onComplete: () => {
         this.container.y = y;
+        // Gone off the stage: hide it (and its arm stops working out its angles).
+        this.container.setVisible(onStage(this.container.x));
         done?.();
       },
     });
@@ -170,6 +174,7 @@ export class Excavator {
   }
 
   private update(_t: number, delta: number): void {
+    if (!this.container.visible) return;
     this.time += delta;
     // The arm never stands perfectly still: a slow breathing sway.
     const sway = Math.sin(this.time / 600) * 4;

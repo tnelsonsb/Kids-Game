@@ -9,26 +9,34 @@ import { Mixer } from './Mixer';
 import type { JobRecipe } from './types';
 
 /**
+ * Just past the edges of the stage, where vehicles wait before driving in and go when
+ * they leave (far enough that even the excavator's long arm is out of sight).
+ */
+export const OFF_STAGE = { left: -1000, right: 2300 };
+
+/**
  * THE BUILDING LOT: what stays on screen from one step to the next. The plot in the
  * middle (a mound → dug out → the cement floor → the house), the dirt pile beside it,
  * and the vehicles that come and go. Steps change it; the next step finds it the way
  * the last one left it.
  *
- * There is ONE Bear (in his hard hat): he climbs from vehicle to vehicle (always
- * while nobody can see, off the edge of the screen).
+ * Each vehicle is only made when a step first needs it (a job that doesn't dig never
+ * shows the excavator). There is ONE Bear (in his hard hat): he climbs from vehicle to
+ * vehicle (always while nobody can see, off the edge of the screen), and sits in the
+ * first one that's made.
  */
 export class Site {
   readonly plot: Phaser.GameObjects.Image;
-  readonly excavator: Excavator;
-  readonly bear: PuppetBear;
+  /** The house being built (empty until the crane puts blocks on). */
+  readonly house: House;
   pile?: Phaser.GameObjects.Image;
   /** The dirt the dump truck tipped out, in the corner of the lot. */
   heap?: Phaser.GameObjects.Image;
+  excavator?: Excavator;
   truck?: DumpTruck;
   mixer?: Mixer;
   crane?: Crane;
-  /** The house being built (empty until the crane puts blocks on). */
-  readonly house: House;
+  private _bear?: PuppetBear;
 
   constructor(
     private scene: Phaser.Scene,
@@ -37,11 +45,21 @@ export class Site {
     const s = recipe.site;
     const first = recipe.steps.find((st) => st.type === 'dig');
     this.plot = addArt(scene, s.plot.x, s.plot.y, first ? first.stages[0] : 'construction.pit').setDepth(50);
-    this.excavator = new Excavator(scene, s.excavator.x, s.excavator.y);
-    this.bear = new PuppetBear(scene, 0, 0);
-    this.bear.wear(recipe.hardHat).setPosition(0, -196).setAngle(-4);
-    this.excavator.seat(this.bear);
     this.house = new House(scene, recipe.house);
+  }
+
+  /** Bear, in his hard hat (made the first time he's needed: he's always put in a seat right away). */
+  get bear(): PuppetBear {
+    if (!this._bear) {
+      this._bear = new PuppetBear(this.scene, 0, 0);
+      this._bear.wear(this.recipe.hardHat).setPosition(0, -196).setAngle(-4);
+    }
+    return this._bear;
+  }
+
+  /** Is Bear already sitting somewhere? (If not, the first vehicle made gets him.) */
+  private get bearSeated(): boolean {
+    return !!this._bear?.container.parentContainer;
   }
 
   /** Show the dirt pile (a picture key), making it the first time. */
@@ -52,24 +70,43 @@ export class Site {
     return this.pile;
   }
 
-  /** The dump truck (made the first time it's needed, off screen to the right). */
+  /** The excavator, standing where the layout says. */
+  getExcavator(): Excavator {
+    if (!this.excavator) {
+      const at = this.recipe.site.excavator ?? { x: 245, y: 900 };
+      this.excavator = new Excavator(this.scene, at.x, at.y);
+      if (!this.bearSeated) this.excavator.seat(this.bear);
+    }
+    return this.excavator;
+  }
+
+  /** The dump truck (off the right edge until it drives in). */
   getTruck(): DumpTruck {
-    if (!this.truck) this.truck = new DumpTruck(this.scene, 2000, this.recipe.site.truckPark.y);
+    if (!this.truck) {
+      this.truck = new DumpTruck(this.scene, OFF_STAGE.right, this.recipe.site.truckPark.y);
+      if (!this.bearSeated) this.truck.seat(this.bear);
+    }
     return this.truck;
   }
 
-  /** The tower crane (made the first time, standing where the layout says). */
+  /** The tower crane, standing where the layout says. */
   getCrane(): Crane {
-    if (!this.crane) this.crane = new Crane(this.scene, this.recipe.site.crane);
+    if (!this.crane) {
+      this.crane = new Crane(this.scene, this.recipe.site.crane);
+      if (!this.bearSeated) this.crane.seat(this.bear);
+    }
     return this.crane;
   }
 
   /**
-   * The cement mixer (made the first time, off screen to the right). It parks BEHIND
-   * the plot (lower depth), so its chute reaches over the hole.
+   * The cement mixer (off the right edge until it backs in). It parks BEHIND the plot
+   * (lower depth), so its chute reaches over the hole.
    */
   getMixer(): Mixer {
-    if (!this.mixer) this.mixer = new Mixer(this.scene, 2150, this.recipe.site.mixerPark.y, 45);
+    if (!this.mixer) {
+      this.mixer = new Mixer(this.scene, OFF_STAGE.right, this.recipe.site.mixerPark.y, 45);
+      if (!this.bearSeated) this.mixer.seat(this.bear);
+    }
     return this.mixer;
   }
 }

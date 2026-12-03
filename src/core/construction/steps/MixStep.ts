@@ -64,8 +64,7 @@ export class MixStep extends ConstructionStep<MixStepConfig> {
   }
 
   private get drumMiddle(): { x: number; y: number } {
-    const m = this.site.getMixer().container;
-    return { x: m.x - 90, y: m.y - 64 };
+    return this.site.getMixer().drumMiddle;
   }
 
   private turn(d: number): void {

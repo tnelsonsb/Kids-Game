@@ -5,6 +5,7 @@ import { squash, stretch } from '../../fx/juice';
 import { sparkleBurst } from '../../fx/particles';
 import { HoldButton } from '../../ui/HoldButton';
 import type { PourStepConfig } from '../types';
+import { OFF_STAGE } from '../Site';
 import { ConstructionStep } from './ConstructionStep';
 
 /** Never more splats than this on screen (older ones go; the plot picture fills in anyway). */
@@ -70,7 +71,8 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
     this.ctx.setHint((count) => {
       if (this.busy) return;
       const f = this.floor;
-      this.ctx.hand.showDrag({ x: f.x - 160, y: f.y }, { x: f.x + 160, y: f.y });
+      const w = this.cfg.floor.halfWidth * 0.8;
+      this.ctx.hand.showDrag({ x: f.x - w, y: f.y }, { x: f.x + w, y: f.y });
       if (cfg.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(cfg.voice.hint);
     });
   }
@@ -78,13 +80,14 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
   /** The middle of the bottom of the hole (on the stage). */
   private get floor(): P {
     const p = this.ctx.recipe.site.plot;
-    return { x: p.x, y: p.y + 122 };
+    return { x: p.x, y: p.y + this.cfg.floor.dy };
   }
 
   /** Where cement lands for a touch here: the nearest spot inside the hole. */
   private landing(pt: P): P {
     const f = this.floor;
-    return { x: Phaser.Math.Clamp(pt.x, f.x - 200, f.x + 200), y: f.y + Phaser.Math.Clamp(pt.y - f.y, -18, 18) };
+    const { halfWidth: w, halfDepth: h } = this.cfg.floor;
+    return { x: Phaser.Math.Clamp(pt.x, f.x - w, f.x + w), y: f.y + Phaser.Math.Clamp(pt.y - f.y, -h, h) };
   }
 
   private update(time: number, delta: number): void {
@@ -165,7 +168,7 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
     scene.time.delayedCall(1600, () => {
       back.remove();
       app.audio.playSfx('vroom');
-      mixer.driveTo(2300, 1800, () => this.finish());
+      mixer.driveTo(OFF_STAGE.right, 1800, () => this.finish());
     });
   }
 }

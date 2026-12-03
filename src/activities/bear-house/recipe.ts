@@ -55,6 +55,7 @@ export const BEAR_HOUSE: JobRecipe = {
       stages: [C('mound-1'), C('mound-2'), C('mound-3'), C('pit')],
       pileStages: PILE,
       rubDistance: 2600,
+      area: { dy: 40, rx: 330, ry: 230 },
       voice: { intro: 'house.dig.intro', hint: 'house.dig.hint', done: 'house.dig.done' },
     },
     {
@@ -93,6 +94,7 @@ export const BEAR_HOUSE: JobRecipe = {
       stages: [C('pit'), C('pour-1'), C('pour-2'), C('foundation')],
       blob: C('cement-blob'),
       pourMs: 4000,
+      floor: { dy: 122, halfWidth: 200, halfDepth: 18 },
       voice: { intro: 'house.pour.intro', hint: 'house.pour.hint', done: 'house.pour.done' },
     },
     {
@@ -109,6 +111,7 @@ export const BEAR_HOUSE: JobRecipe = {
       pallet: { x: 1400, y: 1040 },
       palletScale: 0.55,
       snapDistance: 170,
+      liftY: 520,
       voice: { intro: 'house.crane.intro', hint: 'house.crane.hint', done: 'house.crane.done' },
     },
     {

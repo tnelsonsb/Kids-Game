@@ -43,6 +43,11 @@ export class Mixer extends Truck {
     this.turn += amount;
   }
 
+  /** The middle of the drum on the stage (where to swirl). */
+  get drumMiddle(): P {
+    return { x: this.container.x + RIG.drum.x, y: this.container.y + RIG.drum.y };
+  }
+
   /** Where the chute's pivot is on the stage. */
   get chutePivot(): P {
     return { x: this.container.x + RIG.chutePivot.x, y: this.container.y + RIG.chutePivot.y };
@@ -66,6 +71,7 @@ export class Mixer extends Truck {
   }
 
   private update(_t: number, delta: number): void {
+    if (!this.container.visible) return; // (driven away: nothing to turn)
     // A slow turn all the time; spin() adds to it.
     this.turn += delta * 0.05;
     const f = Math.floor(this.turn / PER_FRAME) % 4;

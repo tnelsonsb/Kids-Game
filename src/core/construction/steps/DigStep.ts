@@ -27,7 +27,7 @@ export class DigStep extends ConstructionStep<DigStepConfig> {
 
   start(): void {
     const { cfg } = this;
-    const ex = this.site.excavator;
+    const ex = this.site.getExcavator();
     if (cfg.voice.intro) app.voice.say(cfg.voice.intro, { interrupt: false });
     this.site.plot.setTexture(cfg.stages[0]);
 
@@ -63,23 +63,23 @@ export class DigStep extends ConstructionStep<DigStepConfig> {
     this.onCleanup(() => ex.goRest());
   }
 
-  /** The middle of the mound (where to dig), a bit above the plot's ground. */
+  /** The middle of the mound (where to dig). */
   private get moundMiddle(): { x: number; y: number } {
     const p = this.ctx.recipe.site.plot;
-    return { x: p.x, y: p.y + 40 };
+    return { x: p.x, y: p.y + this.cfg.area.dy };
   }
 
   /** Generous: anywhere over the mound (or just above it) counts. */
   private onMound(pt: { x: number; y: number }): boolean {
     const m = this.moundMiddle;
-    const dx = (pt.x - m.x) / 330;
-    const dy = (pt.y - m.y) / 230;
+    const dx = (pt.x - m.x) / this.cfg.area.rx;
+    const dy = (pt.y - m.y) / this.cfg.area.ry;
     return dx * dx + dy * dy <= 1;
   }
 
   private dig(d: number, at: { x: number; y: number }): void {
     const { scene, cfg } = this;
-    const ex = this.site.excavator;
+    const ex = this.site.getExcavator();
     this.travelled += d;
     this.sinceClod += d;
     const now = scene.time.now;
@@ -147,7 +147,7 @@ export class DigStep extends ConstructionStep<DigStepConfig> {
     app.audio.playSfx('sparkle');
     app.haptics.play('success');
     this.site.bear.happy();
-    this.site.excavator.goRest();
+    this.site.getExcavator().goRest();
     if (cfg.voice.done) app.voice.say(cfg.voice.done);
     scene.time.delayedCall(1800, () => this.finish());
   }

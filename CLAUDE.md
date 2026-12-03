@@ -305,10 +305,18 @@ offline packaging, before going native):
    tapping a sticker says its game's name. Cupcakes also got the ingredients step (flour, egg,
    sugar, butter). Review: toppings bigger on pancakes (`pieceScale`), shared closing lines.
    Later ideas: cookies on the bakery engine, tacos.
-10. CONSTRUCTION SITE world (in progress): third Home tile; the child USES construction
-   vehicles. Job 1 "Build Bear a house": dig (excavator) → load the dump truck (count the
-   scoops) → dump → cement mixer + pour → crane blocks onto outlines → paint/decorate →
-   Bear moves in. Built in pieces: ✅ piece 1 (world, engine, dig, load), ✅ piece 2 (dump, mix, pour), ✅ piece 3 (crane, paint, decorate, move in). Next: review checkpoint.
+10. ✅ CONSTRUCTION SITE world: third Home tile; the child USES construction vehicles.
+   Job 1 "Build Bear a house" (9 steps): dig (excavator) → load the dump truck (count the
+   scoops) → dump (hold the button) → mix (spin the drum) → pour (cement fills the hole) →
+   crane (walls, windows, roof onto outlines) → paint → decorate (door, flowers, chimney...)
+   → Bear moves in and waves from the window. Built in 3 pieces + review checkpoint.
+   Review: the plot's shape is recipe data (dig `area`, pour `floor`, crane `liftY`);
+   vehicles are made only when a step needs them (Bear sits in the first one); vehicles
+   that drive off the stage are hidden (OFF_STAGE in Site.ts). Shared pieces it added:
+   core/ui/HoldButton (also the blender), core/decorate (also the garage).
+   Later job ideas: a road (dig, gravel, steamroller, paint lines), a playground (dig,
+   pour, crane a slide and swings), a tall tower (crane stacks floors). Length tuning
+   knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
 11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
    Kids Category checklist (KIDS_CATEGORY.md). Needs the owner's Apple Developer account and a Mac.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

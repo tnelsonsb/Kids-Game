@@ -21,8 +21,8 @@ export interface SiteLayout {
   plot: Point;
   /** The middle of the dirt pile beside the plot. */
   pile: Point;
-  /** Where the excavator stands: the ground under its middle. */
-  excavator: Point;
+  /** Where the excavator stands: the ground under its middle (a job that digs needs this). */
+  excavator?: Point;
   /** Where the dump truck parks to be loaded: its middle. */
   truckPark: Point;
   /** Where the cement mixer parks (its middle), just behind the plot so its chute reaches over it. */
@@ -74,6 +74,11 @@ export interface DigStepConfig extends JobStepBase {
   pileStages: string[];
   /** How much scraping (stage px of bucket travel over the mound) to dig it all. */
   rubDistance: number;
+  /**
+   * Where digging counts: an oval around the mound (`dy` = its middle, below the plot's
+   * middle; `rx`/`ry` = how wide and tall). Generous: bigger than the mound itself.
+   */
+  area: { dy: number; rx: number; ry: number };
 }
 
 /** LOAD: scoops from the pile go into the dump truck's bed, counted aloud. */
@@ -136,6 +141,11 @@ export interface PourStepConfig extends JobStepBase {
   blob: string;
   /** How long to pour (in total, ms of touching). */
   pourMs: number;
+  /**
+   * The bottom of the hole, where cement lands: its middle (`dy` below the plot's middle),
+   * how far it reaches left/right (`halfWidth`) and up/down (`halfDepth`).
+   */
+  floor: { dy: number; halfWidth: number; halfDepth: number };
 }
 
 /**
@@ -152,6 +162,8 @@ export interface CraneStepConfig extends JobStepBase {
   palletScale: number;
   /** A block this close (stage px) to its outline snaps on. */
   snapDistance: number;
+  /** How high a block is lifted off its pallet before the child takes over (stage y of its middle). */
+  liftY: number;
 }
 
 /** PAINT the house (the shared paint step). */

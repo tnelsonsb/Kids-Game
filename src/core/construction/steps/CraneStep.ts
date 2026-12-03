@@ -7,8 +7,6 @@ import type { CraneStepConfig, HouseBlock } from '../types';
 import { ConstructionStep } from './ConstructionStep';
 
 type P = { x: number; y: number };
-/** How high a block is lifted off its pallet before the child takes over (stage y of its middle). */
-const LIFT_Y = 520;
 
 /**
  * BUILD WITH THE CRANE: the tower crane appears with Bear up in its cab. One block at a
@@ -124,7 +122,7 @@ export class CraneStep extends ConstructionStep<CraneStepConfig> {
       crane.attach(block, half);
       app.audio.playSfx('ratchet', { pitch: 1.2 });
       scene.tweens.add({ targets: block, scale: full, duration: 800, ease: 'Sine.easeOut' });
-      crane.swingLoad({ x: cfg.pallet.x - 120, y: LIFT_Y }, 900, () => {
+      crane.swingLoad({ x: cfg.pallet.x - 120, y: cfg.liftY }, 900, () => {
         this.ready = true;
       });
     });

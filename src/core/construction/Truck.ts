@@ -4,6 +4,11 @@ import type { PuppetBear } from '../ui/PuppetBear';
 
 type P = { x: number; y: number };
 
+/** Is a vehicle standing at this x anywhere near the stage (1600 wide, plus its own length)? */
+export function onStage(x: number): boolean {
+  return x > -500 && x < 2100;
+}
+
 /** Bear's size in a truck's cab. */
 const BEAR_SCALE = 0.3;
 
@@ -44,8 +49,12 @@ export abstract class Truck {
     setBaseScale(bear.container, BEAR_SCALE);
   }
 
-  /** Drive (or back up) to x in `ms`, wheels turning, then call `done`. */
+  /**
+   * Drive (or back up) to x in `ms`, wheels turning, then call `done`. A truck that ends
+   * up off the stage is hidden (nothing to draw), and shown again when it drives back.
+   */
   driveTo(x: number, ms: number, done?: () => void): void {
+    this.container.setVisible(true);
     let last = this.container.x;
     const y = this.container.y;
     this.scene.tweens.add({
@@ -62,6 +71,7 @@ export abstract class Truck {
       },
       onComplete: () => {
         this.container.y = y;
+        this.container.setVisible(onStage(this.container.x));
         done?.();
       },
     });
