@@ -129,6 +129,14 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 2000,
     "height": 1400
   },
+  "construction.can-body": {
+    "width": 160,
+    "height": 180
+  },
+  "construction.can-paint": {
+    "width": 160,
+    "height": 180
+  },
   "construction.cement-blob": {
     "width": 110,
     "height": 60
@@ -140,6 +148,66 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "construction.clod": {
     "width": 70,
     "height": 56
+  },
+  "construction.crane-cab": {
+    "width": 152,
+    "height": 130
+  },
+  "construction.crane-glass": {
+    "width": 88,
+    "height": 64
+  },
+  "construction.crane-interior": {
+    "width": 92,
+    "height": 68
+  },
+  "construction.crane-jib": {
+    "width": 1680,
+    "height": 240
+  },
+  "construction.crane-tower": {
+    "width": 180,
+    "height": 670
+  },
+  "construction.crate-back": {
+    "width": 260,
+    "height": 170
+  },
+  "construction.crate-front": {
+    "width": 260,
+    "height": 130
+  },
+  "construction.deco-bush": {
+    "width": 150,
+    "height": 110
+  },
+  "construction.deco-chimney": {
+    "width": 100,
+    "height": 150
+  },
+  "construction.deco-door": {
+    "width": 100,
+    "height": 160
+  },
+  "construction.deco-heart": {
+    "width": 120,
+    "height": 120
+  },
+  "construction.deco-mailbox": {
+    "width": 100,
+    "height": 150
+  },
+  "construction.deco-star": {
+    "width": 120,
+    "height": 120
+  },
+  "construction.deco-sunflower": {
+    "width": 120,
+    "height": 150
+  },
+  "construction.deco-tulip": {
+    "width": 90,
+    "height": 140
   },
   "construction.drum-1": {
     "width": 432,
@@ -193,6 +261,14 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 300,
     "height": 170
   },
+  "construction.hook": {
+    "width": 80,
+    "height": 100
+  },
+  "construction.house-inside": {
+    "width": 440,
+    "height": 320
+  },
   "construction.lift-button": {
     "width": 230,
     "height": 220
@@ -212,6 +288,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "construction.mound-3": {
     "width": 600,
     "height": 340
+  },
+  "construction.pallet": {
+    "width": 300,
+    "height": 60
   },
   "construction.pile-1": {
     "width": 300,
@@ -236,6 +316,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "construction.pour-2": {
     "width": 600,
     "height": 340
+  },
+  "construction.roof": {
+    "width": 540,
+    "height": 230
   },
   "construction.step-crane": {
     "width": 90,
@@ -289,6 +373,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "construction.trolley": {
+    "width": 100,
+    "height": 50
+  },
   "construction.truck-bed": {
     "width": 422,
     "height": 184
@@ -305,8 +393,16 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 112,
     "height": 84
   },
+  "construction.wall": {
+    "width": 220,
+    "height": 320
+  },
   "construction.wheel": {
     "width": 140,
+    "height": 140
+  },
+  "construction.window": {
+    "width": 130,
     "height": 140
   },
   "cupcake.bag-body": {

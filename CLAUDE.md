@@ -92,6 +92,9 @@ src/
                      persisted), BreakScene (sleeping chef, lullaby)
     save/SaveData.ts  stickers + counters
   manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
+    decorate/        SHARED DECORATING STEPS (any engine): PaintStep (drag a can: the whole thing
+                     recolors) and AccessoryStep (bins; dropped things stick on), working on a
+                     `Buildable` (types.ts): the garage's Vehicle and the construction House.
     mixing/          SHARED BATTER STEPS (any engine): IngredientsStep (drag or tap each ingredient
                      into the big bowl; several can pour at once) and StirStep (spoon under the
                      finger, lumpy → smooth). Pictures in the shared "baking" group
@@ -129,7 +132,12 @@ src/
                      (bucket follows the finger, scrape the mound), LoadStep (scoops pile → truck,
                      counted aloud with common.count.*), DumpStep (hold the big button or the
                      truck: bed tips, dirt slides into a heap), MixStep (swirl anywhere: drum spins),
-                     PourStep (cement lands in the hole under the finger; hole → floor).
+                     PourStep (cement lands in the hole under the finger; hole → floor), CraneStep
+                     (Crane: tower + jib + trolley + hook on a cable; a block hangs from the hook,
+                     follows the finger, snaps onto its ghost on the House; tap = crane takes it
+                     there), paint + decorate = the SHARED decorate steps on the House,
+                     MoveInStep (Bear jumps down, hops to the door, waves from the window).
+                     House (core/construction/House.ts) is a Buildable like the garage's Vehicle.
                      All five engines extend scenes/ActivityScene and use the shared widgets.
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
@@ -300,7 +308,7 @@ offline packaging, before going native):
 10. CONSTRUCTION SITE world (in progress): third Home tile; the child USES construction
    vehicles. Job 1 "Build Bear a house": dig (excavator) → load the dump truck (count the
    scoops) → dump → cement mixer + pour → crane blocks onto outlines → paint/decorate →
-   Bear moves in. Built in pieces: ✅ piece 1 (world, engine, dig, load), ✅ piece 2 (dump, mix, pour).
+   Bear moves in. Built in pieces: ✅ piece 1 (world, engine, dig, load), ✅ piece 2 (dump, mix, pour), ✅ piece 3 (crane, paint, decorate, move in). Next: review checkpoint.
 11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
    Kids Category checklist (KIDS_CATEGORY.md). Needs the owner's Apple Developer account and a Mac.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

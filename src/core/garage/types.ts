@@ -1,5 +1,6 @@
 import type { ActivityBasics } from '../scenes/ActivityScene';
 import type { Point, StepVoice } from '../cooking/types';
+import type { AccessorySpec, PaintSpec } from '../decorate/types';
 
 /** One picture that is part of a vehicle, placed relative to the vehicle's middle (stage px). */
 export interface VehiclePiece {
@@ -25,21 +26,7 @@ export interface AssemblyPart {
   voice?: string;
 }
 
-export interface PaintColor {
-  id: string;
-  color: number;
-  /** Said when picked ("Red!"). */
-  voice: string;
-}
-
-/** Something to stick on the vehicle (a star, a flag...). */
-export interface Accessory {
-  id: string;
-  key: string;
-  voice?: string;
-  /** Where its bin is. */
-  bin: Point;
-}
+export type { Accessory, PaintColor } from '../decorate/types';
 
 /**
  * A VEHICLE RECIPE: a car or truck built in the garage. The steps always run:
@@ -68,27 +55,8 @@ export interface VehicleRecipe extends ActivityBasics {
   primer: number;
   assembleVoice: StepVoice & { snap?: string };
 
-  paint: {
-    canBody: string;
-    canPaint: string;
-    colors: PaintColor[];
-    /** Where the cans stand: columns (stage x) and the top/bottom rows (stage y). */
-    cansAt: { columns: number[]; top: number; bottom: number };
-    doneHint: string;
-    voice: StepVoice;
-  };
-
-  accessories: {
-    bin: { back: string; front: string };
-    items: Accessory[];
-    /** Accessories stick within this box (relative to the vehicle's middle). */
-    area: { x: number; y: number; w: number; h: number };
-    pieceScale: number;
-    minPieces: number;
-    maxPieces: number;
-    doneHint: string;
-    voice: StepVoice;
-  };
+  paint: PaintSpec;
+  accessories: AccessorySpec;
 
   drive: {
     backdrop: string;

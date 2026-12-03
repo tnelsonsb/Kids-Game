@@ -1,4 +1,5 @@
 import type { Point, StepVoice } from '../cooking/types';
+import type { AccessorySpec, PaintSpec } from '../decorate/types';
 import type { ActivityBasics } from '../scenes/ActivityScene';
 
 /**
@@ -26,6 +27,34 @@ export interface SiteLayout {
   truckPark: Point;
   /** Where the cement mixer parks (its middle), just behind the plot so its chute reaches over it. */
   mixerPark: Point;
+  /** The foot of the tower crane's tower (on the ground). */
+  crane: Point;
+}
+
+/** The house the crane builds (on the cement floor), decorated afterwards. */
+export interface HouseSpec {
+  /** The middle of the bottom of its walls (stage). Everything below is relative to this. */
+  at: Point;
+  /** The inside, seen through the windows (appears with the first block). */
+  inside: { key: string; at: Point };
+  /** Where to point at it / sparkle (its middle). */
+  middle: Point;
+  /** Touching inside this box counts as touching the house. */
+  hitBox: { x: number; y: number; w: number; h: number };
+  /** The walls' color before painting. */
+  primer: number;
+}
+
+/** One block the crane puts on the house. */
+export interface HouseBlock {
+  id: string;
+  key: string;
+  /** Where its middle goes, relative to the house. */
+  at: Point;
+  /** Takes the paint color (drawn white). */
+  paint?: boolean;
+  /** Said when it lands ("A window!"). */
+  voice?: string;
 }
 
 interface JobStepBase {
@@ -109,11 +138,69 @@ export interface PourStepConfig extends JobStepBase {
   pourMs: number;
 }
 
-export type JobStepConfig = DigStepConfig | LoadStepConfig | DumpStepConfig | MixStepConfig | PourStepConfig;
+/**
+ * CRANE: the tower crane rises; one block at a time waits on a pallet, the crane lifts it,
+ * and the child moves it (the hook follows the finger) onto its faint outline on the
+ * house, where it snaps on. A tap sends it there by itself. Blocks never fall.
+ */
+export interface CraneStepConfig extends JobStepBase {
+  type: 'crane';
+  /** Put on in this order. */
+  blocks: HouseBlock[];
+  /** Where the next block waits (the middle of its pallet, on the ground), and how small it is there. */
+  pallet: Point;
+  palletScale: number;
+  /** A block this close (stage px) to its outline snaps on. */
+  snapDistance: number;
+}
+
+/** PAINT the house (the shared paint step). */
+export interface PaintJobStepConfig extends JobStepBase, PaintSpec {
+  type: 'paint';
+  voice: PaintSpec['voice'];
+}
+
+/** DECORATE the house: stick on a door, flowers, a chimney... (the shared accessory step). */
+export interface DecorateJobStepConfig extends JobStepBase, AccessorySpec {
+  type: 'decorate';
+  voice: AccessorySpec['voice'];
+}
+
+/**
+ * MOVE IN: Bear jumps down from the crane, hops to the door (one appears if none was
+ * stuck on), goes in... and waves from the window. Then the sticker.
+ */
+export interface MoveInStepConfig extends JobStepBase {
+  type: 'movein';
+  /** Where Bear lands after jumping out of the crane (stage). */
+  land: Point;
+  /** His size walking. */
+  walkScale: number;
+  /** A door to put on if the child didn't stick one on (its picture and spot on the house). */
+  door: { key: string; at: Point; scale: number };
+  /** Where he peeks out (on the house) and how big. */
+  window: Point;
+  windowScale: number;
+  /** Said when he waves from the window ("Welcome home, Bear!"). */
+  welcome?: string;
+}
+
+export type JobStepConfig =
+  | DigStepConfig
+  | LoadStepConfig
+  | DumpStepConfig
+  | MixStepConfig
+  | PourStepConfig
+  | CraneStepConfig
+  | PaintJobStepConfig
+  | DecorateJobStepConfig
+  | MoveInStepConfig;
 
 export interface JobRecipe extends ActivityBasics {
   site: SiteLayout;
   /** Bear's hard hat (he wears it in every vehicle). */
   hardHat: string;
+  /** The house (or later: playground, tower...) the job builds. */
+  house: HouseSpec;
   steps: JobStepConfig[];
 }

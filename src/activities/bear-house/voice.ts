@@ -31,5 +31,31 @@ export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.pour.hint': ['Touch the hole... and pour the cement!', 'Slide your finger... to fill the hole!'],
   'house.pour.done': ['All smooth and flat! Now we can build!', "What a perfect floor for Bear's house!"],
 
+  'house.crane.intro': 'Up goes the big crane! Bear is driving it!',
+  'house.crane.hint': ['Move the block... onto its shadow!', 'Slide your finger... and build the house!'],
+  'house.crane.wall': ['A wall!', 'Clunk! A big wall!'],
+  'house.crane.window': ['A window!', 'Peekaboo window!'],
+  'house.crane.roof': 'And the roof on top!',
+  'house.crane.done': ['We built a house! Wow!', 'What a super house, {name}!'],
+
+  'house.paint.intro': "Let's paint Bear's house! Pick a color!",
+  'house.paint.hint': ['Drag a paint can... onto the house!', 'Which color do you like? Paint the house!'],
+  'house.paint.done': ['What a beautiful color!', 'So pretty! Bear loves it!'],
+
+  'house.deco.intro': "Now let's make it cozy! A door, flowers, and more!",
+  'house.deco.hint': ['Drag a flower... onto the house!', 'Put a door on the house!'],
+  'house.deco.door': 'A door!',
+  'house.deco.tulip': 'A tulip!',
+  'house.deco.sunflower': 'A sunflower!',
+  'house.deco.bush': 'A bush!',
+  'house.deco.chimney': 'A chimney!',
+  'house.deco.mailbox': 'A mailbox!',
+  'house.deco.heart': 'A heart!',
+  'house.deco.star': 'A star!',
+  'house.deco.done': ['What a cozy house!', 'It looks wonderful!'],
+
+  'house.movein.intro': 'Bear, come and see your new house!',
+  'house.movein.welcome': ['Welcome home, Bear!', 'Bear loves his new house! Hello, Bear!'],
+
   'house.again': ['Should we build another house?', 'Want to build one more?'],
 };

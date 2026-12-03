@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { imageSize } from '../../manifests/images';
 import { addArt, setBaseScale } from '../art';
 import { PuppetBear } from '../ui/PuppetBear';
+import type { Buildable } from '../decorate/types';
 import type { VehiclePiece, VehicleRecipe } from './types';
 
 /**
@@ -10,7 +11,7 @@ import type { VehiclePiece, VehicleRecipe } from './types';
  * top. Painting tints every "paint" piece at once. Bear can sit in the driver's seat
  * (just in front of the "seat" piece, behind the body, so he shows through the window).
  */
-export class Vehicle {
+export class Vehicle implements Buildable {
   readonly container: Phaser.GameObjects.Container;
   readonly wheels: Phaser.GameObjects.Image[] = [];
   readonly flashers: Array<{ img: Phaser.GameObjects.Image; colors: number[] }> = [];
@@ -39,6 +40,10 @@ export class Vehicle {
   }
   get y(): number {
     return this.container.y;
+  }
+  /** Where to point at it (a little above its middle). */
+  get middle(): { x: number; y: number } {
+    return { x: this.container.x, y: this.container.y - 40 };
   }
 
   /** Put a piece on (no animation). */

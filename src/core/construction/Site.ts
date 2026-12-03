@@ -1,8 +1,10 @@
 import type Phaser from 'phaser';
 import { addArt } from '../art';
 import { PuppetBear } from '../ui/PuppetBear';
+import { Crane } from './Crane';
 import { DumpTruck } from './DumpTruck';
 import { Excavator } from './Excavator';
+import { House } from './House';
 import { Mixer } from './Mixer';
 import type { JobRecipe } from './types';
 
@@ -24,6 +26,9 @@ export class Site {
   heap?: Phaser.GameObjects.Image;
   truck?: DumpTruck;
   mixer?: Mixer;
+  crane?: Crane;
+  /** The house being built (empty until the crane puts blocks on). */
+  readonly house: House;
 
   constructor(
     private scene: Phaser.Scene,
@@ -36,6 +41,7 @@ export class Site {
     this.bear = new PuppetBear(scene, 0, 0);
     this.bear.wear(recipe.hardHat).setPosition(0, -196).setAngle(-4);
     this.excavator.seat(this.bear);
+    this.house = new House(scene, recipe.house);
   }
 
   /** Show the dirt pile (a picture key), making it the first time. */
@@ -50,6 +56,12 @@ export class Site {
   getTruck(): DumpTruck {
     if (!this.truck) this.truck = new DumpTruck(this.scene, 2000, this.recipe.site.truckPark.y);
     return this.truck;
+  }
+
+  /** The tower crane (made the first time, standing where the layout says). */
+  getCrane(): Crane {
+    if (!this.crane) this.crane = new Crane(this.scene, this.recipe.site.crane);
+    return this.crane;
   }
 
   /**

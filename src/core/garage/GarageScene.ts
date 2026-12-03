@@ -2,16 +2,22 @@ import { addArt } from '../art';
 import { popIn } from '../fx/juice';
 import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
-import { AccessoryStep } from './steps/AccessoryStep';
+import { AccessoryStep } from '../decorate/AccessoryStep';
+import { PaintStep } from '../decorate/PaintStep';
 import { AssembleStep } from './steps/AssembleStep';
 import { DriveStep } from './steps/DriveStep';
 import type { GarageContext } from './steps/GarageStep';
-import { PaintStep } from './steps/PaintStep';
 import type { VehicleRecipe } from './types';
 import { Vehicle } from './Vehicle';
 
 /** The steps, in order. */
-const STEPS: Array<new (ctx: GarageContext) => GameStep<GarageContext>> = [AssembleStep, PaintStep, AccessoryStep, DriveStep];
+const STEPS: Array<(ctx: GarageContext) => GameStep<GarageContext>> = [
+  (ctx) => new AssembleStep(ctx),
+  // (Painting and stickers are the shared decorating steps, working on the vehicle.)
+  (ctx) => new PaintStep(ctx, ctx.recipe.paint, ctx.vehicle),
+  (ctx) => new AccessoryStep(ctx, ctx.recipe.accessories, ctx.vehicle),
+  (ctx) => new DriveStep(ctx),
+];
 
 /**
  * THE GARAGE ENGINE (vehicle builder): plays a VehicleRecipe (fire truck, monster
@@ -45,6 +51,6 @@ export abstract class GarageScene extends ActivityScene<GarageContext> {
   }
 
   protected makeStep(i: number, base: GameStepContext): GameStep<GarageContext> {
-    return new STEPS[i]({ ...base, ...this.parts, recipe: this.recipe });
+    return STEPS[i]({ ...base, ...this.parts, recipe: this.recipe });
   }
 }

@@ -10,7 +10,7 @@
 #   python scripts/make-construction-art.py      (then `npm run draw-art`)
 import json
 
-from artlib import FACE, INK, sparkle, svg, writer
+from artlib import FACE, INK, read, recolor, sparkle, star_path, svg, to, writer
 from artlib import sticker as _sticker
 
 C = writer('art/flat/construction')
@@ -314,6 +314,134 @@ C('foundation', pit_with(f'<ellipse cx="300" cy="290" rx="238" ry="44" fill="{CE
                          '<path d="M420 300 Q450 294 470 286" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.45"/>'))
 C('cement-blob', svg(110, 60, f'<path d="M10 34 Q14 14 40 16 Q56 4 74 14 Q100 12 100 34 Q96 52 64 50 Q40 56 22 50 Q6 46 10 34 Z" fill="{CEMENT}" stroke="{INK}" stroke-width="6"/>'
                               '<path d="M30 26 Q44 20 58 22" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity="0.5"/>'))
+
+# ---- the tower crane (drawn so (0, 0) = the foot of its tower on the ground) ----------------
+CR_JIB_Y = -690          # the top of the jib (the long arm)
+CR_JIB_H = 40
+CR_JIB_FROM, CR_JIB_TO = -280, 1360
+cr = {}
+
+
+def lattice(x0, y0, x1, y1, n, vertical):
+    """Two rails with zigzag bracing between them (a crane's see-through steel)."""
+    out = ''
+    if vertical:
+        step = (y1 - y0) / n
+        out += ''.join(f'<path d="M{x0} {y0 + i * step:.0f} L{x1} {y0 + (i + 1) * step:.0f}" stroke="{YELLOW_DARK}" stroke-width="7"/>' for i in range(n))
+        out += f'<path d="M{x0} {y0} L{x0} {y1} M{x1} {y0} L{x1} {y1}" stroke="{INK}" stroke-width="18" stroke-linecap="round"/>'
+        out += f'<path d="M{x0} {y0} L{x0} {y1} M{x1} {y0} L{x1} {y1}" stroke="{YELLOW}" stroke-width="9" stroke-linecap="round"/>'
+    else:
+        step = (x1 - x0) / n
+        out += ''.join(f'<path d="M{x0 + i * step:.0f} {y1 if i % 2 else y0} L{x0 + (i + 1) * step:.0f} {y0 if i % 2 else y1}" stroke="{YELLOW_DARK}" stroke-width="7"/>' for i in range(n))
+        out += f'<path d="M{x0} {y0} L{x1} {y0} M{x0} {y1} L{x1} {y1}" stroke="{INK}" stroke-width="18" stroke-linecap="round"/>'
+        out += f'<path d="M{x0} {y0} L{x1} {y0} M{x0} {y1} L{x1} {y1}" stroke="{YELLOW}" stroke-width="9" stroke-linecap="round"/>'
+    return out
+
+
+cr['tower'] = piece('crane-tower', (-90, -660, 180, 670), (
+    lattice(-30, -650, 30, -40, 12, True)
+    + f'<rect x="-76" y="-46" width="152" height="50" rx="10" fill="{GREY}" stroke="{INK}" stroke-width="8"/>'))
+cr['jib'] = piece('crane-jib', (CR_JIB_FROM - 20, -810, CR_JIB_TO - CR_JIB_FROM + 40, 240), (
+    # The peak on top of the tower and the two tie lines holding the arms.
+    f'<path d="M0 -790 L{CR_JIB_FROM + 30} {CR_JIB_Y} M0 -790 L{CR_JIB_TO - 60} {CR_JIB_Y}" stroke="{INK}" stroke-width="6"/>'
+    + lattice(-22, -790, 22, CR_JIB_Y, 3, True)
+    + lattice(CR_JIB_FROM, CR_JIB_Y, CR_JIB_TO, CR_JIB_Y + CR_JIB_H, 34, False)
+    # The counterweight at the back.
+    + f'<rect x="{CR_JIB_FROM + 4}" y="{CR_JIB_Y + 30}" width="110" height="70" rx="8" fill="{GREY}" stroke="{INK}" stroke-width="8"/>'
+    + f'<path d="M{CR_JIB_FROM + 20} {CR_JIB_Y + 66} L{CR_JIB_FROM + 98} {CR_JIB_Y + 66}" stroke="#aab3bf" stroke-width="6"/>'))
+CR_WINDOW = 'M70 -628 L150 -628 L150 -572 L70 -572 Z'
+CR_WINDOW_HOLE = 'M70 -628 L70 -572 L150 -572 L150 -628 Z'
+cr['interior'] = piece('crane-interior', (64, -634, 92, 68), f'<rect x="66" y="-632" width="88" height="64" fill="#6b7a8c"/>')
+cr['cab'] = piece('crane-cab', (24, -656, 152, 130), (
+    f'<path d="M34 -646 L162 -646 Q170 -646 170 -636 L170 -540 L34 -540 Z {CR_WINDOW_HOLE}" fill="{YELLOW}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    f'<rect x="80" y="-560" width="60" height="10" rx="5" fill="{INK}"/>'))
+cr['glass'] = piece('crane-glass', (66, -632, 88, 64), f'<path d="{CR_WINDOW}" fill="{SKY}" opacity="0.28"/><path d="M84 -580 L98 -620" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity="0.7"/>')
+C('trolley', svg(100, 50, f'<rect x="8" y="6" width="84" height="30" rx="8" fill="{STEEL}" stroke="{INK}" stroke-width="7"/>'
+                          + ''.join(f'<circle cx="{x}" cy="38" r="9" fill="{GREY}" stroke="{INK}" stroke-width="5"/>' for x in (28, 72))))
+C('hook', svg(80, 100, (
+    f'<rect x="14" y="6" width="52" height="40" rx="10" fill="{YELLOW}" stroke="{INK}" stroke-width="7"/>'
+    f'<path d="M14 26 L66 26" stroke="{TIRE}" stroke-width="8" opacity="0.5"/>'
+    f'<path d="M40 46 L40 64 Q40 92 60 86 Q72 80 66 68" fill="none" stroke="{INK}" stroke-width="16" stroke-linecap="round"/>'
+    f'<path d="M40 46 L40 64 Q40 92 60 86 Q72 80 66 68" fill="none" stroke="{GREY}" stroke-width="7" stroke-linecap="round"/>')))
+RIGS['CRANE'] = {
+    'tower': rel(cr['tower'], (0, 0)), 'jib': rel(cr['jib'], (0, 0)), 'cab': rel(cr['cab'], (0, 0)),
+    'interior': rel(cr['interior'], (0, 0)), 'glass': rel(cr['glass'], (0, 0)),
+    # The trolley runs along the bottom of the jib, between these (from the tower).
+    'trolleyY': CR_JIB_Y + CR_JIB_H + 22, 'trolleyFrom': 200, 'trolleyTo': CR_JIB_TO - 70,
+    'driver': {'x': 110, 'y': -578},
+}
+
+# ---- the house blocks (the crane lifts them on); walls are white so paint can tint them -----
+HOUSE_W, WALL_H = 440, 320
+WIN = 104  # the square window hole in each wall
+
+
+def brick_rows(w, h):
+    rows = ''.join(f'<path d="M6 {y} L{w - 6} {y}" stroke="#d9d9d9" stroke-width="5"/>' for y in range(40, h, 40))
+    joints = ''.join(f'<path d="M{x + (20 if (y // 40) % 2 else 0)} {y} L{x + (20 if (y // 40) % 2 else 0)} {y + 40}" stroke="#d9d9d9" stroke-width="5"/>'
+                     for y in range(0, h, 40) for x in range(50, w - 20, 80))
+    return rows + joints
+
+
+def hole(cx, cy, size):
+    h = size / 2
+    return f'M{cx - h} {cy - h} L{cx - h} {cy + h} L{cx + h} {cy + h} L{cx + h} {cy - h} Z'
+
+
+C('wall', svg(220, WALL_H, (
+    f'<path d="M4 4 L216 4 L216 {WALL_H - 4} L4 {WALL_H - 4} Z {hole(110, 90, WIN)}" fill="#ffffff"/>'
+    + brick_rows(220, WALL_H)
+    + f'<path d="M4 4 L216 4 L216 {WALL_H - 4} L4 {WALL_H - 4} Z {hole(110, 90, WIN)}" fill="none" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>')))
+# One big open pane (no bars), so Bear's face shows when he looks out.
+C('window', svg(130, 140, (
+    f'<path d="M10 10 L120 10 L120 120 L10 120 Z {hole(65, 65, 88)}" fill="#7ec8ff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+    f'<rect x="2" y="118" width="126" height="18" rx="6" fill="#ffd36b" stroke="{INK}" stroke-width="6"/>')))
+C('roof', svg(540, 230, (
+    f'<path d="M8 218 L270 14 L532 218 Z" fill="#ff7a6b" stroke="{INK}" stroke-width="9" stroke-linejoin="round"/>'
+    + ''.join(f'<path d="M{270 - (y - 14) * 1.28:.0f} {y} Q{270:.0f} {y + 14} {270 + (y - 14) * 1.28:.0f} {y}" fill="none" stroke="#e2584a" stroke-width="7"/>' for y in (90, 140, 190))
+    + '<path d="M120 170 L250 66" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity="0.5"/>')))
+# Seen through the windows: the warm inside of the house.
+C('house-inside', svg(HOUSE_W, WALL_H, f'<rect width="{HOUSE_W}" height="{WALL_H}" fill="#c48a5c"/><rect y="0" width="{HOUSE_W}" height="40" fill="#a8714a"/>'))
+C('pallet', svg(300, 60, (
+    f'<rect x="6" y="6" width="288" height="18" rx="4" fill="#d9a066" stroke="{INK}" stroke-width="6"/>'
+    + ''.join(f'<rect x="{x}" y="22" width="40" height="30" fill="#b9773f" stroke="{INK}" stroke-width="6"/>' for x in (16, 130, 244)))))
+
+# ---- decorating the house: paint cans (same as the garage's) and things to stick on ------------
+C('can-body', svg(160, 180, (
+    f'<ellipse cx="80" cy="172" rx="62" ry="7" fill="{INK}" opacity="0.18"/>'
+    f'<path d="M22 46 L22 150 Q22 166 40 166 L120 166 Q138 166 138 150 L138 46 Z" fill="{GREY}" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+    f'<ellipse cx="80" cy="46" rx="58" ry="16" fill="#eef2f6" stroke="{INK}" stroke-width="8"/>'
+    f'<path d="M26 46 Q80 -20 134 46" fill="none" stroke="{INK}" stroke-width="7"/>'
+    '<path d="M34 70 L34 140" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity="0.6"/>')))
+C('can-paint', svg(160, 180, (
+    '<ellipse cx="80" cy="46" rx="48" ry="11" fill="#ffffff"/>'
+    '<path d="M32 46 Q32 70 40 74 Q48 78 48 92 Q48 102 56 102 Q64 102 64 90 L64 60 Q96 60 96 70 Q96 84 104 84 Q112 84 112 70 L128 46 Z" fill="#ffffff"/>'
+    f'<rect x="22" y="104" width="116" height="42" fill="#ffffff" stroke="{INK}" stroke-width="6"/>')))
+C('crate-back', recolor(read('pizza/bin-back'), to(28), 0.2))
+C('crate-front', recolor(read('pizza/bin-front'), to(28), 0.2))
+DECO = {
+    'deco-door': (100, 160, f'<path d="M12 156 L12 56 Q12 8 50 8 Q88 8 88 56 L88 156 Z" fill="#ff6b5a" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
+                            f'<path d="M26 70 Q26 26 50 24 Q74 26 74 70 Z" fill="#e2584a"/><circle cx="72" cy="104" r="8" fill="#ffd84d" stroke="{INK}" stroke-width="5"/>'),
+    'deco-chimney': (100, 150, f'<path d="M30 40 Q16 28 30 18 Q36 2 54 8 Q72 0 74 18" fill="none" stroke="#c9cfd8" stroke-width="10" stroke-linecap="round"/>'
+                               f'<rect x="20" y="54" width="60" height="92" fill="#c8553d" stroke="{INK}" stroke-width="7"/>'
+                               f'<rect x="12" y="42" width="76" height="22" rx="4" fill="#c8553d" stroke="{INK}" stroke-width="7"/>'
+                               + ''.join(f'<path d="M22 {y} L78 {y}" stroke="#a8432f" stroke-width="5"/>' for y in (84, 114))),
+    'deco-tulip': (90, 140, f'<path d="M45 136 L45 60" stroke="#4caf50" stroke-width="9" stroke-linecap="round"/>'
+                            f'<path d="M45 110 Q20 96 18 72 Q40 80 45 104" fill="#5cd65c" stroke="{INK}" stroke-width="5"/>'
+                            f'<path d="M20 26 L32 44 L45 18 L58 44 L70 26 Q74 64 45 68 Q16 64 20 26 Z" fill="#ff5c8a" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'),
+    'deco-sunflower': (120, 150, f'<path d="M60 146 L60 80" stroke="#4caf50" stroke-width="9" stroke-linecap="round"/>'
+                                 + ''.join(f'<ellipse cx="60" cy="22" rx="14" ry="24" fill="#ffd84d" stroke="{INK}" stroke-width="5" transform="rotate({a} 60 58)"/>' for a in range(0, 360, 40))
+                                 + f'<circle cx="60" cy="58" r="22" fill="#8a5a3c" stroke="{INK}" stroke-width="6"/>'),
+    'deco-bush': (150, 110, f'<path d="M14 100 Q4 60 34 54 Q36 18 74 22 Q110 12 118 50 Q148 54 138 100 Z" fill="#5cbf5c" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                            + ''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="#ff6b5a" stroke="{INK}" stroke-width="4"/>' for x, y in ((50, 60), (92, 48), (110, 80), (66, 86)))),
+    'deco-heart': (120, 120, f'<path d="M60 104 Q14 74 16 44 Q20 16 46 18 Q58 20 60 34 Q62 20 74 18 Q100 16 104 44 Q106 74 60 104 Z" fill="#ff6fae" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'),
+    'deco-star': (120, 120, f'<path d="{star_path(60, 62, 50, 22)}" fill="#ffd84d" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'),
+    'deco-mailbox': (100, 150, f'<path d="M50 146 L50 80" stroke="#8a5a3c" stroke-width="12"/>'
+                               f'<path d="M14 84 L14 44 Q14 18 50 18 Q86 18 86 44 L86 84 Z" fill="#6cc4ff" stroke="{INK}" stroke-width="7" stroke-linejoin="round"/>'
+                               f'<path d="M86 30 L86 6 L104 6 L104 20 L86 20" fill="#ff6b5a" stroke="{INK}" stroke-width="5" stroke-linejoin="round"/>'),
+}
+for name, (w, h, body) in DECO.items():
+    C(name, svg(w, h, body))
 
 # ---- Bear's hard hat (worn with PuppetBear.wear) --------------------------------------------
 C('hard-hat', svg(300, 170, (

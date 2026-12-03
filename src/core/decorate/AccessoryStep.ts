@@ -1,20 +1,29 @@
 import Phaser from 'phaser';
-import { app } from '../../../app/context';
-import { addArt, baseScale } from '../../art';
-import { squash, stretch } from '../../fx/juice';
-import { sparkleBurst, trailSparkle } from '../../fx/particles';
-import { Bins } from '../../ui/Bins';
-import { doneButton } from '../../ui/DoneButton';
-import type { Accessory } from '../types';
-import { GarageStep } from './GarageStep';
+import { app } from '../../app/context';
+import { addArt, baseScale } from '../art';
+import { squash, stretch } from '../fx/juice';
+import { sparkleBurst, trailSparkle } from '../fx/particles';
+import { Bins } from '../ui/Bins';
+import { doneButton } from '../ui/DoneButton';
+import { GameStep, type GameStepContext } from '../scenes/GameStep';
+import type { Accessory, AccessorySpec, Buildable } from './types';
 
 /**
- * ACCESSORIES: bins of stickers and extras on both sides (stars, flames, a flag, a
- * horn...). Drag one onto the vehicle: it sticks where it's dropped (kept on the
- * body). The green check appears after a couple; a fully decorated vehicle finishes
+ * STICK THINGS ON (shared: vehicles, the house...): bins on both sides (stars, flames,
+ * a door, flowers...). Drag one onto it: it sticks where it's dropped (kept inside its
+ * `area`). The green check appears after a couple; a fully decorated vehicle finishes
  * by itself.
  */
-export class AccessoryStep extends GarageStep {
+export class AccessoryStep<C extends GameStepContext = GameStepContext> extends GameStep<C> {
+  constructor(
+    ctx: C,
+    protected spec: AccessorySpec,
+    /** What is being decorated (a vehicle, a house...). */
+    protected target: Buildable,
+  ) {
+    super(ctx);
+  }
+
   private bins!: Bins<Accessory>;
   private held?: { img: Phaser.GameObjects.Image; item: Accessory };
   private total = 0;
@@ -23,7 +32,7 @@ export class AccessoryStep extends GarageStep {
 
   start(): void {
     const { scene } = this;
-    const a = this.recipe.accessories;
+    const a = this.spec;
     this.bins = new Bins(scene, a.items, a.bin, (fn) => this.onCleanup(fn));
     if (a.voice.intro) app.voice.say(a.voice.intro, { interrupt: false });
 
@@ -45,7 +54,7 @@ export class AccessoryStep extends GarageStep {
         return;
       }
       const item = Phaser.Utils.Array.GetRandom(a.items);
-      this.ctx.hand.showDrag(item.bin, { x: this.vehicle.x, y: this.vehicle.y - 40 }, item.key);
+      this.ctx.hand.showDrag(item.bin, this.target.middle, item.key);
       if (a.voice.hint && (count === 1 || count % 2 === 1)) app.voice.say(a.voice.hint);
     });
     this.onCleanup(() => {
@@ -73,32 +82,32 @@ export class AccessoryStep extends GarageStep {
     if (!held) return;
     this.held = undefined;
     const { img, item } = held;
-    const a = this.recipe.accessories;
+    const a = this.spec;
     const b = baseScale(img);
-    if (this.isEnding || this.total >= a.maxPieces || !this.vehicle.hits(img.x, img.y, 80)) {
+    if (this.isEnding || this.total >= a.maxPieces || !this.target.hits(img.x, img.y, 80)) {
       app.audio.playSfx('dropBack');
       this.scene.tweens.add({ targets: img, x: item.bin.x, y: item.bin.y - 20, scale: b.x * 0.4, alpha: 0, duration: 420, onComplete: () => img.destroy() });
       return;
     }
     // Stick it where it was dropped, kept on the body.
-    const l = this.vehicle.toLocal(img.x, img.y);
+    const l = this.target.toLocal(img.x, img.y);
     const r = a.area;
     const x = Phaser.Math.Clamp(l.x, r.x, r.x + r.w);
     const y = Phaser.Math.Clamp(l.y, r.y, r.y + r.h);
     const angle = Phaser.Math.Between(-15, 15);
-    const w = this.vehicle.toWorld(x, y);
+    const w = this.target.toWorld(x, y);
     this.scene.tweens.add({
       targets: img,
       x: w.x,
       y: w.y,
-      scaleX: b.x * a.pieceScale * this.vehicle.container.scaleX,
-      scaleY: b.y * a.pieceScale * this.vehicle.container.scaleX,
+      scaleX: b.x * a.pieceScale * this.target.container.scaleX,
+      scaleY: b.y * a.pieceScale * this.target.container.scaleX,
       angle,
       duration: 200,
       ease: 'Back.easeOut',
       onComplete: () => {
         img.destroy();
-        const stuck = this.vehicle.stick(item.key, x, y, a.pieceScale, angle);
+        const stuck = this.target.stick(item.key, x, y, a.pieceScale, angle);
         squash(this.scene, stuck, 0.3);
       },
     });
@@ -117,9 +126,9 @@ export class AccessoryStep extends GarageStep {
     this.ctx.hand.hide();
     app.audio.playSfx('sparkle');
     app.haptics.play('success');
-    stretch(this.scene, this.vehicle.container, 0.06);
-    sparkleBurst(this.scene, this.vehicle.x, this.vehicle.y, 24);
-    if (this.recipe.accessories.voice.done) app.voice.say(this.recipe.accessories.voice.done);
+    stretch(this.scene, this.target.container, 0.06);
+    sparkleBurst(this.scene, this.target.middle.x, this.target.middle.y + 40, 24);
+    if (this.spec.voice.done) app.voice.say(this.spec.voice.done);
     if (this.button) this.scene.tweens.add({ targets: this.button, scale: 0, duration: 250, ease: 'Back.easeIn' });
     this.bins.hide();
     this.scene.time.delayedCall(1600, () => this.finish());

@@ -132,3 +132,32 @@ export const MIXER = {
     "y": -38
   }
 } as const;
+export const CRANE = {
+  "tower": {
+    "x": 0,
+    "y": -325
+  },
+  "jib": {
+    "x": 540,
+    "y": -690
+  },
+  "cab": {
+    "x": 100,
+    "y": -591
+  },
+  "interior": {
+    "x": 110,
+    "y": -600
+  },
+  "glass": {
+    "x": 110,
+    "y": -600
+  },
+  "trolleyY": -628,
+  "trolleyFrom": 200,
+  "trolleyTo": 1290,
+  "driver": {
+    "x": 110,
+    "y": -578
+  }
+} as const;

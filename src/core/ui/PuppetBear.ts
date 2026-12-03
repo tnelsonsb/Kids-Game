@@ -44,6 +44,7 @@ export class PuppetBear {
   private happyEyes = false;
   private grabby = false;
   private clapping = false;
+  private waving = false;
   private watching?: { x: number; y: number };
   private licking = 0;
   private timers: Phaser.Time.TimerEvent[] = [];
@@ -135,6 +136,16 @@ export class PuppetBear {
     clap();
   }
 
+  /** Hello! One paw up, waving, for `ms`. */
+  wave(ms = 1800): void {
+    this.waving = true;
+    this.s.earL.v += 100;
+    this.after(ms, () => {
+      this.waving = false;
+      this.restArms();
+    });
+  }
+
   normal(): void {
     this.happyEyes = false;
     this.setEyes();
@@ -197,6 +208,7 @@ export class PuppetBear {
       S.armL.target = 128 + 14 * Math.sin(t * 16);
       S.armR.target = -128 - 14 * Math.sin(t * 16 + 1.4);
     }
+    if (this.waving) S.armR.target = -150 + 24 * Math.sin(t * 11);
     for (const sp of Object.values(S)) sp.step(dt);
 
     // Breathing and a gentle sway.

@@ -2,20 +2,31 @@ import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
 import { Site } from './Site';
 import type { JobContext } from './steps/ConstructionStep';
+import { AccessoryStep } from '../decorate/AccessoryStep';
+import { PaintStep } from '../decorate/PaintStep';
+import { CraneStep } from './steps/CraneStep';
 import { DigStep } from './steps/DigStep';
 import { DumpStep } from './steps/DumpStep';
 import { LoadStep } from './steps/LoadStep';
 import { MixStep } from './steps/MixStep';
+import { MoveInStep } from './steps/MoveInStep';
 import { PourStep } from './steps/PourStep';
 import type { JobRecipe, JobStepConfig } from './types';
 
-/** The step library: a job's steps name one of these by `type`. */
-const STEP_TYPES: Record<JobStepConfig['type'], new (ctx: JobContext, cfg: any) => GameStep<JobContext>> = {
-  dig: DigStep,
-  load: LoadStep,
-  dump: DumpStep,
-  mix: MixStep,
-  pour: PourStep,
+/**
+ * The step library: a job's steps name one of these by `type`. Painting and decorating
+ * are the shared steps (core/decorate), working on the house.
+ */
+const STEP_TYPES: { [T in JobStepConfig['type']]: (ctx: JobContext, cfg: Extract<JobStepConfig, { type: T }>) => GameStep<JobContext> } = {
+  dig: (ctx, cfg) => new DigStep(ctx, cfg),
+  load: (ctx, cfg) => new LoadStep(ctx, cfg),
+  dump: (ctx, cfg) => new DumpStep(ctx, cfg),
+  mix: (ctx, cfg) => new MixStep(ctx, cfg),
+  pour: (ctx, cfg) => new PourStep(ctx, cfg),
+  crane: (ctx, cfg) => new CraneStep(ctx, cfg),
+  paint: (ctx, cfg) => new PaintStep(ctx, cfg, ctx.site.house),
+  decorate: (ctx, cfg) => new AccessoryStep(ctx, cfg, ctx.site.house),
+  movein: (ctx, cfg) => new MoveInStep(ctx, cfg),
 };
 
 /**
@@ -43,6 +54,7 @@ export abstract class ConstructionScene extends ActivityScene<JobContext> {
 
   protected makeStep(i: number, base: GameStepContext): GameStep<JobContext> {
     const cfg = this.recipe.steps[i];
-    return new STEP_TYPES[cfg.type]({ ...base, recipe: this.recipe, site: this.site }, cfg);
+    const make = STEP_TYPES[cfg.type] as (ctx: JobContext, cfg: JobStepConfig) => GameStep<JobContext>;
+    return make({ ...base, recipe: this.recipe, site: this.site }, cfg);
   }
 }

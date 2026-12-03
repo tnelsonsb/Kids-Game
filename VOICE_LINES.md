@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 603.
+Recorded by you so far: **0** of 634.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -133,6 +133,37 @@ Recorded by you so far: **0** of 603.
 | 🤖 | `house.pour.hint~2.m4a` | Slide your finger... to fill the hole! |
 | 🤖 | `house.pour.done.m4a` | All smooth and flat! Now we can build! |
 | 🤖 | `house.pour.done~2.m4a` | What a perfect floor for Bear's house! |
+| 🤖 | `house.crane.intro.m4a` | Up goes the big crane! Bear is driving it! |
+| 🤖 | `house.crane.hint.m4a` | Move the block... onto its shadow! |
+| 🤖 | `house.crane.hint~2.m4a` | Slide your finger... and build the house! |
+| 🤖 | `house.crane.wall.m4a` | A wall! |
+| 🤖 | `house.crane.wall~2.m4a` | Clunk! A big wall! |
+| 🤖 | `house.crane.window.m4a` | A window! |
+| 🤖 | `house.crane.window~2.m4a` | Peekaboo window! |
+| 🤖 | `house.crane.roof.m4a` | And the roof on top! |
+| 🤖 | `house.crane.done.m4a` | We built a house! Wow! |
+| 🤖 | `house.crane.done~2.m4a` | What a super house, {name}! |
+| 🤖 | `house.paint.intro.m4a` | Let's paint Bear's house! Pick a color! |
+| 🤖 | `house.paint.hint.m4a` | Drag a paint can... onto the house! |
+| 🤖 | `house.paint.hint~2.m4a` | Which color do you like? Paint the house! |
+| 🤖 | `house.paint.done.m4a` | What a beautiful color! |
+| 🤖 | `house.paint.done~2.m4a` | So pretty! Bear loves it! |
+| 🤖 | `house.deco.intro.m4a` | Now let's make it cozy! A door, flowers, and more! |
+| 🤖 | `house.deco.hint.m4a` | Drag a flower... onto the house! |
+| 🤖 | `house.deco.hint~2.m4a` | Put a door on the house! |
+| 🤖 | `house.deco.door.m4a` | A door! |
+| 🤖 | `house.deco.tulip.m4a` | A tulip! |
+| 🤖 | `house.deco.sunflower.m4a` | A sunflower! |
+| 🤖 | `house.deco.bush.m4a` | A bush! |
+| 🤖 | `house.deco.chimney.m4a` | A chimney! |
+| 🤖 | `house.deco.mailbox.m4a` | A mailbox! |
+| 🤖 | `house.deco.heart.m4a` | A heart! |
+| 🤖 | `house.deco.star.m4a` | A star! |
+| 🤖 | `house.deco.done.m4a` | What a cozy house! |
+| 🤖 | `house.deco.done~2.m4a` | It looks wonderful! |
+| 🤖 | `house.movein.intro.m4a` | Bear, come and see your new house! |
+| 🤖 | `house.movein.welcome.m4a` | Welcome home, Bear! |
+| 🤖 | `house.movein.welcome~2.m4a` | Bear loves his new house! Hello, Bear! |
 | 🤖 | `house.again.m4a` | Should we build another house? |
 | 🤖 | `house.again~2.m4a` | Want to build one more? |
 
