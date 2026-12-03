@@ -38,3 +38,17 @@ registerWorld({
   // (A world can show tiles of games still being built: comingSoon: ['ui.tile-...'] plus
   // comingSoonVoice. The garage's four vehicles are all built now.)
 });
+
+registerWorld({
+  id: 'construction',
+  title: 'Construction Site',
+  tile: 'ui.world-construction',
+  color: 0xffc93d,
+  nameVoice: 'world.construction',
+  hello: 'construction.hello',
+  pick: 'construction.pick',
+  backdrop: 'construction.bg-site',
+  music: 'construction',
+  companion: 'none',
+  art: ['construction'],
+});

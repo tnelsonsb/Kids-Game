@@ -176,6 +176,30 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     }
   },
 
+  /** Digging: a gritty scrape of dirt and gravel. */
+  scrape(s, t, p) {
+    noiseBurst(s, t, { dur: 0.28, peak: 0.26, filter: 'bandpass', freq: 900 * p, freqEnd: 500 * p, q: 1.2, attack: 0.02 });
+    for (let i = 0; i < 4; i++) noiseBurst(s, t + rand(0, 0.2), { dur: 0.03, peak: 0.12, filter: 'highpass', freq: 2500 });
+  },
+
+  /** A truck backing up: one friendly "beep". */
+  beep(s, t, p) {
+    tone(s, t, { type: 'square', f0: 1050 * p, dur: 0.18, peak: 0.07, attack: 0.005 });
+    tone(s, t, { type: 'triangle', f0: 1050 * p, dur: 0.2, peak: 0.12, attack: 0.005 });
+  },
+
+  /** A big engine rumbling to life (a short low growl). */
+  rumble(s, t, p) {
+    tone(s, t, { type: 'sawtooth', f0: 48 * p, f1: 70 * p, dur: 0.6, peak: 0.1, attack: 0.04, vibrato: { rate: 22, depth: 8 } });
+    noiseBurst(s, t, { dur: 0.6, peak: 0.12, filter: 'lowpass', freq: 300, freqEnd: 500, attack: 0.04 });
+  },
+
+  /** Dirt landing: a soft, heavy flump. */
+  thud(s, t, p) {
+    tone(s, t, { f0: 120 * p, f1: 55 * p, dur: 0.22, peak: 0.4 });
+    noiseBurst(s, t, { dur: 0.2, peak: 0.22, filter: 'lowpass', freq: 700, freqEnd: 200 });
+  },
+
   /** A marimba note. Used for counting: pass a rising pitch for each number. */
   note(s, t, p) {
     const f = midiToFreq(72) * p;

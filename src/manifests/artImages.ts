@@ -113,6 +113,158 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 140,
     "height": 180
   },
+  "construction.bed-dirt-1": {
+    "width": 412,
+    "height": 160
+  },
+  "construction.bed-dirt-2": {
+    "width": 412,
+    "height": 160
+  },
+  "construction.bed-dirt-3": {
+    "width": 412,
+    "height": 160
+  },
+  "construction.bg-site": {
+    "width": 2000,
+    "height": 1400
+  },
+  "construction.clod": {
+    "width": 70,
+    "height": 56
+  },
+  "construction.exc-body": {
+    "width": 410,
+    "height": 420
+  },
+  "construction.exc-boom": {
+    "width": 574,
+    "height": 136
+  },
+  "construction.exc-bucket-dirt": {
+    "width": 196,
+    "height": 196
+  },
+  "construction.exc-bucket": {
+    "width": 196,
+    "height": 196
+  },
+  "construction.exc-glass": {
+    "width": 116,
+    "height": 96
+  },
+  "construction.exc-interior": {
+    "width": 124,
+    "height": 104
+  },
+  "construction.exc-stick": {
+    "width": 492,
+    "height": 80
+  },
+  "construction.hard-hat": {
+    "width": 300,
+    "height": 170
+  },
+  "construction.mound-1": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.mound-2": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.mound-3": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.pile-1": {
+    "width": 300,
+    "height": 200
+  },
+  "construction.pile-2": {
+    "width": 300,
+    "height": 200
+  },
+  "construction.pile-3": {
+    "width": 300,
+    "height": 200
+  },
+  "construction.pit": {
+    "width": 600,
+    "height": 340
+  },
+  "construction.step-crane": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-decorate": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-dig": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-dump": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-load": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-mix": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-movein": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-paint": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.step-pour": {
+    "width": 90,
+    "height": 90
+  },
+  "construction.sticker-crane": {
+    "width": 240,
+    "height": 240
+  },
+  "construction.sticker-dump-truck": {
+    "width": 240,
+    "height": 240
+  },
+  "construction.sticker-excavator": {
+    "width": 240,
+    "height": 240
+  },
+  "construction.sticker-house": {
+    "width": 240,
+    "height": 240
+  },
+  "construction.truck-bed": {
+    "width": 422,
+    "height": 184
+  },
+  "construction.truck-body": {
+    "width": 590,
+    "height": 214
+  },
+  "construction.truck-glass": {
+    "width": 104,
+    "height": 76
+  },
+  "construction.truck-interior": {
+    "width": 112,
+    "height": 84
+  },
+  "construction.wheel": {
+    "width": 140,
+    "height": 140
+  },
   "cupcake.bag-body": {
     "width": 200,
     "height": 300
@@ -1401,6 +1553,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 220
   },
+  "ui.tile-bear-house": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-cupcake": {
     "width": 340,
     "height": 340
@@ -1440,6 +1596,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "ui.tile-smoothie": {
     "width": 340,
     "height": 340
+  },
+  "ui.world-construction": {
+    "width": 460,
+    "height": 460
   },
   "ui.world-garage": {
     "width": 460,

@@ -47,7 +47,10 @@ export class HomeScene extends BaseScene {
 
     const grid = new TileGrid(this);
     const worlds = allWorlds();
-    const spots = TileGrid.layout(worlds.length, DESIGN.cx + 90, 540, 500);
+    // Two worlds side by side at full size; three or more get a bit smaller so the row
+    // still fits between the chef and the right edge.
+    const k = worlds.length >= 3 ? 0.8 : 1;
+    const spots = TileGrid.layout(worlds.length, DESIGN.cx + 90, 540, 500 * k).map((s) => ({ ...s, scale: s.scale * k }));
     worlds.forEach((w, i) => {
       grid.add(w.tile, spots[i], i, () => {
         this.goToWorld(w.id); // (goTo stops any voice, so speak after it)

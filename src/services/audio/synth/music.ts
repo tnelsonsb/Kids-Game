@@ -169,6 +169,27 @@ export const SONGS: Record<string, Song> = {
     kick: [0.8, 0, 0.5, 0, 0.8, 0, 0.5, 0],
     clap: [0, 0, 0.6, 0, 0, 0, 0.6, 0],
   },
+  // Building-site music: a bouncy, stompy march (big friendly machines at work).
+  construction: {
+    bpm: 108,
+    chords: [C, C, F, G, C, Am, F, G],
+    bassRoots: [36, 36, 41, 43, 36, 45, 41, 43],
+    bassPattern: [1, 0, 1, 0, 1, 0, 1, 1],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      72, _, 72, 74, 76, _, 72, _,
+      76, _, 76, 77, 79, _, _, _,
+      77, _, 76, _, 74, _, 72, _,
+      74, _, 76, _, 74, _, _, _,
+      72, _, 72, 74, 76, _, 79, _,
+      81, _, 79, _, 76, _, 72, _,
+      77, _, 76, _, 74, _, 76, 74,
+      72, _, _, _, 67, _, _, _,
+    ],
+    wood: [0.6, 0, 0.3, 0, 0.6, 0, 0.3, 0.2],
+    kick: [0.8, 0, 0, 0, 0.7, 0, 0, 0],
+    clap: [0, 0, 0.5, 0, 0, 0, 0.5, 0],
+  },
   party: {
     bpm: 132,
     chords: [C, G, [57, 60, 64], F, C, G, F, G],

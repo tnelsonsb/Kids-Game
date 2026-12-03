@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 561.
+Recorded by you so far: **0** of 587.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -29,6 +29,11 @@ Recorded by you so far: **0** of 561.
 | 🤖 | `common.sticker~2.m4a` | A sticker for you! |
 | 🤖 | `common.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `common.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `common.count.1.m4a` | One! |
+| 🤖 | `common.count.2.m4a` | Two! |
+| 🤖 | `common.count.3.m4a` | Three! |
+| 🤖 | `common.count.4.m4a` | Four! |
+| 🤖 | `common.count.5.m4a` | Five! |
 | 🤖 | `baking.flour.m4a` | Flour! |
 | 🤖 | `baking.egg.m4a` | Crack! An egg! |
 | 🤖 | `baking.milk.m4a` | Milk! Glug, glug! |
@@ -52,8 +57,13 @@ Recorded by you so far: **0** of 561.
 | 🤖 | `home.pick~2.m4a` | Where should we go? Tap a picture! |
 | 🤖 | `world.kitchen.m4a` | The kitchen! |
 | 🤖 | `world.garage.m4a` | The garage! |
+| 🤖 | `world.construction.m4a` | The construction site! |
 | 🤖 | `garage.hello.m4a` | Vroom, vroom! Welcome to the garage! |
 | 🤖 | `garage.hello~2.m4a` | Beep, beep! Welcome to the garage, {name}! |
+| 🤖 | `construction.hello.m4a` | Beep, beep! Welcome to the construction site! |
+| 🤖 | `construction.hello~2.m4a` | Hard hats on! Welcome to the construction site, {name}! |
+| 🤖 | `construction.pick.m4a` | What should we build? Tap a picture! |
+| 🤖 | `construction.pick~2.m4a` | Let's build something! Tap a picture! |
 | 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
 | 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
 | 🤖 | `garage.paint.red.m4a` | Red! |
@@ -88,6 +98,27 @@ Recorded by you so far: **0** of 561.
 | 🤖 | `number.8.m4a` | Eight! |
 | 🤖 | `number.9.m4a` | Nine! |
 | 🤖 | `number.10.m4a` | Ten! |
+
+## Bear house
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `house.name.m4a` | Bear's house! |
+| 🤖 | `house.intro.m4a` | Bear needs a new house! Let's build it together! |
+| 🤖 | `house.intro~2.m4a` | Hard hats on! Let's build a house for Bear! |
+| 🤖 | `house.dig.intro.m4a` | First, we dig! Move the bucket... over the dirt! |
+| 🤖 | `house.dig.hint.m4a` | Scoop, scoop, scoop! Slide the bucket over the dirt! |
+| 🤖 | `house.dig.hint~2.m4a` | Dig, dig, dig! Move your finger on the dirt! |
+| 🤖 | `house.dig.done.m4a` | What a great big hole! Super digging! |
+| 🤖 | `house.dig.done~2.m4a` | All dug out! Great job, {name}! |
+| 🤖 | `house.load.intro.m4a` | Here comes the dump truck! Beep, beep, beep! |
+| 🤖 | `house.load.arrive.m4a` | Let's fill the truck with dirt! Tap the dirt pile! |
+| 🤖 | `house.load.hint.m4a` | Scoop the dirt... into the truck! |
+| 🤖 | `house.load.hint~2.m4a` | Tap the dirt pile... and fill the truck! |
+| 🤖 | `house.load.done.m4a` | The truck is full! Great scooping! |
+| 🤖 | `house.load.done~2.m4a` | All full! What a strong digger! |
+| 🤖 | `house.again.m4a` | Should we build another house? |
+| 🤖 | `house.again~2.m4a` | Want to build one more? |
 
 ## Cupcake
 

@@ -15,6 +15,12 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   // Said by every game (each game can still use its own words instead, like the rainbow pizza's sparkly sticker).
   'common.sticker': ['You got a sticker!', 'A sticker for you!', 'Look! A brand new sticker!'],
   'common.doneHint': 'All done? Tap the green check!',
+  // Counting out loud (scoops into the truck...): one clip per number.
+  'common.count.1': 'One!',
+  'common.count.2': 'Two!',
+  'common.count.3': 'Three!',
+  'common.count.4': 'Four!',
+  'common.count.5': 'Five!',
   // Ingredients going into a mixing bowl (pancakes, cupcakes...).
   'baking.flour': 'Flour!',
   'baking.egg': 'Crack! An egg!',
@@ -36,7 +42,10 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'home.pick': ['Tap a picture... to pick a place to play!', 'Where should we go? Tap a picture!'],
   'world.kitchen': 'The kitchen!',
   'world.garage': 'The garage!',
+  'world.construction': 'The construction site!',
   'garage.hello': ['Vroom, vroom! Welcome to the garage!', 'Beep, beep! Welcome to the garage, {name}!'],
+  'construction.hello': ['Beep, beep! Welcome to the construction site!', 'Hard hats on! Welcome to the construction site, {name}!'],
+  'construction.pick': ['What should we build? Tap a picture!', "Let's build something! Tap a picture!"],
   'garage.pick': ['Which one should we build? Tap a picture!', 'Tap a truck... or a car!'],
   // The garage: words every vehicle shares.
   'garage.paint.red': 'Red!',
