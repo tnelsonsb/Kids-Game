@@ -1,11 +1,12 @@
-# Privacy Policy: Kids Kitchen
+# Privacy Policy: Theo's Game
 
-_Last updated: November 29, 2026_
+_Last updated: December 3, 2026_
 
-Kids Kitchen is a cooking game for young children. It is designed to collect **nothing**.
+Theo's Game is a play-and-make game for young children (cooking, building cars, building a
+house). On the web it is also called Kids Kitchen. It is designed to collect **nothing**.
 
 ## What we collect
-**Nothing.** Kids Kitchen does not collect, store, send or share any personal information,
+**Nothing.** Theo's Game does not collect, store, send or share any personal information,
 from children or from adults.
 
 - No accounts, sign-ins or email addresses.
@@ -17,15 +18,15 @@ from children or from adults.
 
 ## What stays on the device
 The game remembers a few things **only on the device itself** so it works the way you set it:
-stickers earned, how many dishes were made, sound and voice settings, the optional play-time
+stickers earned, how many things were made, sound and voice settings, the optional play-time
 limit, and (if a parent types one in) the child's first name, which is used only so the game
 can say "Great job, ___!". This information never leaves the device. Deleting the app, or using
 **Reset progress** in the parent settings, removes it.
 
 ## Internet use
 The game is downloaded once and then works completely offline. While playing it makes **no
-network requests**. (The web version only contacts its own website to download updates of
-the game itself.)
+network requests**. (The App Store app never goes online at all; the web version only contacts
+its own website to download updates of the game itself.)
 
 ## Parents' area
 Settings are behind a parental gate (press and hold the small gear for 3 seconds, then

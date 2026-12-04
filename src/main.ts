@@ -109,7 +109,10 @@ async function start(): Promise<void> {
     offline: status.offline,
   }), app);
 
-  if (import.meta.env.PROD) {
+  if (import.meta.env.MODE === 'app') {
+    // The App Store app: every file is inside the app already, so it's always offline-ready.
+    status.offline = 'ready ✓ (app)';
+  } else if (import.meta.env.PROD) {
     registerSW({
       immediate: true,
       onOfflineReady: () => (status.offline = 'ready ✓'),

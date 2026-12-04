@@ -1,11 +1,11 @@
 # App Store Kids Category Checklist
 
-For when Kids Kitchen becomes a native iPhone/iPad app (Capacitor). Based on Apple's App Review
+For when Theo's Game becomes a native iPhone/iPad app (Capacitor). Based on Apple's App Review
 Guidelines **1.3 (Kids Category)** and **5.1.4 (Kids)**, plus the age-rating and privacy
 questions in App Store Connect. Re-check Apple's current guidelines before submitting; they
 change from time to time.
 
-| Requirement | Status | How Kids Kitchen meets it |
+| Requirement | Status | How Theo's Game meets it |
 |---|---|---|
 | No third-party analytics | ✅ | None in the code. The production build blocks all outside network requests (Content-Security-Policy `connect-src 'self'`). |
 | No third-party advertising | ✅ | No ads, no ad SDKs. |
@@ -21,7 +21,7 @@ change from time to time.
 | No requests for permissions | ✅ | No camera/mic/location/notifications. (Do not add push notifications.) |
 | Sign in / accounts | ✅ | None. |
 | Third-party fonts/art/audio licenses | ✅ | All art is original. Music and sounds are generated in code. Voice: generated offline with Kokoro (Apache-2.0 model and voices; an original blended "teacher" voice, not a clone of any real person). Keep a note of any CC0 assets added later. |
-| Native-port items | ☐ Milestone 10 | Replace web services with native ones (`src/services/index.ts`): Preferences storage, native audio session, Haptics. Make sure the native build has no network permission needs beyond none. |
+| Native-port items | ✅ | Capacitor app in `ios/`: native saves (Preferences) and haptics chosen in `src/services/index.ts`; Web Audio works inside the app. No permissions requested. Listing draft and build steps: APP_STORE.md. |
 
 ## Before submitting
 1. Run through the game in airplane mode on a real device.

@@ -27,7 +27,12 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run dev`: dev server on the LAN (`--host`), port 5173. No service worker in dev.
 - `npm run build`: type-check + production build into `dist/` (with service worker).
 - `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
-- `npm run icons`: regenerate home-screen icons from `art/icon.svg`.
+- `npm run build:app`: the App Store build (mode `app`: no service worker) into `dist-app/`, then
+  `cap sync ios` copies it into the Capacitor iPad project `ios/` (SPM, no CocoaPods). Native saves
+  and haptics are picked in services/index.ts with `Capacitor.isNativePlatform()`. The app is iPad-only,
+  landscape-only (ios/App/App/Info.plist). Listing draft + reviewer notes: APP_STORE.md.
+- `npm run icons`: regenerate home-screen icons from `art/icon.svg` (also the iOS app icon, RGB with
+  no alpha as Apple requires, and the launch screen in ios/App/App/Assets.xcassets).
 - `npm run make-voice`: generate voice clips into src/assets/voice/<id>.mp3 for new/changed lines
   (`-- --force` all, `-- --sample`, `-- --voice heart|kristin|ljspeech` to compare). The game's
   voice is **"teacher"**: Kokoro (kokoro-onnx, Apache-2.0) with af_heart + af_sky blended 50/50 at
@@ -318,5 +323,8 @@ offline packaging, before going native):
    pour, crane a slide and swings), a tall tower (crane stacks floors). Length tuning
    knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
 11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
-   Kids Category checklist (KIDS_CATEGORY.md). Needs the owner's Apple Developer account and a Mac.
+   Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.
+   PC prep done (Dec 2026): Capacitor 9 + ios/ project, app build mode, native saves/haptics,
+   icon + launch screen, privacy.html on the website, APP_STORE.md listing draft. Next: confirm
+   bundle ID + store name, cloud Mac build (GitHub Actions → TestFlight), screenshots, submit.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

@@ -12,3 +12,6 @@ tools/kokoro/
 
 # Python byte-code caches (made when the art scripts run)
 __pycache__/
+
+# The App Store build (made by npm run build:app)
+dist-app/

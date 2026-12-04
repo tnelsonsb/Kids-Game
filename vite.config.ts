@@ -35,7 +35,13 @@ function cspPlugin(): Plugin {
   };
 }
 
-export default defineConfig({
+/**
+ * Two kinds of build from the same code:
+ *  - `npm run build`      → the WEBSITE (GitHub Pages), with a service worker for offline play.
+ *  - `npm run build:app`  → the APP for the App Store (Capacitor). Everything is already inside
+ *    the app, so it needs no service worker (iPad apps can't use one anyway).
+ */
+export default defineConfig(({ mode }) => ({
   // Relative paths so the same build works on GitHub Pages (a sub-folder),
   // on a local server, and later inside the Capacitor native app.
   base: './',
@@ -49,6 +55,7 @@ export default defineConfig({
   plugins: [
     cspPlugin(),
     VitePWA({
+      disable: mode === 'app',
       // 'prompt' = a new version waits until the app is fully closed and
       // reopened. It never reloads the page in the middle of a child's game.
       registerType: 'prompt',
@@ -80,4 +87,4 @@ export default defineConfig({
       },
     }),
   ],
-});
+}));

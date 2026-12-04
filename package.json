@@ -8,6 +8,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
+    "build:app": "tsc --noEmit && vite build --mode app --outDir dist-app && cap sync ios",
     "typecheck": "tsc --noEmit",
     "icons": "node scripts/make-icons.mjs",
     "voice-list": "node scripts/voice-list.ts",
@@ -15,9 +16,14 @@
     "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts"
   },
   "dependencies": {
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/preferences": "^9.0.2",
     "phaser": "^4.2.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "^9.0.0",
     "@resvg/resvg-js": "^2.6.2",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
