@@ -79,6 +79,9 @@ jobs:
           echo "Key in place (${#body} characters)."
 
       # The build number has to go up for every upload; the workflow's own run number does.
+      # The app is built UNSIGNED here: signing it now would need a "development" profile,
+      # which Apple only makes for registered test devices (we have none). The upload step
+      # signs it the App Store way instead, which needs no devices.
       # If Xcode fails, its error lines are posted as "annotations" on the run page, which
       # can be read without signing in to GitHub (the full log can't).
       - name: Build the app
@@ -91,12 +94,10 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -archivePath "$RUNNER_TEMP/App.xcarchive" \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
-            -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
-            CODE_SIGN_STYLE=Automatic \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
             CURRENT_PROJECT_VERSION="${{ github.run_number }}" 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Upload to TestFlight
