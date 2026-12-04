@@ -10,8 +10,9 @@ rules, all met) and PRIVACY.md.
   no CocoaPods needed).
 - `npm run icons` also writes the app icon (1024 x 1024, no transparency, as Apple requires) and
   the launch screen into `ios/App/App/Assets.xcassets/`.
-- Only a Mac (Xcode) can turn `ios/` into an app file. Plan: a GitHub Actions Mac builds it in
-  the cloud and uploads it to TestFlight. Not set up yet.
+- Only a Mac (Xcode) can turn `ios/` into an app file: a GitHub Actions Mac builds it in the
+  cloud and uploads it to TestFlight (`.github/workflows/ios-testflight.yml`, started by hand).
+  One-time Apple + GitHub setup and how to install: TESTFLIGHT.md.
 - The app is **iPad only**, **landscape only**, full screen, status bar hidden, iPadOS 16 or newer.
   Saves use the app's own storage (Capacitor Preferences), which iPadOS never clears.
 - Version: `MARKETING_VERSION` (1.0) and `CURRENT_PROJECT_VERSION` (the build number: must go
@@ -21,7 +22,7 @@ rules, all met) and PRIVACY.md.
 | Item | Draft | Note |
 |---|---|---|
 | Bundle ID | `com.tnelsonsb.kidsgame` | **Permanent** once the app record is created. |
-| App name (store) | Theo's Game | Chosen by the owner. Must be unique in the whole App Store (30 characters max); if Apple says it's taken, add a word (e.g. "Theo's Game: Cook & Build"). |
+| App name (store) | theos game | Registered in App Store Connect as "theos game" (Apple refused "Theo's Game"). It can be edited before submitting (App Information → Name), e.g. to "Theos Game" if Apple accepts it. |
 | Name under the icon | Theo's Game | `appName` in capacitor.config.ts; can change any time. |
 | Price | Free | Kids Category apps can be free or paid; no in-app purchases. |
 | App icon | pizza + fire truck + crane (art/icon.svg) | One picture from each world. |

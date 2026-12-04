@@ -1,330 +1,334 @@
-# Kids Kitchen: notes for Claude
-
-A toddler play-and-make game (ages 2–5): several WORLDS (the Kitchen with its foods, the
-Garage car builder, more later) for iPad, built as an offline PWA, later wrapped
-with Capacitor for the App Store (Kids Category). The owner is **not a professional
-developer**: explain decisions in plain language, keep things organized, and work in
-milestones that can be tested on the real iPad (an **iPad 8**, 2020: plan performance for it).
-
-## Non-negotiables (from the owner's brief)
-- **No reading required.** Kids never see text. Guidance = voice, animation, pointing hand.
-- **One finger only.** No multi-touch gestures. Huge targets, magnet drop zones.
-- **Nothing is ever wrong.** No fail states, lives, or rushing timers. Be generous.
-- **Every touch gets feedback** (sound + animation; haptics where supported).
-- **Idle hints**: after ~5 s of no touch, show the pointing hand + voice hint.
-- **Something always moves** (bobbing, wiggling, drifting background).
-- **Offline, private**: no network calls during play, no ads, analytics, external links or
-  data collection. A CSP in production enforces `connect-src 'self'`.
-- Parent-only things go behind the **parental gate** (3 s hold + adult challenge).
-
-## Stack
-TypeScript · Vite 8 · **Phaser 4** (WebGL) · vite-plugin-pwa (Workbox precache) · plain Web Audio.
-Phaser 4 is close to Phaser 3 but differs in places (FX/masks → filters, `setTintFill` removed,
-etc.). Phaser ships AI-readable guides in `node_modules/phaser/skills/*/SKILL.md`: check
-those (especially `v3-to-v4-migration`) before using an unfamiliar API.
-
-## Commands
-- `npm run dev`: dev server on the LAN (`--host`), port 5173. No service worker in dev.
-- `npm run build`: type-check + production build into `dist/` (with service worker).
-- `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
-- `npm run build:app`: the App Store build (mode `app`: no service worker) into `dist-app/`, then
-  `cap sync ios` copies it into the Capacitor iPad project `ios/` (SPM, no CocoaPods). Native saves
-  and haptics are picked in services/index.ts with `Capacitor.isNativePlatform()`. The app is iPad-only,
-  landscape-only (ios/App/App/Info.plist). Listing draft + reviewer notes: APP_STORE.md.
-- `npm run icons`: regenerate home-screen icons from `art/icon.svg` (also the iOS app icon, RGB with
-  no alpha as Apple requires, and the launch screen in ios/App/App/Assets.xcassets).
-- `npm run make-voice`: generate voice clips into src/assets/voice/<id>.mp3 for new/changed lines
-  (`-- --force` all, `-- --sample`, `-- --voice heart|kristin|ljspeech` to compare). The game's
-  voice is **"teacher"**: Kokoro (kokoro-onnx, Apache-2.0) with af_heart + af_sky blended 50/50 at
-  0.85 speed, chosen by the owner for a warm, sing-song preschool-teacher sound (like the style of
-  popular kids' shows; never clone a real person's voice). Lines are written in that style too
-  ("Swirl, swirl, swirl the sauce... all around!"). Clips are trimmed and loudness-matched.
-  Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with kokoro-onnx, piper-tts,
-  onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices).
-  Generated ids are tracked in src/assets/voice/_generated.json; parent recordings
-  (.m4a/.wav/.aac) always win and are never overwritten.
-  iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
-  which is why voice lines ship as generated clips; device TTS is only the last fallback.
-- `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
-  Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
-  plain data so this Node script can read them.
-- `npm run typecheck`
-
-## Architecture
-```
-src/
-  main.ts            startup: page guards → services → load saves → register worlds + activities → Phaser
-  worlds/index.ts    THE WORLDS on the home screen (kitchen, garage): tile, room, music, greeting,
-                     companion, art groups, "coming soon" tiles. A new game mode = a new world here
-  app/               BootScene (loads only the SHARED pictures), HomeScene (the first screen: one
-                     tile per WORLD + the shared sticker book; its hello waits for the first tap,
-                     which unlocks iPad audio), HubScene
-                     (a world's MINI-HUB: one tile per activity of that world + coming-soon tiles,
-                     house → Home; releases the last game's pictures, keeps the world's own),
-                     tiles.ts (TileGrid: bouncy tiles + grid layout for both), LoadingScene (loads a food's picture groups, then
-                     starts it), StickerBookScene (one page per game with picture tabs along the
-                     bottom; opens on the newest sticker, which flies in; a full page gets a gold
-                     star; save counter "book.seen"), artLoader.ts (queue/release pictures),
-                     context.ts (`app` singleton), registry.ts (worlds + activities; CURRENT_WORLD)
-  services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
-    storage/ settings/ audio/ speech/ haptics/
-    audio/synth/     procedural sfx + music placeholders
-  core/              shared, activity-agnostic building blocks
-    layout.ts        1600x1200 stage + RENDER_SCALE
-    art.ts           addArt() + base-scale convention
-    fx/              juice.ts (popIn, squash, stretch, wobble, bob, breathe, idleWiggle)
-                     particles.ts (confetti, sparkles, puffs, tap ripple)
-    input/dragDrop.ts  makeDraggable() + DropZone magnets
-    scenes/BaseScene.ts  every scene extends this
-    scenes/ActivityScene.ts  SHARED PLAYER for every food: room, step tracker, chef, idle hints,
-                     runs steps in order (room/music per step), sticker finale. Engines only say
-                     buildWorld(), steps() and makeStep(). scenes/GameStep.ts = shared step base
-    ui/              PointingHand, IdleHinter, TapFeedback, HoldButton (press-and-hold progress,
-                     used by the blender and the dump truck), Backdrop (switchBackdrop,
-                     addTableFront), shared kitchen WIDGETS: DoneButton, Bins (bins of things to
-                     drag), Oven (bake animation), ServeTable (BearTable + Feeder: drag OR tap
-                     food to Bear; eat / celebrate), bearSurprises.ts (after eating, about every
-                     other time: party hat, hiccup bubbles, dance, butterfly, balloon; props in
-                     art/flat/chars by scripts/make-surprise-art.py), Finale (sticker + again/home;
-                     pickSticker = a random one the child doesn't have yet, then any but the last),
-                     HoldHomeButton (small house top-left in every food: hold 1 s to go home;
-                     steps ignore touches on it via ctx.ignoreTouch),
-                     Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
-                     pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
-    voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
-    parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
-                     gate + settings, parent.css), PlayTimer (session/today minutes, break state
-                     persisted), BreakScene (sleeping chef, lullaby)
-    save/SaveData.ts  stickers + counters
-  manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
-    decorate/        SHARED DECORATING STEPS (any engine): PaintStep (drag a can: the whole thing
-                     recolors) and AccessoryStep (bins; dropped things stick on), working on a
-                     `Buildable` (types.ts): the garage's Vehicle and the construction House.
-    mixing/          SHARED BATTER STEPS (any engine): IngredientsStep (drag or tap each ingredient
-                     into the big bowl; several can pour at once) and StirStep (spoon under the
-                     finger, lumpy → smooth). Pictures in the shared "baking" group
-                     (scripts/make-baking-art.py: bowl, spoon, batter, flour/egg/milk/sugar/butter).
-                     Cooking recipes use them as step types `ingredients` / `stir` (the dish and
-                     board stay hidden until a later step); the bakery adds them via
-                     recipe.mix (+ mix.ingredients)
-    bakery/          BAKERY ENGINE (several treats in a pan): BakeryScene plays a BakeryRecipe
-                     (types.ts); Pan/Cupcake (each with its own frosting/sprinkle layers and
-                     treats), prepSteps (Mix, Pour, Bake), decorateSteps (Frost, Sprinkle,
-                     Treats, BakeryServeStep)
-    drinks/          DRINK ENGINE (blender drinks): DrinkScene plays a DrinkRecipe (types.ts);
-                     Vessel (see-through jar/glass with a drawn liquid: any level/color, wavy top),
-                     steps/ one file per step (DrinkStep base; Fruit, Milk, Blend = hold button, color = mix of fruit colors,
-                     PourGlass = very forgiving, Decorate, Sip). Fruit colors mix like paint on a
-                     red-yellow-blue wheel (mixFruitColors).
-    garage/          GARAGE ENGINE (vehicle builder): GarageScene plays a VehicleRecipe (types.ts);
-                     Vehicle (container of pieces: paint = tint of white "paint" pieces, wheels
-                     spin, flashers, Bear seated behind the body so he shows through the window
-                     hole, accessory layer on top), steps/ AssembleStep (parts one at a time,
-                     ghost outline, magnet/tap), PaintStep (drag a can: whole body recolors),
-                     AccessoryStep (Bins, stick inside `area`), DriveStep (scrolling road, tap =
-                     horn/siren + flash + hop; the vehicle's `special` moment, then drives off),
-                     specials.ts (the special moments: fire, jump, finish, ducks; add a kind there
-                     + in types.ts DriveSpecialSpec).
-    construction/    CONSTRUCTION ENGINE (the child USES vehicles to do a job): ConstructionScene plays
-                     a JobRecipe (types.ts: site layout + steps from STEP_TYPES, like cooking).
-                     Site = the building lot that persists between steps (plot: mound → pit → ...,
-                     dirt pile, vehicles). Excavator (arm = boom + stick + bucket, two-joint reach:
-                     say where the bucket goes, the angles follow), DumpTruck (tipping bed, dirt
-                     stages), Mixer (striped drum = 4 pictures shown in turn, swinging chute);
-                     both extend Truck (driving, wheels, Bear's seat). ONE Bear (Site.bear, hard hat)
-                     climbs from vehicle to vehicle off screen. rigs.ts is GENERATED by
-                     scripts/make-construction-art.py (piece offsets + joints). steps/ DigStep
-                     (bucket follows the finger, scrape the mound), LoadStep (scoops pile → truck,
-                     counted aloud with common.count.*), DumpStep (hold the big button or the
-                     truck: bed tips, dirt slides into a heap), MixStep (swirl anywhere: drum spins),
-                     PourStep (cement lands in the hole under the finger; hole → floor), CraneStep
-                     (Crane: tower + jib + trolley + hook on a cable; a block hangs from the hook,
-                     follows the finger, snaps onto its ghost on the House; tap = crane takes it
-                     there), paint + decorate = the SHARED decorate steps on the House,
-                     MoveInStep (Bear jumps down, hops to the door, waves from the window).
-                     House (core/construction/House.ts) is a Buildable like the garage's Vehicle.
-                     All five engines extend scenes/ActivityScene and use the shared widgets.
-    cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
-                     Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
-                     steps/ Ingredients + Stir (core/mixing), Stretch, Cover (paint|sprinkle),
-                     Place (`pieceScale` = toppings land bigger), Cook, Flip (bubbles, then one
-                     touch flips it; pancakes), Lid (top slice on; sandwich), Cut (pizza wheel or
-                     knife), Serve. A step's `board` swaps the board from then on (griddle → plate);
-                     Dish.addTop() = a lid over the pieces, Dish.setBaseKey() = the cooked side
-  activities/<id>/   self-contained activity modules; activities/index.ts imports each one
-                     pizza/ = recipe.ts (all tuning + layout as data) + voice.ts + index.ts
-                     rainbow-pizza/ = the pizza recipe re-skinned (only differences: art keys
-                     rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
-                     cupcake/ = a BakeryRecipe played by the bakery engine
-                     smoothie/ = a DrinkRecipe played by the drink engine
-                     pancake/, sandwich/ = cooking Recipes like the pizza (art by
-                     scripts/make-pancake-art.py / make-sandwich-art.py)
-                     fire-truck/, monster-truck/, race-car/, police-car/ = VehicleRecipes (world:
-                     garage); each layout.ts (where each piece sits) is GENERATED by
-                     scripts/make-garage-art.py, which runs scripts/garage_art/ (one file per
-                     vehicle + common.py + shared.py). garageShared.ts: makeVehicle(spec) builds a full recipe from what
-                     makes a vehicle different (shared paint cans, sticker bins, icons, road);
-                     the shared words are "garage.*" in manifests/voiceLines.ts
-                     sharedLayout.ts = shared spots (SIDE_BINS, CHEF_SPOT) kitchen + garage use
-                     bear-house/ = a JobRecipe (world: construction), "Build Bear a house"
-  platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
-  assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
-```
-
-### Conventions
-- **Scenes** extend `BaseScene` and call `this.setupScene({ music })` first in `create()`.
-  Use `this.goTo(key)` to change scenes (fades, stops voice); `this.goToWorld(id?)` opens a
-  world's mini-hub (through LoadingScene, so its art is there). Every "home" inside a game
-  (finale house, hold-to-quit house) goes back to the CURRENT world's mini-hub. Use `this.useIdleHint(...)` and
-  `this.hand.showTap/showDrag` for hints.
-- **Coordinates**: always the 1600×1200 design stage (`DESIGN`). Never use screen pixels.
-  Keep interactive things well inside the stage; the background bleeds beyond it.
-- **Art**: always `addArt(scene, x, y, key)` (never `scene.add.image` for manifest art) so sizes
-  come from `manifests/images.ts` and juice animations know the base scale.
-  New art: add a flat drawing to `art/flat/<group>/` and run `npm run draw-art`; its size comes
-  from the drawing's width/height (manifests/artImages.ts + drawnImages.ts are GENERATED; the
-  IMAGES list has no hand entries). A `.png/.webp` with the same name overrides the `.svg`.
-- **Layout is recipe data**: engines never hard-code where things stand (bowl, bags, pan spots
-  live in the recipe), so a second food on the same engine is data only.
-- **Memory (iPad 8)**: only shared groups (ui, chef, bear, chars, bg.kitchen, bg.home) load at
-  startup. STICKERS are not shared: a game's stickers must live in one of its `art` groups (pizza
-  lists "stickers"), and the sticker book loads every sticker (LoadingScene `keys`) when opened. Each activity lists its picture groups in `art` (registry);
-  LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
-  textures). Backgrounds load at 1x, not RENDER_SCALE. A food's art must live in its listed groups.
-- **ART IS CODE-DRAWN, ONE STYLE** (owner's choice, Nov 2026): `npm run draw-art` runs two steps:
-  1. scripts/restyle.ts, the *style pass*: reads the flat drawings in art/flat/<group>/*.svg (the
-     editable source) and writes shaded copies to src/assets/images/<group>/ (soft 3D-ish shading:
-     dark base + blurred lit copy toward the top-left + shine + outline; backgrounds get a gentler
-     version). Never edit the generated SVGs in src/assets/images; edit art/flat and re-run.
-  2. scripts/draw-art.ts: the PUPPETS drawn in code: chef pieces → images/chef/, bear pieces →
-     images/bear/ (sizes → manifests/drawnImages.ts, joints → core/ui/puppetRigs.ts), plus
-     pizza/topping-pepperoni and pizza/dough-flat.
-  PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). Every
-  food's serve step uses PuppetBear via ServeTable (watches the food, reaches, chomps, claps).
-  Food art scripts (make-rainbow/cupcake/smoothie/pancake/sandwich-art.py) share scripts/artlib.py. `?lab` = puppet test
-  bench. Art preview page (dev server): /scripts/art-preview.html?h=200&n=pizza/oven-body,ui/star. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
-- **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
-  `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
-  shape and size; JPGs are ignored and listed.
-- **Art lab**: `?lab` = LabScene: the chef and bear puppets with buttons for every move.
-- **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
-  gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
-- **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.
-  A file `src/assets/audio/sfx/<id>.mp3` (or music/) overrides the synth automatically.
-- **Voice**: `app.voice.say('line.id')`; lines are registered per activity (`voiceLines`).
-  Lines every game says live in manifests/voiceLines.ts: `common.sticker`, `common.doneHint`,
-  `baking.<ingredient>`, `bear.surprise.*`. Use those instead of copying them per game.
-  A line can be a LIST of ways to say it (praise, hints, Bear's thanks...): one is picked at
-  random, never the same twice in a row. Their clips are `<id>`, `<id>~2`, `<id>~3`.
-  Item lines (fruits, toppings, treats) are just the name ("Blueberry!").
-  `{name}` is the child's name (settings.childName; removed neatly when empty).
-  `src/assets/voice/<id>.m4a` overrides TTS automatically.
-- **Cooking activities** are a `Recipe` (core/cooking/types.ts) played by `CookingScene`.
-  A new food = new recipe + voice lines + art; add a new step mechanic in core/cooking/steps/
-  only if no existing one fits (register it in `STEP_TYPES` in CookingScene.ts).
-  Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
-- **Worlds**: `registerWorld` in src/worlds/index.ts. Tile art `ui.world-<id>` (460x460), words
-  in manifests/voiceLines.ts, art groups loaded when its mini-hub opens. Activities pick a world
-  with `world: '<id>'`. Hub tiles listed in `comingSoon` vanish once an activity uses that icon.
-- **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity` (with `world`),
-  a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
-  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts` (voice
-  files are found automatically by scripts/voiceSources.ts: export `<NAME>_VOICE` from voice.ts).
-  Give it `icon` (hub tile art `ui.tile-<id>`, 340x340), `art` (its picture groups), `nameVoice`
-  and `stickers` so the hub, loader and sticker book pick it up.
-  Cooking content should stay data-driven so a new food = mostly config + art.
-- **Grown-up UI** goes in the DOM parent panel (reading allowed there); kid UI stays in Phaser
-  with no text.
-- **Platform code** (anything touching `window`, `navigator`, storage, audio APIs) belongs in
-  `services/` or `platform/`, never in scenes, so the Capacitor port stays a swap.
-- Comments are written for a non-developer reader: say *why*, in plain words.
-
-## Testing
-- iPad over Wi-Fi: `npm run dev`, open `http://<PC-IP>:5173` in Safari. Add `?debug` for an
-  FPS/version/audio/offline box. `?debug` also exposes `window.game` so a whole play-through
-  can be scripted from the browser console (dispatch mouse events on `game.canvas`). (Offline/home-screen install needs HTTPS → GitHub Pages.)
-- GitHub Pages deploys automatically from `main` via `.github/workflows/deploy.yml`.
-
-## Review checkpoints
-At the end of each milestone (e.g. first working food, before adding a new food, before
-offline packaging, before going native):
-1. Stop and summarize what changed.
-2. Review the code for structure, iPad 8 performance, and how easy it is to add new foods
-   (foods/ingredients must stay data-driven, not hard-coded).
-3. Check kid-friendliness: large touch targets, forgiving drag-and-drop, no crashes from rapid
-   tapping, no way to get stuck, no links or purchase paths.
-4. Suggest refactors and wait for the owner's OK before making them.
-5. Once approved, remind the owner to commit to git.
-
-## Milestones
-1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden; loaded only on the dev server by main.ts).
-2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
-3. ✅ Chef character, title logo, per-step backgrounds + music (title/kitchen/oven/party),
-   new sfx (tick, clunk, slice, yum, rise), steam/bubbles/crumbs/drag trails, 6 stickers,
-   generated Kristin voice clips for every line + VOICE_LINES.md. Texture atlases deferred: iPad 8 runs smoothly;
-   revisit only if FPS drops.
-4. ✅ Parental gate (3 s hold on top-right gear + "tap seven, two, nine" in words, shuffled
-   keypad) and settings (music/sfx volume, voice on/off, child's name, play-time limit with a
-   persisted break screen, reset progress, stats). KIDS_CATEGORY.md + PRIVACY.md.
-   ParentLayer sets `input.manager.globalTopOnly = false`, otherwise its gear's over/out
-   events swallow the next tap meant for the game. The parent UI is DOM (#parent-root);
-   pageGuards let it behave like a normal page.
-5. Kitchen hub launching activities from the registry (Play → Hub; finale home → Hub), sticker
-   book (all activities' stickers, earned ones stuck in), and the RAINBOW SPARKLE PIZZA: same
-   gameplay as the pizza, its own art package (art/flat/rainbow, made by
-   scripts/make-rainbow-art.py), magic toppings, voice. Then CUPCAKES (owner chose them over a
-   sundae), on the new BAKERY engine (core/bakery): mix in a bowl with a spoon under the finger →
-   pour into a 4-cup pan (drag or tap) → bake → frost each cupcake in any of 6 colors (white art
-   tinted) → sprinkles → treats on any cupcake → drag whichever cupcake to Bear. Art by
-   scripts/make-cupcake-art.py. Then SMOOTHIES on the DRINK engine (core/drinks): fruits into the
-   blender → milk → hold to blend (color from the fruits) → pour into a glass → decorate → Bear
-   sips. Art by scripts/make-smoothie-art.py. Hub shows a 2 x 2 grid for four foods. (The cooking engine also gained `under` overlays and serving an
-   unsliced dish whole; nothing uses them yet.) ✅ Kid-testing fixes + review checkpoint done.
-6. ✅ HOME SCREEN AND WORLDS (owner's pivot, Nov 2026): the game opens on Home (the old
-   title screen with its play button and pizza logo was removed as redundant; one tile per world +
-   the shared sticker book) → a world's mini-hub. Kitchen = the 4 foods. Garage = 4 vehicle
-   tiles marked "coming soon" (cones). World art by scripts/make-world-art.py (also holds the
-   vehicle side-view drawings the car builder reuses).
-7. ✅ GARAGE PART 1: a VEHICLE engine (core/garage, extends ActivityScene) + the FIRE TRUCK:
-   assembly (body, wheels, its special part snap onto a frame on a lift; ghost outlines,
-   magnets, ratchet sound) → paint (drag a paint can onto the car: whole body changes color
-   at once, change any time, check to finish) → accessories (bins both sides, stick on as many
-   as liked, check) → drive finale (Bear drives along a scrolling road; tap to honk/siren;
-   fire truck sprays water on a little pretend fire) → sticker. New sfx (ratchet, engine, honk,
-   siren, spray, splash), garage + driving music, voice with variations, garage stickers.
-   Built: art by scripts/make-garage-art.py (shared "garage.*" + "firetruck.*" pieces; the
-   cab window is a HOLE drawn as a reversed subpath, because the style pass drops fill-rule).
-   The campfire sits on the grass in front of the road, never near a house (not scary).
-8. ✅ GARAGE PART 2: monster truck (jumps a ramp over cars), race car (checkered flag + confetti),
-   police car (lights + siren) on the same engine. Built as: monster truck jumps a ramp over
-   three smiling toy cars; race car (open cockpit, Bear's head above the body) zooms across a
-   checkered finish line into confetti; police car stops for a duck family and flashes its
-   lights while they waddle across. 4 stickers each. Garage "coming soon" tiles are gone (the
-   feature stays for future worlds). Review checkpoint.
-9. ✅ MORE VARIETY: PANCAKES (flour, egg, milk, sugar into the bowl → stir → pour and swirl the batter on a griddle → bubbles, then flip → plate,
-   syrup → toppings → Bear eats it whole) and a SANDWICH (spread butter → fillings → top slice,
-   squish, fillings peek out → cut into four with a knife → Bear), both on the cooking engine
-   (new Flip + Lid steps), 6 stickers each; kitchen hub is now 3 x 2. Random Bear surprises
-   (shared by every food). Stickers: a new one each time until the set is complete. Sticker
-   book: a page per game, picture tabs, newest sticker flies in, gold star for a full page,
-   tapping a sticker says its game's name. Cupcakes also got the ingredients step (flour, egg,
-   sugar, butter). Review: toppings bigger on pancakes (`pieceScale`), shared closing lines.
-   Later ideas: cookies on the bakery engine, tacos.
-10. ✅ CONSTRUCTION SITE world: third Home tile; the child USES construction vehicles.
-   Job 1 "Build Bear a house" (9 steps): dig (excavator) → load the dump truck (count the
-   scoops) → dump (hold the button) → mix (spin the drum) → pour (cement fills the hole) →
-   crane (walls, windows, roof onto outlines) → paint → decorate (door, flowers, chimney...)
-   → Bear moves in and waves from the window. Built in 3 pieces + review checkpoint.
-   Review: the plot's shape is recipe data (dig `area`, pour `floor`, crane `liftY`);
-   vehicles are made only when a step needs them (Bear sits in the first one); vehicles
-   that drive off the stage are hidden (OFF_STAGE in Site.ts). Shared pieces it added:
-   core/ui/HoldButton (also the blender), core/decorate (also the garage).
-   Later job ideas: a road (dig, gravel, steamroller, paint lines), a playground (dig,
-   pour, crane a slide and swings), a tall tower (crane stacks floors). Length tuning
-   knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
-11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
-   Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.
-   PC prep done (Dec 2026): Capacitor 9 + ios/ project, app build mode, native saves/haptics,
-   icon + launch screen, privacy.html on the website, APP_STORE.md listing draft. Next: confirm
-   bundle ID + store name, cloud Mac build (GitHub Actions → TestFlight), screenshots, submit.
-Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
+# Kids Kitchen: notes for Claude
+
+A toddler play-and-make game (ages 2–5): several WORLDS (the Kitchen with its foods, the
+Garage car builder, more later) for iPad, built as an offline PWA, later wrapped
+with Capacitor for the App Store (Kids Category). The owner is **not a professional
+developer**: explain decisions in plain language, keep things organized, and work in
+milestones that can be tested on the real iPad (an **iPad 8**, 2020: plan performance for it).
+
+## Non-negotiables (from the owner's brief)
+- **No reading required.** Kids never see text. Guidance = voice, animation, pointing hand.
+- **One finger only.** No multi-touch gestures. Huge targets, magnet drop zones.
+- **Nothing is ever wrong.** No fail states, lives, or rushing timers. Be generous.
+- **Every touch gets feedback** (sound + animation; haptics where supported).
+- **Idle hints**: after ~5 s of no touch, show the pointing hand + voice hint.
+- **Something always moves** (bobbing, wiggling, drifting background).
+- **Offline, private**: no network calls during play, no ads, analytics, external links or
+  data collection. A CSP in production enforces `connect-src 'self'`.
+- Parent-only things go behind the **parental gate** (3 s hold + adult challenge).
+
+## Stack
+TypeScript · Vite 8 · **Phaser 4** (WebGL) · vite-plugin-pwa (Workbox precache) · plain Web Audio.
+Phaser 4 is close to Phaser 3 but differs in places (FX/masks → filters, `setTintFill` removed,
+etc.). Phaser ships AI-readable guides in `node_modules/phaser/skills/*/SKILL.md`: check
+those (especially `v3-to-v4-migration`) before using an unfamiliar API.
+
+## Commands
+- `npm run dev`: dev server on the LAN (`--host`), port 5173. No service worker in dev.
+- `npm run build`: type-check + production build into `dist/` (with service worker).
+- `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
+- `npm run build:app`: the App Store build (mode `app`: no service worker) into `dist-app/`, then
+  `cap sync ios` copies it into the Capacitor iPad project `ios/` (SPM, no CocoaPods). Native saves
+  and haptics are picked in services/index.ts with `Capacitor.isNativePlatform()`. The app is iPad-only,
+  landscape-only (ios/App/App/Info.plist). Listing draft + reviewer notes: APP_STORE.md.
+  The app is built on a GitHub Actions Mac and uploaded to TestFlight by
+  .github/workflows/ios-testflight.yml (manual "Run workflow"; API-key automatic signing,
+  build number = run number; secrets + setup in TESTFLIGHT.md). The owner has no Mac.
+- `npm run icons`: regenerate home-screen icons from `art/icon.svg` (also the iOS app icon, RGB with
+  no alpha as Apple requires, and the launch screen in ios/App/App/Assets.xcassets).
+- `npm run make-voice`: generate voice clips into src/assets/voice/<id>.mp3 for new/changed lines
+  (`-- --force` all, `-- --sample`, `-- --voice heart|kristin|ljspeech` to compare). The game's
+  voice is **"teacher"**: Kokoro (kokoro-onnx, Apache-2.0) with af_heart + af_sky blended 50/50 at
+  0.85 speed, chosen by the owner for a warm, sing-song preschool-teacher sound (like the style of
+  popular kids' shows; never clone a real person's voice). Lines are written in that style too
+  ("Swirl, swirl, swirl the sauce... all around!"). Clips are trimmed and loudness-matched.
+  Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with kokoro-onnx, piper-tts,
+  onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices).
+  Generated ids are tracked in src/assets/voice/_generated.json; parent recordings
+  (.m4a/.wav/.aac) always win and are never overwritten.
+  iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
+  which is why voice lines ship as generated clips; device TTS is only the last fallback.
+- `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
+  Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
+  plain data so this Node script can read them.
+- `npm run typecheck`
+
+## Architecture
+```
+src/
+  main.ts            startup: page guards → services → load saves → register worlds + activities → Phaser
+  worlds/index.ts    THE WORLDS on the home screen (kitchen, garage): tile, room, music, greeting,
+                     companion, art groups, "coming soon" tiles. A new game mode = a new world here
+  app/               BootScene (loads only the SHARED pictures), HomeScene (the first screen: one
+                     tile per WORLD + the shared sticker book; its hello waits for the first tap,
+                     which unlocks iPad audio), HubScene
+                     (a world's MINI-HUB: one tile per activity of that world + coming-soon tiles,
+                     house → Home; releases the last game's pictures, keeps the world's own),
+                     tiles.ts (TileGrid: bouncy tiles + grid layout for both), LoadingScene (loads a food's picture groups, then
+                     starts it), StickerBookScene (one page per game with picture tabs along the
+                     bottom; opens on the newest sticker, which flies in; a full page gets a gold
+                     star; save counter "book.seen"), artLoader.ts (queue/release pictures),
+                     context.ts (`app` singleton), registry.ts (worlds + activities; CURRENT_WORLD)
+  services/          PLATFORM SERVICES behind interfaces (swap for Capacitor in services/index.ts)
+    storage/ settings/ audio/ speech/ haptics/
+    audio/synth/     procedural sfx + music placeholders
+  core/              shared, activity-agnostic building blocks
+    layout.ts        1600x1200 stage + RENDER_SCALE
+    art.ts           addArt() + base-scale convention
+    fx/              juice.ts (popIn, squash, stretch, wobble, bob, breathe, idleWiggle)
+                     particles.ts (confetti, sparkles, puffs, tap ripple)
+    input/dragDrop.ts  makeDraggable() + DropZone magnets
+    scenes/BaseScene.ts  every scene extends this
+    scenes/ActivityScene.ts  SHARED PLAYER for every food: room, step tracker, chef, idle hints,
+                     runs steps in order (room/music per step), sticker finale. Engines only say
+                     buildWorld(), steps() and makeStep(). scenes/GameStep.ts = shared step base
+    ui/              PointingHand, IdleHinter, TapFeedback, HoldButton (press-and-hold progress,
+                     used by the blender and the dump truck), Backdrop (switchBackdrop,
+                     addTableFront), shared kitchen WIDGETS: DoneButton, Bins (bins of things to
+                     drag), Oven (bake animation), ServeTable (BearTable + Feeder: drag OR tap
+                     food to Bear; eat / celebrate), bearSurprises.ts (after eating, about every
+                     other time: party hat, hiccup bubbles, dance, butterfly, balloon; props in
+                     art/flat/chars by scripts/make-surprise-art.py), Finale (sticker + again/home;
+                     pickSticker = a random one the child doesn't have yet, then any but the last),
+                     HoldHomeButton (small house top-left in every food: hold 1 s to go home;
+                     steps ignore touches on it via ctx.ignoreTouch),
+                     Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
+                     pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
+    voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
+    parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
+                     gate + settings, parent.css), PlayTimer (session/today minutes, break state
+                     persisted), BreakScene (sleeping chef, lullaby)
+    save/SaveData.ts  stickers + counters
+  manifests/         images.ts, audio.ts, voice.ts: DATA, keyed by id
+    decorate/        SHARED DECORATING STEPS (any engine): PaintStep (drag a can: the whole thing
+                     recolors) and AccessoryStep (bins; dropped things stick on), working on a
+                     `Buildable` (types.ts): the garage's Vehicle and the construction House.
+    mixing/          SHARED BATTER STEPS (any engine): IngredientsStep (drag or tap each ingredient
+                     into the big bowl; several can pour at once) and StirStep (spoon under the
+                     finger, lumpy → smooth). Pictures in the shared "baking" group
+                     (scripts/make-baking-art.py: bowl, spoon, batter, flour/egg/milk/sugar/butter).
+                     Cooking recipes use them as step types `ingredients` / `stir` (the dish and
+                     board stay hidden until a later step); the bakery adds them via
+                     recipe.mix (+ mix.ingredients)
+    bakery/          BAKERY ENGINE (several treats in a pan): BakeryScene plays a BakeryRecipe
+                     (types.ts); Pan/Cupcake (each with its own frosting/sprinkle layers and
+                     treats), prepSteps (Mix, Pour, Bake), decorateSteps (Frost, Sprinkle,
+                     Treats, BakeryServeStep)
+    drinks/          DRINK ENGINE (blender drinks): DrinkScene plays a DrinkRecipe (types.ts);
+                     Vessel (see-through jar/glass with a drawn liquid: any level/color, wavy top),
+                     steps/ one file per step (DrinkStep base; Fruit, Milk, Blend = hold button, color = mix of fruit colors,
+                     PourGlass = very forgiving, Decorate, Sip). Fruit colors mix like paint on a
+                     red-yellow-blue wheel (mixFruitColors).
+    garage/          GARAGE ENGINE (vehicle builder): GarageScene plays a VehicleRecipe (types.ts);
+                     Vehicle (container of pieces: paint = tint of white "paint" pieces, wheels
+                     spin, flashers, Bear seated behind the body so he shows through the window
+                     hole, accessory layer on top), steps/ AssembleStep (parts one at a time,
+                     ghost outline, magnet/tap), PaintStep (drag a can: whole body recolors),
+                     AccessoryStep (Bins, stick inside `area`), DriveStep (scrolling road, tap =
+                     horn/siren + flash + hop; the vehicle's `special` moment, then drives off),
+                     specials.ts (the special moments: fire, jump, finish, ducks; add a kind there
+                     + in types.ts DriveSpecialSpec).
+    construction/    CONSTRUCTION ENGINE (the child USES vehicles to do a job): ConstructionScene plays
+                     a JobRecipe (types.ts: site layout + steps from STEP_TYPES, like cooking).
+                     Site = the building lot that persists between steps (plot: mound → pit → ...,
+                     dirt pile, vehicles). Excavator (arm = boom + stick + bucket, two-joint reach:
+                     say where the bucket goes, the angles follow), DumpTruck (tipping bed, dirt
+                     stages), Mixer (striped drum = 4 pictures shown in turn, swinging chute);
+                     both extend Truck (driving, wheels, Bear's seat). ONE Bear (Site.bear, hard hat)
+                     climbs from vehicle to vehicle off screen. rigs.ts is GENERATED by
+                     scripts/make-construction-art.py (piece offsets + joints). steps/ DigStep
+                     (bucket follows the finger, scrape the mound), LoadStep (scoops pile → truck,
+                     counted aloud with common.count.*), DumpStep (hold the big button or the
+                     truck: bed tips, dirt slides into a heap), MixStep (swirl anywhere: drum spins),
+                     PourStep (cement lands in the hole under the finger; hole → floor), CraneStep
+                     (Crane: tower + jib + trolley + hook on a cable; a block hangs from the hook,
+                     follows the finger, snaps onto its ghost on the House; tap = crane takes it
+                     there), paint + decorate = the SHARED decorate steps on the House,
+                     MoveInStep (Bear jumps down, hops to the door, waves from the window).
+                     House (core/construction/House.ts) is a Buildable like the garage's Vehicle.
+                     All five engines extend scenes/ActivityScene and use the shared widgets.
+    cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
+                     Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
+                     steps/ Ingredients + Stir (core/mixing), Stretch, Cover (paint|sprinkle),
+                     Place (`pieceScale` = toppings land bigger), Cook, Flip (bubbles, then one
+                     touch flips it; pancakes), Lid (top slice on; sandwich), Cut (pizza wheel or
+                     knife), Serve. A step's `board` swaps the board from then on (griddle → plate);
+                     Dish.addTop() = a lid over the pieces, Dish.setBaseKey() = the cooked side
+  activities/<id>/   self-contained activity modules; activities/index.ts imports each one
+                     pizza/ = recipe.ts (all tuning + layout as data) + voice.ts + index.ts
+                     rainbow-pizza/ = the pizza recipe re-skinned (only differences: art keys
+                     rainbow.*, magic toppings, voice, stickers, `twinkle` stars)
+                     cupcake/ = a BakeryRecipe played by the bakery engine
+                     smoothie/ = a DrinkRecipe played by the drink engine
+                     pancake/, sandwich/ = cooking Recipes like the pizza (art by
+                     scripts/make-pancake-art.py / make-sandwich-art.py)
+                     fire-truck/, monster-truck/, race-car/, police-car/ = VehicleRecipes (world:
+                     garage); each layout.ts (where each piece sits) is GENERATED by
+                     scripts/make-garage-art.py, which runs scripts/garage_art/ (one file per
+                     vehicle + common.py + shared.py). garageShared.ts: makeVehicle(spec) builds a full recipe from what
+                     makes a vehicle different (shared paint cans, sticker bins, icons, road);
+                     the shared words are "garage.*" in manifests/voiceLines.ts
+                     sharedLayout.ts = shared spots (SIDE_BINS, CHEF_SPOT) kitchen + garage use
+                     bear-house/ = a JobRecipe (world: construction), "Build Bear a house"
+  platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
+  assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
+```
+
+### Conventions
+- **Scenes** extend `BaseScene` and call `this.setupScene({ music })` first in `create()`.
+  Use `this.goTo(key)` to change scenes (fades, stops voice); `this.goToWorld(id?)` opens a
+  world's mini-hub (through LoadingScene, so its art is there). Every "home" inside a game
+  (finale house, hold-to-quit house) goes back to the CURRENT world's mini-hub. Use `this.useIdleHint(...)` and
+  `this.hand.showTap/showDrag` for hints.
+- **Coordinates**: always the 1600×1200 design stage (`DESIGN`). Never use screen pixels.
+  Keep interactive things well inside the stage; the background bleeds beyond it.
+- **Art**: always `addArt(scene, x, y, key)` (never `scene.add.image` for manifest art) so sizes
+  come from `manifests/images.ts` and juice animations know the base scale.
+  New art: add a flat drawing to `art/flat/<group>/` and run `npm run draw-art`; its size comes
+  from the drawing's width/height (manifests/artImages.ts + drawnImages.ts are GENERATED; the
+  IMAGES list has no hand entries). A `.png/.webp` with the same name overrides the `.svg`.
+- **Layout is recipe data**: engines never hard-code where things stand (bowl, bags, pan spots
+  live in the recipe), so a second food on the same engine is data only.
+- **Memory (iPad 8)**: only shared groups (ui, chef, bear, chars, bg.kitchen, bg.home) load at
+  startup. STICKERS are not shared: a game's stickers must live in one of its `art` groups (pizza
+  lists "stickers"), and the sticker book loads every sticker (LoadingScene `keys`) when opened. Each activity lists its picture groups in `art` (registry);
+  LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
+  textures). Backgrounds load at 1x, not RENDER_SCALE. A food's art must live in its listed groups.
+- **ART IS CODE-DRAWN, ONE STYLE** (owner's choice, Nov 2026): `npm run draw-art` runs two steps:
+  1. scripts/restyle.ts, the *style pass*: reads the flat drawings in art/flat/<group>/*.svg (the
+     editable source) and writes shaded copies to src/assets/images/<group>/ (soft 3D-ish shading:
+     dark base + blurred lit copy toward the top-left + shine + outline; backgrounds get a gentler
+     version). Never edit the generated SVGs in src/assets/images; edit art/flat and re-run.
+  2. scripts/draw-art.ts: the PUPPETS drawn in code: chef pieces → images/chef/, bear pieces →
+     images/bear/ (sizes → manifests/drawnImages.ts, joints → core/ui/puppetRigs.ts), plus
+     pizza/topping-pepperoni and pizza/dough-flat.
+  PuppetChef.ts and PuppetBear.ts animate the pieces with springs (core/ui/spring.ts). Every
+  food's serve step uses PuppetBear via ServeTable (watches the food, reaches, chomps, claps).
+  Food art scripts (make-rainbow/cupcake/smoothie/pancake/sandwich-art.py) share scripts/artlib.py. `?lab` = puppet test
+  bench. Art preview page (dev server): /scripts/art-preview.html?h=200&n=pizza/oven-body,ui/star. Gemini/PNG art still overrides any key (a .png next to the .svg), but isn't the plan.
+- **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
+  `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
+  shape and size; JPGs are ignored and listed.
+- **Art lab**: `?lab` = LabScene: the chef and bear puppets with buttons for every move.
+- **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
+  gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
+- **Sound**: `app.audio.playSfx('id')` / `playMusic('id')`; ids live in `manifests/audio.ts`.
+  A file `src/assets/audio/sfx/<id>.mp3` (or music/) overrides the synth automatically.
+- **Voice**: `app.voice.say('line.id')`; lines are registered per activity (`voiceLines`).
+  Lines every game says live in manifests/voiceLines.ts: `common.sticker`, `common.doneHint`,
+  `baking.<ingredient>`, `bear.surprise.*`. Use those instead of copying them per game.
+  A line can be a LIST of ways to say it (praise, hints, Bear's thanks...): one is picked at
+  random, never the same twice in a row. Their clips are `<id>`, `<id>~2`, `<id>~3`.
+  Item lines (fruits, toppings, treats) are just the name ("Blueberry!").
+  `{name}` is the child's name (settings.childName; removed neatly when empty).
+  `src/assets/voice/<id>.m4a` overrides TTS automatically.
+- **Cooking activities** are a `Recipe` (core/cooking/types.ts) played by `CookingScene`.
+  A new food = new recipe + voice lines + art; add a new step mechanic in core/cooking/steps/
+  only if no existing one fits (register it in `STEP_TYPES` in CookingScene.ts).
+  Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
+- **Worlds**: `registerWorld` in src/worlds/index.ts. Tile art `ui.world-<id>` (460x460), words
+  in manifests/voiceLines.ts, art groups loaded when its mini-hub opens. Activities pick a world
+  with `world: '<id>'`. Hub tiles listed in `comingSoon` vanish once an activity uses that icon.
+- **Activities**: folder `src/activities/<id>/` with `index.ts` calling `registerActivity` (with `world`),
+  a `config.ts` for tunable DATA (positions, ingredients, voice text), and scene classes.
+  Scene keys should be prefixed/unique. Then add one import to `activities/index.ts` (voice
+  files are found automatically by scripts/voiceSources.ts: export `<NAME>_VOICE` from voice.ts).
+  Give it `icon` (hub tile art `ui.tile-<id>`, 340x340), `art` (its picture groups), `nameVoice`
+  and `stickers` so the hub, loader and sticker book pick it up.
+  Cooking content should stay data-driven so a new food = mostly config + art.
+- **Grown-up UI** goes in the DOM parent panel (reading allowed there); kid UI stays in Phaser
+  with no text.
+- **Platform code** (anything touching `window`, `navigator`, storage, audio APIs) belongs in
+  `services/` or `platform/`, never in scenes, so the Capacitor port stays a swap.
+- Comments are written for a non-developer reader: say *why*, in plain words.
+
+## Testing
+- iPad over Wi-Fi: `npm run dev`, open `http://<PC-IP>:5173` in Safari. Add `?debug` for an
+  FPS/version/audio/offline box. `?debug` also exposes `window.game` so a whole play-through
+  can be scripted from the browser console (dispatch mouse events on `game.canvas`). (Offline/home-screen install needs HTTPS → GitHub Pages.)
+- GitHub Pages deploys automatically from `main` via `.github/workflows/deploy.yml`.
+
+## Review checkpoints
+At the end of each milestone (e.g. first working food, before adding a new food, before
+offline packaging, before going native):
+1. Stop and summarize what changed.
+2. Review the code for structure, iPad 8 performance, and how easy it is to add new foods
+   (foods/ingredients must stay data-driven, not hard-coded).
+3. Check kid-friendliness: large touch targets, forgiving drag-and-drop, no crashes from rapid
+   tapping, no way to get stuck, no links or purchase paths.
+4. Suggest refactors and wait for the owner's OK before making them.
+5. Once approved, remind the owner to commit to git.
+
+## Milestones
+1. ✅ Scaffold, core systems, PWA/offline, M1 test kitchen (`activities/test-kitchen`, hidden; loaded only on the dev server by main.ts).
+2. ✅ Pizza game playable start→finish with placeholder art (names per ASSETS.md); play → Pizza.
+3. ✅ Chef character, title logo, per-step backgrounds + music (title/kitchen/oven/party),
+   new sfx (tick, clunk, slice, yum, rise), steam/bubbles/crumbs/drag trails, 6 stickers,
+   generated Kristin voice clips for every line + VOICE_LINES.md. Texture atlases deferred: iPad 8 runs smoothly;
+   revisit only if FPS drops.
+4. ✅ Parental gate (3 s hold on top-right gear + "tap seven, two, nine" in words, shuffled
+   keypad) and settings (music/sfx volume, voice on/off, child's name, play-time limit with a
+   persisted break screen, reset progress, stats). KIDS_CATEGORY.md + PRIVACY.md.
+   ParentLayer sets `input.manager.globalTopOnly = false`, otherwise its gear's over/out
+   events swallow the next tap meant for the game. The parent UI is DOM (#parent-root);
+   pageGuards let it behave like a normal page.
+5. Kitchen hub launching activities from the registry (Play → Hub; finale home → Hub), sticker
+   book (all activities' stickers, earned ones stuck in), and the RAINBOW SPARKLE PIZZA: same
+   gameplay as the pizza, its own art package (art/flat/rainbow, made by
+   scripts/make-rainbow-art.py), magic toppings, voice. Then CUPCAKES (owner chose them over a
+   sundae), on the new BAKERY engine (core/bakery): mix in a bowl with a spoon under the finger →
+   pour into a 4-cup pan (drag or tap) → bake → frost each cupcake in any of 6 colors (white art
+   tinted) → sprinkles → treats on any cupcake → drag whichever cupcake to Bear. Art by
+   scripts/make-cupcake-art.py. Then SMOOTHIES on the DRINK engine (core/drinks): fruits into the
+   blender → milk → hold to blend (color from the fruits) → pour into a glass → decorate → Bear
+   sips. Art by scripts/make-smoothie-art.py. Hub shows a 2 x 2 grid for four foods. (The cooking engine also gained `under` overlays and serving an
+   unsliced dish whole; nothing uses them yet.) ✅ Kid-testing fixes + review checkpoint done.
+6. ✅ HOME SCREEN AND WORLDS (owner's pivot, Nov 2026): the game opens on Home (the old
+   title screen with its play button and pizza logo was removed as redundant; one tile per world +
+   the shared sticker book) → a world's mini-hub. Kitchen = the 4 foods. Garage = 4 vehicle
+   tiles marked "coming soon" (cones). World art by scripts/make-world-art.py (also holds the
+   vehicle side-view drawings the car builder reuses).
+7. ✅ GARAGE PART 1: a VEHICLE engine (core/garage, extends ActivityScene) + the FIRE TRUCK:
+   assembly (body, wheels, its special part snap onto a frame on a lift; ghost outlines,
+   magnets, ratchet sound) → paint (drag a paint can onto the car: whole body changes color
+   at once, change any time, check to finish) → accessories (bins both sides, stick on as many
+   as liked, check) → drive finale (Bear drives along a scrolling road; tap to honk/siren;
+   fire truck sprays water on a little pretend fire) → sticker. New sfx (ratchet, engine, honk,
+   siren, spray, splash), garage + driving music, voice with variations, garage stickers.
+   Built: art by scripts/make-garage-art.py (shared "garage.*" + "firetruck.*" pieces; the
+   cab window is a HOLE drawn as a reversed subpath, because the style pass drops fill-rule).
+   The campfire sits on the grass in front of the road, never near a house (not scary).
+8. ✅ GARAGE PART 2: monster truck (jumps a ramp over cars), race car (checkered flag + confetti),
+   police car (lights + siren) on the same engine. Built as: monster truck jumps a ramp over
+   three smiling toy cars; race car (open cockpit, Bear's head above the body) zooms across a
+   checkered finish line into confetti; police car stops for a duck family and flashes its
+   lights while they waddle across. 4 stickers each. Garage "coming soon" tiles are gone (the
+   feature stays for future worlds). Review checkpoint.
+9. ✅ MORE VARIETY: PANCAKES (flour, egg, milk, sugar into the bowl → stir → pour and swirl the batter on a griddle → bubbles, then flip → plate,
+   syrup → toppings → Bear eats it whole) and a SANDWICH (spread butter → fillings → top slice,
+   squish, fillings peek out → cut into four with a knife → Bear), both on the cooking engine
+   (new Flip + Lid steps), 6 stickers each; kitchen hub is now 3 x 2. Random Bear surprises
+   (shared by every food). Stickers: a new one each time until the set is complete. Sticker
+   book: a page per game, picture tabs, newest sticker flies in, gold star for a full page,
+   tapping a sticker says its game's name. Cupcakes also got the ingredients step (flour, egg,
+   sugar, butter). Review: toppings bigger on pancakes (`pieceScale`), shared closing lines.
+   Later ideas: cookies on the bakery engine, tacos.
+10. ✅ CONSTRUCTION SITE world: third Home tile; the child USES construction vehicles.
+   Job 1 "Build Bear a house" (9 steps): dig (excavator) → load the dump truck (count the
+   scoops) → dump (hold the button) → mix (spin the drum) → pour (cement fills the hole) →
+   crane (walls, windows, roof onto outlines) → paint → decorate (door, flowers, chimney...)
+   → Bear moves in and waves from the window. Built in 3 pieces + review checkpoint.
+   Review: the plot's shape is recipe data (dig `area`, pour `floor`, crane `liftY`);
+   vehicles are made only when a step needs them (Bear sits in the first one); vehicles
+   that drive off the stage are hidden (OFF_STAGE in Site.ts). Shared pieces it added:
+   core/ui/HoldButton (also the blender), core/decorate (also the garage).
+   Later job ideas: a road (dig, gravel, steamroller, paint lines), a playground (dig,
+   pour, crane a slide and swings), a tall tower (crane stacks floors). Length tuning
+   knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
+11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
+   Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.
+   PC prep done (Dec 2026): Capacitor 9 + ios/ project, app build mode, native saves/haptics,
+   icon + launch screen, privacy.html on the website, APP_STORE.md listing draft. Store name "Theo's Game",
+   new mixed icon. Cloud build workflow written. Next: owner's one-time setup (TESTFLIGHT.md),
+   first TestFlight build on the iPad, screenshots, submit.
+Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

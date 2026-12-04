@@ -1,0 +1,109 @@
+# Builds the iPad app on a Mac that GitHub lends us for a few minutes, and uploads it to
+# TestFlight (Apple's testing app), from where it installs on the real iPad.
+#
+# It only runs when started by hand: github.com → the repo → Actions → "iPad app → TestFlight"
+# → "Run workflow". (Every push already updates the website; the app only gets a new build
+# when we decide to make one.)
+#
+# One-time setup (see TESTFLIGHT.md): four repository secrets, made from an App Store Connect
+# API key. Xcode uses that key to make its own signing certificate and profile, so nothing
+# else (no certificates, no Mac) is needed.
+name: iPad app → TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    env:
+      KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+      ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      # The key's text only goes into steps that need it, as an environment value.
+      HAS_KEY: ${{ secrets.APPSTORE_KEY_P8 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # The newest Xcode on the Mac: Apple only accepts apps built with a recent one.
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check the secrets are there
+        run: |
+          missing=""
+          [ -n "$KEY_ID" ] || missing="$missing APPSTORE_KEY_ID"
+          [ -n "$ISSUER_ID" ] || missing="$missing APPSTORE_ISSUER_ID"
+          [ -n "$TEAM_ID" ] || missing="$missing APPLE_TEAM_ID"
+          [ "$HAS_KEY" = "true" ] || missing="$missing APPSTORE_KEY_P8"
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing (see TESTFLIGHT.md)"; exit 1; fi
+
+      # Build the game (app mode) and copy it into the iPad project.
+      - run: npm ci
+      - run: npm run build:app
+
+      - name: Put the App Store Connect key in place
+        env:
+          KEY_P8: ${{ secrets.APPSTORE_KEY_P8 }}
+        run: printf '%s\n' "$KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
+
+      # The build number has to go up for every upload; the workflow's own run number does.
+      - name: Build the app
+        run: |
+          xcodebuild archive \
+            -project ios/App/App.xcodeproj \
+            -scheme App \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID" \
+            DEVELOPMENT_TEAM="$TEAM_ID" \
+            CODE_SIGN_STYLE=Automatic \
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+
+      - name: Upload to TestFlight
+        run: |
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+            <key>uploadSymbols</key><true/>
+          </dict>
+          </plist>
+          EOF
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
+            -authenticationKeyID "$KEY_ID" \
+            -authenticationKeyIssuerID "$ISSUER_ID"
+          echo "Uploaded build ${{ github.run_number }}. Apple takes about 5-15 minutes to process it before it shows in TestFlight." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/AuthKey.p8"
