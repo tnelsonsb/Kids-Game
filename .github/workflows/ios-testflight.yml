@@ -62,8 +62,12 @@ jobs:
         run: printf '%s\n' "$KEY_P8" > "$RUNNER_TEMP/AuthKey.p8"
 
       # The build number has to go up for every upload; the workflow's own run number does.
+      # If Xcode fails, its error lines are posted as "annotations" on the run page, which
+      # can be read without signing in to GitHub (the full log can't).
       - name: Build the app
         run: |
+          set -o pipefail
+          xcodebuild -list -project ios/App/App.xcodeproj
           xcodebuild archive \
             -project ios/App/App.xcodeproj \
             -scheme App \
@@ -76,10 +80,11 @@ jobs:
             -authenticationKeyIssuerID "$ISSUER_ID" \
             DEVELOPMENT_TEAM="$TEAM_ID" \
             CODE_SIGN_STYLE=Automatic \
-            CURRENT_PROJECT_VERSION="${{ github.run_number }}"
+            CURRENT_PROJECT_VERSION="${{ github.run_number }}" 2>&1 | tee "$RUNNER_TEMP/build.log"
 
       - name: Upload to TestFlight
         run: |
+          set -o pipefail
           cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -101,8 +106,16 @@ jobs:
             -allowProvisioningUpdates \
             -authenticationKeyPath "$RUNNER_TEMP/AuthKey.p8" \
             -authenticationKeyID "$KEY_ID" \
-            -authenticationKeyIssuerID "$ISSUER_ID"
+            -authenticationKeyIssuerID "$ISSUER_ID" 2>&1 | tee "$RUNNER_TEMP/upload.log"
           echo "Uploaded build ${{ github.run_number }}. Apple takes about 5-15 minutes to process it before it shows in TestFlight." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Show Xcode's errors
+        if: failure()
+        run: |
+          cat "$RUNNER_TEMP"/build.log "$RUNNER_TEMP"/upload.log 2>/dev/null \
+            | grep -iE "error|fail|requires|no (account|profile|signing)" \
+            | sort -u | head -n 20 | while IFS= read -r line; do echo "::error::${line:0:900}"; done
+          echo "::error::(last lines) $(tail -n 5 "$RUNNER_TEMP/build.log" 2>/dev/null | tr '\n' ' ' | cut -c1-900)"
 
       - name: Remove the key
         if: always()
