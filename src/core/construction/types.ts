@@ -31,12 +31,15 @@ export interface SiteLayout {
   crane: Point;
 }
 
-/** The house the crane builds (on the cement floor), decorated afterwards. */
+/**
+ * What the crane builds on the cement floor (a house, a playground...), decorated
+ * afterwards. Called "house" in the code, whatever it is.
+ */
 export interface HouseSpec {
   /** The middle of the bottom of its walls (stage). Everything below is relative to this. */
   at: Point;
-  /** The inside, seen through the windows (appears with the first block). */
-  inside: { key: string; at: Point };
+  /** The inside, seen through the windows (appears with the first block). A playground has none. */
+  inside?: { key: string; at: Point };
   /** Where to point at it / sparkle (its middle). */
   middle: Point;
   /** Touching inside this box counts as touching the house. */
@@ -197,6 +200,34 @@ export interface MoveInStepConfig extends JobStepBase {
   welcome?: string;
 }
 
+/**
+ * One thing Bear can play on in the PLAY step. Its points are relative to the
+ * playground (like the blocks). Tapping inside `area` sends Bear to play on it.
+ */
+export type PlaySpot = { area: { x: number; y: number; w: number; h: number }; voice?: string } & (
+  /** Climb the ladder (from `ladder` up to `top`), then whoosh down along `chute` (start, two bends, end). */
+  | { kind: 'slide'; ladder: Point; top: Point; chute: [Point, Point, Point, Point] }
+  /** Hop onto the swing seat (`seat` = its block id; it hangs from its top edge) and swing. */
+  | { kind: 'swing'; seat: string; ground: Point }
+  /** Hop into the sandbox at `sit` and dig: sand flies. */
+  | { kind: 'sandbox'; sit: Point }
+);
+
+/**
+ * PLAY: Bear jumps down from the crane. Tapping a piece of the playground sends him to
+ * play on it (slide, swing, dig in the sand). Once he's played on everything, a cheer
+ * and the sticker; he keeps playing whenever the child taps.
+ */
+export interface PlayStepConfig extends JobStepBase {
+  type: 'play';
+  /** Where Bear lands after jumping out of the crane (stage), and his size walking. */
+  land: Point;
+  walkScale: number;
+  spots: PlaySpot[];
+  /** Said when he has played on everything. */
+  cheer?: string;
+}
+
 export type JobStepConfig =
   | DigStepConfig
   | LoadStepConfig
@@ -206,7 +237,8 @@ export type JobStepConfig =
   | CraneStepConfig
   | PaintJobStepConfig
   | DecorateJobStepConfig
-  | MoveInStepConfig;
+  | MoveInStepConfig
+  | PlayStepConfig;
 
 export interface JobRecipe extends ActivityBasics {
   site: SiteLayout;

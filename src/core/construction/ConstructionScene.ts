@@ -10,6 +10,7 @@ import { DumpStep } from './steps/DumpStep';
 import { LoadStep } from './steps/LoadStep';
 import { MixStep } from './steps/MixStep';
 import { MoveInStep } from './steps/MoveInStep';
+import { PlayStep } from './steps/PlayStep';
 import { PourStep } from './steps/PourStep';
 import type { JobRecipe, JobStepConfig } from './types';
 
@@ -27,6 +28,7 @@ const STEP_TYPES: { [T in JobStepConfig['type']]: (ctx: JobContext, cfg: Extract
   paint: (ctx, cfg) => new PaintStep(ctx, cfg, ctx.site.house),
   decorate: (ctx, cfg) => new AccessoryStep(ctx, cfg, ctx.site.house),
   movein: (ctx, cfg) => new MoveInStep(ctx, cfg),
+  play: (ctx, cfg) => new PlayStep(ctx, cfg),
 };
 
 /**

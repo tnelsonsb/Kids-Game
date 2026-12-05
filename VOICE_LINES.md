@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 634.
+Recorded by you so far: **0** of 681.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -449,6 +449,58 @@ Recorded by you so far: **0** of 634.
 | 🤖 | `pizza.again.m4a` | Should we make another pizza? |
 | 🤖 | `pizza.again~2.m4a` | Want to make another pizza? |
 | 🤖 | `pizza.again~3.m4a` | Should we make one more pizza? |
+
+## Playground
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `park.name.m4a` | The playground! |
+| 🤖 | `park.intro.m4a` | Let's build a playground for Bear! |
+| 🤖 | `park.intro~2.m4a` | Hard hats on! We are building a playground! |
+| 🤖 | `park.dig.intro.m4a` | First, we dig! Move the bucket... over the dirt! |
+| 🤖 | `park.dig.done.m4a` | All flat and ready! Super digging! |
+| 🤖 | `park.dig.done~2.m4a` | Great digging, {name}! |
+| 🤖 | `park.mix.intro.m4a` | Bye bye, digger! Here comes the cement mixer! |
+| 🤖 | `park.pour.done.m4a` | A nice flat floor for the playground! |
+| 🤖 | `park.pour.done~2.m4a` | All smooth! Now we can build! |
+| 🤖 | `park.crane.hint.m4a` | Move it... onto its shadow! |
+| 🤖 | `park.crane.hint~2.m4a` | Slide your finger... and build the playground! |
+| 🤖 | `park.crane.swings.m4a` | The swing set! |
+| 🤖 | `park.crane.seat.m4a` | A swing! |
+| 🤖 | `park.crane.seat~2.m4a` | Swing, swing, swing! |
+| 🤖 | `park.crane.slide.m4a` | A big slide! |
+| 🤖 | `park.crane.slide~2.m4a` | Wheee! A slide! |
+| 🤖 | `park.crane.sandbox.m4a` | A sandbox! |
+| 🤖 | `park.crane.sandbox~2.m4a` | Sand to dig in! |
+| 🤖 | `park.crane.done.m4a` | We built a playground! Wow! |
+| 🤖 | `park.crane.done~2.m4a` | What a super playground, {name}! |
+| 🤖 | `park.paint.intro.m4a` | Let's paint the playground! Pick a color! |
+| 🤖 | `park.paint.hint.m4a` | Drag a paint can... onto the slide! |
+| 🤖 | `park.paint.hint~2.m4a` | Which color do you like? Paint the swings! |
+| 🤖 | `park.paint.done.m4a` | What a bright playground! |
+| 🤖 | `park.paint.done~2.m4a` | So colorful! Bear loves it! |
+| 🤖 | `park.deco.intro.m4a` | Let's make it fun! Balloons, flags, and more! |
+| 🤖 | `park.deco.hint.m4a` | Drag a balloon... onto the playground! |
+| 🤖 | `park.deco.hint~2.m4a` | Put a flag on the slide! |
+| 🤖 | `park.deco.balloon.m4a` | A balloon! |
+| 🤖 | `park.deco.flag.m4a` | A flag! |
+| 🤖 | `park.deco.ball.m4a` | A ball! |
+| 🤖 | `park.deco.bucket.m4a` | A bucket! |
+| 🤖 | `park.deco.done.m4a` | What a fun playground! |
+| 🤖 | `park.deco.done~2.m4a` | It looks wonderful! |
+| 🤖 | `park.play.intro.m4a` | Bear, come and play! |
+| 🤖 | `park.play.hint.m4a` | Tap the slide... or the swing! |
+| 🤖 | `park.play.hint~2.m4a` | Where should Bear play? Tap it! |
+| 🤖 | `park.play.slide.m4a` | Up, up, up... and wheee! |
+| 🤖 | `park.play.slide~2.m4a` | Down the slide, Bear! |
+| 🤖 | `park.play.swing.m4a` | Swing high, Bear! |
+| 🤖 | `park.play.swing~2.m4a` | Back and forth... and back and forth! |
+| 🤖 | `park.play.sand.m4a` | Dig, dig, dig in the sand! |
+| 🤖 | `park.play.sand~2.m4a` | Sandy paws! Dig, dig, dig! |
+| 🤖 | `park.play.cheer.m4a` | Bear loves his playground! |
+| 🤖 | `park.play.cheer~2.m4a` | What a happy Bear! Great building, {name}! |
+| 🤖 | `park.again.m4a` | Should we build another playground? |
+| 🤖 | `park.again~2.m4a` | Want to build one more? |
 
 ## Police car
 

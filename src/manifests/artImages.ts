@@ -1065,6 +1065,58 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 110,
     "height": 110
   },
+  "playground.deco-ball": {
+    "width": 110,
+    "height": 110
+  },
+  "playground.deco-balloon": {
+    "width": 100,
+    "height": 190
+  },
+  "playground.deco-bucket": {
+    "width": 110,
+    "height": 120
+  },
+  "playground.deco-flag": {
+    "width": 90,
+    "height": 160
+  },
+  "playground.sandbox": {
+    "width": 280,
+    "height": 120
+  },
+  "playground.slide": {
+    "width": 380,
+    "height": 320
+  },
+  "playground.step-play": {
+    "width": 90,
+    "height": 90
+  },
+  "playground.sticker-balloon": {
+    "width": 240,
+    "height": 240
+  },
+  "playground.sticker-sandbox": {
+    "width": 240,
+    "height": 240
+  },
+  "playground.sticker-slide": {
+    "width": 240,
+    "height": 240
+  },
+  "playground.sticker-swing": {
+    "width": 240,
+    "height": 240
+  },
+  "playground.swing-frame": {
+    "width": 360,
+    "height": 330
+  },
+  "playground.swing-seat": {
+    "width": 90,
+    "height": 230
+  },
   "policecar.body": {
     "width": 682,
     "height": 283
@@ -1714,6 +1766,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 340
   },
   "ui.tile-pizza": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-playground": {
     "width": 340,
     "height": 340
   },

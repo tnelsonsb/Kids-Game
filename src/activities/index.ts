@@ -15,3 +15,4 @@ import './monster-truck';
 import './race-car';
 import './police-car';
 import './bear-house';
+import './playground';

@@ -144,7 +144,11 @@ src/
                      (Crane: tower + jib + trolley + hook on a cable; a block hangs from the hook,
                      follows the finger, snaps onto its ghost on the House; tap = crane takes it
                      there), paint + decorate = the SHARED decorate steps on the House,
-                     MoveInStep (Bear jumps down, hops to the door, waves from the window).
+                     MoveInStep (Bear jumps down, hops to the door, waves from the window),
+                     PlayStep (playground: tap the slide / swing / sandbox and Bear plays on it;
+                     spots are recipe data), bearMoves.ts (Bear's jump + hops, shared). A job
+                     without the dump truck: MixStep first sends the digger off with the pile
+                     (Site.sendDiggerAway).
                      House (core/construction/House.ts) is a Buildable like the garage's Vehicle.
                      All five engines extend scenes/ActivityScene and use the shared widgets.
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
@@ -170,6 +174,9 @@ src/
                      the shared words are "garage.*" in manifests/voiceLines.ts
                      sharedLayout.ts = shared spots (SIDE_BINS, CHEF_SPOT) kitchen + garage use
                      bear-house/ = a JobRecipe (world: construction), "Build Bear a house"
+                     playground/ = a JobRecipe: dig → mix → pour → crane (swing set, swing, slide,
+                     sandbox) → paint → decorate → play. Art: scripts/make-playground-art.py
+                     (group "playground"; vehicles, dirt and cement stay in "construction")
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -326,8 +333,9 @@ offline packaging, before going native):
    vehicles are made only when a step needs them (Bear sits in the first one); vehicles
    that drive off the stage are hidden (OFF_STAGE in Site.ts). Shared pieces it added:
    core/ui/HoldButton (also the blender), core/decorate (also the garage).
-   Later job ideas: a road (dig, gravel, steamroller, paint lines), a playground (dig,
-   pour, crane a slide and swings), a tall tower (crane stacks floors). Length tuning
+   Job 2 (Dec 2026) "Build a playground" (7 steps, ends with Bear playing on the slide,
+   swing and sandbox). Later job ideas: a road (dig, gravel, steamroller, paint lines), a
+   tall tower (crane stacks floors). Length tuning
    knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
 11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
    Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.

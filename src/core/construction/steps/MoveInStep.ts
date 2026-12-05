@@ -1,14 +1,10 @@
 import Phaser from 'phaser';
 import { app } from '../../../app/context';
-import { setBaseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
-import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
+import { confettiBurst, sparkleBurst } from '../../fx/particles';
+import { hopBear, jumpBear } from '../bearMoves';
 import type { MoveInStepConfig } from '../types';
 import { ConstructionStep } from './ConstructionStep';
-
-type P = { x: number; y: number };
-/** How far Bear gets with each hop. */
-const HOP = 110;
 
 /**
  * BEAR MOVES IN (the happy ending to watch): Bear jumps down from the crane's cab,
@@ -44,7 +40,7 @@ export class MoveInStep extends ConstructionStep<MoveInStepConfig> {
 
     scene.time.delayedCall(400, () => {
       app.audio.playSfx('boing');
-      this.jump(from, cfg.land, 900, cfg.walkScale, () => this.hopTo(doorFoot, () => this.goIn(door!)));
+      jumpBear(scene, bear, from, cfg.land, 900, cfg.walkScale, () => hopBear(scene, bear, doorFoot, () => this.goIn(door!)));
     });
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
@@ -60,58 +56,6 @@ export class MoveInStep extends ConstructionStep<MoveInStepConfig> {
       const w = house.toWorld(cfg.window.x, cfg.window.y - 40);
       this.ctx.hand.showTap(w.x, w.y);
     });
-  }
-
-  /** A jump along an arc, growing or shrinking to `scale`. */
-  private jump(from: P, to: P, ms: number, scale: number, done: () => void): void {
-    const { scene } = this;
-    const c = this.site.bear.container;
-    const s0 = c.scaleX;
-    const t = { v: 0 };
-    const height = Math.max(120, (from.y - to.y) * -0.3 + 160);
-    scene.tweens.add({
-      targets: t,
-      v: 1,
-      duration: ms,
-      ease: 'Sine.easeInOut',
-      onUpdate: () => {
-        c.setPosition(Phaser.Math.Linear(from.x, to.x, t.v), Phaser.Math.Linear(from.y, to.y, t.v) - Math.sin(t.v * Math.PI) * height);
-        c.setScale(Phaser.Math.Linear(s0, scale, t.v));
-      },
-      onComplete: () => {
-        setBaseScale(c, scale);
-        squash(scene, c, 0.15);
-        puff(scene, to.x, to.y + 60 * scale, 0xd9c6a8, 6);
-        app.audio.playSfx('thud', { volume: 0.6 });
-        done();
-      },
-    });
-  }
-
-  /** Little hops along the ground to a spot. */
-  private hopTo(to: P, done: () => void): void {
-    const { scene } = this;
-    const c = this.site.bear.container;
-    const from = { x: c.x, y: c.y };
-    const n = Math.max(1, Math.ceil(Phaser.Math.Distance.Between(from.x, from.y, to.x, to.y) / HOP));
-    let i = 0;
-    const hop = () => {
-      const a = { x: Phaser.Math.Linear(from.x, to.x, i / n), y: Phaser.Math.Linear(from.y, to.y, i / n) };
-      const b = { x: Phaser.Math.Linear(from.x, to.x, (i + 1) / n), y: Phaser.Math.Linear(from.y, to.y, (i + 1) / n) };
-      const t = { v: 0 };
-      app.audio.playSfx('tick', { pitch: 1 + (i % 2) * 0.2 });
-      scene.tweens.add({
-        targets: t,
-        v: 1,
-        duration: 260,
-        onUpdate: () => c.setPosition(Phaser.Math.Linear(a.x, b.x, t.v), Phaser.Math.Linear(a.y, b.y, t.v) - Math.sin(t.v * Math.PI) * 40),
-        onComplete: () => {
-          if (++i < n) hop();
-          else done();
-        },
-      });
-    };
-    hop();
   }
 
   /** Knock, knock... in he goes, and up he pops in the window, waving. */

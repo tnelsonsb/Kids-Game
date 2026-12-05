@@ -1,5 +1,7 @@
 import type Phaser from 'phaser';
+import { app } from '../../app/context';
 import { addArt } from '../art';
+import { puff } from '../fx/particles';
 import { VIEW_EDGE } from '../layout';
 import { PuppetBear } from '../ui/PuppetBear';
 import { Crane } from './Crane';
@@ -79,6 +81,37 @@ export class Site {
       if (!this.bearSeated) this.excavator.seat(this.bear);
     }
     return this.excavator;
+  }
+
+  /**
+   * The digger's job is done (in a job without the dump truck): its bucket scoops up the
+   * leftover dirt pile, and it trundles off to the left. `done` once it's out of sight.
+   */
+  sendDiggerAway(done: () => void): void {
+    const ex = this.excavator;
+    if (!ex) return done();
+    const scene = this.scene;
+    const leave = () => {
+      ex.goRest();
+      app.audio.playSfx('rumble');
+      ex.driveTo(OFF_STAGE.left, 2600, done);
+    };
+    const pile = this.pile;
+    if (!pile?.visible) return leave();
+    ex.swingTo({ x: pile.x, y: pile.y }, 700, () => {
+      ex.setFull(true);
+      app.audio.playSfx('scrape');
+      puff(scene, pile.x, pile.y + 40, 0xb9773f, 8);
+      const sy = pile.scaleY;
+      scene.tweens.add({
+        targets: pile,
+        scaleY: 0,
+        alpha: 0,
+        duration: 350,
+        onComplete: () => pile.setVisible(false).setScale(pile.scaleX, sy).setAlpha(1),
+      });
+      scene.time.delayedCall(300, leave);
+    });
   }
 
   /** The dump truck (off the right edge until it drives in). */

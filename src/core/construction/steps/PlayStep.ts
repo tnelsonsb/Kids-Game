@@ -1,0 +1,236 @@
+import Phaser from 'phaser';
+import { app } from '../../../app/context';
+import { squash } from '../../fx/juice';
+import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
+import { hopBear, jumpBear } from '../bearMoves';
+import type { PlaySpot, PlayStepConfig } from '../types';
+import { ConstructionStep } from './ConstructionStep';
+
+type P = { x: number; y: number };
+/** How far the swing swings (degrees each way), and how many times. */
+const SWING_ANGLE = 28;
+const SWINGS = 3;
+/** Sand flying in the sandbox. */
+const SAND = 0xf3d38a;
+
+/**
+ * PLAY ON THE PLAYGROUND (the happy ending): Bear jumps down from the crane's cab.
+ * Tapping the slide, the swing or the sandbox sends him to play on it: up the ladder
+ * and whoosh down the slide, swing high, dig in the sand. Once he's played on
+ * everything: a cheer, then the sticker. He keeps playing whenever the child taps.
+ */
+export class PlayStep extends ConstructionStep<PlayStepConfig> {
+  private busy = true;
+  private played = new Set<number>();
+  /** The seats already made to swing from their top edge. */
+  private hung = new Set<Phaser.GameObjects.Image>();
+
+  start(): void {
+    const { scene, cfg } = this;
+    const site = this.site;
+    const bear = site.bear;
+    if (cfg.voice.intro) app.voice.say(cfg.voice.intro, { interrupt: false });
+
+    // Out of the crane's cab, onto the stage (same spot, so nothing jumps).
+    const crane = site.getCrane();
+    const from = crane.bearSpot(bear);
+    crane.container.remove(bear.container);
+    scene.add.existing(bear.container);
+    bear.container.setPosition(from.x, from.y).setDepth(130);
+    scene.time.delayedCall(400, () => {
+      app.audio.playSfx('boing');
+      jumpBear(scene, bear, from, cfg.land, 900, cfg.walkScale, () => {
+        bear.wave(1200);
+        this.busy = false;
+      });
+    });
+
+    this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
+      const pt = this.stagePoint(p);
+      const i = cfg.spots.findIndex((s) => this.inArea(s, pt));
+      if (i < 0) {
+        // A tap on Bear himself: a happy hop.
+        const c = bear.container;
+        if (!this.busy && Phaser.Math.Distance.Between(pt.x, pt.y, c.x, c.y - 60) < 110) {
+          bear.hop();
+          app.audio.playSfx('boing', { pitch: 1.2 });
+        }
+        return;
+      }
+      if (this.busy) return;
+      this.ctx.hand.hide();
+      this.play(i);
+    });
+
+    // The hand points at something Bear hasn't played on yet (or anything, after).
+    this.ctx.setHint(() => {
+      if (this.busy) return;
+      const left = cfg.spots.findIndex((_, i) => !this.played.has(i));
+      const s = cfg.spots[left < 0 ? 0 : left];
+      const m = this.site.house.toWorld(s.area.x + s.area.w / 2, s.area.y + s.area.h / 2);
+      this.ctx.hand.showTap(m.x, m.y);
+      if (cfg.voice.hint) app.voice.say(cfg.voice.hint);
+    });
+  }
+
+  private inArea(s: PlaySpot, pt: P): boolean {
+    const l = this.site.house.toLocal(pt.x, pt.y);
+    const a = s.area;
+    return l.x > a.x && l.x < a.x + a.w && l.y > a.y && l.y < a.y + a.h;
+  }
+
+  private world(p: P): P {
+    return this.site.house.toWorld(p.x, p.y);
+  }
+
+  private play(i: number): void {
+    const s = this.cfg.spots[i];
+    this.busy = true;
+    if (s.voice) app.voice.say(s.voice);
+    const done = () => this.onPlayed(i);
+    if (s.kind === 'slide') this.slide(s, done);
+    else if (s.kind === 'swing') this.swing(s, done);
+    else this.dig(s, done);
+  }
+
+  private onPlayed(i: number): void {
+    this.played.add(i);
+    this.busy = false;
+    if (this.played.size < this.cfg.spots.length || !this.beginEnding()) return;
+    // He's played on everything: a big cheer, then the sticker.
+    const { scene, cfg } = this;
+    const bear = this.site.bear;
+    bear.happy();
+    const m = this.site.house.middle;
+    sparkleBurst(scene, m.x, m.y, 30);
+    confettiBurst(scene, m.x, m.y - 200);
+    app.audio.playSfx('cheer');
+    app.haptics.play('success');
+    if (cfg.cheer) app.voice.say(cfg.cheer);
+    scene.time.delayedCall(3400, () => this.finish());
+  }
+
+  /** Up the ladder, then whoosh down the slide. */
+  private slide(s: Extract<PlaySpot, { kind: 'slide' }>, done: () => void): void {
+    const { scene } = this;
+    const bear = this.site.bear;
+    const c = bear.container;
+    hopBear(scene, bear, this.world(s.ladder), () => {
+      const top = this.world(s.top);
+      const steps = 4;
+      let n = 0;
+      const climb = () => {
+        app.audio.playSfx('tick', { pitch: 1 + n * 0.12 });
+        const from = { x: c.x, y: c.y };
+        scene.tweens.add({
+          targets: c,
+          x: Phaser.Math.Linear(from.x, top.x, 1 / (steps - n)),
+          y: Phaser.Math.Linear(from.y, top.y, 1 / (steps - n)),
+          duration: 230,
+          ease: 'Quad.easeOut',
+          onComplete: () => (++n < steps ? climb() : whee()),
+        });
+      };
+      const whee = () => {
+        const [a, b, cc, d] = s.chute.map((p) => this.world(p));
+        const curve = new Phaser.Curves.CubicBezier(new Phaser.Math.Vector2(a.x, a.y), new Phaser.Math.Vector2(b.x, b.y), new Phaser.Math.Vector2(cc.x, cc.y), new Phaser.Math.Vector2(d.x, d.y));
+        const t = { v: 0 };
+        app.audio.playSfx('whoosh');
+        bear.wave(900);
+        scene.tweens.add({
+          targets: t,
+          v: 1,
+          duration: 950,
+          ease: 'Quad.easeIn',
+          onUpdate: () => {
+            const p = curve.getPoint(t.v);
+            c.setPosition(p.x, p.y).setAngle(Math.sin(t.v * Math.PI) * 18);
+          },
+          onComplete: () => {
+            c.setAngle(0);
+            squash(scene, c, 0.18);
+            puff(scene, d.x + 30, d.y + 40, 0xd9c6a8, 6);
+            app.audio.playSfx('boing');
+            bear.happy();
+            scene.time.delayedCall(900, done);
+          },
+        });
+      };
+      climb();
+    });
+  }
+
+  /** Onto the seat, swing high (the seat swings from its top edge), then hop off. */
+  private swing(s: Extract<PlaySpot, { kind: 'swing' }>, done: () => void): void {
+    const { scene } = this;
+    const bear = this.site.bear;
+    const c = bear.container;
+    const seat = this.site.house.block(s.seat);
+    if (!seat) return done();
+    if (!this.hung.has(seat)) {
+      // Hang it from its top edge so it swings like a real swing.
+      seat.setOrigin(0.5, 0).setY(seat.y - seat.displayHeight / 2);
+      this.hung.add(seat);
+    }
+    const length = seat.displayHeight - 20;
+    /** Where Bear sits, for the seat at angle a (degrees). */
+    const sitAt = (a: number): P => {
+      const pivot = this.world({ x: seat.x, y: seat.y });
+      const r = Phaser.Math.DegToRad(a);
+      // (Bear's middle is about 150 of his own units above where he sits.)
+      return { x: pivot.x - Math.sin(r) * length, y: pivot.y + Math.cos(r) * length - 150 * c.scaleY };
+    };
+    hopBear(scene, bear, this.world(s.ground), () => {
+      jumpBear(scene, bear, { x: c.x, y: c.y }, sitAt(0), 450, c.scaleX, () => {
+        const t = { a: 0 };
+        let n = 0;
+        const follow = () => {
+          seat.setAngle(t.a);
+          const p = sitAt(t.a);
+          c.setPosition(p.x, p.y).setAngle(t.a);
+        };
+        const swingOnce = () => {
+          const to = n % 2 === 0 ? SWING_ANGLE : -SWING_ANGLE;
+          if (n % 2 === 0) app.audio.playSfx('whoosh', { volume: 0.5, pitch: 1.3 });
+          scene.tweens.add({
+            targets: t,
+            a: n === SWINGS * 2 ? 0 : to,
+            duration: n === 0 || n === SWINGS * 2 ? 450 : 750,
+            ease: 'Sine.easeInOut',
+            onUpdate: follow,
+            onComplete: () => {
+              if (n++ < SWINGS * 2) return swingOnce();
+              seat.setAngle(0);
+              c.setAngle(0);
+              bear.wave(900);
+              jumpBear(scene, bear, { x: c.x, y: c.y }, this.world(s.ground), 500, c.scaleX, () => scene.time.delayedCall(300, done));
+            },
+          });
+        };
+        bear.happy();
+        swingOnce();
+      });
+    });
+  }
+
+  /** Into the sandbox: dig, dig, dig, with sand flying. */
+  private dig(s: Extract<PlaySpot, { kind: 'sandbox' }>, done: () => void): void {
+    const { scene } = this;
+    const bear = this.site.bear;
+    const at = this.world(s.sit);
+    hopBear(scene, bear, at, () => {
+      let n = 0;
+      const scoop = () => {
+        bear.hop(22);
+        puff(scene, at.x + (n % 2 ? 70 : -70), at.y + 30, SAND, 8);
+        app.audio.playSfx('scrape', { volume: 0.6, pitch: 1.2 + (n % 2) * 0.2 });
+        if (++n < 5) scene.time.delayedCall(380, scoop);
+        else {
+          bear.happy();
+          scene.time.delayedCall(1100, done);
+        }
+      };
+      scoop();
+    });
+  }
+}

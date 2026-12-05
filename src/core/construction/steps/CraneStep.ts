@@ -154,7 +154,7 @@ export class CraneStep extends ConstructionStep<CraneStepConfig> {
       ease: 'Back.easeOut',
       onComplete: () => {
         block.destroy();
-        const placed = this.site.house.place(b.key, b.at, b.paint);
+        const placed = this.site.house.place(b.key, b.at, b.paint, b.id);
         squash(scene, placed, 0.12);
         puff(scene, t.x, t.y + placed.displayHeight / 2, 0xd9c6a8, 8);
         app.audio.playSfx('clunk');

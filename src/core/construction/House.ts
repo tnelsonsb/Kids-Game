@@ -15,11 +15,11 @@ type P = { x: number; y: number };
  */
 export class House implements Buildable {
   readonly container: Phaser.GameObjects.Container;
-  private inside: Phaser.GameObjects.Image;
+  private inside?: Phaser.GameObjects.Image;
   private paintables: Phaser.GameObjects.Image[] = [];
   private stickers: Phaser.GameObjects.Container;
-  /** Every block and decoration put on so far, by picture key (the move-in looks for the door). */
-  readonly stuck: Array<{ key: string; img: Phaser.GameObjects.Image }> = [];
+  /** Every block and decoration put on so far, by picture key (the move-in looks for the door) and block id. */
+  readonly stuck: Array<{ key: string; id?: string; img: Phaser.GameObjects.Image }> = [];
   color: number;
   painted = false;
 
@@ -30,9 +30,12 @@ export class House implements Buildable {
     this.container = scene.add.container(spec.at.x, spec.at.y).setDepth(55);
     setBaseScale(this.container, 1);
     this.color = spec.primer;
-    this.inside = addArt(scene, spec.inside.at.x, spec.inside.at.y, spec.inside.key).setVisible(false);
     this.stickers = scene.add.container(0, 0);
-    this.container.add([this.inside, this.stickers]);
+    if (spec.inside) {
+      this.inside = addArt(scene, spec.inside.at.x, spec.inside.at.y, spec.inside.key).setVisible(false);
+      this.container.add(this.inside);
+    }
+    this.container.add(this.stickers);
   }
 
   get middle(): P {
@@ -40,21 +43,26 @@ export class House implements Buildable {
   }
 
   /** A block is on (no animation): it goes under the decorations. */
-  place(key: string, at: P, paint = false): Phaser.GameObjects.Image {
-    this.inside.setVisible(true);
+  place(key: string, at: P, paint = false, id?: string): Phaser.GameObjects.Image {
+    this.inside?.setVisible(true);
     const img = addArt(this.scene, at.x, at.y, key);
     if (paint) {
       img.setTint(this.color);
       this.paintables.push(img);
     }
     this.container.addAt(img, this.container.getIndex(this.stickers));
-    this.stuck.push({ key, img });
+    this.stuck.push({ key, id, img });
     return img;
+  }
+
+  /** The block the crane put on with this id. */
+  block(id: string): Phaser.GameObjects.Image | undefined {
+    return this.stuck.find((s) => s.id === id)?.img;
   }
 
   /** Bear goes inside: just in front of the inside wall, behind the walls (he peeks out of a window). */
   takeIn(bear: PuppetBear, at: P, scale: number): void {
-    this.container.addAt(bear.container, this.container.getIndex(this.inside) + 1);
+    this.container.addAt(bear.container, this.inside ? this.container.getIndex(this.inside) + 1 : 0);
     bear.container.setPosition(at.x, at.y).setScale(scale).setAlpha(1);
     setBaseScale(bear.container, scale);
   }

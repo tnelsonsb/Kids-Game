@@ -26,15 +26,21 @@ export class MixStep extends ConstructionStep<MixStepConfig> {
     const mixer = site.getMixer();
     const park = this.ctx.recipe.site.mixerPark;
     if (cfg.voice.intro) app.voice.say(cfg.voice.intro, { interrupt: false });
-    mixer.seat(site.bear);
-    // Backing in: beep, beep, beep.
-    const beeps = scene.time.addEvent({ delay: 420, repeat: 5, callback: () => app.audio.playSfx('beep') });
-    mixer.driveTo(park.x, 2400, () => {
-      beeps.remove();
-      squash(scene, mixer.container, 0.06);
-      if (cfg.arrive) app.voice.say(cfg.arrive, { interrupt: false });
-      this.busy = false;
-    });
+    const backIn = () => {
+      mixer.seat(site.bear);
+      // Backing in: beep, beep, beep.
+      const beeps = scene.time.addEvent({ delay: 420, repeat: 5, callback: () => app.audio.playSfx('beep') });
+      mixer.driveTo(park.x, 2400, () => {
+        beeps.remove();
+        squash(scene, mixer.container, 0.06);
+        if (cfg.arrive) app.voice.say(cfg.arrive, { interrupt: false });
+        this.busy = false;
+      });
+    };
+    // A job without the dump truck still has the digger here: it takes the leftover
+    // dirt away first (Bear drives it off, then comes back in the mixer).
+    if (site.excavator?.container.visible) site.sendDiggerAway(backIn);
+    else backIn();
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.busy || this.isEnding) return;
