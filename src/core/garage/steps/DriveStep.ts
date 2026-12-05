@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, setBaseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
+import { VIEW_EDGE } from '../../layout';
 import { Vehicle } from '../Vehicle';
 import { GarageStep } from './GarageStep';
 import { type DriveControl, type DriveSpecial, makeSpecial } from './specials';
@@ -61,7 +62,7 @@ export class DriveStep extends GarageStep {
     });
 
     // Lane markings that slide past.
-    for (let x = -100; x < 1800; x += 240) {
+    for (let x = VIEW_EDGE.left - 100; x < VIEW_EDGE.right + 200; x += 240) {
       this.dashes.push(scene.add.rectangle(x, d.roadY, 110, 16, 0xffffff, 0.85).setDepth(60));
     }
 
@@ -142,23 +143,23 @@ export class DriveStep extends GarageStep {
     }
     for (const dash of this.dashes) {
       dash.x -= dx;
-      if (dash.x < -160) dash.x += this.dashes.length * 240;
+      if (dash.x < VIEW_EDGE.left - 160) dash.x += this.dashes.length * 240;
     }
     for (const s of this.scenery) s.x -= dx * 0.8;
-    this.scenery = this.scenery.filter((s) => (s.x < -300 ? (s.destroy(), false) : true));
+    this.scenery = this.scenery.filter((s) => (s.x < VIEW_EDGE.left - 300 ? (s.destroy(), false) : true));
     this.special?.update(dx, dt);
 
     // Something new to drive past every so often (it keeps rolling behind the sticker too).
     if (this.distance > this.nextScenery && (this.state === 'driving' || this.state === 'leaving')) {
       this.nextScenery = this.distance + Phaser.Math.Between(420, 760);
       const key = Phaser.Utils.Array.GetRandom(this.recipe.drive.scenery);
-      const img = addArt(this.scene, 1950, this.recipe.drive.roadY - 115, key).setOrigin(0.5, 1).setDepth(40);
+      const img = addArt(this.scene, VIEW_EDGE.right + 350, this.recipe.drive.roadY - 115, key).setOrigin(0.5, 1).setDepth(40);
       this.scenery.push(img);
     }
     // The special moment comes up.
     if (this.state === 'driving' && this.distance > 1500 && !this.special) {
       this.special = makeSpecial(this.control(), this.recipe.drive.special);
-      this.special.spawn(1950);
+      this.special.spawn(VIEW_EDGE.right + 350);
       this.state = 'arriving';
     }
     if (this.state === 'arriving' && this.special) {
@@ -234,7 +235,7 @@ export class DriveStep extends GarageStep {
       scene.tweens.add({ targets: this, speed: TOP_SPEED, duration: 900, ease: 'Sine.easeIn' });
       scene.tweens.add({
         targets: this.vehicle.container,
-        x: 2100,
+        x: VIEW_EDGE.right + 500,
         duration: 1700,
         ease: 'Cubic.easeIn',
         onComplete: () => this.done(),

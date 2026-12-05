@@ -13,7 +13,8 @@ rules, all met) and PRIVACY.md.
 - Only a Mac (Xcode) can turn `ios/` into an app file: a GitHub Actions Mac builds it in the
   cloud and uploads it to TestFlight (`.github/workflows/ios-testflight.yml`, started by hand).
   One-time Apple + GitHub setup and how to install: TESTFLIGHT.md.
-- The app is **iPad only**, **landscape only**, full screen, status bar hidden, iPadOS 16 or newer.
+- The app runs on **iPad and iPhone**, **landscape only**, full screen, status bar hidden, iOS 16 or newer.
+  (Once a version with iPhone support is on the store, Apple doesn't allow removing it again.)
   Saves use the app's own storage (Capacitor Preferences), which iPadOS never clears.
 - Version: `MARKETING_VERSION` (1.0) and `CURRENT_PROJECT_VERSION` (the build number: must go
   up by one for every upload) in `ios/App/App.xcodeproj/project.pbxproj`.
@@ -74,6 +75,8 @@ Data collection: **No, we do not collect data from this app.** Result: "Data Not
 ## Screenshots
 - iPad 13-inch screenshots are required: 2064 x 2752 or 2048 x 2732, landscape is fine
   (2752 x 2064 / 2732 x 2048). Up to 10; 3 to 5 is plenty.
+- With iPhone support, iPhone 6.9-inch screenshots are required too: 1320 x 2868, landscape
+  2868 x 1320 (or 6.5-inch 2778 x 1284).
 - Real gameplay only, no words over them aimed at kids. Ideas: pizza toppings, Bear eating,
   painting the fire truck, the crane lifting the roof, the sticker book.
 - They can be made on the PC from the browser version at that exact size.

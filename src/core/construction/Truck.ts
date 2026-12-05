@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
+import { VIEW_EDGE } from '../layout';
 import type { PuppetBear } from '../ui/PuppetBear';
 
 type P = { x: number; y: number };
 
-/** Is a vehicle standing at this x anywhere near the stage (1600 wide, plus its own length)? */
+/** Is a vehicle standing at this x anywhere on screen (the widest one, plus its own length)? */
 export function onStage(x: number): boolean {
-  return x > -500 && x < 2100;
+  return x > VIEW_EDGE.left - 500 && x < VIEW_EDGE.right + 500;
 }
 
 /** Bear's size in a truck's cab. */

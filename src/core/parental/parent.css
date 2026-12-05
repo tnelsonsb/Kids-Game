@@ -219,3 +219,29 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- phones held sideways (short screens): a wider, flatter keypad so it all fits ---- */
+@media (max-height: 500px) {
+  #parent-root .pr-panel {
+    padding: 12px 18px;
+  }
+  #parent-root .pr-gate {
+    width: min(560px, 100%);
+  }
+  #parent-root .pr-sub {
+    margin-bottom: 6px;
+  }
+  #parent-root .pr-challenge {
+    margin: 2px 0 6px;
+  }
+  #parent-root .pr-dots {
+    margin-bottom: 8px;
+  }
+  #parent-root .pr-pad {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  #parent-root .pr-pad button {
+    height: 52px;
+  }
+}

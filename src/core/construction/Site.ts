@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { addArt } from '../art';
+import { VIEW_EDGE } from '../layout';
 import { PuppetBear } from '../ui/PuppetBear';
 import { Crane } from './Crane';
 import { DumpTruck } from './DumpTruck';
@@ -9,10 +10,10 @@ import { Mixer } from './Mixer';
 import type { JobRecipe } from './types';
 
 /**
- * Just past the edges of the stage, where vehicles wait before driving in and go when
+ * Just past the edges of the widest screen (layout.ts VIEW_EDGE), where vehicles wait before driving in and go when
  * they leave (far enough that even the excavator's long arm is out of sight).
  */
-export const OFF_STAGE = { left: -1000, right: 2300 };
+export const OFF_STAGE = { left: VIEW_EDGE.left - 1000, right: VIEW_EDGE.right + 700 };
 
 /**
  * THE BUILDING LOT: what stays on screen from one step to the next. The plot in the

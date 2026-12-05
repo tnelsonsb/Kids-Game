@@ -29,8 +29,8 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run preview`: serve `dist/` on port 4173 (service worker active on localhost).
 - `npm run build:app`: the App Store build (mode `app`: no service worker) into `dist-app/`, then
   `cap sync ios` copies it into the Capacitor iPad project `ios/` (SPM, no CocoaPods). Native saves
-  and haptics are picked in services/index.ts with `Capacitor.isNativePlatform()`. The app is iPad-only,
-  landscape-only (ios/App/App/Info.plist). Listing draft + reviewer notes: APP_STORE.md.
+  and haptics are picked in services/index.ts with `Capacitor.isNativePlatform()`. The app runs on iPad and
+  iPhone (TARGETED_DEVICE_FAMILY "1,2"), landscape-only (ios/App/App/Info.plist). Listing draft + reviewer notes: APP_STORE.md.
   The app is built on a GitHub Actions Mac and uploaded to TestFlight by
   .github/workflows/ios-testflight.yml (manual "Run workflow"; API-key automatic signing,
   build number = run number; secrets + setup in TESTFLIGHT.md). The owner has no Mac.
@@ -181,7 +181,11 @@ src/
   (finale house, hold-to-quit house) goes back to the CURRENT world's mini-hub. Use `this.useIdleHint(...)` and
   `this.hand.showTap/showDrag` for hints.
 - **Coordinates**: always the 1600×1200 design stage (`DESIGN`). Never use screen pixels.
-  Keep interactive things well inside the stage; the background bleeds beyond it.
+  Keep interactive things well inside the stage; the background bleeds beyond it. Phones
+  (about 2.2 : 1) show far more on the sides: `VIEW_EDGE` (layout.ts) is the widest screen's
+  edge, so things that enter or leave "off screen" go beyond it; backgrounds get mirrored
+  sides there (Backdrop.ts addWings). Keep suns and other one-off details away from the
+  outer 320 px of a 2000-wide background, or the mirror doubles them.
 - **Art**: always `addArt(scene, x, y, key)` (never `scene.add.image` for manifest art) so sizes
   come from `manifests/images.ts` and juice animations know the base scale.
   New art: add a flat drawing to `art/flat/<group>/` and run `npm run draw-art`; its size comes
@@ -329,6 +333,13 @@ offline packaging, before going native):
    Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.
    PC prep done (Dec 2026): Capacitor 9 + ios/ project, app build mode, native saves/haptics,
    icon + launch screen, privacy.html on the website, APP_STORE.md listing draft. Store name "Theo's Game",
-   new mixed icon. Cloud build workflow written. Next: owner's one-time setup (TESTFLIGHT.md),
-   first TestFlight build on the iPad, screenshots, submit.
+   new mixed icon. Cloud build workflow works: build 5 (Dec 2026) is on the iPad through TestFlight.
+   The archive is built UNSIGNED and signed for the App Store only at export (signing the archive
+   wants a development profile, which needs registered devices; there are none). Next: play-test
+   the app on the iPad, screenshots, submit.
+   iPhone support (Dec 2026, for the next update): device family iPad + iPhone, wide-screen
+   edges (VIEW_EDGE), mirrored background sides, compact parent keypad on short screens.
+   Stuck-touch fix: the palm filter never swallows a touch's lift, and installStuckTouchGuard
+   frees a touch the game still thinks is down (a palm + finger landing together used to
+   leave the whole game deaf: "home button / hub tiles froze").
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

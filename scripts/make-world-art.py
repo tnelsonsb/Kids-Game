@@ -170,9 +170,9 @@ flowers = ''.join(
 home = svg(2000, 1400, (
     '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#d8f3ff"/></linearGradient></defs>'
     '<rect width="2000" height="1400" fill="url(#sky)"/>'
-    '<circle cx="1660" cy="250" r="150" fill="#ffe680" opacity="0.5"/>'
-    f'<circle cx="1660" cy="250" r="105" fill="#ffd84d" stroke="{INK}" stroke-width="9"/>'
-    + cloud(240, 170, 1.1) + cloud(820, 110, 0.9) + cloud(1200, 260, 0.7)
+    '<circle cx="1360" cy="250" r="150" fill="#ffe680" opacity="0.5"/>'
+    f'<circle cx="1360" cy="250" r="105" fill="#ffd84d" stroke="{INK}" stroke-width="9"/>'
+    + cloud(240, 170, 1.1) + cloud(820, 110, 0.9) + cloud(1540, 300, 0.7)
     + f'<path d="M-20 820 Q300 640 700 790 Q1100 900 1450 740 Q1750 620 2020 760 L2020 1400 L-20 1400 Z" fill="#a8e27a" stroke="{INK}" stroke-width="8"/>'
     f'<path d="M-20 980 Q420 860 900 960 Q1400 1060 2020 920 L2020 1400 L-20 1400 Z" fill="#7fcc52" stroke="{INK}" stroke-width="8"/>'
     f'<path d="M760 1400 Q860 1200 1000 1110 Q1110 1030 1100 975 Q1125 950 1150 975 Q1190 1050 1090 1150 Q970 1240 900 1400 Z" fill="#ffe2a8" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'

@@ -31,7 +31,7 @@ import { installDebugOverlay } from './platform/debugOverlay';
 import { installFirstTapUnlock } from './platform/firstTapUnlock';
 import { installPageGuards } from './platform/pageGuards';
 import { readSafeArea } from './platform/safeArea';
-import { installTouchFilter } from './platform/touchFilter';
+import { installStuckTouchGuard, installTouchFilter } from './platform/touchFilter';
 import { createServices } from './services';
 
 const status = { offline: 'checking…' };
@@ -100,6 +100,7 @@ async function start(): Promise<void> {
     scene: [BootScene, HomeScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
   });
 
+  installStuckTouchGuard(game);
   installDebugOverlay(game, () => ({
     version: app.version,
     scale: String(RENDER_SCALE),

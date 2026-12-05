@@ -68,7 +68,7 @@ def bg_site():
     return svg(2000, 1400, (
         '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#dff5ff"/></linearGradient></defs>'
         '<rect width="2000" height="1400" fill="url(#sky)"/>'
-        f'<circle cx="1700" cy="230" r="90" fill="#ffe066" stroke="{INK}" stroke-width="7"/>'
+        f'<circle cx="1400" cy="230" r="90" fill="#ffe066" stroke="{INK}" stroke-width="7"/>'
         + ''.join(f'<g transform="translate({x} {y}) scale({s})"><path d="M-90 30 Q-100 -20 -50 -24 Q-36 -70 10 -60 Q50 -80 74 -36 Q120 -30 110 30 Z" fill="#fff" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/></g>'
                   for x, y, s in ((420, 230, 1.1), (1150, 170, 0.9), (760, 380, 0.7)))
         + f'<path d="M0 720 Q240 560 520 680 Q760 580 1000 690 Q1300 560 1560 680 Q1800 600 2000 700 L2000 820 L0 820 Z" fill="#9fdc7c" stroke="{INK}" stroke-width="7"/>'

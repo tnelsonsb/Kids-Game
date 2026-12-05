@@ -25,3 +25,14 @@ function computeRenderScale(): number {
 }
 
 export const RENDER_SCALE = computeRenderScale();
+
+/**
+ * THE WIDEST SCREEN we plan for: an iPhone held sideways is about 2.17 : 1 (an iPad is
+ * 4:3 = 1.33). On wider screens the stage stays the same and more of the world shows
+ * on the left and right, so anything that enters or leaves "off screen" (a truck
+ * driving away, scenery rolling past) has to start or end beyond these edges.
+ */
+export const WIDEST_ASPECT = 2.2;
+const HALF_VIEW = (DESIGN.height * WIDEST_ASPECT) / 2;
+/** Stage x of the left and right edges of the widest screen (-520 and 2120). */
+export const VIEW_EDGE = { left: DESIGN.cx - HALF_VIEW, right: DESIGN.cx + HALF_VIEW } as const;
