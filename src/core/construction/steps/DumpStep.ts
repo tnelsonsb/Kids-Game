@@ -119,7 +119,7 @@ export class DumpStep extends ConstructionStep<DumpStepConfig> {
     if (!site.heap) site.heap = addArt(scene, cfg.heap.x, cfg.heap.y, key).setDepth(85);
     else site.heap.setTexture(key);
     squash(scene, site.heap, 0.12);
-    puff(scene, cfg.heap.x, cfg.heap.y + 40, 0xc9935a, 6);
+    puff(scene, cfg.heap.x, cfg.heap.y + 40, cfg.dust ?? 0xc9935a, 6);
     app.audio.playSfx('thud', { volume: 0.7 });
     app.haptics.play('light');
   }
@@ -128,7 +128,7 @@ export class DumpStep extends ConstructionStep<DumpStepConfig> {
   private tumble(): void {
     const { scene, cfg } = this;
     const from = this.site.getTruck().hinge;
-    const clod = addArt(scene, from.x + Phaser.Math.Between(-10, 20), from.y - 30, 'construction.clod').setDepth(88);
+    const clod = addArt(scene, from.x + Phaser.Math.Between(-10, 20), from.y - 30, cfg.clod ?? 'construction.clod').setDepth(88);
     scene.tweens.add({
       targets: clod,
       x: cfg.heap.x + Phaser.Math.Between(-60, 60),

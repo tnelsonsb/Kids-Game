@@ -204,7 +204,8 @@ function styleFile(svg: string, gentle = false): string {
     const small = Math.min(box.w, box.h);
     if (small < (gentle ? 40 : 12)) return [n];
     // Walls, floors and counters that fill the whole picture stay flat (shading them looks odd).
-    if (gentle && box.w > 900) return [n];
+    // (So do long strips anywhere, like the road layers: a shine on them looks like a smear.)
+    if ((gentle && box.w > 900) || box.w > 1800) return [n];
     let colors: number[][];
     const g = fill.match(/^url\(#([^)]+)\)$/);
     if (g) colors = grads[g[1]] ?? [];

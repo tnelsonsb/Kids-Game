@@ -9,6 +9,7 @@ import { DumpTruck } from './DumpTruck';
 import { Excavator } from './Excavator';
 import { House } from './House';
 import { Mixer } from './Mixer';
+import { Road } from './Road';
 import type { JobRecipe } from './types';
 
 /**
@@ -39,6 +40,8 @@ export class Site {
   truck?: DumpTruck;
   mixer?: Mixer;
   crane?: Crane;
+  /** The road across the lot (a road job). */
+  road?: Road;
   private _bear?: PuppetBear;
 
   constructor(
@@ -48,6 +51,9 @@ export class Site {
     const s = recipe.site;
     const first = recipe.steps.find((st) => st.type === 'dig');
     this.plot = addArt(scene, s.plot.x, s.plot.y, first ? first.stages[0] : 'construction.pit').setDepth(50);
+    // A job that neither digs nor pours (the road) has no hole in the middle.
+    if (!recipe.steps.some((st) => st.type === 'dig' || st.type === 'pour')) this.plot.setVisible(false);
+    if (s.road) this.road = new Road(scene, s.road);
     this.house = new House(scene, recipe.house);
   }
 

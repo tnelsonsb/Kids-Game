@@ -1153,6 +1153,86 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 154,
     "height": 58
   },
+  "pool.deco-beachball": {
+    "width": 110,
+    "height": 110
+  },
+  "pool.deco-duck": {
+    "width": 120,
+    "height": 100
+  },
+  "pool.deco-lifering": {
+    "width": 120,
+    "height": 120
+  },
+  "pool.deco-palm": {
+    "width": 180,
+    "height": 260
+  },
+  "pool.deco-shell": {
+    "width": 120,
+    "height": 100
+  },
+  "pool.deco-starfish": {
+    "width": 120,
+    "height": 110
+  },
+  "pool.diving-board": {
+    "width": 330,
+    "height": 170
+  },
+  "pool.float-ring": {
+    "width": 170,
+    "height": 70
+  },
+  "pool.hose": {
+    "width": 380,
+    "height": 200
+  },
+  "pool.pool-ladder": {
+    "width": 130,
+    "height": 180
+  },
+  "pool.pool-shell": {
+    "width": 600,
+    "height": 340
+  },
+  "pool.pool-water": {
+    "width": 470,
+    "height": 86
+  },
+  "pool.ripple": {
+    "width": 180,
+    "height": 50
+  },
+  "pool.step-fill": {
+    "width": 90,
+    "height": 90
+  },
+  "pool.step-swim": {
+    "width": 90,
+    "height": 90
+  },
+  "pool.sticker-diving": {
+    "width": 240,
+    "height": 240
+  },
+  "pool.sticker-duck": {
+    "width": 240,
+    "height": 240
+  },
+  "pool.sticker-float": {
+    "width": 240,
+    "height": 240
+  },
+  "pool.sticker-pool": {
+    "width": 240,
+    "height": 240
+  },
+  "pool.umbrella": {
+    "width": 260,
+    "height": 320
+  },
   "racecar.body": {
     "width": 710,
     "height": 139
@@ -1352,6 +1432,114 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "rainbow.topping-star": {
     "width": 110,
     "height": 110
+  },
+  "road.bed-gravel": {
+    "width": 412,
+    "height": 160
+  },
+  "road.car-body": {
+    "width": 330,
+    "height": 150
+  },
+  "road.car-seat": {
+    "width": 80,
+    "height": 80
+  },
+  "road.deco-bench": {
+    "width": 180,
+    "height": 120
+  },
+  "road.deco-cone": {
+    "width": 100,
+    "height": 120
+  },
+  "road.deco-lamp": {
+    "width": 130,
+    "height": 300
+  },
+  "road.deco-light": {
+    "width": 100,
+    "height": 280
+  },
+  "road.deco-sign": {
+    "width": 110,
+    "height": 220
+  },
+  "road.deco-tree": {
+    "width": 170,
+    "height": 240
+  },
+  "road.gravel-1": {
+    "width": 300,
+    "height": 200
+  },
+  "road.gravel-2": {
+    "width": 300,
+    "height": 200
+  },
+  "road.gravel-3": {
+    "width": 300,
+    "height": 200
+  },
+  "road.gravel-clod": {
+    "width": 70,
+    "height": 56
+  },
+  "road.painter-body": {
+    "width": 360,
+    "height": 260
+  },
+  "road.road-bed": {
+    "width": 2700,
+    "height": 220
+  },
+  "road.road-gravel": {
+    "width": 2700,
+    "height": 220
+  },
+  "road.road-lines": {
+    "width": 2700,
+    "height": 220
+  },
+  "road.road-smooth": {
+    "width": 2700,
+    "height": 220
+  },
+  "road.roller-body": {
+    "width": 410,
+    "height": 300
+  },
+  "road.roller-drum": {
+    "width": 176,
+    "height": 176
+  },
+  "road.step-drive": {
+    "width": 90,
+    "height": 90
+  },
+  "road.step-lines": {
+    "width": 90,
+    "height": 90
+  },
+  "road.step-roll": {
+    "width": 90,
+    "height": 90
+  },
+  "road.sticker-cone": {
+    "width": 240,
+    "height": 240
+  },
+  "road.sticker-road": {
+    "width": 240,
+    "height": 240
+  },
+  "road.sticker-steamroller": {
+    "width": 240,
+    "height": 240
+  },
+  "road.sticker-traffic-light": {
+    "width": 240,
+    "height": 240
   },
   "sandwich.bg-dining": {
     "width": 2000,
@@ -1781,11 +1969,19 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-pool": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-race-car": {
     "width": 340,
     "height": 340
   },
   "ui.tile-rainbow-pizza": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-road": {
     "width": 340,
     "height": 340
   },

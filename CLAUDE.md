@@ -141,7 +141,8 @@ src/
                      (bucket follows the finger, scrape the mound), LoadStep (scoops pile → truck,
                      counted aloud with common.count.*), DumpStep (hold the big button or the
                      truck: bed tips, dirt slides into a heap), MixStep (swirl anywhere: drum spins),
-                     PourStep (cement lands in the hole under the finger; hole → floor), CraneStep
+                     PourStep (starts pouring by itself right after the mix, then cement lands in the
+                     hole under the finger; hole → floor), CraneStep
                      (Crane: tower + jib + trolley + hook on a cable; a block hangs from the hook,
                      follows the finger, snaps onto its ghost on the House; tap = crane takes it
                      there), paint + decorate = the SHARED decorate steps on the House,
@@ -178,6 +179,17 @@ src/
                      playground/ = a JobRecipe: dig → mix → pour → crane (swing set, swing, slide,
                      sandbox) → paint → decorate → play. Art: scripts/make-playground-art.py
                      (group "playground"; vehicles, dirt and cement stay in "construction")
+                     road/ = a JobRecipe with NO plot (site.road instead: Road.ts lays layers in
+                     pieces, setCrop copies of one long picture): dump gravel → RollStep
+                     (steamroller: gravel → smooth) → RollStep (line painter) → decorate →
+                     TrafficStep (Bear drives his car round and round; taps send more cars, tap a
+                     car = honk). RoadVehicle.ts = roller / painter / car from a RoadVehicleSpec.
+                     Art: scripts/make-road-art.py (group "road")
+                     pool/ = a JobRecipe: dig → mix → pour (ends as the tiled pool-shell) →
+                     FillStep (hose arcs water in, starts by itself, water rises) → crane
+                     (diving board, ladder, umbrella) → paint → decorate → play (PlayStep spot
+                     kinds dive / float / rest; PuppetBear.swim() hides his legs in the water).
+                     Art: scripts/make-pool-art.py (group "pool")
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -337,8 +349,10 @@ offline packaging, before going native):
    After painting, the lot turns into a garden (construction.bg-site-done on the
    decorate step; a step's `backdrop` carries on to the later steps; Site.tidyUp clears dirt).
    Job 2 (Dec 2026) "Build a playground" (7 steps, ends with Bear playing on the slide,
-   swing and sandbox). Later job ideas: a road (dig, gravel, steamroller, paint lines), a
-   tall tower (crane stacks floors). Length tuning
+   swing and sandbox). Jobs 3 + 4 (Dec 2026): "Build a road" (dump gravel, steamroller,
+   line painter, decorate, traffic) and "Build a swimming pool" (dig, mix, pour, fill with
+   the hose, crane, paint, decorate, Bear dives / floats / rests). Later job idea: a tall
+   tower (crane stacks floors). Length tuning
    knobs: rubDistance, scoops, holdMs, spinDistance, pourMs in the recipe.
 11. App Store version: Capacitor wrap, icon + launch screen, native storage/audio/haptics,
    Kids Category checklist (KIDS_CATEGORY.md). Owner has an Apple Developer account, no Mac.
@@ -353,4 +367,17 @@ offline packaging, before going native):
    Stuck-touch fix: the palm filter never swallows a touch's lift, and installStuckTouchGuard
    frees a touch the game still thinks is down (a palm + finger landing together used to
    leave the whole game deaf: "home button / hub tiles froze").
+12. FARM world (next, after the iPad test of M11 + jobs 3-4): fourth Home tile. Ideas to pick
+   from: feed the animals (drag the right food to each: carrot → bunny, bone → dog, hay → cow;
+   any food is fine, the right one gets a bigger cheer), plant → water → grow → pick (seeds in
+   rows, hold the watering can, veggies pop up, pick into a basket), milk/eggs collecting,
+   tractor rides (reuses RoadVehicle), wash the muddy pig (CoverageGrid rubbing), animal
+   sounds on tap. Likely a FARM ENGINE like construction (a Farm site that persists between
+   steps; jobs as recipes), Bear in overalls, mostly shared widgets.
+13. NUMBERS AND PUZZLES for ages 2-3 (brainstorm, not decided): count-along (tap each duck,
+   voice counts 1-2-3, max 5), shape sorter (drag circle/square/triangle into the right hole,
+   magnets generous), big chunky jigsaw (2-4 pieces with ghost outlines, picture = a vehicle
+   or food from the game), color sorting (red things in the red bucket), matching pairs with
+   cards always face-up for 2-year-olds, "which one is bigger", feed Bear N berries. Still no
+   wrong answers: a wrong drop just slides back with a gentle "try the other one!".
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

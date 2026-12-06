@@ -12,6 +12,8 @@ import { ConstructionStep } from './ConstructionStep';
 const MAX_BLOBS = 36;
 const CEMENT = 0xb8bec6;
 const INK = 0x4a2c1d;
+/** How long the cement pours by itself at the start (ms), sweeping across the hole. */
+const AUTO_MS = 1300;
 
 type P = { x: number; y: number };
 
@@ -20,6 +22,8 @@ type P = { x: number; y: number };
  * landing in the hole right under the finger (it can only land IN the hole, so it's
  * never wrong). Sliding moves the stream along; tapping pours a little. The hole fills
  * up, picture by picture, into a smooth flat floor for the house.
+ * The pour STARTS BY ITSELF (straight after the mixing), sweeping across the hole, so
+ * the child sees what happens; then the hand says "your turn: touch the hole".
  */
 export class PourStep extends ConstructionStep<PourStepConfig> {
   private hold!: HoldButton;
@@ -31,6 +35,8 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
   private lastBlob = 0;
   private lastSound = 0;
   private busy = false;
+  /** Time left of the pour-by-itself at the start (ms). */
+  private auto = 0;
 
   start(): void {
     const { scene, cfg } = this;
@@ -44,8 +50,11 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
     if (Math.abs(mixer.x - park.x) > 5) {
       this.busy = true;
       mixer.seat(this.site.bear);
-      mixer.driveTo(park.x, 2000, () => (this.busy = false));
-    }
+      mixer.driveTo(park.x, 2000, () => {
+        this.busy = false;
+        this.startAuto();
+      });
+    } else this.startAuto();
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
       if (this.busy || this.isEnding) return;
@@ -59,7 +68,7 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
     });
     this.onInput('pointerup', () => {
       this.aiming = false;
-      this.hold.release();
+      if (this.auto <= 0) this.hold.release(); // (still pouring by itself: keep going)
     });
 
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
@@ -69,12 +78,17 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
       this.blobs.forEach((b) => b.destroy());
     });
     this.ctx.setHint((count) => {
-      if (this.busy) return;
+      if (this.busy || this.auto > 0) return;
       const f = this.floor;
-      const w = this.cfg.floor.halfWidth * 0.8;
-      this.ctx.hand.showDrag({ x: f.x - w, y: f.y }, { x: f.x + w, y: f.y });
+      this.ctx.hand.showTap(f.x, f.y);
       if (cfg.voice.hint && (count === 1 || count % 2 === 0)) app.voice.say(cfg.voice.hint);
     });
+  }
+
+  /** The cement starts pouring by itself (the hold counts it like a press). */
+  private startAuto(): void {
+    this.auto = AUTO_MS;
+    this.hold.press();
   }
 
   /** The middle of the bottom of the hole (on the stage). */
@@ -93,6 +107,23 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
   private update(time: number, delta: number): void {
     if (this.busy || this.isEnding) return;
     const mixer = this.site.getMixer();
+    if (this.auto > 0) {
+      // Pouring by itself: the stream sweeps from one end of the hole to the other
+      // (unless the child has already taken over with a finger).
+      this.auto -= delta;
+      if (!this.aiming) {
+        const f = this.floor;
+        const w = this.cfg.floor.halfWidth * 0.85;
+        this.target = { x: f.x - w + (1 - Math.max(0, this.auto) / AUTO_MS) * 2 * w, y: f.y };
+      }
+      if (this.auto <= 0 && !this.aiming) {
+        this.hold.release();
+        // Your turn! Show where to touch.
+        const f = this.floor;
+        this.ctx.hand.showTap(f.x, f.y);
+        if (this.cfg.voice.hint) app.voice.say(this.cfg.voice.hint, { interrupt: false });
+      }
+    }
     const on = this.hold.tick(delta);
     mixer.aimChute(on ? this.target : undefined);
     this.stream.clear();

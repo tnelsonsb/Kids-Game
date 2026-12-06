@@ -104,6 +104,7 @@ export class MixStep extends ConstructionStep<MixStepConfig> {
     app.haptics.play('success');
     this.site.bear.happy();
     if (cfg.voice.done) app.voice.say(cfg.voice.done);
-    scene.time.delayedCall(1800, () => this.finish());
+    // (Short: the pour starts by itself right after, so the child sees what's next.)
+    scene.time.delayedCall(1100, () => this.finish());
   }
 }

@@ -7,11 +7,14 @@ import { PaintStep } from '../decorate/PaintStep';
 import { CraneStep } from './steps/CraneStep';
 import { DigStep } from './steps/DigStep';
 import { DumpStep } from './steps/DumpStep';
+import { FillStep } from './steps/FillStep';
 import { LoadStep } from './steps/LoadStep';
 import { MixStep } from './steps/MixStep';
 import { MoveInStep } from './steps/MoveInStep';
 import { PlayStep } from './steps/PlayStep';
 import { PourStep } from './steps/PourStep';
+import { RollStep } from './steps/RollStep';
+import { TrafficStep } from './steps/TrafficStep';
 import type { JobRecipe, JobStepConfig } from './types';
 
 /**
@@ -29,6 +32,9 @@ const STEP_TYPES: { [T in JobStepConfig['type']]: (ctx: JobContext, cfg: Extract
   decorate: (ctx, cfg) => new AccessoryStep(ctx, cfg, ctx.site.house),
   movein: (ctx, cfg) => new MoveInStep(ctx, cfg),
   play: (ctx, cfg) => new PlayStep(ctx, cfg),
+  roll: (ctx, cfg) => new RollStep(ctx, cfg),
+  fill: (ctx, cfg) => new FillStep(ctx, cfg),
+  traffic: (ctx, cfg) => new TrafficStep(ctx, cfg),
 };
 
 /**

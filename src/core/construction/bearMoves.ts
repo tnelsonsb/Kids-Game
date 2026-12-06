@@ -14,12 +14,24 @@ const HOP = 110;
  * a cab, and little hops along the ground. Shared by the move-in and the playground.
  */
 
-/** A jump along an arc, growing or shrinking to `scale`, landing with a puff of dust. */
-export function jumpBear(scene: Phaser.Scene, bear: PuppetBear, from: P, to: P, ms: number, scale: number, done: () => void): void {
+/**
+ * A jump along an arc, growing or shrinking to `scale`, landing with a puff of dust
+ * (`land` changes that: a splash of water, say; `height` = how high the arc goes).
+ */
+export function jumpBear(
+  scene: Phaser.Scene,
+  bear: PuppetBear,
+  from: P,
+  to: P,
+  ms: number,
+  scale: number,
+  done: () => void,
+  land: { dust?: number; sfx?: string; height?: number } = {},
+): void {
   const c = bear.container;
   const s0 = c.scaleX;
   const t = { v: 0 };
-  const height = Math.max(120, (from.y - to.y) * -0.3 + 160);
+  const height = land.height ?? Math.max(120, (from.y - to.y) * -0.3 + 160);
   scene.tweens.add({
     targets: t,
     v: 1,
@@ -32,8 +44,8 @@ export function jumpBear(scene: Phaser.Scene, bear: PuppetBear, from: P, to: P, 
     onComplete: () => {
       setBaseScale(c, scale);
       squash(scene, c, 0.15);
-      puff(scene, to.x, to.y + 60 * scale, 0xd9c6a8, 6);
-      app.audio.playSfx('thud', { volume: 0.6 });
+      puff(scene, to.x, to.y + 60 * scale, land.dust ?? 0xd9c6a8, 6);
+      app.audio.playSfx(land.sfx ?? 'thud', { volume: 0.6 });
       done();
     },
   });

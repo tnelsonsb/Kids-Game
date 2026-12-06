@@ -8,6 +8,8 @@ const NECK_Y = -70;
 const SHOULDER_X = 112;
 const SHOULDER_Y = -24;
 const REST_ARM = 18; // paws resting on the table, a little inward
+/** How much of his body shows when he swims (from the top). */
+const SWIM_CUT = 0.58;
 
 /**
  * THE BEAR CUSTOMER: drawn as shaded puppet pieces (scripts/draw-art.ts → images/bear/)
@@ -163,6 +165,21 @@ export class PuppetBear {
   nose(): { x: number; y: number } {
     const m = this.head.getWorldTransformMatrix();
     return { x: m.tx, y: m.ty - 88 * this.container.scaleY };
+  }
+
+  /**
+   * In the water (a pool): only his top half shows, his legs are under the water.
+   * (His body picture is cut off at the waist; `false` puts his legs back.)
+   */
+  swim(on: boolean): void {
+    const f = this.body.frame;
+    if (on) this.body.setCrop(0, 0, f.width, f.height * SWIM_CUT);
+    else this.body.setCrop();
+  }
+
+  /** Where his waist is (in his own units, from his middle): the water line when he swims. */
+  get waistY(): number {
+    return this.body.y - this.body.displayHeight * this.body.originY + this.body.displayHeight * SWIM_CUT;
   }
 
   /** A little hop in his seat. */

@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 681.
+Recorded by you so far: **0** of 773.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -538,6 +538,66 @@ Recorded by you so far: **0** of 681.
 | 🤖 | `policecar.again.m4a` | Should we build another police car? |
 | 🤖 | `policecar.again~2.m4a` | Want to build one more? |
 
+## Pool
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `pool.name.m4a` | The swimming pool! |
+| 🤖 | `pool.intro.m4a` | Let's build a swimming pool for Bear! |
+| 🤖 | `pool.intro~2.m4a` | Hard hats on! We are building a pool! Splash, splash! |
+| 🤖 | `pool.dig.intro.m4a` | First, we dig a big hole! Move the bucket... over the dirt! |
+| 🤖 | `pool.dig.done.m4a` | What a big hole! Just right for a pool! |
+| 🤖 | `pool.dig.done~2.m4a` | Super digging, {name}! |
+| 🤖 | `pool.pour.intro.m4a` | Now let's pour the cement... into the hole! |
+| 🤖 | `pool.pour.done.m4a` | Look! A real swimming pool! |
+| 🤖 | `pool.pour.done~2.m4a` | All smooth! Now it needs water! |
+| 🤖 | `pool.fill.intro.m4a` | Let's fill it up with water! Here comes the hose! |
+| 🤖 | `pool.fill.hint.m4a` | Touch the pool... and splash in the water! |
+| 🤖 | `pool.fill.hint~2.m4a` | Slide your finger... fill it up, up, up! |
+| 🤖 | `pool.fill.done.m4a` | The pool is full of water! Splash! |
+| 🤖 | `pool.fill.done~2.m4a` | All full! Great job, {name}! |
+| 🤖 | `pool.crane.intro.m4a` | Up goes the crane! Lift it... onto its shadow! |
+| 🤖 | `pool.crane.hint.m4a` | Move it... onto its shadow! |
+| 🤖 | `pool.crane.hint~2.m4a` | Slide your finger... and build the pool! |
+| 🤖 | `pool.crane.board.m4a` | A diving board! Boing, boing! |
+| 🤖 | `pool.crane.board~2.m4a` | A diving board! |
+| 🤖 | `pool.crane.ladder.m4a` | A ladder! |
+| 🤖 | `pool.crane.ladder~2.m4a` | A ladder, to climb out! |
+| 🤖 | `pool.crane.umbrella.m4a` | A big umbrella! |
+| 🤖 | `pool.crane.umbrella~2.m4a` | An umbrella, for the shade! |
+| 🤖 | `pool.crane.done.m4a` | What a super swimming pool! |
+| 🤖 | `pool.crane.done~2.m4a` | We built a pool! Wow! |
+| 🤖 | `pool.paint.intro.m4a` | Let's paint the pool! Pick a color! |
+| 🤖 | `pool.paint.hint.m4a` | Drag a paint can... onto the diving board! |
+| 🤖 | `pool.paint.hint~2.m4a` | Which color do you like? Paint the umbrella! |
+| 🤖 | `pool.paint.done.m4a` | So bright and pretty! |
+| 🤖 | `pool.paint.done~2.m4a` | What lovely colors! Bear loves it! |
+| 🤖 | `pool.deco.intro.m4a` | Let's make it fun! A duck, a beach ball, and more! |
+| 🤖 | `pool.deco.hint.m4a` | Drag the duck... into the pool! |
+| 🤖 | `pool.deco.hint~2.m4a` | Put a beach ball by the pool! |
+| 🤖 | `pool.deco.done.m4a` | What a beautiful pool! |
+| 🤖 | `pool.deco.done~2.m4a` | All ready for swimming! Great job, {name}! |
+| 🤖 | `pool.deco.duck.m4a` | A little duck! Quack, quack! |
+| 🤖 | `pool.deco.duck~2.m4a` | A rubber duck! |
+| 🤖 | `pool.deco.beachball.m4a` | A beach ball! |
+| 🤖 | `pool.deco.palm.m4a` | A palm tree! |
+| 🤖 | `pool.deco.lifering.m4a` | A swim ring! |
+| 🤖 | `pool.deco.starfish.m4a` | A starfish! |
+| 🤖 | `pool.deco.shell.m4a` | A seashell! |
+| 🤖 | `pool.play.intro.m4a` | Bear wants to swim! Where should he go? |
+| 🤖 | `pool.play.hint.m4a` | Tap the diving board... or the water! |
+| 🤖 | `pool.play.hint~2.m4a` | Where should Bear swim? Tap it! |
+| 🤖 | `pool.play.dive.m4a` | Boing, boing... SPLASH! |
+| 🤖 | `pool.play.dive~2.m4a` | Up on the diving board! |
+| 🤖 | `pool.play.float.m4a` | Floating in the water! Splish, splash! |
+| 🤖 | `pool.play.float~2.m4a` | In he goes! |
+| 🤖 | `pool.play.rest.m4a` | A little rest in the shade! |
+| 🤖 | `pool.play.rest~2.m4a` | Ahh, nice and cool! |
+| 🤖 | `pool.play.cheer.m4a` | Bear loves his swimming pool! |
+| 🤖 | `pool.play.cheer~2.m4a` | What a splashy day! Great job, {name}! |
+| 🤖 | `pool.again.m4a` | Should we build another pool? |
+| 🤖 | `pool.again~2.m4a` | Want to build one more? |
+
 ## Race car
 
 | Voice | File name | Words |
@@ -641,6 +701,48 @@ Recorded by you so far: **0** of 681.
 | 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
 | 🤖 | `rainbow.again~2.m4a` | Want to make another rainbow pizza? |
 | 🤖 | `rainbow.again~3.m4a` | Should we make more magic pizza? |
+
+## Road
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `road.name.m4a` | The road! |
+| 🤖 | `road.intro.m4a` | Let's build a road! Vroom, vroom! |
+| 🤖 | `road.intro~2.m4a` | Hard hats on! We are building a brand new road! |
+| 🤖 | `road.dump.intro.m4a` | Here comes the dump truck... full of gravel! |
+| 🤖 | `road.dump.hint.m4a` | Push the big green button... and hold it! |
+| 🤖 | `road.dump.hint~2.m4a` | Hold the button... out comes the gravel! |
+| 🤖 | `road.dump.done.m4a` | Crunch, crunch! A big pile of gravel! |
+| 🤖 | `road.dump.done~2.m4a` | All the gravel is out! Great job! |
+| 🤖 | `road.roll.intro.m4a` | Here comes the steamroller! Squish the gravel... nice and flat! |
+| 🤖 | `road.roll.hint.m4a` | Slide your finger... and roll, roll, roll! |
+| 🤖 | `road.roll.hint~2.m4a` | Roll the steamroller... all the way along! |
+| 🤖 | `road.roll.done.m4a` | So smooth and flat! Super rolling! |
+| 🤖 | `road.roll.done~2.m4a` | What a smooth road, {name}! |
+| 🤖 | `road.lines.intro.m4a` | Now let's paint the lines! Here comes the line painter! |
+| 🤖 | `road.lines.hint.m4a` | Slide your finger... paint the lines! |
+| 🤖 | `road.lines.hint~2.m4a` | Drive along... and paint, paint, paint! |
+| 🤖 | `road.lines.done.m4a` | Look at those yellow lines! |
+| 🤖 | `road.lines.done~2.m4a` | The lines are painted! Great job! |
+| 🤖 | `road.deco.intro.m4a` | Let's make the road pretty! Signs, trees, lamps, and more! |
+| 🤖 | `road.deco.hint.m4a` | Drag a tree... next to the road! |
+| 🤖 | `road.deco.hint~2.m4a` | Put a sign by the road! |
+| 🤖 | `road.deco.done.m4a` | What a beautiful road! |
+| 🤖 | `road.deco.done~2.m4a` | The road is ready! Super job, {name}! |
+| 🤖 | `road.deco.cone.m4a` | A cone! |
+| 🤖 | `road.deco.sign.m4a` | A sign! |
+| 🤖 | `road.deco.tree.m4a` | A tree! |
+| 🤖 | `road.deco.lamp.m4a` | A street lamp! |
+| 🤖 | `road.deco.light.m4a` | A traffic light! Red, yellow, green! |
+| 🤖 | `road.deco.light~2.m4a` | A traffic light! |
+| 🤖 | `road.deco.bench.m4a` | A bench! |
+| 🤖 | `road.drive.intro.m4a` | The road is open! Here comes Bear... beep, beep! |
+| 🤖 | `road.drive.hint.m4a` | Tap the road... here comes another car! |
+| 🤖 | `road.drive.hint~2.m4a` | Tap a car... and it goes beep, beep! |
+| 🤖 | `road.drive.done.m4a` | What a busy road! Beep, beep! |
+| 🤖 | `road.drive.done~2.m4a` | Bear loves the new road! Great job, {name}! |
+| 🤖 | `road.again.m4a` | Build another road? |
+| 🤖 | `road.again~2.m4a` | Let's build it again! |
 
 ## Sandwich
 

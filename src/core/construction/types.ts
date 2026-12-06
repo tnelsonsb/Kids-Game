@@ -29,6 +29,34 @@ export interface SiteLayout {
   mixerPark: Point;
   /** The foot of the tower crane's tower (on the ground). */
   crane: Point;
+  /** A job that builds a road: the road runs right across the lot (see RoadSpec). */
+  road?: RoadSpec;
+}
+
+/**
+ * THE ROAD across the lot: one long picture per layer (dirt bed, gravel, smooth, lines),
+ * all the same size, centered at (stage middle, y). Steps lay the next layer down bit by
+ * bit, in `segments` pieces across the stage.
+ */
+export interface RoadSpec {
+  y: number;
+  /** The first layer, there from the start (the dug road bed). */
+  base: string;
+  /** How many pieces each new layer is laid in (across the stage). */
+  segments: number;
+}
+
+/** A road vehicle (steamroller, line painter, little car): a body, wheels that roll, Bear's seat. */
+export interface RoadVehicleSpec {
+  /** Its body picture, and where the middle of that picture goes (0, 0 = the ground under its middle). */
+  body: { key: string; at: Point };
+  /** Something drawn BEHIND Bear (a car seat), optional. */
+  back?: { key: string; at: Point };
+  /** Wheels and drums: picture, middle, radius (how fast it turns), size. */
+  wheels: Array<{ key: string; at: Point; radius: number; scale?: number }>;
+  /** Where Bear's middle goes when he sits in it, and his size there. */
+  driver: Point;
+  driverScale: number;
 }
 
 /**
@@ -121,6 +149,61 @@ export interface DumpStepConfig extends JobStepBase {
   tilt: number;
   /** Dirt to show in the bed if the truck arrives empty (a job without loading). */
   fullDirt: string;
+  /** The clumps that tumble out, and the color of their dust (default: dirt). Gravel for a road. */
+  clod?: string;
+  dust?: number;
+}
+
+/**
+ * ROLL: a road vehicle drives along the road under the finger (slide or tap anywhere),
+ * and the road changes where its tool passes: the steamroller squashes gravel smooth,
+ * the line painter leaves the yellow lines. Done once it has been over the whole road.
+ */
+export interface RollStepConfig extends JobStepBase {
+  type: 'roll';
+  vehicle: RoadVehicleSpec;
+  /** Where the vehicle's ground is (stage y; on the road). */
+  groundY: number;
+  /** The layer it lays down, and how far in front of (+) or behind (-) its middle it does it. */
+  layer: string;
+  toolX: number;
+  /** A layer laid all at once when the step starts (the dumped gravel spreading out), optional. */
+  spread?: string;
+  /** Its sound while moving, and the dust color where it works. */
+  sound: string;
+  dust: number;
+}
+
+/**
+ * FILL: water from the hose arcs into the pool where the finger is (touching anywhere
+ * works; it can only land IN the pool), and the water rises. Starts by itself.
+ */
+export interface FillStepConfig extends JobStepBase {
+  type: 'fill';
+  /** The hose picture and where it lies; the nozzle tip the water comes out of (stage). */
+  hose: { key: string; at: Point; nozzle: Point };
+  /** The water picture and where its middle is when full (stage). */
+  water: { key: string; at: Point };
+  /** Where water can land: the middle of the pool and how far it reaches. */
+  pool: { at: Point; rx: number; ry: number };
+  /** How long to fill (in total, ms of touching). */
+  fillMs: number;
+}
+
+/**
+ * TRAFFIC: Bear drives along the new road in a little car; each tap sends another car
+ * along (any color), tapping a car makes it honk and hop. After a few: the green check.
+ */
+export interface TrafficStepConfig extends JobStepBase {
+  type: 'traffic';
+  car: RoadVehicleSpec;
+  /** The two lanes (stage y of the cars' ground): one goes right, the other left. */
+  lanes: [number, number];
+  /** Car colors to pick from. */
+  colors: number[];
+  /** How many cars before the green check appears. */
+  carsForCheck: number;
+  honk: string;
 }
 
 /** MIX: the cement mixer backs in; swirling the finger spins its drum to mix the cement. */
@@ -211,6 +294,16 @@ export type PlaySpot = { area: { x: number; y: number; w: number; h: number }; v
   | { kind: 'swing'; seat: string; ground: Point }
   /** Hop into the sandbox at `sit` and dig: sand flies. */
   | { kind: 'sandbox'; sit: Point }
+  /**
+   * Round the pool to the foot of the diving board (`foot`, on the ground), up onto it
+   * (`back`, its end over the ground) and out to its `tip`;
+   * bounce, and SPLASH into the water at `water`; swim to `exit` and climb out to `ground`.
+   */
+  | { kind: 'dive'; foot: Point; back: Point; tip: Point; water: Point; exit: Point; ground: Point }
+  /** Jump into the water at `water` in a swim ring, float from side to side (`swim`), climb out at `exit`. */
+  | { kind: 'float'; ring: string; water: Point; swim: [Point, Point]; exit: Point; ground: Point }
+  /** Hop to `sit` (in the shade) and have a happy rest. */
+  | { kind: 'rest'; sit: Point }
 );
 
 /**
@@ -226,6 +319,8 @@ export interface PlayStepConfig extends JobStepBase {
   spots: PlaySpot[];
   /** Said when he has played on everything. */
   cheer?: string;
+  /** In the water: the ripple round his waist (a pool job). */
+  ripple?: string;
 }
 
 export type JobStepConfig =
@@ -238,7 +333,10 @@ export type JobStepConfig =
   | PaintJobStepConfig
   | DecorateJobStepConfig
   | MoveInStepConfig
-  | PlayStepConfig;
+  | PlayStepConfig
+  | RollStepConfig
+  | FillStepConfig
+  | TrafficStepConfig;
 
 export interface JobRecipe extends ActivityBasics {
   site: SiteLayout;
