@@ -125,6 +125,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 412,
     "height": 160
   },
+  "construction.bg-site-done": {
+    "width": 2000,
+    "height": 1400
+  },
   "construction.bg-site": {
     "width": 2000,
     "height": 1400

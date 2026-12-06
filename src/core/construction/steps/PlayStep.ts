@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { squash } from '../../fx/juice';
 import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
+import { doneButton } from '../../ui/DoneButton';
 import { hopBear, jumpBear } from '../bearMoves';
 import type { PlaySpot, PlayStepConfig } from '../types';
 import { ConstructionStep } from './ConstructionStep';
@@ -16,14 +17,16 @@ const SAND = 0xf3d38a;
 /**
  * PLAY ON THE PLAYGROUND (the happy ending): Bear jumps down from the crane's cab.
  * Tapping the slide, the swing or the sandbox sends him to play on it: up the ladder
- * and whoosh down the slide, swing high, dig in the sand. Once he's played on
- * everything: a cheer, then the sticker. He keeps playing whenever the child taps.
+ * and whoosh down the slide, swing high, dig in the sand. After his first go the
+ * green check appears (one is enough; the owner's choice, Dec 2026): tapping it, or
+ * playing on everything, ends with a cheer, then the sticker.
  */
 export class PlayStep extends ConstructionStep<PlayStepConfig> {
   private busy = true;
   private played = new Set<number>();
   /** The seats already made to swing from their top edge. */
   private hung = new Set<Phaser.GameObjects.Image>();
+  private button?: Phaser.GameObjects.Image;
 
   start(): void {
     const { scene, cfg } = this;
@@ -62,9 +65,15 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
       this.play(i);
     });
 
-    // The hand points at something Bear hasn't played on yet (or anything, after).
+    // The hand points at something to play on, then (after his first go) at the check.
     this.ctx.setHint(() => {
       if (this.busy) return;
+      // After his first go: point at the check (he can still play on the rest).
+      if (this.button) {
+        this.ctx.hand.showTap(this.button.x, this.button.y);
+        app.voice.say('common.doneHint');
+        return;
+      }
       const left = cfg.spots.findIndex((_, i) => !this.played.has(i));
       const s = cfg.spots[left < 0 ? 0 : left];
       const m = this.site.house.toWorld(s.area.x + s.area.w / 2, s.area.y + s.area.h / 2);
@@ -96,9 +105,16 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
   private onPlayed(i: number): void {
     this.played.add(i);
     this.busy = false;
-    if (this.played.size < this.cfg.spots.length || !this.beginEnding()) return;
-    // He's played on everything: a big cheer, then the sticker.
+    if (!this.button) this.button = doneButton(this.scene, () => this.end());
+    if (this.played.size === this.cfg.spots.length) this.end();
+  }
+
+  /** A big cheer, then the sticker. */
+  private end(): void {
+    if (!this.beginEnding()) return;
     const { scene, cfg } = this;
+    this.ctx.hand.hide();
+    if (this.button) scene.tweens.add({ targets: this.button, scale: 0, duration: 250, ease: 'Back.easeIn' });
     const bear = this.site.bear;
     bear.happy();
     const m = this.site.house.middle;

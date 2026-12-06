@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
 import { popIn, squash } from '../fx/juice';
+import { screenTouches } from '../../platform/touchFilter';
 
 /** How long the button has to be held to leave (ms). */
 const HOLD_MS = 1000;
@@ -15,7 +16,8 @@ const RADIUS = 95;
  * The little "go home" house in the top-left corner while playing a food. A quick
  * tap does nothing but wiggle (so a bump never ends the game by accident); HOLDING it
  * for one second fills a ring around it and goes back to the kitchen hub. Letting go
- * early just empties the ring again.
+ * early just empties the ring again. It looks at EVERY finger on the screen (not only
+ * the one the game is following), so a thumb resting somewhere else can't block it.
  */
 export class HoldHomeButton {
   private btn: Phaser.GameObjects.Image;
@@ -80,6 +82,11 @@ export class HoldHomeButton {
       holding = Phaser.Math.Distance.Between(pt.x, pt.y, SPOT.x, SPOT.y) < RADIUS * 1.6;
     }
     if (!holding) this.held = undefined;
+    if (!holding) holding = this.fingerOnButton();
+    if (holding && this.progress === 0 && !this.held) {
+      squash(this.scene, this.btn, 0.15);
+      app.audio.playSfx('tick');
+    }
     const before = this.progress;
     this.progress = Phaser.Math.Clamp(this.progress + (holding ? delta / HOLD_MS : -delta / 300), 0, 1);
     if (this.progress !== before || this.progress > 0) this.drawRing();
@@ -89,6 +96,17 @@ export class HoldHomeButton {
       app.haptics.play('medium');
       this.onHome();
     }
+  }
+
+  /** Is any finger on the screen (followed by the game or not) on the button? */
+  private fingerOnButton(): boolean {
+    if (!this.btn.visible) return false;
+    const scale = this.scene.scale;
+    const cam = this.scene.cameras.main;
+    return screenTouches().some((t) => {
+      const pt = cam.getWorldPoint(scale.transformX(t.x), scale.transformY(t.y));
+      return this.hits(pt.x, pt.y);
+    });
   }
 
   private drawRing(): void {

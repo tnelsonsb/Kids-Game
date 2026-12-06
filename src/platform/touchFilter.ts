@@ -12,6 +12,18 @@ import type Phaser from 'phaser';
  */
 const PALM_RADIUS = 42;
 
+/** Every finger on the screen right now (palms left out), in page pixels. */
+const fingers = new Map<number, { x: number; y: number }>();
+
+/**
+ * The fingers touching the screen right now, wherever they are. The game itself only
+ * follows ONE touch, so a thumb resting on the screen can make it ignore a second
+ * finger; the hold-to-go-home button reads this instead, so it always works.
+ */
+export function screenTouches(): { x: number; y: number }[] {
+  return Array.from(fingers.values());
+}
+
 export function installTouchFilter(): void {
   const ignored = new Set<number>();
 
@@ -23,6 +35,8 @@ export function installTouchFilter(): void {
     for (const t of Array.from(e.changedTouches)) {
       if (e.type === 'touchstart' && isPalm(t)) ignored.add(t.identifier);
       if (!ignored.has(t.identifier)) allIgnored = false;
+      if (ending || ignored.has(t.identifier)) fingers.delete(t.identifier);
+      else fingers.set(t.identifier, { x: t.pageX, y: t.pageY });
       if (ending) {
         // forget it after this event has been filtered
         queueMicrotask(() => ignored.delete(t.identifier));

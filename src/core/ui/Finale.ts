@@ -20,6 +20,8 @@ export interface FinaleOptions {
   againScene: string;
   goTo(key: string): void;
   goHome(): void;
+  /** Called when the big again / home buttons appear. */
+  onButtons?(): void;
 }
 
 /**
@@ -96,6 +98,7 @@ function showEndButtons(scene: Phaser.Scene, o: FinaleOptions): void {
   again.on('pointerup', () => choose(again, () => o.goTo(o.againScene)));
   home.on('pointerup', () => choose(home, () => o.goHome()));
 
+  o.onButtons?.();
   app.voice.say(o.voice.again, { interrupt: false });
   o.setHint((count) => {
     o.hand.showTap(again.x, again.y);

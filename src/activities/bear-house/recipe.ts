@@ -126,6 +126,8 @@ export const BEAR_HOUSE: JobRecipe = {
     },
     {
       type: 'decorate',
+      // The dirt lot becomes a garden: grass, a picket fence, flowers.
+      backdrop: C('bg-site-done'),
       icon: C('step-decorate'),
       bin: { back: C('crate-back'), front: C('crate-front') },
       items: DECOS.map((id, i) => ({ id, key: C(`deco-${id}`), voice: `house.deco.${id}`, bin: SIDE_BINS[i] })),

@@ -112,6 +112,8 @@ export const PLAYGROUND: JobRecipe = {
     },
     {
       type: 'decorate',
+      // The dirt lot becomes a garden: grass, a picket fence, flowers.
+      backdrop: C('bg-site-done'),
       icon: C('step-decorate'),
       bin: { back: C('crate-back'), front: C('crate-front') },
       items: DECOS.map(([key, voice], i) => ({ id: key.split('.')[1], key, voice, bin: SIDE_BINS[i] })),

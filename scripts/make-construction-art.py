@@ -81,6 +81,43 @@ def bg_site():
 
 C('bg-site', bg_site())
 
+# ---- the FINISHED lot (same size): after painting the dirt turns into a garden with
+#      grass, a white picket fence and flowers (the job swaps to it, see the recipes) ----
+def bg_done():
+    pickets = ''.join(
+        f'<path d="M{x} 812 L{x} 722 L{x + 17} 700 L{x + 34} 722 L{x + 34} 812 Z" fill="#fffaf0" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+        for x in range(-20, 2020, 56))
+    rails = ''.join(f'<rect x="-10" y="{y}" width="2020" height="16" rx="6" fill="#fffaf0" stroke="{INK}" stroke-width="5"/>' for y in (738, 782))
+    stripes = ''.join(f'<path d="M{x} 1400 L{x + 150} 800 L{x + 290} 800 L{x + 160} 1400 Z" fill="#a6e07e" opacity="0.45"/>' for x in range(-200, 2100, 300))
+    def flower(x, y, c, r=13):
+        petals = ''.join(f'<circle cx="{x + r * dx:.1f}" cy="{y + r * dy:.1f}" r="{r}" fill="{c}" stroke="{INK}" stroke-width="4"/>'
+                           for dx, dy in ((0, -1), (0.95, -0.31), (0.59, 0.81), (-0.59, 0.81), (-0.95, -0.31)))
+        return (f'<path d="M{x} {y + 8} L{x} {y + 46}" stroke="#4f9a3c" stroke-width="7" stroke-linecap="round"/>'
+                + petals + f'<circle cx="{x}" cy="{y}" r="{r * 0.7:.1f}" fill="#ffd23f" stroke="{INK}" stroke-width="4"/>')
+    flowers = ''.join(flower(x, y, c) for x, y, c in (
+        (90, 840, "#ff7aa8"), (170, 860, "#fff"), (250, 835, "#b48cff"), (1750, 840, "#ff7aa8"), (1840, 862, "#ffb43d"), (1925, 836, "#fff"),
+        (140, 1250, "#ff8f6b"), (1860, 1230, "#b48cff"), (340, 1330, "#ffd23f"), (1640, 1330, "#ff7aa8")))
+    bushes = ''.join(
+        f'<path d="M{x - 90} 812 Q{x - 100} 740 {x - 40} 742 Q{x - 20} 690 {x + 30} 712 Q{x + 90} 700 {x + 96} 760 Q{x + 110} 800 {x + 90} 812 Z" fill="#6cc24a" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/>'
+        for x in (-40, 2040))
+    tufts = ''.join(f'<path d="M{x - 14} {y} Q{x - 10} {y - 22} {x - 4} {y - 4} Q{x} {y - 30} {x + 5} {y - 4} Q{x + 12} {y - 22} {x + 14} {y}" fill="none" stroke="#4f9a3c" stroke-width="5" stroke-linecap="round"/>'
+                    for x, y in ((300, 1200), (520, 1050), (980, 1290), (1500, 1120), (1750, 1260), (700, 1330), (1320, 1010), (420, 920), (1580, 930)))
+    return svg(2000, 1400, (
+        '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fd0ff"/><stop offset="1" stop-color="#dff5ff"/></linearGradient></defs>'
+        '<rect width="2000" height="1400" fill="url(#sky)"/>'
+        f'<circle cx="1400" cy="230" r="90" fill="#ffe066" stroke="{INK}" stroke-width="7"/>'
+        + ''.join(f'<g transform="translate({x} {y}) scale({s})"><path d="M-90 30 Q-100 -20 -50 -24 Q-36 -70 10 -60 Q50 -80 74 -36 Q120 -30 110 30 Z" fill="#fff" stroke="{INK}" stroke-width="6" stroke-linejoin="round"/></g>'
+                  for x, y, s in ((420, 230, 1.1), (1150, 170, 0.9), (760, 380, 0.7)))
+        + f'<path d="M0 720 Q240 560 520 680 Q760 580 1000 690 Q1300 560 1560 680 Q1800 600 2000 700 L2000 820 L0 820 Z" fill="#9fdc7c" stroke="{INK}" stroke-width="7"/>'
+        + bushes + rails + pickets
+        + f'<rect x="0" y="806" width="2000" height="594" fill="#8fd16a"/>'
+        + stripes
+        + f'<path d="M0 806 L2000 806" stroke="{INK}" stroke-width="8"/>'
+        + tufts + flowers))
+
+
+C('bg-site-done', bg_done())
+
 # ---- the plot: a dirt mound that gets dug out, ending as a pit (600 x 340, ground at y 300) ----
 PLOT_W, PLOT_H, PLOT_BASE = 600, 340, 300
 

@@ -114,6 +114,18 @@ export class Site {
     });
   }
 
+  /**
+   * The lot turns into a garden (a step with its own backdrop): any dirt left lying
+   * about (the dump truck's heap, the pile) puffs away, so it isn't sitting on the grass.
+   */
+  tidyUp(): void {
+    for (const dirt of [this.heap, this.pile]) {
+      if (!dirt?.visible) continue;
+      puff(this.scene, dirt.x, dirt.y + 30, 0x8fd16a, 10);
+      this.scene.tweens.add({ targets: dirt, scaleY: 0, alpha: 0, duration: 500, onComplete: () => dirt.setVisible(false) });
+    }
+  }
+
   /** The dump truck (off the right edge until it drives in). */
   getTruck(): DumpTruck {
     if (!this.truck) {

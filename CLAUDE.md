@@ -90,7 +90,8 @@ src/
                      other time: party hat, hiccup bubbles, dance, butterfly, balloon; props in
                      art/flat/chars by scripts/make-surprise-art.py), Finale (sticker + again/home;
                      pickSticker = a random one the child doesn't have yet, then any but the last),
-                     HoldHomeButton (small house top-left in every food: hold 1 s to go home;
+                     HoldHomeButton (small house top-left in every food: hold 1 s to go home; it reads EVERY finger
+                     on the screen (platform/touchFilter screenTouches), so a resting thumb can't block it;
                      steps ignore touches on it via ctx.ignoreTouch),
                      Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
                      pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
@@ -146,7 +147,7 @@ src/
                      there), paint + decorate = the SHARED decorate steps on the House,
                      MoveInStep (Bear jumps down, hops to the door, waves from the window),
                      PlayStep (playground: tap the slide / swing / sandbox and Bear plays on it;
-                     spots are recipe data), bearMoves.ts (Bear's jump + hops, shared). A job
+                     spots are recipe data; after his first go the green check appears), bearMoves.ts (Bear's jump + hops, shared). A job
                      without the dump truck: MixStep first sends the digger off with the pile
                      (Site.sendDiggerAway).
                      House (core/construction/House.ts) is a Buildable like the garage's Vehicle.
@@ -333,6 +334,8 @@ offline packaging, before going native):
    vehicles are made only when a step needs them (Bear sits in the first one); vehicles
    that drive off the stage are hidden (OFF_STAGE in Site.ts). Shared pieces it added:
    core/ui/HoldButton (also the blender), core/decorate (also the garage).
+   After painting, the lot turns into a garden (construction.bg-site-done on the
+   decorate step; a step's `backdrop` carries on to the later steps; Site.tidyUp clears dirt).
    Job 2 (Dec 2026) "Build a playground" (7 steps, ends with Bear playing on the slide,
    swing and sandbox). Later job ideas: a road (dig, gravel, steamroller, paint lines), a
    tall tower (crane stacks floors). Length tuning

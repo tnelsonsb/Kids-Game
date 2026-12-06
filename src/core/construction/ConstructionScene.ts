@@ -51,11 +51,18 @@ export abstract class ConstructionScene extends ActivityScene<JobContext> {
   }
 
   protected steps(): StepInfo[] {
-    return this.recipe.steps.map((s) => ({ icon: s.icon, backdrop: s.backdrop, music: s.music }));
+    // A step's backdrop stays for the steps after it (the lot turns into a garden
+    // after painting and stays that way), until another step changes it again.
+    let backdrop: string | undefined;
+    return this.recipe.steps.map((s) => {
+      backdrop = s.backdrop ?? backdrop;
+      return { icon: s.icon, backdrop, music: s.music };
+    });
   }
 
   protected makeStep(i: number, base: GameStepContext): GameStep<JobContext> {
     const cfg = this.recipe.steps[i];
+    if (cfg.backdrop && i > 0) this.site.tidyUp(); // a new look for the lot: no dirt left about
     const make = STEP_TYPES[cfg.type] as (ctx: JobContext, cfg: JobStepConfig) => GameStep<JobContext>;
     return make({ ...base, recipe: this.recipe, site: this.site }, cfg);
   }

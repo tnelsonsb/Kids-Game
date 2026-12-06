@@ -134,7 +134,6 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
       // The last step (serving) stays alive so the child can keep playing, but
       // its hints stop: the sticker is the focus now.
       this.hintFn = undefined;
-      this.home.hide(); // the finale has its own home button
       const r = this.basics;
       this.time.delayedCall(600, () =>
         runFinale(this, {
@@ -147,6 +146,9 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
           againScene: r.sceneKey,
           goTo: (key) => this.goTo(key),
           goHome: () => this.goToWorld(),
+          // The little house stays until the big home button is there, so there's
+          // never a moment without a way home (it used to vanish ~6 s too early).
+          onButtons: () => this.home.hide(),
         }),
       );
       return;
