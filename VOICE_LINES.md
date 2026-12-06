@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 773.
+Recorded by you so far: **0** of 932.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -64,6 +64,19 @@ Recorded by you so far: **0** of 773.
 | 🤖 | `construction.hello~2.m4a` | Hard hats on! Welcome to the construction site, {name}! |
 | 🤖 | `construction.pick.m4a` | What should we build? Tap a picture! |
 | 🤖 | `construction.pick~2.m4a` | Let's build something! Tap a picture! |
+| 🤖 | `world.farm.m4a` | The farm! |
+| 🤖 | `farm.hello.m4a` | Welcome to the farm! Moo! |
+| 🤖 | `farm.hello~2.m4a` | Hello, {name}! Welcome to the farm! |
+| 🤖 | `farm.pick.m4a` | What should we do on the farm? Tap a picture! |
+| 🤖 | `farm.pick~2.m4a` | Tap a picture... to play on the farm! |
+| 🤖 | `farm.say.cow.m4a` | Moo! Moo! |
+| 🤖 | `farm.say.cow~2.m4a` | Mooooo! |
+| 🤖 | `farm.say.pig.m4a` | Oink, oink! |
+| 🤖 | `farm.say.pig~2.m4a` | Oink, oink, oink! |
+| 🤖 | `farm.say.chicken.m4a` | Cluck, cluck! |
+| 🤖 | `farm.say.chicken~2.m4a` | Cluck, cluck, cluck! |
+| 🤖 | `farm.say.bunny.m4a` | Hop, hop! Sniff, sniff! |
+| 🤖 | `farm.say.bunny~2.m4a` | Hop, hop, hop! |
 | 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
 | 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
 | 🤖 | `garage.paint.red.m4a` | Red! |
@@ -247,6 +260,90 @@ Recorded by you so far: **0** of 773.
 | 🤖 | `cupcake.again~2.m4a` | Want to bake more cupcakes? |
 | 🤖 | `cupcake.again~3.m4a` | Should we make more cupcakes? |
 
+## Eggs
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `eggs.name.m4a` | Egg hunt! |
+| 🤖 | `eggs.intro.m4a` | The hens hid their eggs! Let's find them! |
+| 🤖 | `eggs.intro~2.m4a` | Hello, {name}! Can you find the eggs? |
+| 🤖 | `eggs.again.m4a` | Hunt for more eggs! |
+| 🤖 | `eggs.again~2.m4a` | Let's find more eggs! |
+| 🤖 | `eggs.hunt.intro.m4a` | Where are the eggs? Tap where they hide! |
+| 🤖 | `eggs.hunt.hint.m4a` | Look! An egg is peeking out! Tap it! |
+| 🤖 | `eggs.hunt.hint~2.m4a` | Where is the egg hiding? Tap! |
+| 🤖 | `eggs.hunt.done.m4a` | Five eggs! You found them all! |
+| 🤖 | `eggs.hunt.done~2.m4a` | All the eggs are in the basket! |
+| 🤖 | `eggs.hunt2.intro.m4a` | Oh! More eggs are hiding! Can you find them? |
+| 🤖 | `eggs.hunt2.intro~2.m4a` | There are more eggs! Let's look! |
+| 🤖 | `eggs.hunt2.done.m4a` | You found every egg! Great hunting! |
+| 🤖 | `eggs.hunt2.done~2.m4a` | What a full basket! Great job! |
+| 🤖 | `eggs.hatch.intro.m4a` | The hen is sitting on her nest. Let's see what's under her! |
+| 🤖 | `eggs.hatch.hint.m4a` | Tap an egg... knock, knock! |
+| 🤖 | `eggs.hatch.hint~2.m4a` | Tap the egg! Something is inside! |
+| 🤖 | `eggs.hatch.crack.m4a` | Crack! Keep tapping! |
+| 🤖 | `eggs.hatch.crack~2.m4a` | Knock, knock! Who is in there? |
+| 🤖 | `eggs.peep.m4a` | Peep, peep! |
+| 🤖 | `eggs.peep~2.m4a` | Peep! |
+| 🤖 | `eggs.peep~3.m4a` | Peep, peep, peep! |
+| 🤖 | `eggs.hatch.done.m4a` | Baby chicks! Hello, little chicks! |
+| 🤖 | `eggs.hatch.done~2.m4a` | Three little chicks! The hen is so happy! |
+
+## Feed
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `feed.name.m4a` | Feed the animals! |
+| 🤖 | `feed.intro.m4a` | Let's feed the animals! They are so hungry! |
+| 🤖 | `feed.intro~2.m4a` | Hello, {name}! The animals are hungry! Let's feed them! |
+| 🤖 | `feed.food.hay.m4a` | Hay! |
+| 🤖 | `feed.food.apple.m4a` | An apple! |
+| 🤖 | `feed.food.corn.m4a` | Corn! |
+| 🤖 | `feed.food.carrot.m4a` | A carrot! |
+| 🤖 | `feed.cow.intro.m4a` | Here comes the cow! What does the cow like to eat? |
+| 🤖 | `feed.cow.hint.m4a` | Pick a food... and give it to the cow! |
+| 🤖 | `feed.cow.hint~2.m4a` | The cow is hungry! Give her some hay! |
+| 🤖 | `feed.cow.favorite.m4a` | Hay! The cow loves hay! |
+| 🤖 | `feed.cow.favorite~2.m4a` | Munch, munch! Yummy hay! |
+| 🤖 | `feed.cow.other.m4a` | Crunch, crunch! The cow likes that too! |
+| 🤖 | `feed.cow.other~2.m4a` | Munch, munch! Thank you! |
+| 🤖 | `feed.cow.done.m4a` | The cow is all full! Thank you! |
+| 🤖 | `feed.cow.done~2.m4a` | What a happy cow! Bye-bye, cow! |
+| 🤖 | `feed.pig.intro.m4a` | Here comes the pig! What does the pig like to eat? |
+| 🤖 | `feed.pig.hint.m4a` | Pick a food... and give it to the pig! |
+| 🤖 | `feed.pig.hint~2.m4a` | The pig is hungry! Give him an apple! |
+| 🤖 | `feed.pig.favorite.m4a` | An apple! The pig loves apples! |
+| 🤖 | `feed.pig.favorite~2.m4a` | Crunch, crunch! Yummy apple! |
+| 🤖 | `feed.pig.other.m4a` | Gobble, gobble! The pig likes that too! |
+| 🤖 | `feed.pig.other~2.m4a` | Munch, munch! Thank you! |
+| 🤖 | `feed.pig.done.m4a` | The pig is all full! Thank you! |
+| 🤖 | `feed.pig.done~2.m4a` | What a happy pig! Bye-bye, pig! |
+| 🤖 | `feed.chicken.intro.m4a` | Here comes the hen! What does the hen like to eat? |
+| 🤖 | `feed.chicken.hint.m4a` | Pick a food... and give it to the hen! |
+| 🤖 | `feed.chicken.hint~2.m4a` | The hen is hungry! Give her some corn! |
+| 🤖 | `feed.chicken.favorite.m4a` | Corn! The hen loves corn! |
+| 🤖 | `feed.chicken.favorite~2.m4a` | Peck, peck, peck! Yummy corn! |
+| 🤖 | `feed.chicken.other.m4a` | Peck, peck! The hen likes that too! |
+| 🤖 | `feed.chicken.other~2.m4a` | Peck, peck! Thank you! |
+| 🤖 | `feed.chicken.done.m4a` | The hen is all full! Thank you! |
+| 🤖 | `feed.chicken.done~2.m4a` | What a happy hen! Bye-bye, hen! |
+| 🤖 | `feed.bunny.intro.m4a` | Here comes the bunny! What does the bunny like to eat? |
+| 🤖 | `feed.bunny.hint.m4a` | Pick a food... and give it to the bunny! |
+| 🤖 | `feed.bunny.hint~2.m4a` | The bunny is hungry! Give her a carrot! |
+| 🤖 | `feed.bunny.favorite.m4a` | A carrot! The bunny loves carrots! |
+| 🤖 | `feed.bunny.favorite~2.m4a` | Nibble, nibble! Yummy carrot! |
+| 🤖 | `feed.bunny.other.m4a` | Nibble, nibble! The bunny likes that too! |
+| 🤖 | `feed.bunny.other~2.m4a` | Nibble, nibble! Thank you! |
+| 🤖 | `feed.bunny.done.m4a` | The bunny is all full! Thank you! |
+| 🤖 | `feed.bunny.done~2.m4a` | What a happy bunny! Bye-bye, bunny! |
+| 🤖 | `feed.parade.intro.m4a` | Everybody, come out and say hello! |
+| 🤖 | `feed.parade.hint.m4a` | Tap an animal... and hear what it says! |
+| 🤖 | `feed.parade.hint~2.m4a` | Who says moo? Tap the animals! |
+| 🤖 | `feed.parade.done.m4a` | All the animals are happy! Great job, {name}! |
+| 🤖 | `feed.parade.done~2.m4a` | You fed all the animals! Thank you, farmer! |
+| 🤖 | `feed.again.m4a` | Should we feed them again? |
+| 🤖 | `feed.again~2.m4a` | Want to feed the animals again? |
+
 ## Fire truck
 
 | Voice | File name | Words |
@@ -282,6 +379,51 @@ Recorded by you so far: **0** of 773.
 | 🤖 | `firetruck.drive.cheer~2.m4a` | Splash! The fire is all gone! Thank you, {name}! |
 | 🤖 | `firetruck.again.m4a` | Should we build another fire truck? |
 | 🤖 | `firetruck.again~2.m4a` | Want to build one more? |
+
+## Garden
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `garden.name.m4a` | Grow a garden! |
+| 🤖 | `garden.intro.m4a` | Let's grow a garden! First, we dig! |
+| 🤖 | `garden.intro~2.m4a` | Hello, {name}! Let's grow some yummy vegetables! |
+| 🤖 | `garden.again.m4a` | Grow another garden! |
+| 🤖 | `garden.again~2.m4a` | Let's plant some more! |
+| 🤖 | `garden.veg.carrot.m4a` | A carrot! |
+| 🤖 | `garden.veg.radish.m4a` | A radish! |
+| 🤖 | `garden.veg.beet.m4a` | A beet! |
+| 🤖 | `garden.veg.potato.m4a` | A potato! |
+| 🤖 | `garden.dig.intro.m4a` | Tap the dirt to dig a hole! |
+| 🤖 | `garden.dig.hint.m4a` | Tap the dirt... dig, dig, dig! |
+| 🤖 | `garden.dig.hint~2.m4a` | Dig a hole right here! |
+| 🤖 | `garden.dig.done.m4a` | Four little holes! Great digging! |
+| 🤖 | `garden.dig.done~2.m4a` | Dig, dig, dig! All done! |
+| 🤖 | `garden.plant.intro.m4a` | Now pick some seeds... and put them in a hole! |
+| 🤖 | `garden.plant.hint.m4a` | Bring the seeds to a hole! |
+| 🤖 | `garden.plant.hint~2.m4a` | Pick a seed packet... and plant it! |
+| 🤖 | `garden.plant.done.m4a` | All the seeds are planted! Night-night, little seeds! |
+| 🤖 | `garden.plant.done~2.m4a` | Great planting! |
+| 🤖 | `garden.water.intro.m4a` | Seeds are thirsty! Give them some water! |
+| 🤖 | `garden.water.hint.m4a` | Pick up the watering can... and water the seeds! |
+| 🤖 | `garden.water.hint~2.m4a` | Sprinkle, sprinkle, sprinkle! |
+| 🤖 | `garden.water.sprout.m4a` | A sprout! |
+| 🤖 | `garden.water.sprout~2.m4a` | Look! It is growing! |
+| 🤖 | `garden.water.sprout~3.m4a` | A little green sprout! |
+| 🤖 | `garden.water.done.m4a` | Every seed has a drink! Look at the sprouts! |
+| 🤖 | `garden.water.done~2.m4a` | Sprinkle, sprinkle! All done! |
+| 🤖 | `garden.grow.intro.m4a` | Plants need sunshine! Tap the sun! |
+| 🤖 | `garden.grow.hint.m4a` | Tap the sun... to help them grow! |
+| 🤖 | `garden.grow.hint~2.m4a` | Shine, sun, shine! |
+| 🤖 | `garden.grow.more.m4a` | Grow, grow, grow! |
+| 🤖 | `garden.grow.more~2.m4a` | Bigger and bigger! |
+| 🤖 | `garden.grow.more~3.m4a` | Shine, sun, shine! |
+| 🤖 | `garden.grow.done.m4a` | Look! The vegetables are ready! |
+| 🤖 | `garden.grow.done~2.m4a` | Wow! Everything grew! |
+| 🤖 | `garden.pick.intro.m4a` | Let's pick the vegetables! Tap a plant and pull it out! |
+| 🤖 | `garden.pick.hint.m4a` | Tap a plant... and pull it up! |
+| 🤖 | `garden.pick.hint~2.m4a` | Pull, pull, pull! |
+| 🤖 | `garden.pick.done.m4a` | A whole basket of vegetables! Thank you, {name}! |
+| 🤖 | `garden.pick.done~2.m4a` | What a big harvest! Great job! |
 
 ## Monster truck
 
@@ -863,6 +1005,43 @@ Recorded by you so far: **0** of 773.
 | 🤖 | `smoothie.again.m4a` | Should we make another smoothie? |
 | 🤖 | `smoothie.again~2.m4a` | Want to make another smoothie? |
 | 🤖 | `smoothie.again~3.m4a` | Should we make one more smoothie? |
+
+## Tractor
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `tractor.name.m4a` | Tractor day! |
+| 🤖 | `tractor.intro.m4a` | It's tractor day! Bear is driving his big red tractor! |
+| 🤖 | `tractor.intro~2.m4a` | Hello, {name}! Let's drive the tractor! |
+| 🤖 | `tractor.again.m4a` | Drive the tractor again! |
+| 🤖 | `tractor.again~2.m4a` | Let's go again! Vroom, vroom! |
+| 🤖 | `tractor.plow.intro.m4a` | First, let's plow the field! Drive the tractor all the way across! |
+| 🤖 | `tractor.plow.hint.m4a` | Slide your finger... and drive the tractor! |
+| 🤖 | `tractor.plow.hint~2.m4a` | Vroom, vroom! Plow the field! |
+| 🤖 | `tractor.plow.done.m4a` | The whole field is plowed! Great driving! |
+| 🤖 | `tractor.plow.done~2.m4a` | Look at all that dirt! All done! |
+| 🤖 | `tractor.sow.intro.m4a` | Now let's plant the seeds! Drive across the field again! |
+| 🤖 | `tractor.sow.hint.m4a` | Drive the tractor... and plant the seeds! |
+| 🤖 | `tractor.sow.hint~2.m4a` | Seeds, seeds, seeds! Keep going! |
+| 🤖 | `tractor.sow.done.m4a` | All the seeds are planted! |
+| 🤖 | `tractor.sow.done~2.m4a` | Great planting! |
+| 🤖 | `tractor.sow.grow.m4a` | Look! The wheat is growing! Taller and taller! |
+| 🤖 | `tractor.sow.grow~2.m4a` | Grow, grow, grow! Look at the wheat! |
+| 🤖 | `tractor.bale.intro.m4a` | The wheat is ready! Let's make hay bales! |
+| 🤖 | `tractor.bale.hint.m4a` | Drive the tractor... and cut the wheat! |
+| 🤖 | `tractor.bale.hint~2.m4a` | Make some hay! Keep driving! |
+| 🤖 | `tractor.bale.done.m4a` | Look at all the hay bales! |
+| 🤖 | `tractor.bale.done~2.m4a` | Hay, hay, hay! Great job! |
+| 🤖 | `tractor.load.intro.m4a` | Let's put the hay on the trailer! Tap a hay bale! |
+| 🤖 | `tractor.load.hint.m4a` | Tap a hay bale... up it goes! |
+| 🤖 | `tractor.load.hint~2.m4a` | Put the hay on the trailer! |
+| 🤖 | `tractor.load.done.m4a` | All the hay is on the trailer! |
+| 🤖 | `tractor.load.done~2.m4a` | A big load of hay! Great job! |
+| 🤖 | `tractor.deliver.intro.m4a` | The animals are hungry! Let's bring them some hay! |
+| 🤖 | `tractor.deliver.hint.m4a` | Tap to give the hay! |
+| 🤖 | `tractor.deliver.hint~2.m4a` | Tap! Give some hay! |
+| 🤖 | `tractor.deliver.done.m4a` | Everybody has hay! Thank you, {name}! |
+| 🤖 | `tractor.deliver.done~2.m4a` | All the animals are happy! Great job! |
 
 ## Test kitchen
 

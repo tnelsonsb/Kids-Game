@@ -52,3 +52,17 @@ registerWorld({
   companion: 'none',
   art: ['construction'],
 });
+
+registerWorld({
+  id: 'farm',
+  title: 'Farm',
+  tile: 'ui.world-farm',
+  color: 0x8fd16a,
+  nameVoice: 'world.farm',
+  hello: 'farm.hello',
+  pick: 'farm.pick',
+  backdrop: 'farm.bg-farm',
+  music: 'farm',
+  companion: 'none',
+  art: ['farm'],
+});

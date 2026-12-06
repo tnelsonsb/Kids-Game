@@ -63,6 +63,15 @@ export class Road {
     return true;
   }
 
+  /** Take piece i of a layer away again (the farm's wheat, as it's cut). True if it was there. */
+  unlay(key: string, i: number): boolean {
+    const img = this.layers.get(key)?.[i];
+    if (!img) return false;
+    img.destroy();
+    this.layers.get(key)![i] = undefined;
+    return true;
+  }
+
   /** Lay every piece of a layer that isn't there yet. */
   layAll(key: string): void {
     for (let i = 0; i < this.spec.segments; i++) this.lay(key, i);

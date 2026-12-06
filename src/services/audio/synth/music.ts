@@ -190,6 +190,28 @@ export const SONGS: Record<string, Song> = {
     kick: [0.8, 0, 0, 0, 0.7, 0, 0, 0],
     clap: [0, 0, 0.5, 0, 0, 0, 0.5, 0],
   },
+  // Farm music: a skippy, sunny barnyard tune (an original melody), flute on top.
+  farm: {
+    bpm: 120,
+    chords: [F, F, Bb, F, Dm, Bb, C, F],
+    bassRoots: [41, 41, 46, 41, 38, 46, 36, 41],
+    bassPattern: [1, 0, 1, 0, 1, 0, 1, 0],
+    chordPattern: [0, 1, 0, 1, 0, 1, 0, 1],
+    melody: [
+      72, _, 77, 77, 76, _, 72, _,
+      69, _, 72, _, 77, _, _, _,
+      74, _, 77, _, 79, 77, 74, _,
+      72, _, 69, _, 72, _, _, _,
+      74, 74, 77, _, 81, _, 77, _,
+      79, _, 77, _, 74, _, 70, _,
+      72, _, 76, _, 79, _, 76, 72,
+      77, _, _, _, 65, _, _, _,
+    ],
+    lead: 'flute',
+    wood: [0.5, 0, 0.3, 0.2, 0.5, 0, 0.3, 0],
+    kick: [0.7, 0, 0, 0, 0.6, 0, 0, 0],
+    clap: [0, 0, 0.4, 0, 0, 0, 0.4, 0],
+  },
   party: {
     bpm: 132,
     chords: [C, G, [57, 60, 64], F, C, G, F, G],

@@ -557,6 +557,222 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 100,
     "height": 100
   },
+  "eggs.chick-peep": {
+    "width": 120,
+    "height": 120
+  },
+  "eggs.chick": {
+    "width": 120,
+    "height": 120
+  },
+  "eggs.crack-1": {
+    "width": 90,
+    "height": 116
+  },
+  "eggs.crack-2": {
+    "width": 90,
+    "height": 116
+  },
+  "eggs.egg": {
+    "width": 90,
+    "height": 116
+  },
+  "eggs.hide-bucket": {
+    "width": 150,
+    "height": 160
+  },
+  "eggs.hide-bush": {
+    "width": 240,
+    "height": 180
+  },
+  "eggs.hide-grass": {
+    "width": 220,
+    "height": 130
+  },
+  "eggs.hide-hay": {
+    "width": 240,
+    "height": 150
+  },
+  "eggs.hide-pot": {
+    "width": 160,
+    "height": 190
+  },
+  "eggs.hide-pumpkin": {
+    "width": 180,
+    "height": 150
+  },
+  "eggs.nest-back": {
+    "width": 280,
+    "height": 110
+  },
+  "eggs.nest-front": {
+    "width": 280,
+    "height": 100
+  },
+  "eggs.shell-bottom": {
+    "width": 90,
+    "height": 116
+  },
+  "eggs.shell-top": {
+    "width": 90,
+    "height": 116
+  },
+  "eggs.step-hatch": {
+    "width": 90,
+    "height": 90
+  },
+  "eggs.step-hunt": {
+    "width": 90,
+    "height": 90
+  },
+  "eggs.step-hunt2": {
+    "width": 90,
+    "height": 90
+  },
+  "eggs.sticker-chick": {
+    "width": 240,
+    "height": 240
+  },
+  "eggs.sticker-eggs": {
+    "width": 240,
+    "height": 240
+  },
+  "eggs.sticker-hatch": {
+    "width": 240,
+    "height": 240
+  },
+  "eggs.sticker-nest": {
+    "width": 240,
+    "height": 240
+  },
+  "farm.basket-back": {
+    "width": 340,
+    "height": 160
+  },
+  "farm.basket-front": {
+    "width": 340,
+    "height": 150
+  },
+  "farm.beak-open": {
+    "width": 64,
+    "height": 60
+  },
+  "farm.bg-farm": {
+    "width": 2000,
+    "height": 1400
+  },
+  "farm.bunny-body": {
+    "width": 260,
+    "height": 230
+  },
+  "farm.bunny-head": {
+    "width": 200,
+    "height": 300
+  },
+  "farm.chicken-body": {
+    "width": 260,
+    "height": 240
+  },
+  "farm.chicken-head": {
+    "width": 170,
+    "height": 190
+  },
+  "farm.cow-body": {
+    "width": 440,
+    "height": 280
+  },
+  "farm.cow-head": {
+    "width": 260,
+    "height": 240
+  },
+  "farm.eye": {
+    "width": 30,
+    "height": 36
+  },
+  "farm.haybale": {
+    "width": 320,
+    "height": 170
+  },
+  "farm.heart": {
+    "width": 80,
+    "height": 72
+  },
+  "farm.mouth": {
+    "width": 56,
+    "height": 44
+  },
+  "farm.pig-body": {
+    "width": 380,
+    "height": 240
+  },
+  "farm.pig-head": {
+    "width": 240,
+    "height": 220
+  },
+  "farm.straw-hat": {
+    "width": 320,
+    "height": 170
+  },
+  "feed.basket-back": {
+    "width": 260,
+    "height": 170
+  },
+  "feed.basket-front": {
+    "width": 260,
+    "height": 130
+  },
+  "feed.food-apple": {
+    "width": 120,
+    "height": 120
+  },
+  "feed.food-carrot": {
+    "width": 90,
+    "height": 180
+  },
+  "feed.food-corn": {
+    "width": 90,
+    "height": 180
+  },
+  "feed.food-hay": {
+    "width": 170,
+    "height": 120
+  },
+  "feed.step-barn": {
+    "width": 90,
+    "height": 90
+  },
+  "feed.step-bunny": {
+    "width": 90,
+    "height": 90
+  },
+  "feed.step-chicken": {
+    "width": 90,
+    "height": 90
+  },
+  "feed.step-cow": {
+    "width": 90,
+    "height": 90
+  },
+  "feed.step-pig": {
+    "width": 90,
+    "height": 90
+  },
+  "feed.sticker-bunny": {
+    "width": 240,
+    "height": 240
+  },
+  "feed.sticker-chicken": {
+    "width": 240,
+    "height": 240
+  },
+  "feed.sticker-cow": {
+    "width": 240,
+    "height": 240
+  },
+  "feed.sticker-pig": {
+    "width": 240,
+    "height": 240
+  },
   "firetruck.body": {
     "width": 677,
     "height": 302
@@ -784,6 +1000,130 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "garage.wheel": {
     "width": 173,
     "height": 173
+  },
+  "garden.bed": {
+    "width": 1100,
+    "height": 230
+  },
+  "garden.can": {
+    "width": 320,
+    "height": 220
+  },
+  "garden.hole": {
+    "width": 170,
+    "height": 80
+  },
+  "garden.leaves": {
+    "width": 150,
+    "height": 150
+  },
+  "garden.mound": {
+    "width": 170,
+    "height": 70
+  },
+  "garden.packet-beet": {
+    "width": 150,
+    "height": 190
+  },
+  "garden.packet-carrot": {
+    "width": 150,
+    "height": 190
+  },
+  "garden.packet-potato": {
+    "width": 150,
+    "height": 190
+  },
+  "garden.packet-radish": {
+    "width": 150,
+    "height": 190
+  },
+  "garden.seeds": {
+    "width": 70,
+    "height": 40
+  },
+  "garden.spade": {
+    "width": 120,
+    "height": 280
+  },
+  "garden.sprout": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.step-dig": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.step-grow": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.step-pick": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.step-plant": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.step-water": {
+    "width": 90,
+    "height": 90
+  },
+  "garden.sticker-basket": {
+    "width": 240,
+    "height": 240
+  },
+  "garden.sticker-carrot": {
+    "width": 240,
+    "height": 240
+  },
+  "garden.sticker-radish": {
+    "width": 240,
+    "height": 240
+  },
+  "garden.sticker-sprout": {
+    "width": 240,
+    "height": 240
+  },
+  "garden.sun": {
+    "width": 300,
+    "height": 300
+  },
+  "garden.top-beet": {
+    "width": 164,
+    "height": 134
+  },
+  "garden.top-carrot": {
+    "width": 160,
+    "height": 122
+  },
+  "garden.top-potato": {
+    "width": 190,
+    "height": 110
+  },
+  "garden.top-radish": {
+    "width": 152,
+    "height": 138
+  },
+  "garden.veg-beet": {
+    "width": 124,
+    "height": 222
+  },
+  "garden.veg-carrot": {
+    "width": 120,
+    "height": 236
+  },
+  "garden.veg-potato": {
+    "width": 150,
+    "height": 160
+  },
+  "garden.veg-radish": {
+    "width": 112,
+    "height": 210
+  },
+  "garden.wet": {
+    "width": 200,
+    "height": 80
   },
   "monstertruck.body": {
     "width": 686,
@@ -1865,6 +2205,94 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 150,
     "height": 150
   },
+  "tractor.baler": {
+    "width": 280,
+    "height": 220
+  },
+  "tractor.field-grass": {
+    "width": 2700,
+    "height": 320
+  },
+  "tractor.field-plowed": {
+    "width": 2700,
+    "height": 320
+  },
+  "tractor.field-sown": {
+    "width": 2700,
+    "height": 320
+  },
+  "tractor.field-stubble": {
+    "width": 2700,
+    "height": 320
+  },
+  "tractor.field-wheat": {
+    "width": 2700,
+    "height": 320
+  },
+  "tractor.plow": {
+    "width": 260,
+    "height": 140
+  },
+  "tractor.seeder": {
+    "width": 260,
+    "height": 200
+  },
+  "tractor.step-deliver": {
+    "width": 90,
+    "height": 90
+  },
+  "tractor.step-harvest": {
+    "width": 90,
+    "height": 90
+  },
+  "tractor.step-load": {
+    "width": 90,
+    "height": 90
+  },
+  "tractor.step-plow": {
+    "width": 90,
+    "height": 90
+  },
+  "tractor.step-sow": {
+    "width": 90,
+    "height": 90
+  },
+  "tractor.sticker-field": {
+    "width": 240,
+    "height": 240
+  },
+  "tractor.sticker-hay": {
+    "width": 240,
+    "height": 240
+  },
+  "tractor.sticker-tractor": {
+    "width": 240,
+    "height": 240
+  },
+  "tractor.sticker-wheat": {
+    "width": 240,
+    "height": 240
+  },
+  "tractor.tractor-body": {
+    "width": 470,
+    "height": 210
+  },
+  "tractor.tractor-seat": {
+    "width": 150,
+    "height": 150
+  },
+  "tractor.trailer": {
+    "width": 360,
+    "height": 160
+  },
+  "tractor.wheel-back": {
+    "width": 220,
+    "height": 220
+  },
+  "tractor.wheel-front": {
+    "width": 128,
+    "height": 128
+  },
   "ui.again-button": {
     "width": 260,
     "height": 260
@@ -1945,7 +2373,19 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-eggs": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-feed": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-fire-truck": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-garden": {
     "width": 340,
     "height": 340
   },
@@ -1993,7 +2433,15 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-tractor": {
+    "width": 340,
+    "height": 340
+  },
   "ui.world-construction": {
+    "width": 460,
+    "height": 460
+  },
+  "ui.world-farm": {
     "width": 460,
     "height": 460
   },

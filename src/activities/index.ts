@@ -18,3 +18,7 @@ import './bear-house';
 import './playground';
 import './road';
 import './pool';
+import './feed';
+import './garden';
+import './eggs';
+import './tractor';

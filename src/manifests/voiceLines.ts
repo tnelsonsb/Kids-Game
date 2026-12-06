@@ -46,6 +46,14 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'garage.hello': ['Vroom, vroom! Welcome to the garage!', 'Beep, beep! Welcome to the garage, {name}!'],
   'construction.hello': ['Beep, beep! Welcome to the construction site!', 'Hard hats on! Welcome to the construction site, {name}!'],
   'construction.pick': ['What should we build? Tap a picture!', "Let's build something! Tap a picture!"],
+  'world.farm': 'The farm!',
+  'farm.hello': ['Welcome to the farm! Moo!', 'Hello, {name}! Welcome to the farm!'],
+  'farm.pick': ['What should we do on the farm? Tap a picture!', 'Tap a picture... to play on the farm!'],
+  // The farm animals' sounds (every farm game).
+  'farm.say.cow': ['Moo! Moo!', 'Mooooo!'],
+  'farm.say.pig': ['Oink, oink!', 'Oink, oink, oink!'],
+  'farm.say.chicken': ['Cluck, cluck!', 'Cluck, cluck, cluck!'],
+  'farm.say.bunny': ['Hop, hop! Sniff, sniff!', 'Hop, hop, hop!'],
   'garage.pick': ['Which one should we build? Tap a picture!', 'Tap a truck... or a car!'],
   // The garage: words every vehicle shares.
   'garage.paint.red': 'Red!',

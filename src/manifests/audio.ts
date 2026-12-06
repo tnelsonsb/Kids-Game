@@ -73,6 +73,7 @@ const MUSIC: Record<string, AudioEntry> = {
   garage: { synth: 'garage' },
   drive: { synth: 'drive' },
   construction: { synth: 'construction' },
+  farm: { synth: 'farm' },
 };
 
 // Vite looks in these folders at build time and bundles whatever it finds.
