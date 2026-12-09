@@ -66,3 +66,17 @@ registerWorld({
   companion: 'none',
   art: ['farm'],
 });
+
+registerWorld({
+  id: 'studio',
+  title: 'Art Studio',
+  tile: 'ui.world-studio',
+  color: 0xc9a8ff,
+  nameVoice: 'world.studio',
+  hello: 'studio.hello',
+  pick: 'studio.pick',
+  backdrop: 'studio.bg-studio',
+  music: 'studio',
+  companion: 'none',
+  art: ['studio'],
+});

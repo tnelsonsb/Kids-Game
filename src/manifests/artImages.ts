@@ -113,6 +113,34 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 140,
     "height": 180
   },
+  "coloring.step-page-bear": {
+    "width": 90,
+    "height": 90
+  },
+  "coloring.step-page-cupcake": {
+    "width": 90,
+    "height": 90
+  },
+  "coloring.step-page-truck": {
+    "width": 90,
+    "height": 90
+  },
+  "coloring.sticker-brush": {
+    "width": 240,
+    "height": 240
+  },
+  "coloring.sticker-paint": {
+    "width": 240,
+    "height": 240
+  },
+  "coloring.sticker-rainbow": {
+    "width": 240,
+    "height": 240
+  },
+  "coloring.sticker-star": {
+    "width": 240,
+    "height": 240
+  },
   "construction.bed-dirt-1": {
     "width": 412,
     "height": 160
@@ -556,6 +584,38 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "cupcake.topping-strawberry": {
     "width": 100,
     "height": 100
+  },
+  "doodle.step-crayon": {
+    "width": 90,
+    "height": 90
+  },
+  "doodle.step-frame": {
+    "width": 90,
+    "height": 90
+  },
+  "doodle.step-magic": {
+    "width": 90,
+    "height": 90
+  },
+  "doodle.step-stamp": {
+    "width": 90,
+    "height": 90
+  },
+  "doodle.sticker-artist": {
+    "width": 240,
+    "height": 240
+  },
+  "doodle.sticker-crayons": {
+    "width": 240,
+    "height": 240
+  },
+  "doodle.sticker-easel": {
+    "width": 240,
+    "height": 240
+  },
+  "doodle.sticker-palette": {
+    "width": 240,
+    "height": 240
   },
   "eggs.chick-peep": {
     "width": 120,
@@ -1124,6 +1184,66 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "garden.wet": {
     "width": 200,
     "height": 80
+  },
+  "magic.bg-meadow": {
+    "width": 2000,
+    "height": 1400
+  },
+  "magic.bg-night": {
+    "width": 2000,
+    "height": 1400
+  },
+  "magic.bud": {
+    "width": 140,
+    "height": 240
+  },
+  "magic.car": {
+    "width": 260,
+    "height": 170
+  },
+  "magic.cloud": {
+    "width": 400,
+    "height": 240
+  },
+  "magic.flower-1": {
+    "width": 140,
+    "height": 240
+  },
+  "magic.flower-2": {
+    "width": 140,
+    "height": 240
+  },
+  "magic.flower-3": {
+    "width": 140,
+    "height": 240
+  },
+  "magic.step-fireworks": {
+    "width": 90,
+    "height": 90
+  },
+  "magic.step-rain": {
+    "width": 90,
+    "height": 90
+  },
+  "magic.step-road": {
+    "width": 90,
+    "height": 90
+  },
+  "magic.sticker-car": {
+    "width": 240,
+    "height": 240
+  },
+  "magic.sticker-cloud": {
+    "width": 240,
+    "height": 240
+  },
+  "magic.sticker-fireworks": {
+    "width": 240,
+    "height": 240
+  },
+  "magic.sticker-flower": {
+    "width": 240,
+    "height": 240
   },
   "monstertruck.body": {
     "width": 686,
@@ -2005,6 +2125,82 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "scratch.balloon": {
+    "width": 240,
+    "height": 330
+  },
+  "scratch.bg-sea": {
+    "width": 1000,
+    "height": 720
+  },
+  "scratch.bg-sky": {
+    "width": 1000,
+    "height": 720
+  },
+  "scratch.bg-space": {
+    "width": 1000,
+    "height": 720
+  },
+  "scratch.bird": {
+    "width": 140,
+    "height": 100
+  },
+  "scratch.crab": {
+    "width": 200,
+    "height": 140
+  },
+  "scratch.fish-1": {
+    "width": 180,
+    "height": 120
+  },
+  "scratch.fish-2": {
+    "width": 180,
+    "height": 120
+  },
+  "scratch.planet": {
+    "width": 240,
+    "height": 160
+  },
+  "scratch.rocket": {
+    "width": 170,
+    "height": 300
+  },
+  "scratch.star": {
+    "width": 90,
+    "height": 90
+  },
+  "scratch.step-sea": {
+    "width": 90,
+    "height": 90
+  },
+  "scratch.step-sky": {
+    "width": 90,
+    "height": 90
+  },
+  "scratch.step-space": {
+    "width": 90,
+    "height": 90
+  },
+  "scratch.sticker-balloon": {
+    "width": 240,
+    "height": 240
+  },
+  "scratch.sticker-fish": {
+    "width": 240,
+    "height": 240
+  },
+  "scratch.sticker-planet": {
+    "width": 240,
+    "height": 240
+  },
+  "scratch.sticker-rocket": {
+    "width": 240,
+    "height": 240
+  },
+  "scratch.sun": {
+    "width": 200,
+    "height": 200
+  },
   "smoothie.bg-dining": {
     "width": 2000,
     "height": 1400
@@ -2193,6 +2389,62 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "studio.beret": {
+    "width": 220,
+    "height": 120
+  },
+  "studio.bg-studio": {
+    "width": 2000,
+    "height": 1400
+  },
+  "studio.paint": {
+    "width": 120,
+    "height": 124
+  },
+  "studio.stamp-flower": {
+    "width": 160,
+    "height": 160
+  },
+  "studio.stamp-heart": {
+    "width": 160,
+    "height": 160
+  },
+  "studio.stamp-paw": {
+    "width": 160,
+    "height": 160
+  },
+  "studio.stamp-star": {
+    "width": 160,
+    "height": 160
+  },
+  "studio.tool-crayon": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-rainbow": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-sparkle": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-stamp-flower": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-stamp-heart": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-stamp-paw": {
+    "width": 140,
+    "height": 140
+  },
+  "studio.tool-stamp-star": {
+    "width": 140,
+    "height": 140
+  },
   "test.bowl": {
     "width": 420,
     "height": 260
@@ -2369,7 +2621,15 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-coloring": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-cupcake": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-doodle": {
     "width": 340,
     "height": 340
   },
@@ -2386,6 +2646,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 340
   },
   "ui.tile-garden": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-magic": {
     "width": 340,
     "height": 340
   },
@@ -2429,6 +2693,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-scratch": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-smoothie": {
     "width": 340,
     "height": 340
@@ -2450,6 +2718,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 460
   },
   "ui.world-kitchen": {
+    "width": 460,
+    "height": 460
+  },
+  "ui.world-studio": {
     "width": 460,
     "height": 460
   }

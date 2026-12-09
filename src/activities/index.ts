@@ -22,3 +22,7 @@ import './feed';
 import './garden';
 import './eggs';
 import './tractor';
+import './doodle';
+import './coloring';
+import './magic';
+import './scratch';

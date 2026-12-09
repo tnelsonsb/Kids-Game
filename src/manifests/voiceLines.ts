@@ -49,6 +49,18 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'world.farm': 'The farm!',
   'farm.hello': ['Welcome to the farm! Moo!', 'Hello, {name}! Welcome to the farm!'],
   'farm.pick': ['What should we do on the farm? Tap a picture!', 'Tap a picture... to play on the farm!'],
+  'world.studio': 'The art studio!',
+  'studio.hello': ['Welcome to the art studio! Let\'s make something beautiful!', 'Hello, {name}! Welcome to the art studio!'],
+  'studio.pick': ['What should we make? Tap a picture!', 'Tap a picture... to make some art!'],
+  // The art studio: words every studio game shares (the other color names are garage.paint.*).
+  'studio.color.brown': 'Brown!',
+  'studio.tool.crayon': 'Crayon!',
+  'studio.tool.rainbow': 'Rainbow brush!',
+  'studio.tool.sparkle': 'Sparkle wand!',
+  'studio.tool.star': 'Stars!',
+  'studio.tool.heart': 'Hearts!',
+  'studio.tool.flower': 'Flowers!',
+  'studio.tool.paw': 'Paw prints!',
   // The farm animals' sounds (every farm game).
   'farm.say.cow': ['Moo! Moo!', 'Mooooo!'],
   'farm.say.pig': ['Oink, oink!', 'Oink, oink, oink!'],

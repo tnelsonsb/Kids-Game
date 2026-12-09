@@ -212,6 +212,27 @@ export const SONGS: Record<string, Song> = {
     kick: [0.7, 0, 0, 0, 0.6, 0, 0, 0],
     clap: [0, 0, 0.4, 0, 0, 0, 0.4, 0],
   },
+  studio: {
+    // The art studio: unhurried and dreamy, a flute over soft plucks and a bell echo.
+    bpm: 92,
+    chords: [C, Am, F, G, C, Em, F, G],
+    bassRoots: [36, 45, 41, 43, 36, 40, 41, 43],
+    bassPattern: [1, 0, 0, 0, 1, 0, 0, 0],
+    chordPattern: [1, 0, 1, 0, 1, 0, 1, 0],
+    melody: [
+      76, _, 79, _, 84, _, 83, _,
+      81, _, 76, _, 72, _, _, _,
+      77, _, 81, _, 84, _, 81, _,
+      79, _, 74, _, 71, _, _, _,
+      76, _, 79, _, 84, _, 86, _,
+      83, _, 79, _, 76, _, _, _,
+      77, _, 76, _, 74, _, 72, _,
+      74, _, 79, _, _, _, _, _,
+    ],
+    lead: 'flute',
+    bell: true,
+    shaker: [0.2, 0, 0.15, 0, 0.2, 0, 0.15, 0],
+  },
   party: {
     bpm: 132,
     chords: [C, G, [57, 60, 64], F, C, G, F, G],

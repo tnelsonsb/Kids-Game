@@ -224,4 +224,39 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     tone(s, t, { f0: f, dur: 0.5, peak: 0.32, attack: 0.003 });
     tone(s, t, { f0: f * 4, dur: 0.08, peak: 0.06, attack: 0.002 });
   },
+
+  /** A crayon on paper: a short, papery scribble. */
+  crayon(s, t, p) {
+    noiseBurst(s, t, { dur: 0.1, peak: 0.12, filter: 'bandpass', freq: 2600 * p, freqEnd: 1800 * p, q: 1.5, attack: 0.01 });
+  },
+
+  /** A soft paintbrush swish. */
+  brush(s, t, p) {
+    noiseBurst(s, t, { dur: 0.14, peak: 0.08, filter: 'bandpass', freq: 1400 * p, freqEnd: 2200 * p, q: 0.8, attack: 0.03 });
+  },
+
+  /** A rubber stamp landing: a soft thump with a little pop. */
+  stamp(s, t, p) {
+    tone(s, t, { f0: 220 * p, f1: 120 * p, dur: 0.12, peak: 0.3 });
+    tone(s, t + 0.02, { f0: 900 * p, f1: 1300 * p, dur: 0.06, peak: 0.08 });
+  },
+
+  /** Scratching the magic cover off: a light, sparkly scrape. */
+  scratch(s, t, p) {
+    noiseBurst(s, t, { dur: 0.09, peak: 0.1, filter: 'highpass', freq: 3200 * p, attack: 0.01 });
+    tone(s, t, { type: 'triangle', f0: rand(1800, 2600) * p, dur: 0.06, peak: 0.03 });
+  },
+
+  /** Rain pattering for a couple of seconds. */
+  rain(s, t) {
+    noiseBurst(s, t, { dur: 1.8, peak: 0.07, filter: 'bandpass', freq: 3000, q: 0.7, attack: 0.3 });
+    for (let i = 0; i < 26; i++) tone(s, t + rand(0, 1.7), { f0: rand(1500, 2600), f1: rand(700, 1000), dur: 0.04, peak: 0.05 });
+  },
+
+  /** A firework: a soft boom and a crackle of little sparks. */
+  firework(s, t, p) {
+    tone(s, t, { f0: 140 * p, f1: 60 * p, dur: 0.3, peak: 0.25 });
+    noiseBurst(s, t, { dur: 0.25, peak: 0.16, filter: 'lowpass', freq: 1200, freqEnd: 300 });
+    for (let i = 0; i < 9; i++) noiseBurst(s, t + 0.12 + rand(0, 0.45), { dur: 0.025, peak: 0.08, filter: 'highpass', freq: 3500 });
+  },
 };

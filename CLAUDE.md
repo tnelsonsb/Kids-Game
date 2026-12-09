@@ -173,6 +173,17 @@ src/
                      Road used as the field's layers): TillStep (drive along, the tool changes the field:
                      plow / sow then wheat grows / baler cuts it and drops bales), LoadStep (tap bales onto
                      the trailer, counted), DeliverStep (the tractor stops by each animal; tap = hay).
+    studio/          ART STUDIO ENGINE: StudioScene plays a StudioRecipe (types.ts: paper, colors, steps from
+                     STEP_TYPES). Studio = Bear in his beret, the paper on the easel, the color column
+                     (Picker: a column of big buttons, also the tools). Canvas = a RenderTexture drawing
+                     surface (brush tips drawn in code: crayon, soft, round; stamps; erase; dots stamped
+                     along the finger, copied in once per frame). steps/ DrawStep (tools: crayon, rainbow,
+                     sparkle, stamps; green check after `ink`), ShowStep (golden frame, Bear cheers),
+                     ColorStep (coloring page: each part drawn in code from SVG path data, white + tinted;
+                     tap or rub fills, a tap on a line colors the nearest part; all parts = done),
+                     AliveStep (draw on the whole screen: road = the car drives the line, rain = the
+                     scribble becomes a cloud that rains on a bud, fireworks = bursts along the line),
+                     ScratchStep (rub a starry cover off a picture; at 60 % it melts and the actors move).
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
                      steps/ Ingredients + Stir (core/mixing), Stretch, Cover (paint|sprinkle),
@@ -218,6 +229,10 @@ src/
                      (diving board, ladder, umbrella) → paint → decorate → play (PlayStep spot
                      kinds dive / float / rest; PuppetBear.swim() hides his legs in the water).
                      Art: scripts/make-pool-art.py (group "pool")
+                     doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
+                     settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
+                     outlines. Art: scripts/make-studio-art.py (groups studio, doodle, coloring, magic,
+                     scratch + ui tiles)
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```
@@ -402,6 +417,11 @@ offline packaging, before going native):
    tractor rides (reuses RoadVehicle), wash the muddy pig (CoverageGrid rubbing), animal
    sounds on tap. Likely a FARM ENGINE like construction (a Farm site that persists between
    steps; jobs as recipes), Bear in overalls, mostly shared widgets.
+14. ✅ ART STUDIO world (Dec 2026, owner picked all four, no saved-drawings gallery): fifth Home
+   tile. FREE DRAWING (crayons → rainbow + sparkle brushes → stamps → golden frame), COLORING PAGES
+   (Bear, fire truck, cupcake), MAGIC DRAWINGS (draw a road for the car, rain clouds for the flowers,
+   fireworks at night), SCRATCH PICTURES (space, sea, sky). New sfx: crayon, brush, stamp, scratch,
+   rain, firework; music "studio". Not iPad-tested yet: drawing speed on the iPad 8 is the thing to check.
 13. NUMBERS AND PUZZLES for ages 2-3 (brainstorm, not decided): count-along (tap each duck,
    voice counts 1-2-3, max 5), shape sorter (drag circle/square/triangle into the right hole,
    magnets generous), big chunky jigsaw (2-4 pieces with ghost outlines, picture = a vehicle

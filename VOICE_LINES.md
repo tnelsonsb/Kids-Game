@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 932.
+Recorded by you so far: **0** of 1035.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -69,6 +69,19 @@ Recorded by you so far: **0** of 932.
 | 🤖 | `farm.hello~2.m4a` | Hello, {name}! Welcome to the farm! |
 | 🤖 | `farm.pick.m4a` | What should we do on the farm? Tap a picture! |
 | 🤖 | `farm.pick~2.m4a` | Tap a picture... to play on the farm! |
+| 🤖 | `world.studio.m4a` | The art studio! |
+| 🤖 | `studio.hello.m4a` | Welcome to the art studio! Let's make something beautiful! |
+| 🤖 | `studio.hello~2.m4a` | Hello, {name}! Welcome to the art studio! |
+| 🤖 | `studio.pick.m4a` | What should we make? Tap a picture! |
+| 🤖 | `studio.pick~2.m4a` | Tap a picture... to make some art! |
+| 🤖 | `studio.color.brown.m4a` | Brown! |
+| 🤖 | `studio.tool.crayon.m4a` | Crayon! |
+| 🤖 | `studio.tool.rainbow.m4a` | Rainbow brush! |
+| 🤖 | `studio.tool.sparkle.m4a` | Sparkle wand! |
+| 🤖 | `studio.tool.star.m4a` | Stars! |
+| 🤖 | `studio.tool.heart.m4a` | Hearts! |
+| 🤖 | `studio.tool.flower.m4a` | Flowers! |
+| 🤖 | `studio.tool.paw.m4a` | Paw prints! |
 | 🤖 | `farm.say.cow.m4a` | Moo! Moo! |
 | 🤖 | `farm.say.cow~2.m4a` | Mooooo! |
 | 🤖 | `farm.say.pig.m4a` | Oink, oink! |
@@ -180,6 +193,31 @@ Recorded by you so far: **0** of 932.
 | 🤖 | `house.again.m4a` | Should we build another house? |
 | 🤖 | `house.again~2.m4a` | Want to build one more? |
 
+## Coloring
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `coloring.name.m4a` | Coloring! |
+| 🤖 | `coloring.intro.m4a` | Let's color some pictures! |
+| 🤖 | `coloring.intro~2.m4a` | Hello, {name}! Time to color! |
+| 🤖 | `coloring.again.m4a` | Color them again! |
+| 🤖 | `coloring.again~2.m4a` | Let's color some more! |
+| 🤖 | `coloring.hint.m4a` | Pick a color... then tap the picture! |
+| 🤖 | `coloring.hint~2.m4a` | Tap a part of the picture... to color it! |
+| 🤖 | `coloring.hint~3.m4a` | Which color? Tap one... then tap the picture! |
+| 🤖 | `coloring.bear.intro.m4a` | It's Bear! Let's color him! |
+| 🤖 | `coloring.bear.intro~2.m4a` | Look, it's Bear in his beret! What colors should he be? |
+| 🤖 | `coloring.bear.done.m4a` | Bear looks wonderful! |
+| 🤖 | `coloring.bear.done~2.m4a` | What a colorful Bear! He loves it! |
+| 🤖 | `coloring.truck.intro.m4a` | A fire truck! Nee-naw! Color it in! |
+| 🤖 | `coloring.truck.intro~2.m4a` | It's a fire truck! Let's color it! |
+| 🤖 | `coloring.truck.done.m4a` | What a great fire truck! |
+| 🤖 | `coloring.truck.done~2.m4a` | Nee-naw! What a beautiful fire truck! |
+| 🤖 | `coloring.cupcake.intro.m4a` | A yummy cupcake! What colors will it be? |
+| 🤖 | `coloring.cupcake.intro~2.m4a` | Now a cupcake! Let's color it! |
+| 🤖 | `coloring.cupcake.done.m4a` | That looks so yummy! |
+| 🤖 | `coloring.cupcake.done~2.m4a` | The most beautiful cupcake ever! |
+
 ## Cupcake
 
 | Voice | File name | Words |
@@ -259,6 +297,35 @@ Recorded by you so far: **0** of 932.
 | 🤖 | `cupcake.again.m4a` | Should we bake more cupcakes? |
 | 🤖 | `cupcake.again~2.m4a` | Want to bake more cupcakes? |
 | 🤖 | `cupcake.again~3.m4a` | Should we make more cupcakes? |
+
+## Doodle
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `doodle.name.m4a` | Drawing! |
+| 🤖 | `doodle.intro.m4a` | Let's draw a picture together! |
+| 🤖 | `doodle.intro~2.m4a` | Hello, {name}! Time to draw! |
+| 🤖 | `doodle.again.m4a` | Draw another picture! |
+| 🤖 | `doodle.again~2.m4a` | Let's draw again! |
+| 🤖 | `doodle.crayon.intro.m4a` | Pick a color... and draw with your finger! |
+| 🤖 | `doodle.crayon.hint.m4a` | Draw with your finger... swirl, swirl, swirl! |
+| 🤖 | `doodle.crayon.hint~2.m4a` | Pick a color, then draw on the paper! |
+| 🤖 | `doodle.crayon.done.m4a` | What lovely lines! |
+| 🤖 | `doodle.crayon.done~2.m4a` | Beautiful drawing! |
+| 🤖 | `doodle.magic.intro.m4a` | Now... magic brushes! Rainbow... and sparkles! |
+| 🤖 | `doodle.magic.intro~2.m4a` | Ooh, magic brushes! Try the rainbow! |
+| 🤖 | `doodle.magic.hint.m4a` | Draw a rainbow line... all around! |
+| 🤖 | `doodle.magic.hint~2.m4a` | Tap the sparkle wand... and draw! |
+| 🤖 | `doodle.magic.done.m4a` | So sparkly! So colorful! |
+| 🤖 | `doodle.magic.done~2.m4a` | Magic! What a rainbow! |
+| 🤖 | `doodle.stamp.intro.m4a` | Stamps! Tap the paper... stamp, stamp, stamp! |
+| 🤖 | `doodle.stamp.intro~2.m4a` | Let's add stamps! Stars, hearts, flowers! |
+| 🤖 | `doodle.stamp.hint.m4a` | Tap the paper to stamp! |
+| 🤖 | `doodle.stamp.hint~2.m4a` | Stamp, stamp! Tap anywhere on the paper! |
+| 🤖 | `doodle.stamp.done.m4a` | Stamp-tastic! |
+| 🤖 | `doodle.stamp.done~2.m4a` | What pretty stamps! |
+| 🤖 | `doodle.show.m4a` | A golden frame for your picture! You are a real artist, {name}! |
+| 🤖 | `doodle.show~2.m4a` | Look at your picture! It belongs in a museum! |
 
 ## Eggs
 
@@ -424,6 +491,41 @@ Recorded by you so far: **0** of 932.
 | 🤖 | `garden.pick.hint~2.m4a` | Pull, pull, pull! |
 | 🤖 | `garden.pick.done.m4a` | A whole basket of vegetables! Thank you, {name}! |
 | 🤖 | `garden.pick.done~2.m4a` | What a big harvest! Great job! |
+
+## Magic
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `magic.name.m4a` | Magic drawings! |
+| 🤖 | `magic.intro.m4a` | Magic drawings! What you draw... comes alive! |
+| 🤖 | `magic.intro~2.m4a` | Hello, {name}! Let's make some magic drawings! |
+| 🤖 | `magic.again.m4a` | More magic drawings! |
+| 🤖 | `magic.again~2.m4a` | Let's draw more magic! |
+| 🤖 | `magic.road.intro.m4a` | Draw a road... and the car will drive on it! |
+| 🤖 | `magic.road.intro~2.m4a` | The car needs a road! Draw one with your finger! |
+| 🤖 | `magic.road.hint.m4a` | Draw a long road... from the car! |
+| 🤖 | `magic.road.hint~2.m4a` | Slide your finger... to draw a road! |
+| 🤖 | `magic.road.again.m4a` | Vroom! Draw another road! |
+| 🤖 | `magic.road.again~2.m4a` | Again! Make a twisty road! |
+| 🤖 | `magic.road.again~3.m4a` | Beep, beep! One more road! |
+| 🤖 | `magic.road.done.m4a` | What great roads! The car loved it! |
+| 🤖 | `magic.road.done~2.m4a` | Vroom, vroom! Super roads, {name}! |
+| 🤖 | `magic.rain.intro.m4a` | The flowers are thirsty! Draw a cloud in the sky! |
+| 🤖 | `magic.rain.intro~2.m4a` | Let's make it rain! Scribble a cloud! |
+| 🤖 | `magic.rain.hint.m4a` | Scribble in the sky... to make a rain cloud! |
+| 🤖 | `magic.rain.hint~2.m4a` | Draw a cloud... swirl, swirl! |
+| 🤖 | `magic.rain.again.m4a` | Pitter-patter! Draw another cloud! |
+| 🤖 | `magic.rain.again~2.m4a` | More flowers need rain! |
+| 🤖 | `magic.rain.done.m4a` | All the flowers are blooming! |
+| 🤖 | `magic.rain.done~2.m4a` | What a beautiful garden! |
+| 🤖 | `magic.fireworks.intro.m4a` | It's night time! Draw in the sky... for fireworks! |
+| 🤖 | `magic.fireworks.intro~2.m4a` | Ooh, the night sky! Draw a line... and watch! |
+| 🤖 | `magic.fireworks.hint.m4a` | Draw in the sky... boom, boom! |
+| 🤖 | `magic.fireworks.hint~2.m4a` | Slide your finger in the sky! |
+| 🤖 | `magic.fireworks.again.m4a` | Ooh! Ahh! Draw some more! |
+| 🤖 | `magic.fireworks.again~2.m4a` | Again! More fireworks! |
+| 🤖 | `magic.fireworks.done.m4a` | What a fireworks show! |
+| 🤖 | `magic.fireworks.done~2.m4a` | Ooh, ahh! Beautiful fireworks! |
 
 ## Monster truck
 
@@ -937,6 +1039,27 @@ Recorded by you so far: **0** of 932.
 | 🤖 | `sandwich.again.m4a` | Should we make another sandwich? |
 | 🤖 | `sandwich.again~2.m4a` | Want to make one more sandwich? |
 | 🤖 | `sandwich.again~3.m4a` | Should we make a new sandwich? |
+
+## Scratch
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `scratch.name.m4a` | Magic scratch! |
+| 🤖 | `scratch.intro.m4a` | A picture is hiding! Rub, rub, rub to find it! |
+| 🤖 | `scratch.intro~2.m4a` | Hello, {name}! What is hiding under there? |
+| 🤖 | `scratch.again.m4a` | Find more hidden pictures! |
+| 🤖 | `scratch.again~2.m4a` | Let's find more pictures! |
+| 🤖 | `scratch.hint.m4a` | Rub the paper with your finger... rub, rub, rub! |
+| 🤖 | `scratch.hint~2.m4a` | Slide your finger back and forth... what is under there? |
+| 🤖 | `scratch.space.intro.m4a` | Something is hiding in the stars... rub, rub, rub! |
+| 🤖 | `scratch.space.done.m4a` | A rocket! Three, two, one... blast off! |
+| 🤖 | `scratch.space.done~2.m4a` | Whoosh! The rocket flies to the stars! |
+| 🤖 | `scratch.sea.intro.m4a` | What is hiding under the water? Rub, rub! |
+| 🤖 | `scratch.sea.done.m4a` | Fishies! Swim, swim, swim! |
+| 🤖 | `scratch.sea.done~2.m4a` | Look! Fish... and a crab! Hello! |
+| 🤖 | `scratch.sky.intro.m4a` | Something is up in the sky... rub to find it! |
+| 🤖 | `scratch.sky.done.m4a` | A hot air balloon! Up, up, up! |
+| 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Bye-bye, balloon! |
 
 ## Smoothie
 
