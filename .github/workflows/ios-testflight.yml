@@ -130,9 +130,13 @@ jobs:
       - name: Show Xcode's errors
         if: failure()
         run: |
-          cat "$RUNNER_TEMP"/build.log "$RUNNER_TEMP"/upload.log 2>/dev/null \
-            | grep -iE "error|fail|requires|no (account|profile|signing)" \
-            | sort -u | head -n 20 | while IFS= read -r line; do echo "::error::${line:0:900}"; done
+          # Real error messages first ("file.swift:12:5: error: ..."). Compiler COMMAND lines
+          # (they start with spaces and contain "-Werror") are skipped: they used to fill all
+          # 20 slots and hide the actual error.
+          logs() { cat "$RUNNER_TEMP"/build.log "$RUNNER_TEMP"/upload.log 2>/dev/null | grep -vE '^\s|-Werror'; }
+          { logs | grep -E ': (fatal )?error:'; \
+            logs | grep -iE "error|fail|requires|no (account|profile|signing)"; } \
+            | awk '!seen[$0]++' | head -n 20 | while IFS= read -r line; do echo "::error::${line:0:900}"; done
           echo "::error::(last lines) $(tail -n 5 "$RUNNER_TEMP/build.log" 2>/dev/null | tr '\n' ' ' | cut -c1-900)"
 
       - name: Remove the key
