@@ -274,6 +274,11 @@ export interface LoadStepConfig extends FarmStepBase {
   park: number;
   /** Where the bales sit on the trailer (tractor units), in loading order. */
   deck: Point[];
+  /**
+   * The bales first hop up the field to this height (stage y). Low bales invite an upward
+   * swipe from the very bottom of the screen, which opens the iPad's Dock / app switcher.
+   */
+  baleY?: number;
   voice: StepWords;
 }
 

@@ -26,6 +26,17 @@ export class LoadStep extends FarmStep<LoadStepConfig> {
     tractor.hitch(cfg.trailer);
     tractor.park(TRACTOR_OFF_LEFT, spec.yardY);
     app.voice.say(cfg.voice.intro, { interrupt: false });
+    // The bales hop up the field, away from the bottom edge of the screen (a swipe that
+    // starts down there opens the iPad's Dock instead of reaching the game).
+    if (cfg.baleY !== undefined) {
+      const y = cfg.baleY;
+      this.farm.bales.forEach((b, i) => {
+        if (b.y <= y) return;
+        scene.tweens.add({ targets: b, y: y - 60, duration: 260, delay: 500 + i * 120, ease: 'Sine.easeOut', onComplete: () =>
+          scene.tweens.add({ targets: b, y, duration: 300, ease: 'Bounce.easeOut' }) });
+        scene.time.delayedCall(500 + i * 120, () => app.audio.playSfx('boing', { volume: 0.4, pitch: 0.9 + i * 0.06 }));
+      });
+    }
     scene.time.delayedCall(300, () => {
       app.audio.playSfx('vroom');
       tractor.vehicle.driveTo(cfg.park, 2400, () => {

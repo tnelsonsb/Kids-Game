@@ -88,6 +88,7 @@ export const TRACTOR_DAY: FarmRecipe = {
       icon: T('step-load'),
       trailer: TRAILER,
       park: 1060,
+      baleY: 1010,
       deck: [
         { x: TRAILER.at.x - 80, y: -154 },
         { x: TRAILER.at.x + 80, y: -154 },

@@ -9,6 +9,11 @@ struct CapacitorApp: App {
         WindowGroup {
             CapacitorView()
                 .ignoresSafeArea()
+                // Kids swipe everywhere: edge swipes (Dock, app switcher, Notification
+                // Center) need a second swipe, and the home indicator line is hidden.
+                // (KidsBridgeViewController in CapacitorView.swift asks for the same.)
+                .defersSystemGestures(on: .all)
+                .persistentSystemOverlays(.hidden)
                 .onOpenURL { url in
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
