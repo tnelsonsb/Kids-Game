@@ -259,4 +259,24 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     noiseBurst(s, t, { dur: 0.25, peak: 0.16, filter: 'lowpass', freq: 1200, freqEnd: 300 });
     for (let i = 0; i < 9; i++) noiseBurst(s, t + 0.12 + rand(0, 0.45), { dur: 0.025, peak: 0.08, filter: 'highpass', freq: 3500 });
   },
+
+  /** A saw going through wood: a rough, woody rasp. */
+  saw(s, t, p) {
+    noiseBurst(s, t, { dur: 0.18, peak: 0.14, filter: 'bandpass', freq: 900 * p, freqEnd: 1400 * p, q: 2, attack: 0.03 });
+    tone(s, t, { type: 'sawtooth', f0: 110 * p, f1: 140 * p, dur: 0.16, peak: 0.03, attack: 0.03 });
+  },
+
+  /** Sleigh bells: a bright little jingle. */
+  jingle(s, t, p) {
+    for (let i = 0; i < 7; i++) {
+      const f = rand(2400, 3400) * p;
+      tone(s, t + i * 0.045 + rand(0, 0.02), { type: 'triangle', f0: f, dur: 0.12, peak: 0.07, attack: 0.002 });
+      tone(s, t + i * 0.045, { f0: f * 1.5, dur: 0.06, peak: 0.03, attack: 0.002 });
+    }
+  },
+
+  /** A footstep (or a snowball) in fresh snow: a soft crunch. */
+  crunch(s, t, p) {
+    noiseBurst(s, t, { dur: 0.12, peak: 0.16, filter: 'bandpass', freq: 1600 * p, freqEnd: 900 * p, q: 1.2, attack: 0.01 });
+  },
 };

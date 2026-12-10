@@ -26,3 +26,7 @@ import './doodle';
 import './coloring';
 import './magic';
 import './scratch';
+import './tree';
+import './snowman';
+import './sledding';
+import './lights';

@@ -52,6 +52,9 @@ export const COMMON_VOICE_LINES: Record<string, string | string[]> = {
   'world.studio': 'The art studio!',
   'studio.hello': ['Welcome to the art studio! Let\'s make something beautiful!', 'Hello, {name}! Welcome to the art studio!'],
   'studio.pick': ['What should we make? Tap a picture!', 'Tap a picture... to make some art!'],
+  'world.winter': 'Winter!',
+  'winter.hello': ['Brrr! Welcome to winter! Look at all the snow!', 'Hello, {name}! Welcome to winter!'],
+  'winter.pick': ['What should we do in the snow? Tap a picture!', 'Tap a picture... to play in the snow!'],
   // The art studio: words every studio game shares (the other color names are garage.paint.*).
   'studio.color.brown': 'Brown!',
   'studio.tool.crayon': 'Crayon!',

@@ -233,6 +233,27 @@ export const SONGS: Record<string, Song> = {
     bell: true,
     shaker: [0.2, 0, 0.15, 0, 0.2, 0, 0.15, 0],
   },
+  winter: {
+    // Winter: a cozy, twinkly tune (our own) with a bell echo and jingly sleigh bells.
+    bpm: 104,
+    chords: [C, F, C, G, Am, F, G, C],
+    bassRoots: [36, 41, 36, 43, 45, 41, 43, 36],
+    bassPattern: [1, 0, 0, 0, 1, 0, 0, 0],
+    chordPattern: [1, 0, 1, 0, 1, 0, 1, 0],
+    melody: [
+      79, _, 76, _, 79, _, 84, _,
+      81, _, 77, _, 72, _, _, _,
+      76, _, 79, _, 84, _, 79, _,
+      74, _, 79, _, 77, _, 74, _,
+      72, _, 76, _, 81, _, 79, _,
+      77, _, 81, _, 84, _, 81, _,
+      79, _, 77, _, 74, _, 71, _,
+      72, _, 76, _, 72, _, _, _,
+    ],
+    lead: 'flute',
+    bell: true,
+    shaker: [0.35, 0.15, 0.3, 0.15, 0.35, 0.15, 0.3, 0.15],
+  },
   party: {
     bpm: 132,
     chords: [C, G, [57, 60, 64], F, C, G, F, G],

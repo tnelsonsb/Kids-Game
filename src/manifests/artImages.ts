@@ -1185,6 +1185,58 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 200,
     "height": 80
   },
+  "lights.bg-street": {
+    "width": 2000,
+    "height": 1400
+  },
+  "lights.house-1": {
+    "width": 300,
+    "height": 340
+  },
+  "lights.house-2": {
+    "width": 300,
+    "height": 340
+  },
+  "lights.house-3": {
+    "width": 300,
+    "height": 340
+  },
+  "lights.house-4": {
+    "width": 300,
+    "height": 340
+  },
+  "lights.step-houses": {
+    "width": 90,
+    "height": 90
+  },
+  "lights.step-show": {
+    "width": 90,
+    "height": 90
+  },
+  "lights.step-tree": {
+    "width": 90,
+    "height": 90
+  },
+  "lights.sticker-house": {
+    "width": 240,
+    "height": 240
+  },
+  "lights.sticker-lights": {
+    "width": 240,
+    "height": 240
+  },
+  "lights.sticker-moon": {
+    "width": 240,
+    "height": 240
+  },
+  "lights.sticker-wreath": {
+    "width": 240,
+    "height": 240
+  },
+  "lights.wreath": {
+    "width": 100,
+    "height": 100
+  },
   "magic.bg-meadow": {
     "width": 2000,
     "height": 1400
@@ -2201,6 +2253,42 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 200,
     "height": 200
   },
+  "sledding.bg-hill": {
+    "width": 2000,
+    "height": 1400
+  },
+  "sledding.bg-sunset": {
+    "width": 2000,
+    "height": 1400
+  },
+  "sledding.pile": {
+    "width": 320,
+    "height": 160
+  },
+  "sledding.step-jump": {
+    "width": 90,
+    "height": 90
+  },
+  "sledding.step-sled": {
+    "width": 90,
+    "height": 90
+  },
+  "sledding.sticker-hill": {
+    "width": 240,
+    "height": 240
+  },
+  "sledding.sticker-mitten": {
+    "width": 240,
+    "height": 240
+  },
+  "sledding.sticker-sled": {
+    "width": 240,
+    "height": 240
+  },
+  "sledding.sticker-snowflake": {
+    "width": 240,
+    "height": 240
+  },
   "smoothie.bg-dining": {
     "width": 2000,
     "height": 1400
@@ -2364,6 +2452,66 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "smoothie.umbrella": {
     "width": 140,
     "height": 200
+  },
+  "snowman.arm": {
+    "width": 190,
+    "height": 91
+  },
+  "snowman.ball": {
+    "width": 240,
+    "height": 240
+  },
+  "snowman.button": {
+    "width": 47,
+    "height": 47
+  },
+  "snowman.carrot": {
+    "width": 104,
+    "height": 48
+  },
+  "snowman.coal": {
+    "width": 47,
+    "height": 47
+  },
+  "snowman.earmuffs": {
+    "width": 240,
+    "height": 110
+  },
+  "snowman.scarf": {
+    "width": 195,
+    "height": 128
+  },
+  "snowman.step-dress": {
+    "width": 90,
+    "height": 90
+  },
+  "snowman.step-play": {
+    "width": 90,
+    "height": 90
+  },
+  "snowman.step-roll": {
+    "width": 90,
+    "height": 90
+  },
+  "snowman.sticker-carrot": {
+    "width": 240,
+    "height": 240
+  },
+  "snowman.sticker-hat": {
+    "width": 240,
+    "height": 240
+  },
+  "snowman.sticker-snowball": {
+    "width": 240,
+    "height": 240
+  },
+  "snowman.sticker-snowman": {
+    "width": 240,
+    "height": 240
+  },
+  "snowman.tophat": {
+    "width": 150,
+    "height": 128
   },
   "stickers.sticker-bear": {
     "width": 240,
@@ -2545,6 +2693,106 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 128,
     "height": 128
   },
+  "tree.bg-cabin": {
+    "width": 2000,
+    "height": 1400
+  },
+  "tree.bg-forest": {
+    "width": 2000,
+    "height": 1400
+  },
+  "tree.orn-bell": {
+    "width": 110,
+    "height": 110
+  },
+  "tree.orn-blue": {
+    "width": 100,
+    "height": 116
+  },
+  "tree.orn-cane": {
+    "width": 80,
+    "height": 130
+  },
+  "tree.orn-gingerbread": {
+    "width": 110,
+    "height": 130
+  },
+  "tree.orn-red": {
+    "width": 100,
+    "height": 116
+  },
+  "tree.orn-snowflake": {
+    "width": 110,
+    "height": 110
+  },
+  "tree.present-1": {
+    "width": 150,
+    "height": 130
+  },
+  "tree.present-2": {
+    "width": 130,
+    "height": 110
+  },
+  "tree.present-3": {
+    "width": 170,
+    "height": 120
+  },
+  "tree.saw": {
+    "width": 320,
+    "height": 120
+  },
+  "tree.stand": {
+    "width": 240,
+    "height": 100
+  },
+  "tree.step-haul": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-lights": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-ornaments": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-pick": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-saw": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-stand": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.step-star": {
+    "width": 90,
+    "height": 90
+  },
+  "tree.sticker-ornament": {
+    "width": 240,
+    "height": 240
+  },
+  "tree.sticker-present": {
+    "width": 240,
+    "height": 240
+  },
+  "tree.sticker-star": {
+    "width": 240,
+    "height": 240
+  },
+  "tree.sticker-tree": {
+    "width": 240,
+    "height": 240
+  },
+  "tree.stump": {
+    "width": 140,
+    "height": 70
+  },
   "ui.again-button": {
     "width": 260,
     "height": 260
@@ -2649,6 +2897,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-lights": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-magic": {
     "width": 340,
     "height": 340
@@ -2697,11 +2949,23 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-sledding": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-smoothie": {
     "width": 340,
     "height": 340
   },
+  "ui.tile-snowman": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-tractor": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-tree": {
     "width": 340,
     "height": 340
   },
@@ -2724,5 +2988,41 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "ui.world-studio": {
     "width": 460,
     "height": 460
+  },
+  "ui.world-winter": {
+    "width": 460,
+    "height": 460
+  },
+  "winter.bg-snow": {
+    "width": 2000,
+    "height": 1400
+  },
+  "winter.box-back": {
+    "width": 260,
+    "height": 170
+  },
+  "winter.box-front": {
+    "width": 260,
+    "height": 130
+  },
+  "winter.bulb": {
+    "width": 44,
+    "height": 64
+  },
+  "winter.hat": {
+    "width": 230,
+    "height": 170
+  },
+  "winter.sled": {
+    "width": 380,
+    "height": 140
+  },
+  "winter.star": {
+    "width": 160,
+    "height": 160
+  },
+  "winter.tree": {
+    "width": 520,
+    "height": 640
   }
 };

@@ -184,6 +184,18 @@ src/
                      AliveStep (draw on the whole screen: road = the car drives the line, rain = the
                      scribble becomes a cloud that rains on a bud, fireworks = bursts along the line),
                      ScratchStep (rub a starry cover off a picture; at 60 % it melts and the actors move).
+    winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
+                     Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
+                     stops indoors (step `indoors`), the tree, the snowman, the sled, the street,
+                     setDark = night: every light glows brighter). Lights.ts = strings of bulbs with a
+                     soft glow (addGlow: a fading dot drawn in code) that twinkle. DecoTree + Snowman are
+                     Buildables (the shared AccessoryStep decorates them). steps/ ChooseStep (tap a tree),
+                     SawStep (rub the saw), HaulStep (pull the sled home), StandStep (tap: tree up into its
+                     stand), LightsStep (draw a string of lights with the finger), StarStep, RollStep (push
+                     a snowball: it grows and leaves a track; three stack up), PlayStep, SledStep (draw a
+                     hill, Bear sleds down it; `jump` = into a snow pile), HousesStep (tap a house: lights
+                     on the roof, windows glow, wreath), BigTreeStep (tap: rows of lights), ShowStep (tap:
+                     the colors change in a wave).
     cooking/         REUSABLE COOKING ENGINE: CookingScene plays a Recipe (types.ts);
                      Dish (layers/pieces/flatten), StepTracker, CoverageGrid,
                      steps/ Ingredients + Stir (core/mixing), Stretch, Cover (paint|sprinkle),
@@ -229,6 +241,9 @@ src/
                      (diving board, ladder, umbrella) → paint → decorate → play (PlayStep spot
                      kinds dive / float / rest; PuppetBear.swim() hides his legs in the water).
                      Art: scripts/make-pool-art.py (group "pool")
+                     tree/, snowman/, sledding/, lights/ = WinterRecipes (world: winter); shared bits
+                     (music, hat, light colors) in winterShared.ts. Art: scripts/make-winter-art.py
+                     (groups winter shared, tree, snowman, sledding, lights + ui tiles)
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
                      outlines. Art: scripts/make-studio-art.py (groups studio, doodle, coloring, magic,
@@ -422,6 +437,13 @@ offline packaging, before going native):
    (Bear, fire truck, cupcake), MAGIC DRAWINGS (draw a road for the car, rain clouds for the flowers,
    fireworks at night), SCRATCH PICTURES (space, sea, sky). New sfx: crayon, brush, stamp, scratch,
    rain, firework; music "studio". Not iPad-tested yet: drawing speed on the iPad 8 is the thing to check.
+15. ✅ WINTER world (Dec 2026, owner's pick: Christmas tree, snowman, sledding, lights on houses):
+   sixth Home tile. BEAR'S CHRISTMAS TREE (pick a tree, saw it, pull it home on the sled, stand it
+   up in Bear's cabin, draw the lights on, ornaments, star: the room goes dark and the tree glows,
+   presents), BUILD A SNOWMAN (roll three snowballs, dress him, tap him to wiggle), SLEDDING (draw a
+   hill, Bear rides it; at sunset he jumps into a snow pile), LIGHTS ON THE HOUSES (tap each house at
+   night, light the big tree row by row, then a light show). New sfx saw, jingle, crunch; music
+   "winter". Same batch fixed the studio sounds (they were never registered in manifests/audio.ts).
 13. NUMBERS AND PUZZLES for ages 2-3 (brainstorm, not decided): count-along (tap each duck,
    voice counts 1-2-3, max 5), shape sorter (drag circle/square/triangle into the right hole,
    magnets generous), big chunky jigsaw (2-4 pieces with ghost outlines, picture = a vehicle

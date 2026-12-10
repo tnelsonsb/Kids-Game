@@ -80,3 +80,17 @@ registerWorld({
   companion: 'none',
   art: ['studio'],
 });
+
+registerWorld({
+  id: 'winter',
+  title: 'Winter',
+  tile: 'ui.world-winter',
+  color: 0xbfe6ff,
+  nameVoice: 'world.winter',
+  hello: 'winter.hello',
+  pick: 'winter.pick',
+  backdrop: 'winter.bg-snow',
+  music: 'winter',
+  companion: 'none',
+  art: ['winter'],
+});

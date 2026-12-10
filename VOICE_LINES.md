@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated "teacher" voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1035.
+Recorded by you so far: **0** of 1153.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -74,6 +74,11 @@ Recorded by you so far: **0** of 1035.
 | 🤖 | `studio.hello~2.m4a` | Hello, {name}! Welcome to the art studio! |
 | 🤖 | `studio.pick.m4a` | What should we make? Tap a picture! |
 | 🤖 | `studio.pick~2.m4a` | Tap a picture... to make some art! |
+| 🤖 | `world.winter.m4a` | Winter! |
+| 🤖 | `winter.hello.m4a` | Brrr! Welcome to winter! Look at all the snow! |
+| 🤖 | `winter.hello~2.m4a` | Hello, {name}! Welcome to winter! |
+| 🤖 | `winter.pick.m4a` | What should we do in the snow? Tap a picture! |
+| 🤖 | `winter.pick~2.m4a` | Tap a picture... to play in the snow! |
 | 🤖 | `studio.color.brown.m4a` | Brown! |
 | 🤖 | `studio.tool.crayon.m4a` | Crayon! |
 | 🤖 | `studio.tool.rainbow.m4a` | Rainbow brush! |
@@ -491,6 +496,31 @@ Recorded by you so far: **0** of 1035.
 | 🤖 | `garden.pick.hint~2.m4a` | Pull, pull, pull! |
 | 🤖 | `garden.pick.done.m4a` | A whole basket of vegetables! Thank you, {name}! |
 | 🤖 | `garden.pick.done~2.m4a` | What a big harvest! Great job! |
+
+## Lights
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `lights.name.m4a` | Twinkly lights! |
+| 🤖 | `lights.intro.m4a` | It's nighttime, and the houses are dark. Let's light them up! |
+| 🤖 | `lights.intro~2.m4a` | Hello, {name}! Let's light up the houses! |
+| 🤖 | `lights.again.m4a` | Light them up again! |
+| 🤖 | `lights.again~2.m4a` | Let's do the lights again! |
+| 🤖 | `lights.houses.intro.m4a` | Tap a house... and watch the lights come on! |
+| 🤖 | `lights.houses.hint.m4a` | Tap a dark house! |
+| 🤖 | `lights.houses.hint~2.m4a` | Which house is still dark? Tap it! |
+| 🤖 | `lights.houses.done.m4a` | Every house is shining! |
+| 🤖 | `lights.houses.done~2.m4a` | Look at all the twinkly houses! |
+| 🤖 | `lights.tree.intro.m4a` | Now the big tree! Tap the tree to add the lights! |
+| 🤖 | `lights.tree.hint.m4a` | Tap the tree... more lights! |
+| 🤖 | `lights.tree.hint~2.m4a` | Tap, tap, tap the tree! |
+| 🤖 | `lights.tree.done.m4a` | And the star on top! What a beautiful tree! |
+| 🤖 | `lights.tree.done~2.m4a` | The big tree is shining! |
+| 🤖 | `lights.show.intro.m4a` | Let's have a light show! Tap anywhere and the colors change! |
+| 🤖 | `lights.show.hint.m4a` | Tap anywhere! |
+| 🤖 | `lights.show.hint~2.m4a` | Tap! Change the colors! |
+| 🤖 | `lights.show.done.m4a` | What a beautiful light show, {name}! |
+| 🤖 | `lights.show.done~2.m4a` | Twinkle, twinkle! So pretty! |
 
 ## Magic
 
@@ -1061,6 +1091,32 @@ Recorded by you so far: **0** of 1035.
 | 🤖 | `scratch.sky.done.m4a` | A hot air balloon! Up, up, up! |
 | 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Bye-bye, balloon! |
 
+## Sledding
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `sledding.name.m4a` | Sledding! |
+| 🤖 | `sledding.intro.m4a` | Bear has his sled! Let's go sledding! |
+| 🤖 | `sledding.intro~2.m4a` | Hello, {name}! Let's go sledding with Bear! |
+| 🤖 | `sledding.again.m4a` | Go sledding again! |
+| 🤖 | `sledding.again~2.m4a` | Let's slide again! Whee! |
+| 🤖 | `sledding.hill.intro.m4a` | Draw a snowy hill... and Bear will slide down it! |
+| 🤖 | `sledding.hill.hint.m4a` | Draw a hill with your finger! |
+| 🤖 | `sledding.hill.hint~2.m4a` | Slide your finger... make a hill! |
+| 🤖 | `sledding.hill.again.m4a` | Whee! Draw another hill! |
+| 🤖 | `sledding.hill.again~2.m4a` | Again! Make a new hill! |
+| 🤖 | `sledding.hill.again~3.m4a` | That was fun! One more hill! |
+| 🤖 | `sledding.hill.done.m4a` | What a great ride! |
+| 🤖 | `sledding.hill.done~2.m4a` | Bear loves sledding! |
+| 🤖 | `sledding.jump.intro.m4a` | Now let's make a big jump! Bear will land in the soft snow! |
+| 🤖 | `sledding.jump.hint.m4a` | Draw a hill... for a big jump! |
+| 🤖 | `sledding.jump.hint~2.m4a` | Make a hill with your finger! |
+| 🤖 | `sledding.jump.again.m4a` | Whoosh! Into the snow! Another one! |
+| 🤖 | `sledding.jump.again~2.m4a` | What a jump! Again! |
+| 🤖 | `sledding.jump.again~3.m4a` | Plop! Soft snow! One more! |
+| 🤖 | `sledding.jump.done.m4a` | Bear is all snowy! Great sledding, {name}! |
+| 🤖 | `sledding.jump.done~2.m4a` | What a fun day of sledding! |
+
 ## Smoothie
 
 | Voice | File name | Words |
@@ -1129,6 +1185,37 @@ Recorded by you so far: **0** of 1035.
 | 🤖 | `smoothie.again~2.m4a` | Want to make another smoothie? |
 | 🤖 | `smoothie.again~3.m4a` | Should we make one more smoothie? |
 
+## Snowman
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `snowman.name.m4a` | Build a snowman! |
+| 🤖 | `snowman.intro.m4a` | Look at all the snow! Let's build a snowman! |
+| 🤖 | `snowman.intro~2.m4a` | Hello, {name}! Let's build a snowman together! |
+| 🤖 | `snowman.again.m4a` | Build another snowman! |
+| 🤖 | `snowman.again~2.m4a` | Let's build one more! |
+| 🤖 | `snowman.roll.intro.m4a` | Roll the snowball around in the snow... and watch it grow! |
+| 🤖 | `snowman.roll.hint.m4a` | Push the snowball... roll, roll, roll! |
+| 🤖 | `snowman.roll.hint~2.m4a` | Roll it around... bigger and bigger! |
+| 🤖 | `snowman.roll.done.m4a` | Three big snowballs! Look, a snowman! |
+| 🤖 | `snowman.roll.done~2.m4a` | We made a snowman! |
+| 🤖 | `snowman.dress.intro.m4a` | Now let's give our snowman a face, and some warm clothes! |
+| 🤖 | `snowman.dress.hint.m4a` | Take something... and put it on the snowman! |
+| 🤖 | `snowman.dress.hint~2.m4a` | What should he wear? |
+| 🤖 | `snowman.dress.done.m4a` | What a handsome snowman! |
+| 🤖 | `snowman.dress.done~2.m4a` | He looks so happy! |
+| 🤖 | `snowman.thing.coal.m4a` | Coal! |
+| 🤖 | `snowman.thing.carrot.m4a` | A carrot nose! |
+| 🤖 | `snowman.thing.button.m4a` | A button! |
+| 🤖 | `snowman.thing.tophat.m4a` | A top hat! |
+| 🤖 | `snowman.thing.scarf.m4a` | A cozy scarf! |
+| 🤖 | `snowman.thing.arm.m4a` | A stick arm! |
+| 🤖 | `snowman.play.intro.m4a` | Look! The snowman wants to play! Tap him! |
+| 🤖 | `snowman.play.hint.m4a` | Tap the snowman! |
+| 🤖 | `snowman.play.hint~2.m4a` | Tickle the snowman! |
+| 🤖 | `snowman.play.done.m4a` | The snowman is so happy! Thank you, {name}! |
+| 🤖 | `snowman.play.done~2.m4a` | Hello, snowman! What a great friend! |
+
 ## Tractor
 
 | Voice | File name | Words |
@@ -1165,6 +1252,57 @@ Recorded by you so far: **0** of 1035.
 | 🤖 | `tractor.deliver.hint~2.m4a` | Tap! Give some hay! |
 | 🤖 | `tractor.deliver.done.m4a` | Everybody has hay! Thank you, {name}! |
 | 🤖 | `tractor.deliver.done~2.m4a` | All the animals are happy! Great job! |
+
+## Tree
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `tree.name.m4a` | Bear's Christmas tree! |
+| 🤖 | `tree.intro.m4a` | Let's find a Christmas tree for Bear's house! |
+| 🤖 | `tree.intro~2.m4a` | Hello, {name}! Let's go and get a Christmas tree! |
+| 🤖 | `tree.again.m4a` | Get another tree! |
+| 🤖 | `tree.again~2.m4a` | Let's do it again! |
+| 🤖 | `tree.pick.intro.m4a` | Look at all the trees! Which one do you like? Tap a tree! |
+| 🤖 | `tree.pick.hint.m4a` | Tap a tree... pick your favorite! |
+| 🤖 | `tree.pick.hint~2.m4a` | Which tree? Tap one! |
+| 🤖 | `tree.pick.done.m4a` | This one! What a beautiful tree! |
+| 🤖 | `tree.pick.done~2.m4a` | Great choice! That is the perfect tree! |
+| 🤖 | `tree.saw.intro.m4a` | Let's saw the tree! Rub back and forth, back and forth! |
+| 🤖 | `tree.saw.hint.m4a` | Back and forth... saw, saw, saw! |
+| 🤖 | `tree.saw.hint~2.m4a` | Rub your finger back and forth! |
+| 🤖 | `tree.saw.done.m4a` | Timber! Down it goes, into the soft snow! |
+| 🤖 | `tree.saw.done~2.m4a` | The tree is down! Great sawing! |
+| 🤖 | `tree.haul.intro.m4a` | Let's take the tree home on the sled! Slide it along! |
+| 🤖 | `tree.haul.hint.m4a` | Push the sled... all the way home! |
+| 🤖 | `tree.haul.hint~2.m4a` | Slide your finger... push, push, push! |
+| 🤖 | `tree.haul.done.m4a` | Home we go! Whee! |
+| 🤖 | `tree.haul.done~2.m4a` | Off to Bear's house! |
+| 🤖 | `tree.stand.intro.m4a` | We're home! Let's stand the tree up. Tap the tree! |
+| 🤖 | `tree.stand.hint.m4a` | Tap the tree... up it goes! |
+| 🤖 | `tree.stand.hint~2.m4a` | Put the tree in its stand! |
+| 🤖 | `tree.stand.done.m4a` | There! Our tree is standing tall! |
+| 🤖 | `tree.stand.done~2.m4a` | Look how tall it is! |
+| 🤖 | `tree.lights.intro.m4a` | Let's put on the lights! Draw across the tree! |
+| 🤖 | `tree.lights.hint.m4a` | Slide your finger across the tree... lights, lights, lights! |
+| 🤖 | `tree.lights.hint~2.m4a` | Draw on the tree to add more lights! |
+| 🤖 | `tree.lights.done.m4a` | So many twinkly lights! |
+| 🤖 | `tree.lights.done~2.m4a` | Look at the lights twinkle! |
+| 🤖 | `tree.orn.intro.m4a` | Now let's hang the ornaments! Put them on the tree! |
+| 🤖 | `tree.orn.hint.m4a` | Take an ornament... and put it on the tree! |
+| 🤖 | `tree.orn.hint~2.m4a` | Hang it on a branch! |
+| 🤖 | `tree.orn.done.m4a` | What a pretty tree! |
+| 🤖 | `tree.orn.done~2.m4a` | Beautiful decorating, {name}! |
+| 🤖 | `tree.orn.red.m4a` | A red ball! |
+| 🤖 | `tree.orn.blue.m4a` | A blue ball! |
+| 🤖 | `tree.orn.cane.m4a` | A candy cane! |
+| 🤖 | `tree.orn.bell.m4a` | A jingle bell! |
+| 🤖 | `tree.orn.gingerbread.m4a` | A gingerbread man! |
+| 🤖 | `tree.orn.snowflake.m4a` | A snowflake! |
+| 🤖 | `tree.star.intro.m4a` | One more thing... the star! Put the star on top of the tree! |
+| 🤖 | `tree.star.hint.m4a` | Take the star... all the way to the top! |
+| 🤖 | `tree.star.hint~2.m4a` | Tap the star! |
+| 🤖 | `tree.star.done.m4a` | Ooh, look! The tree is shining! And presents! |
+| 🤖 | `tree.star.done~2.m4a` | Wow! Our Christmas tree is all lit up! |
 
 ## Test kitchen
 

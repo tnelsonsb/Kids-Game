@@ -62,6 +62,17 @@ const SFX: Record<string, AudioEntry> = {
   lift: { synth: 'lift', volume: 0.6 },
   churn: { synth: 'churn', volume: 0.8 },
   glop: { synth: 'glop', volume: 0.8 },
+  // The art studio.
+  crayon: { synth: 'crayon' },
+  brush: { synth: 'brush' },
+  stamp: { synth: 'stamp' },
+  scratch: { synth: 'scratch' },
+  rain: { synth: 'rain' },
+  firework: { synth: 'firework' },
+  // Winter.
+  saw: { synth: 'saw', volume: 0.8 },
+  jingle: { synth: 'jingle', volume: 0.8 },
+  crunch: { synth: 'crunch', volume: 0.8 },
 };
 
 const MUSIC: Record<string, AudioEntry> = {
@@ -74,6 +85,8 @@ const MUSIC: Record<string, AudioEntry> = {
   drive: { synth: 'drive' },
   construction: { synth: 'construction' },
   farm: { synth: 'farm' },
+  studio: { synth: 'studio' },
+  winter: { synth: 'winter' },
 };
 
 // Vite looks in these folders at build time and bundles whatever it finds.
