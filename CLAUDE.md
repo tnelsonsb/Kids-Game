@@ -50,8 +50,9 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   which is why voice lines ship as generated clips; device TTS is only the last fallback.
 - `npm run make-models`: the 3D model files in src/assets/models/ (never edit those by hand): Bear
   (scripts/make-bear-model.ts) and the garage (scripts/make-garage-models.ts: one .glb per picture group,
-  from scripts/models/garage.ts = shared things, firetruck.ts = the truck, look.ts = shared materials,
-  tools.ts = shape helpers). Each model carries the key of the picture it replaces ("garage.wheel").
+  from scripts/models/garage.ts = shared things + the special moments' props, one file per vehicle
+  (firetruck, monstertruck, racecar, policecar) built from vehicle.ts (arches, windows, lights, axles);
+  look.ts = shared materials, tools.ts = shape helpers). Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -484,7 +485,8 @@ offline packaging, before going native):
    pose changes. Then lightened: every Bear piece is drawn once while loading (Layer3D.rehearse; new
    3D models must be added there), 3D sharpness at most 1.5, fewer triangles and shadow casters.
    After that: 55-60 fps on the iPad 8, no drops; owner OK'd phase 2.
-   Phase 2 (fire truck, start to finish, with ?3d) built Dec 2026: waiting for the owner's iPad test.
-   The hub, stickers, buttons and pointing hand are still 2D. Next: phase 3, the other three vehicles
-   (new: one scripts/models/<vehicle>.ts each + photos of the ramp, toy cars, flag, ducks...).
+   Phase 2 (fire truck, start to finish, with ?3d) built Dec 2026: owner tested it on the iPad 8, "looks and runs great".
+   Phase 3 (monster truck, race car, police car + ramp, toy cars, finish line, ducks; all four vehicles
+   have view3d 'test') built Dec 2026: waiting for the owner's iPad test. The hub, reward stickers, buttons
+   and pointing hand are still 2D. Next: phase 4, construction.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

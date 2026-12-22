@@ -21,5 +21,6 @@ registerActivity({
   entryScene: POLICE_CAR.sceneKey,
   voiceLines: POLICE_CAR_VOICE,
   nameVoice: 'policecar.name',
+  view3d: 'test',
   stickers: POLICE_CAR.stickers,
 });

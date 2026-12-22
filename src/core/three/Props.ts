@@ -180,12 +180,21 @@ export class PropModel {
     this.node.traverse((o) => (o.renderOrder = order - (o.userData.first ? 0.5 : 0)));
     if (img.tintTopLeft === this.tint) return;
     this.tint = img.tintTopLeft;
-    this.paint?.color.setHex(this.tint);
+    if (this.paint) {
+      this.paint.color.setHex(this.tint);
+      // The warm light makes white look like cream: a little cool glow keeps it white.
+      const { s } = this.paint.color.getHSL({ h: 0, s: 0, l: 0 });
+      this.paint.emissive.set('#9cc8ff');
+      this.paint.emissiveIntensity = s < 0.35 ? 0.16 : 0;
+    }
     if (this.flash) {
       const on = this.tint !== 0xffffff || img.isTinted;
       const { m, color, glow } = this.flash;
-      if (on) m.color.setHex(this.tint);
-      else m.color.copy(color);
+      // White and grey = the lamp's own color, bright or dim. Any other color replaces it.
+      const [r, g, b] = [(this.tint >> 16) & 255, (this.tint >> 8) & 255, this.tint & 255];
+      m.color.copy(color);
+      if (on && r === g && g === b) m.color.multiplyScalar(r / 255);
+      else if (on) m.color.setHex(this.tint);
       m.emissive.copy(m.color);
       m.emissiveIntensity = on ? 0.9 : glow;
     }

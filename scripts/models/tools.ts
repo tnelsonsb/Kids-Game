@@ -112,7 +112,7 @@ export function rod(r: number, length: number, axis: 'x' | 'y' | 'z' = 'y', seg 
 }
 /** Turned on a lathe: [distance from the middle, height] points, around the y axis. */
 export const turned = (pts: P2[], seg = 32) => smooth(new T.LatheGeometry(pts.map((p) => new T.Vector2(Math.max(0, p[0]), p[1])), seg), 45);
-export const ring = (r: number, thick: number, seg = 32) => bare(new T.TorusGeometry(r, thick, 10, seg));
+export const ring = (r: number, thick: number, seg = 32, round = 10) => bare(new T.TorusGeometry(r, thick, round, seg));
 export const pipe = (pts: N3[], r: number, seg = 40, closed = false) => bare(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map((p) => new T.Vector3(...p)), closed), seg, r, 10, closed));
 /** A flat sheet, fading from one color (top) to another; use with a `fade` material. */
 export function fading(w: number, h: number, top: string, bottom: string): T.BufferGeometry {

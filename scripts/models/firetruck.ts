@@ -2,43 +2,12 @@
 import * as T from 'three';
 import { FIRE_TRUCK_LAYOUT as L } from '../../src/activities/fire-truck/layout.ts';
 import { CHROME, DARK, GLASS, PAINT, RED, STEEL, WHITE, YELLOW } from './look.ts';
-import { ball, box, cut, mat, Model, type N3, outline, type P2, ring, rod } from './tools.ts';
+import { ball, box, cut, mat, type N3, outline, type P2, ring, rod } from './tools.ts';
+import { arched, as, at, block, paint, pieces, W, X, Y } from './vehicle.ts';
 
-// The drawing (scripts/garage_art/fire_truck.py) is made in a 300 x 200 box, 2.4 stage px each.
-const X = (x: number) => (x - 150) * 0.024;
-const Y = (y: number) => (100 - y) * 0.024;
-const at = (pts: P2[]) => pts.map(([x, y]): P2 => [X(x), Y(y)]);
-/** A box from corner to corner in drawing units, between two depths. */
-const block = (x0: number, y0: number, x1: number, y1: number, z0: number, z1: number, r = 0.05): [T.BufferGeometry, N3] => [
-  box(X(x1) - X(x0), Y(y0) - Y(y1), z1 - z0, r),
-  [(X(x0) + X(x1)) / 2, (Y(y0) + Y(y1)) / 2, (z0 + z1) / 2],
-];
-const piece = (name: keyof typeof L) => new Model(`firetruck.${name}`, {}, [L[name].x / 100, -L[name].y / 100, 0]);
-
-/** Half as wide as the truck. */
-const W = 1.05;
+const piece = pieces('firetruck', L);
 const WHEEL_Y = 155;
 const ARCH = 37;
-/** An outline (clockwise from the bottom left) whose bottom edge has a round wheel arch. */
-function arched(pts: P2[], wheelX: number, r: number): T.Shape {
-  const s = outline(at(pts), r);
-  // The bottom edge is the last one: replace it by edge, arch, edge.
-  const [bx, by] = at([pts[pts.length - 1]])[0];
-  const [ax] = at([pts[0]])[0];
-  const half = Math.sqrt(ARCH ** 2 - (WHEEL_Y - pts[0][1]) ** 2) * 0.024;
-  const out = new T.Shape();
-  out.moveTo(ax, by + r);
-  const rest = s.getPoints(8).filter((p) => p.y > by + r + 0.001);
-  for (const p of rest) out.lineTo(p.x, p.y);
-  out.lineTo(bx, by + r);
-  out.quadraticCurveTo(bx, by, bx - Math.min(r, 0.1), by);
-  const a = Math.asin((WHEEL_Y - pts[0][1]) / ARCH);
-  out.lineTo(X(wheelX) + half, by);
-  out.absarc(X(wheelX), Y(WHEEL_Y), ARCH * 0.024, a, Math.PI - a, false);
-  out.lineTo(ax + Math.min(r, 0.1), by);
-  out.quadraticCurveTo(ax, by, ax, by + r);
-  return out;
-}
 
 export function fireTruck(): T.Group[] {
   const CAB: P2[] = [[200, 150], [200, 36], [268, 36], [290, 100], [290, 150]];
@@ -54,12 +23,12 @@ export function fireTruck(): T.Group[] {
 
   // The body: a big box behind, and a hollow cab with open windows so Bear shows inside.
   const body = piece('body');
-  body.add(cut(arched([[20, 150], [20, 60], [206, 60], [206, 150]], 75, 0.16), -W, W, 0.11), PAINT);
-  const side = arched(CAB, 240, 0.2);
+  body.add(cut(arched([[20, 150], [20, 60], [206, 60], [206, 150]], [75], WHEEL_Y, ARCH, 0.16), -W, W, 0.11), PAINT);
+  const side = arched(CAB, [240], WHEEL_Y, ARCH, 0.2);
   side.holes.push(outline(at(WINDOW), 0.09));
   for (const z of [-1, 1]) body.add(cut(side, z > 0 ? W - 0.2 : -W, z > 0 ? W : -W + 0.2, 0.07), PAINT);
   const IN = W - 0.15;
-  body.add(cut(arched([[203, 150], [203, 101], [287, 101], [287, 150]], 240, 0.08), -IN, IN, 0.02), PAINT);
+  body.add(cut(arched([[203, 150], [203, 101], [287, 101], [287, 150]], [240], WHEEL_Y, ARCH, 0.08), -IN, IN, 0.02), PAINT);
   // (Closed in the middle, so Bear's feet don't show in the wheel arch.)
   body.add(...paint(block(204, 102, 286, 149, -0.6, 0.6, 0.05)));
   body.add(...paint(block(202, 38, 267, 47, -IN, IN, 0.08)));
@@ -132,5 +101,3 @@ export function fireTruck(): T.Group[] {
 }
 
 const STEEL_LIGHT = mat('#c4ced9', { rough: 0.35, metal: 0.25 });
-const as = ([g, p]: [T.BufferGeometry, N3], m: T.Material): [T.BufferGeometry, T.Material, N3] => [g, m, p];
-const paint = (b: [T.BufferGeometry, N3]) => as(b, PAINT);

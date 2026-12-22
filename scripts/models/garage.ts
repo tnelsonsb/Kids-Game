@@ -1,7 +1,8 @@
 /**
  * THE GARAGE'S SHARED 3D MODELS (picture group "garage"): the wheel, and everything the
  * game takes one 3D picture of while loading (`photo`): the room, the road, the lift,
- * paint cans, bins, stickers, trees, houses and the campfire.
+ * paint cans, bins, stickers, trees, houses, and what the special moments need (campfire,
+ * ramp and toy cars, finish line, duck).
  */
 import * as T from 'three';
 import { CAMERA_TILT, CHROME, DARK, RED, STEEL, TIRE, TURN, WHITE, YELLOW } from './look.ts';
@@ -209,6 +210,112 @@ function campfire(): T.Group[] {
   return [logs.done(), flame.done()];
 }
 
+/** A soft dark patch on the ground, so things stand on it instead of floating. */
+const patch = (m: Model, w: number, d: number, x = 0) => m.add(rod(1, 0.01, 'y', 40), mat('#28203a', { alpha: 0.2, flat: true, name: 'no-shadow-patch' }), [x, 0.01, 0], [0, 0, 0], [w, 1, d]);
+
+/** What the special moments need: the ramp and toy cars, the finish line and flag, a duck. */
+function moments(): T.Group[] {
+  // The ramp (its flat picture is 280 x 150, standing on its bottom edge).
+  const ramp = photo('ramp', { at: [0, -0.68], yaw: TURN.yaw, pitch: TURN.pitch + CAMERA_TILT, margin: 80 });
+  const plank = mat('#e2a868', { rough: 0.7 });
+  const beam = mat('#c17f45', { rough: 0.75 });
+  patch(ramp, 1.6, 1.25);
+  ramp.add(cut(outline([[-1.32, 0], [1.3, 1.24], [1.3, 0]], 0.03), -0.85, 0.85, 0.04), plank);
+  for (const x of [-0.55, 0.05, 0.65]) { const h = (x + 1.32) * 0.473; ramp.add(box(0.12, h, 1.78, 0.03), beam, [x, h / 2, 0]); }
+  ramp.add(box(0.14, 1.3, 1.8, 0.03), beam, [1.27, 0.65, 0]);
+  const slope = Math.atan2(1.24, 2.62);
+  ramp.add(box(2.98, 0.12, 2, 0.05), mat('#8d9aab', { rough: 0.5, metal: 0.15 }), [-0.02, 0.68, 0], [0, 0, slope]);
+  for (let i = -1; i <= 1; i++) for (const s of [-1, 1]) ramp.add(box(0.5, 0.03, 0.1, 0.01, 1), YELLOW, [i * 0.8 * Math.cos(slope) - 0.05, 0.75 + i * 0.8 * Math.sin(slope), s * 0.2], [0, s * 0.7, slope]);
+
+  // Smiling toy cars.
+  const car = (name: string, color: string) => {
+    const m = photo(`toy-car-${name}`, { at: [0, -0.5], yaw: TURN.yaw, pitch: TURN.pitch + CAMERA_TILT, margin: 40 });
+    const body = mat(color, { rough: 0.32, coat: 0.8 });
+    patch(m, 0.8, 0.5);
+    m.add(cut(outline([[-0.7, 0.18], [-0.7, 0.56], [-0.42, 0.66], [0.46, 0.66], [0.7, 0.52], [0.7, 0.18]], 0.14), -0.42, 0.42, 0.11, 8, 4), body);
+    m.add(cut(outline([[-0.42, 0.6], [-0.26, 1.0], [0.24, 1.0], [0.46, 0.6]], 0.16), -0.36, 0.36, 0.12, 8, 4), body);
+    m.add(cut(outline([[-0.3, 0.65], [-0.2, 0.91], [0.18, 0.91], [0.33, 0.65]], 0.08), 0.34, 0.385, 0.01), mat('#c9ecff', { rough: 0.15, coat: 1 }));
+    for (const x of [-0.09, 0.12]) m.add(ball(0.055, 14), DARK, [x, 0.77, 0.38], [0, 0, 0], [0.85, 1.25, 0.6]);
+    m.add(pipe([[-0.1, 0.49, 0.425], [-0.04, 0.42, 0.43], [0.03, 0.4, 0.43], [0.1, 0.42, 0.43], [0.16, 0.49, 0.425]], 0.024, 20), DARK);
+    for (const x of [-0.4, 0.4]) for (const s of [-1, 1]) {
+      m.add(rod(0.2, 0.2, 'z', 26), TIRE, [x, 0.2, s * 0.38]);
+      m.add(rod(0.1, 0.22, 'z', 20), CHROME, [x, 0.2, s * 0.39]);
+    }
+    for (const z of [-0.27, 0.27]) m.add(ball(0.08, 14), mat('#fff0a8', { glow: 0.5, rough: 0.2 }), [0.69, 0.45, z], [0, 0, 0], [0.5, 1, 1]);
+    return m.done();
+  };
+
+  // The finish line, lying on the road (seen like the road itself).
+  const line = photo('finish-line', { yaw: 0, pitch: PLACE.pitch, margin: 20, distance: PLACE.distance });
+  const long = 2.3 / Math.sin(PLACE.pitch);
+  line.add(box(0.8, 0.03, long, 0.01, 1), WHITE);
+  for (let r = 0; r < 8; r++) line.add(box(0.36, 0.03, long / 8 - 0.02, 0.005, 1), DARK, [r % 2 ? 0.19 : -0.19, 0.012, ((r - 3.5) * long) / 8]);
+
+  // The flag, waving (200 x 320, its pole at the left).
+  const flag = photo('finish-flag', { at: [0, -1.6], yaw: -0.2, pitch: 0.12, margin: 40 });
+  const pole = -0.77;
+  flag.add(rod(0.07, 3.0, 'y', 18), CHROME, [pole, 1.5, 0]);
+  flag.add(ball(0.13, 20), YELLOW, [pole, 3.05, 0]);
+  const wave = (x: number) => Math.sin(x * 4.2) * 0.13 * Math.min(1, x * 2);
+  const cloth = [mat('#ffffff', { rough: 0.8, both: true, glow: 0.1, glowColor: '#9cc8ff' }), mat('#454653', { rough: 0.8, both: true })];
+  const [cw, ch] = [0.3, 0.27];
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) {
+    const g = new T.PlaneGeometry(cw, ch, 6, 1);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setZ(i, wave(p.getX(i) + (c + 0.5) * cw));
+    g.computeVertexNormals();
+    flag.add(bare(g), cloth[(r + c) % 2], [pole + 0.05 + (c + 0.5) * cw, 2.88 - (r + 0.5) * ch, 0]);
+  }
+
+  // A duck, looking left (her ducklings are the same one, smaller).
+  const duck = photo('duck', { at: [0, -0.7], yaw: 0.5, pitch: 0.2, margin: 40 });
+  const yellow = mat('#ffd84d', { rough: 0.55 });
+  const wing = mat('#f7c22f', { rough: 0.55 });
+  const orange = mat('#ff9a3d', { rough: 0.45, coat: 0.3 });
+  patch(duck, 0.62, 0.42);
+  duck.add(ball(0.58, 36), yellow, [0.05, 0.48, 0], [0, 0, 0], [1.05, 0.72, 0.82]);
+  duck.add(ball(0.24, 24), yellow, [0.56, 0.68, 0], [0, 0, 0.7], [1.3, 0.7, 0.8]);
+  duck.add(ball(0.35, 34), yellow, [-0.24, 1.0, 0]);
+  duck.add(ball(0.09, 14), yellow, [-0.2, 1.36, 0], [0, 0, -0.5], [0.6, 1.2, 0.6]);
+  duck.add(ball(0.17, 22), orange, [-0.6, 0.95, 0], [0, 0, 0.12], [1.15, 0.42, 0.95]);
+  for (const s of [-1, 1]) {
+    duck.add(ball(0.3, 24), wing, [0.16, 0.55, s * 0.43], [s * 0.2, 0, 0.25], [1.15, 0.65, 0.35]);
+    duck.add(ball(0.06, 16), DARK, [-0.45, 1.09, s * 0.23]);
+    duck.add(ball(0.022, 10), mat('#ffffff', { flat: true }), [-0.49, 1.12, s * 0.25 + 0.02]);
+    duck.add(rod(0.035, 0.16, 'y', 10), orange, [0, 0.08, s * 0.18]);
+    duck.add(ball(0.12, 16), orange, [-0.06, 0.03, s * 0.18], [0, 0, 0], [1.2, 0.3, 0.9]);
+  }
+
+  return [ramp.done(), car('red', '#ff6b5a'), car('blue', '#4da3ff'), car('yellow', '#ffd23c'), line.done(), flag.done(), duck.done()];
+}
+
+/** The monster truck's giant wheel: deep, chunky and wide apart. */
+function bigWheel(): T.Group[] {
+  const R = 1.27;
+  // (Plain boxes: there are many, and they're dark.)
+  const knob = bare(new T.BoxGeometry(0.24, 0.22, 0.38));
+  const tire = turned([[0.62, -0.4], [0.9, -0.43], [1.14, -0.38], [R, -0.22], [R, 0.22], [1.14, 0.38], [0.9, 0.43], [0.62, 0.4], [0.58, 0.2]], 48).rotateX(Math.PI / 2);
+  const put = (to: Model, z: number, s: number) => {
+    to.add(tire, TIRE, [0, 0, z]);
+    for (let i = 0; i < 14; i++) for (const side of [-1, 1]) {
+      const a = ((i + (side > 0 ? 0.5 : 0)) / 14) * Math.PI * 2;
+      to.add(knob, TIRE, [Math.cos(a) * R, Math.sin(a) * R, z + side * 0.2], [0, 0, a + Math.PI / 2]);
+    }
+    to.add(ring(0.96, 0.03, 48), mat('#6a6b7a', { rough: 0.7 }), [0, 0, z + s * 0.42]);
+    to.add(rod(0.64, 0.6, 'z', 40), CHROME, [0, 0, z]);
+    to.add(ring(0.58, 0.07, 40), WHITE, [0, 0, z + s * 0.31]);
+    to.add(rod(0.26, 0.24, 'z', 30), RED, [0, 0, z + s * 0.34]);
+    for (let i = 0; i < 6; i++) { const a = (i / 6) * Math.PI * 2; to.add(ball(0.075, 12), STEEL, [Math.cos(a) * 0.42, Math.sin(a) * 0.42, z + s * 0.3]); }
+  };
+  const m = new Model('garage.wheel-big');
+  put(m, 1.12, 1);
+  const far = new Model('far', { whole: true });
+  put(far, -1.12, -1);
+  const g = m.done();
+  g.add(far.done());
+  return [g];
+}
+
 // --- the two places --------------------------------------------------------------------------------
 
 /**
@@ -341,5 +448,5 @@ function road(): T.Group {
 }
 
 export function garage(): T.Group[] {
-  return [...wheel(), lift(), ...cans(), ...bins(), ...stickers(), ...roadside(), ...campfire(), room(), road()];
+  return [...wheel(), ...bigWheel(), lift(), ...cans(), ...bins(), ...stickers(), ...roadside(), ...campfire(), ...moments(), room(), road()];
 }
