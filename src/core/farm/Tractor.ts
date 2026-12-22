@@ -2,7 +2,7 @@ import type Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { RoadVehicle } from '../construction/RoadVehicle';
 import { VIEW_EDGE } from '../layout';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 import type { Hitched, TractorSpec } from './types';
 
 /** Waiting past the left edge of the widest screen (with whatever it pulls). */
@@ -23,7 +23,7 @@ export class Tractor {
   constructor(
     private scene: Phaser.Scene,
     spec: TractorSpec,
-    bear: PuppetBear,
+    bear: Bear,
   ) {
     this.vehicle = new RoadVehicle(scene, spec.vehicle, TRACTOR_OFF_LEFT, spec.fieldY, 70);
     this.vehicle.seat(bear);

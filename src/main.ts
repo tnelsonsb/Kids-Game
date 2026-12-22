@@ -11,6 +11,7 @@ import { registerSW } from 'virtual:pwa-register';
 import pkg from '../package.json';
 import './worlds';
 import './activities';
+import { Bear3DScene } from './app/Bear3DScene';
 import { BootScene } from './app/BootScene';
 import { GalleryScene } from './app/GalleryScene';
 import { LabScene } from './app/LabScene';
@@ -21,6 +22,7 @@ import { StickerBookScene } from './app/StickerBookScene';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
 import { DESIGN, RENDER_SCALE } from './core/layout';
+import { plays3D } from './core/three/mode';
 import { BreakScene } from './core/parental/BreakScene';
 import { ParentLayer } from './core/parental/ParentLayer';
 import { PlayTimer } from './core/parental/PlayTimer';
@@ -76,10 +78,14 @@ async function start(): Promise<void> {
     activityScenes.push(...a.scenes);
   }
 
+  // Only when a game can be played in 3D: see-through, so the 3D layer behind it shows.
+  const any3D = allActivities().some((a) => plays3D(a.view3d));
+
   const game = new Phaser.Game({
     type: Phaser.WEBGL,
     parent: 'game',
     backgroundColor: '#ffd9a8',
+    transparent: any3D,
     width: DESIGN.width * RENDER_SCALE,
     height: DESIGN.height * RENDER_SCALE,
     scale: {
@@ -97,7 +103,7 @@ async function start(): Promise<void> {
     fps: { target: 60 },
     banner: false,
     // ParentLayer is last so it is always drawn on top of everything.
-    scene: [BootScene, HomeScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, ParentLayer],
+    scene: [BootScene, HomeScene, HubScene, LoadingScene, StickerBookScene, ...activityScenes, BreakScene, GalleryScene, LabScene, Bear3DScene, ParentLayer],
   });
 
   installStuckTouchGuard(game);

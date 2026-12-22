@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 import { CRANE as RIG } from './rigs';
 
 const K = 'construction.';
@@ -67,14 +67,14 @@ export class Crane {
   }
 
   /** Bear climbs into the cab at the top. */
-  seat(bear: PuppetBear): void {
+  seat(bear: Bear): void {
     this.container.addAt(bear.container, this.interiorIndex + 1);
     bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(BEAR_SCALE).setAlpha(1);
     setBaseScale(bear.container, BEAR_SCALE);
   }
 
   /** Where Bear is on the stage right now (for jumping out). */
-  bearSpot(bear: PuppetBear): P {
+  bearSpot(bear: Bear): P {
     const m = bear.container.getWorldTransformMatrix();
     return { x: m.tx, y: m.ty };
   }

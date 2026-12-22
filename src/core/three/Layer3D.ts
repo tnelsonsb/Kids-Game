@@ -1,0 +1,304 @@
+import Phaser from 'phaser';
+import * as T from 'three';
+import { DESIGN, RENDER_SCALE } from '../layout';
+import type { Bear, BearOptions } from '../ui/Bear';
+import { Bear3D, loadBearModels } from './Bear3D';
+import { Cards } from './cards';
+import { type Model3D, modelOf } from './Model3D';
+import type { ThreeLayer } from './mode';
+
+/** From this depth up (tracker, buttons, stickers, the hand), things stay on the front canvas. */
+const FRONT_DEPTH = 600;
+/** Stage px per 3D unit. */
+const UNIT = 100;
+/** How far the camera is from things drawn at normal size: a long lens, so little distortion. */
+const FOCUS = 26;
+/** The camera looks down a little, so models show a bit of their tops. */
+const TILT = Phaser.Math.DegToRad(6);
+/** Where the back-most thing stands, and how much nearer each next card is. */
+const FARTHEST = 90;
+const CARD_STEP = 0.02;
+const NEAREST = 3;
+
+type Steppable = Phaser.GameObjects.GameObject & { _renderSteps: unknown[]; addRenderStep(fn: (...a: never[]) => void, i: number): void };
+
+/**
+ * THE 3D LAYER: a second canvas BEHIND the game's own (which is see-through in 3D).
+ * Phaser keeps running the game: touch, steps, tweens, timing, buttons, sparkles. Every
+ * frame, just before Phaser draws, this walks through the scene's pictures from back to
+ * front and shows each one here instead:
+ *   - a container with a model (setModel) → the 3D model, at that place, size and angle
+ *   - any other picture or rectangle      → a flat card (cards.ts)
+ * Phaser then skips drawing those, but still uses them for touch.
+ *
+ * DEPTH: things are placed in the order Phaser would draw them (setDepth, order in a
+ * container), each a little nearer to the camera, models by their real thickness. Things
+ * nearer the camera are shrunk to match, so everything stays exactly under the finger.
+ */
+export class Layer3D implements ThreeLayer {
+  private scene3 = new T.Scene();
+  private camera = new T.PerspectiveCamera(26, 1, 1, 100);
+  private cards: Cards;
+  private sun: T.DirectionalLight;
+  private active?: Phaser.Scene;
+  private models = new Set<Model3D>();
+  private shown = new Set<Model3D>();
+  /** Pictures being drawn here this frame (Phaser skips them). */
+  private drawn = new WeakSet<object>();
+  private hooked = new WeakSet<object>();
+  private distance = FARTHEST;
+  private order = 0;
+  private sharpness = Math.min(window.devicePixelRatio || 1, 2);
+  private slow = 0;
+  private frames = 0;
+  private since = 0;
+  private size = '';
+  private m = new T.Matrix4();
+  private p = new T.Vector3();
+  private lost = false;
+
+  static async create(game: Phaser.Game): Promise<Layer3D> {
+    const canvas = document.createElement('canvas');
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    try {
+      await loadBearModels();
+    } catch (err) {
+      renderer.dispose();
+      renderer.forceContextLoss();
+      throw err;
+    }
+    return new Layer3D(game, renderer);
+  }
+
+  private constructor(
+    private game: Phaser.Game,
+    private renderer: T.WebGLRenderer,
+  ) {
+    const canvas = renderer.domElement;
+    canvas.style.cssText = 'position:absolute;pointer-events:none;display:none';
+    game.canvas.style.position = 'relative'; // in front of ours
+    game.canvas.parentElement!.prepend(canvas);
+    // If the iPad takes the graphics memory away, Phaser draws the pictures until it's back.
+    canvas.addEventListener('webglcontextlost', () => (this.lost = true));
+    canvas.addEventListener('webglcontextrestored', () => (this.lost = false));
+
+    renderer.setClearColor('#ffd9a8');
+    renderer.toneMapping = T.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.04;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
+    renderer.localClippingEnabled = true; // (Bear in the water)
+    this.cards = new Cards(renderer);
+
+    // The approved page's light: soft sky, warm sun from the top left, a cool edge from behind.
+    const s = this.scene3;
+    s.add(new T.HemisphereLight('#e2f2ff', '#d79a62', 1.35));
+    this.sun = new T.DirectionalLight('#fff0d2', 2.9);
+    this.sun.shadow.mapSize.set(1024, 1024);
+    this.sun.shadow.radius = 5;
+    this.sun.shadow.normalBias = 0.03;
+    const rim = new T.DirectionalLight('#d5edff', 1.9);
+    rim.position.set(6, 5, -7);
+    s.add(this.sun, this.sun.target, rim);
+    s.environment = this.studioLight();
+    s.environmentIntensity = 0.5;
+
+    this.camera.rotation.x = -TILT;
+    this.camera.add(this.cards.group); // cards always face the camera
+    s.add(this.camera);
+    this.camera.updateMatrixWorld(true);
+
+    game.events.on(Phaser.Core.Events.PRE_RENDER, this.frame, this);
+  }
+
+  // --- what the game asks for ---------------------------------------------------------------
+
+  attach(scene: Phaser.Scene): void {
+    if (this.active) this.detach();
+    this.active = scene;
+    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      if (this.active === scene) this.detach();
+    });
+  }
+
+  has(scene: Phaser.Scene): boolean {
+    return this.active === scene;
+  }
+
+  prewarm(scene: Phaser.Scene, keys: string[]): void {
+    for (const key of keys) if (scene.textures.exists(key)) this.cards.prewarm(scene.textures.get(key).source[0]);
+  }
+
+  makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear {
+    const bear = new Bear3D(scene, x, y, options);
+    this.models.add(bear.model);
+    this.scene3.add(bear.model.root);
+    bear.container.once(Phaser.GameObjects.Events.DESTROY, () => {
+      this.models.delete(bear.model);
+      bear.model.root.removeFromParent();
+      bear.model.dispose();
+    });
+    return bear;
+  }
+
+  stats(): { triangles: number; sharpness: number; textures: number } {
+    return { triangles: this.renderer.info.render.triangles, sharpness: this.sharpness, textures: this.cards.textureCount };
+  }
+
+  private detach(): void {
+    this.active = undefined;
+    this.renderer.domElement.style.display = 'none';
+    this.cards.release();
+  }
+
+  // --- every frame ----------------------------------------------------------------------------
+
+  private frame(_r: unknown, time: number): void {
+    const scene = this.active;
+    this.drawn = new WeakSet();
+    if (!scene || this.lost || !scene.sys.isVisible()) return;
+    this.fit();
+    this.distance = FARTHEST;
+    this.order = 0;
+    this.shown.clear();
+    this.cards.begin();
+    scene.children.depthSort();
+    for (const obj of scene.children.list) {
+      if (((obj as unknown as { depth?: number }).depth ?? 0) < FRONT_DEPTH) this.visit(obj, 1);
+    }
+    this.cards.end();
+    for (const m of this.models) m.root.visible = this.shown.has(m);
+    this.aimSun();
+    this.renderer.render(this.scene3, this.camera);
+    this.renderer.domElement.style.display = 'block';
+    this.keepSmooth(time);
+  }
+
+  /** One thing on the stage (and everything inside it), back to front. */
+  private visit(obj: Phaser.GameObjects.GameObject, parentAlpha: number): void {
+    const o = obj as unknown as { visible: boolean; alpha: number };
+    if (!o.visible) return;
+    const alpha = parentAlpha * (o.alpha ?? 1);
+    if (alpha <= 0) return;
+    if (obj instanceof Phaser.GameObjects.Container) {
+      const model = modelOf(obj);
+      if (model) this.placeModel(obj, model, alpha);
+      for (const child of obj.list) this.visit(child, alpha);
+    } else if (obj instanceof Phaser.GameObjects.Image || (obj instanceof Phaser.GameObjects.Rectangle && obj.isFilled)) {
+      if (obj.data && obj.getData('hidden3d')) return; // (a handle whose 3D version already shows)
+      this.nearer(CARD_STEP);
+      const w = obj.getWorldTransformMatrix();
+      const k = this.distance / FOCUS / UNIT;
+      const { cx, cy } = DESIGN;
+      // Stage (y down) to camera space (y up) at this distance.
+      this.m.set(w.a * k, w.c * k, 0, (w.tx - cx) * k, -w.b * k, -w.d * k, 0, (cy - w.ty) * k, 0, 0, 1, -this.distance, 0, 0, 0, 1);
+      this.cards.show(obj, this.m, alpha, ++this.order);
+      this.takeOver(obj);
+    }
+  }
+
+  private placeModel(handle: Phaser.GameObjects.Container, model: Model3D, alpha: number): void {
+    const w = handle.getWorldTransformMatrix();
+    const sx = Math.hypot(w.a, w.b);
+    const sy = Math.hypot(w.c, w.d);
+    if (sx < 0.002 || sy < 0.002) return;
+    const size = (sx + sy) / 2;
+    this.nearer((model.back * size * this.distance) / FOCUS);
+    const k = this.distance / FOCUS;
+    this.p.set(((w.tx - DESIGN.cx) / UNIT) * k, ((DESIGN.cy - w.ty) / UNIT) * k, -this.distance);
+    const root = model.root;
+    root.position.copy(this.camera.localToWorld(this.p));
+    root.rotation.set(0, 0, -Math.atan2(w.b, w.a));
+    root.scale.set(sx * k, sy * k, size * k);
+    root.updateMatrixWorld(true);
+    model.placed?.(alpha, ++this.order);
+    this.shown.add(model);
+    this.nearer((model.front * size * this.distance) / FOCUS);
+  }
+
+  private nearer(by: number): void {
+    this.distance = Math.max(NEAREST, this.distance - by);
+  }
+
+  /** Phaser skips this picture while it is drawn here (touch still works). */
+  private takeOver(obj: Phaser.GameObjects.GameObject): void {
+    this.drawn.add(obj);
+    if (this.hooked.has(obj)) return;
+    this.hooked.add(obj);
+    // Phaser runs an object's "render steps" in order; ours comes first and may stop there.
+    const steps = (obj as Steppable)._renderSteps;
+    (obj as Steppable).addRenderStep((...args: never[]) => {
+      if (this.drawn.has(obj)) return;
+      const next = [...args] as unknown[];
+      next[4] = 1; // (which step this is)
+      (steps[1] as (...a: unknown[]) => void)(...next);
+    }, 0);
+  }
+
+  /** Live shadows follow the biggest model that has them. */
+  private aimSun(): void {
+    let main: Model3D | undefined;
+    for (const m of this.shown) if (m.shadows && (!main || m.root.scale.x > main.root.scale.x)) main = m;
+    const sun = this.sun;
+    sun.castShadow = !!main;
+    const at = main ? main.root.position : this.p.set(0, 0, 0);
+    const s = main ? main.root.scale.x : 1;
+    sun.target.position.copy(at);
+    sun.position.set(-5, 9, 8).multiplyScalar(s).add(at);
+    if (!main) return;
+    const c = sun.shadow.camera;
+    if (Math.abs(c.right - 4.2 * s) < 0.001) return;
+    Object.assign(c, { left: -4.2 * s, right: 4.2 * s, top: 4.2 * s, bottom: -4.2 * s, near: 5 * s, far: 20 * s });
+    c.updateProjectionMatrix();
+  }
+
+  // --- size and sharpness ------------------------------------------------------------------------
+
+  /** Our canvas sits exactly behind the game's. */
+  private fit(): void {
+    const g = this.game.canvas;
+    const size = `${g.offsetLeft},${g.offsetTop},${g.clientWidth},${g.clientHeight},${g.width},${g.height},${this.sharpness}`;
+    if (size === this.size) return;
+    this.size = size;
+    this.renderer.setPixelRatio(this.sharpness);
+    this.renderer.setSize(g.clientWidth, g.clientHeight);
+    Object.assign(this.renderer.domElement.style, { left: `${g.offsetLeft}px`, top: `${g.offsetTop}px` });
+    const high = g.height / RENDER_SCALE / UNIT; // how much of the stage shows, in 3D units
+    this.camera.fov = Phaser.Math.RadToDeg(2 * Math.atan(high / 2 / FOCUS));
+    this.camera.aspect = g.width / g.height;
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Too slow for two seconds in a row? Draw the 3D picture a little less sharp. */
+  private keepSmooth(time: number): void {
+    this.frames++;
+    if (time - this.since < 1000) return;
+    const gap = time - this.since;
+    const fps = (this.frames * 1000) / gap;
+    this.frames = 0;
+    this.since = time;
+    if (gap > 1500) return; // (just started, or the app was in the background)
+    this.slow = fps < 45 ? this.slow + 1 : 0;
+    if (this.slow < 2 || this.sharpness <= 1) return;
+    this.sharpness = Math.max(1, this.sharpness - 0.25);
+    this.slow = 0;
+  }
+
+  /** What shiny things (eyes, nose, hat) reflect: one big soft window, one strip light. */
+  private studioLight(): T.Texture {
+    const e = new T.Scene();
+    e.background = new T.Color('#a9cfe8');
+    const box = (color: string, k: number, at: T.Vector3Tuple, size: T.Vector3Tuple) => {
+      const m = new T.Mesh(new T.BoxGeometry(...size), new T.MeshBasicMaterial({ color: new T.Color(color).multiplyScalar(k) }));
+      m.position.set(...at);
+      e.add(m);
+    };
+    box('#fff6e6', 5, [-5, 6, 6], [4.5, 3.5, 0.2]);
+    box('#ffffff', 4, [7, 4, 2], [0.2, 5, 1.6]);
+    box('#e0b27a', 1, [0, -5, 0], [30, 0.2, 30]);
+    const maker = new T.PMREMGenerator(this.renderer);
+    const tex = maker.fromScene(e, 0.05).texture;
+    maker.dispose();
+    return tex;
+  }
+}

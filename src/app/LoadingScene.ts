@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
+import { plays3D, prepare3D } from '../core/three/mode';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
 import { imagesInGroups, imagesWithKeys } from '../manifests/images';
 import { queueImages } from './artLoader';
+import { allActivities } from './registry';
 
 /**
  * Between the hub and a food: loads that food's pictures (three bouncing dots
@@ -35,6 +37,16 @@ export class LoadingScene extends Phaser.Scene {
   }
 
   create(): void {
-    this.scene.start(this.target);
+    const game = allActivities().find((a) => a.entryScene === this.target);
+    if (!plays3D(game?.view3d)) {
+      this.scene.start(this.target);
+      return;
+    }
+    // A 3D game also needs the 3D layer and Bear's model (if that fails, it plays in 2D).
+    const target = this.target;
+    void prepare3D(this.game).then((layer) => {
+      layer?.prewarm(this, imagesInGroups(game!.art).map((i) => i.key));
+      this.scene.start(target);
+    });
   }
 }

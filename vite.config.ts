@@ -79,7 +79,8 @@ export default defineConfig(({ mode }) => ({
       },
       workbox: {
         // Precache EVERYTHING the game uses, so it runs in airplane mode.
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,json,mp3,m4a,wav,aac}'],
+        // (glb = the finished 3D models)
+        globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,json,mp3,m4a,wav,aac,glb}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         navigateFallback: 'index.html',

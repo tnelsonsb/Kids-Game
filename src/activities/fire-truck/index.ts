@@ -21,5 +21,6 @@ registerActivity({
   entryScene: FIRE_TRUCK.sceneKey,
   voiceLines: FIRE_TRUCK_VOICE,
   nameVoice: 'firetruck.name',
+  view3d: 'test',
   stickers: FIRE_TRUCK.stickers,
 });

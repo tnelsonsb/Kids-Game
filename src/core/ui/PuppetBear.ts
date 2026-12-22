@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addArt, baseScale, setBaseScale } from '../art';
+import type { Bear } from './Bear';
 import { RIGS, type BearPart } from './puppetRigs';
 import { Spring } from './spring';
 
@@ -18,7 +19,7 @@ const SWIM_CUT = 0.58;
  * smoothly opening mouth, then claps and licks his lips.
  * (0, 0) is his middle; the table and plate hide him from about y 150 down.
  */
-export class PuppetBear {
+export class PuppetBear implements Bear {
   readonly container: Phaser.GameObjects.Container;
   private head: Phaser.GameObjects.Container;
   private body: Phaser.GameObjects.Image;
@@ -195,6 +196,9 @@ export class PuppetBear {
     if (this.happyEyes) return;
     this.scene.tweens.add({ targets: this, blink: 0.08, duration: 70, yoyo: true, hold: 40 });
   }
+
+  /** (Only the 3D Bear has different poses.) */
+  pose(): void {}
 
   // --- every frame -------------------------------------------------------------------------
 

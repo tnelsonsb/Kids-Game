@@ -35,6 +35,8 @@ export class BootScene extends Phaser.Scene {
     const q = new URLSearchParams(location.search);
     if (q.has('gallery')) this.scene.start('Gallery');
     else if (q.has('lab')) this.scene.start('Lab');
+    // ?bear3d opens the 3D Bear test screen.
+    else if (q.has('bear3d')) this.scene.start('Bear3D');
     else this.scene.start(app.playTimer.onBreak ? 'Break' : 'Home');
   }
 

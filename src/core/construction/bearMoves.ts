@@ -3,7 +3,7 @@ import { app } from '../../app/context';
 import { setBaseScale } from '../art';
 import { squash } from '../fx/juice';
 import { puff } from '../fx/particles';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 
 type P = { x: number; y: number };
 /** How far Bear gets with each hop. */
@@ -20,7 +20,7 @@ const HOP = 110;
  */
 export function jumpBear(
   scene: Phaser.Scene,
-  bear: PuppetBear,
+  bear: Bear,
   from: P,
   to: P,
   ms: number,
@@ -52,7 +52,7 @@ export function jumpBear(
 }
 
 /** Little hops along the ground to a spot. */
-export function hopBear(scene: Phaser.Scene, bear: PuppetBear, to: P, done: () => void): void {
+export function hopBear(scene: Phaser.Scene, bear: Bear, to: P, done: () => void): void {
   const c = bear.container;
   const from = { x: c.x, y: c.y };
   const n = Math.max(1, Math.ceil(Phaser.Math.Distance.Between(from.x, from.y, to.x, to.y) / HOP));

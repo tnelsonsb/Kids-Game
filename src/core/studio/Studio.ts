@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { setBaseScale } from '../art';
 import { popIn } from '../fx/juice';
-import { PuppetBear } from '../ui/PuppetBear';
+import { type Bear, createBear } from '../ui/Bear';
 import { Canvas } from './Canvas';
 import { Picker } from './Picker';
 import type { StudioRecipe } from './types';
@@ -16,7 +16,7 @@ export const D = { paper: 100, drawing: 110, page: 120, lines: 130, frame: 140, 
  * Each is made the first time a step asks for it.
  */
 export class Studio {
-  readonly bear: PuppetBear;
+  readonly bear: Bear;
   private _paper?: Phaser.GameObjects.Graphics;
   private _canvas?: Canvas;
   private _palette?: Picker;
@@ -27,7 +27,7 @@ export class Studio {
     readonly recipe: StudioRecipe,
   ) {
     const b = recipe.bear;
-    this.bear = new PuppetBear(scene, b.x, b.y);
+    this.bear = createBear(scene, b.x, b.y);
     this.bear.container.setScale(b.scale).setDepth(400);
     setBaseScale(this.bear.container, b.scale);
     this.bear.wear(recipe.hat).setPosition(-6, -200).setAngle(-10);

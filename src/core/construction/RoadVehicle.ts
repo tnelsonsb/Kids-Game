@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 import { onStage } from './Truck';
 import type { RoadVehicleSpec } from './types';
 
@@ -45,7 +45,7 @@ export class RoadVehicle {
   }
 
   /** Bear climbs in: behind the body, in front of the seat. */
-  seat(bear: PuppetBear): void {
+  seat(bear: Bear): void {
     this.container.addAt(bear.container, this.seatIndex);
     bear.container.setPosition(this.spec.driver.x, this.spec.driver.y).setScale(this.spec.driverScale).setAngle(0);
     setBaseScale(bear.container, this.spec.driverScale);

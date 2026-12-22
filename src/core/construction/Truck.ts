@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { VIEW_EDGE } from '../layout';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 
 type P = { x: number; y: number };
 
@@ -44,7 +44,7 @@ export abstract class Truck {
   }
 
   /** Bear climbs in: he sits behind the cab, just in front of its inside (index 1). */
-  seat(bear: PuppetBear): void {
+  seat(bear: Bear): void {
     this.container.addAt(bear.container, 1);
     bear.container.setPosition(this.driver.x, this.driver.y).setScale(BEAR_SCALE);
     setBaseScale(bear.container, BEAR_SCALE);

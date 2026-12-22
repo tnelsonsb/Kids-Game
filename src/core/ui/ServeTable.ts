@@ -5,7 +5,7 @@ import { popIn, stretch } from '../fx/juice';
 import { confettiBurst, crumbs, sparkleBurst, trailSparkle } from '../fx/particles';
 import { addTableFront } from './Backdrop';
 import { maybeSurprise } from './bearSurprises';
-import { PuppetBear } from './PuppetBear';
+import { type Bear, createBear } from './Bear';
 
 type Point = { x: number; y: number };
 
@@ -14,11 +14,11 @@ type Point = { x: number; y: number };
  * behind the table, and his plate (or coaster) in front of him.
  */
 export class BearTable {
-  readonly bear: PuppetBear;
+  readonly bear: Bear;
   readonly plate: Phaser.GameObjects.Image;
 
   constructor(scene: Phaser.Scene, o: { customer: Point; tableY: number; backdrop?: string; plate: { key: string; x: number; y: number } }) {
-    this.bear = new PuppetBear(scene, o.customer.x, o.customer.y);
+    this.bear = createBear(scene, o.customer.x, o.customer.y);
     this.bear.container.setDepth(90);
     popIn(scene, this.bear.container, 0, 600);
     if (o.backdrop) addTableFront(scene, o.backdrop, o.tableY, 95);

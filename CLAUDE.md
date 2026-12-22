@@ -48,6 +48,7 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   (.m4a/.wav/.aac) always win and are never overwritten.
   iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
   which is why voice lines ship as generated clips; device TTS is only the last fallback.
+- `npm run make-models`: Bear's 3D model files (scripts/make-bear-model.ts → src/assets/models/*.glb).
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -95,6 +96,19 @@ src/
                      steps ignore touches on it via ctx.ignoreTouch),
                      Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
                      pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
+    three/           THE 3D UPGRADE (Docs/3D_PLAN.md; branch `3d`, NEVER main until all worlds match).
+                     mode.ts = the switch: an activity's `view3d` ('test' = only with ?3d, 'on' =
+                     always, left out = 2D); the 3D code loads only when a 3D game opens (LoadingScene),
+                     and falls back to 2D if it can't. Layer3D = Three.js canvas behind a see-through
+                     Phaser canvas: each frame it walks the scene's display list back to front and shows
+                     every picture as a flat card (cards.ts) or, for a container with setModel(), a 3D
+                     model at that place; Phaser skips drawing those but keeps touch. Real distance
+                     comes from draw order, size is corrected so touch spots match. Depth 600 and up
+                     (buttons, stickers, hand), particles, graphics and text stay on the Phaser canvas.
+                     Pictures repainted during play (Dish, Pan, Canvas) don't work as cards yet.
+                     Bear3D = the 3D Bear: same words as PuppetBear (ui/Bear.ts `Bear`; make him with
+                     createBear(), `small: true` in cabs), plus pose('sit' | 'stand' | 'drive').
+                     Hats without a 3D model (HATS_3D) are cards on his head.
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
     parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
                      gate + settings, parent.css), PlayTimer (session/today minutes, break state
@@ -291,6 +305,7 @@ src/
 - **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
   `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
   shape and size; JPGs are ignored and listed.
+- **3D Bear test screen**: `?bear3d` = every pose and move, with frames per second.
 - **Art lab**: `?lab` = LabScene: the chef and bear puppets with buttons for every move.
 - **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
   gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
@@ -450,4 +465,7 @@ offline packaging, before going native):
    or food from the game), color sorting (red things in the red bucket), matching pairs with
    cards always face-up for 2-year-olds, "which one is bigger", feed Bear N berries. Still no
    wrong answers: a wrong drop just slides back with a gentle "try the other one!".
+16. 3D UPGRADE (branch `3d`, plan + phases in Docs/3D_PLAN.md; stop for the owner's OK after each
+   phase). Phase 1 (foundation + 3D Bear) built Dec 2026; the fire truck plays with ?3d as flat cards with
+   the 3D Bear driving. Not measured on the iPad 8 yet. Next: phase 2, the fire truck in 3D.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

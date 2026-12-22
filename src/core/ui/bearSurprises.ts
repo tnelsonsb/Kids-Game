@@ -3,7 +3,7 @@ import { app } from '../../app/context';
 import { addArt } from '../art';
 import { bob, popIn } from '../fx/juice';
 import { confettiBurst, sparkleBurst } from '../fx/particles';
-import type { PuppetBear } from './PuppetBear';
+import type { Bear } from './Bear';
 
 /**
  * BEAR'S SURPRISES: after Bear eats, sometimes (about every other time) something
@@ -19,14 +19,14 @@ import type { PuppetBear } from './PuppetBear';
 /** How often a surprise happens after Bear eats (0-1). */
 const CHANCE = 0.5;
 
-type Surprise = (scene: Phaser.Scene, bear: PuppetBear, done: () => void) => void;
+type Surprise = (scene: Phaser.Scene, bear: Bear, done: () => void) => void;
 
 const SURPRISES: Record<string, Surprise> = { hat, hiccups, dance, butterfly, balloon };
 let last = '';
-const wearingHat = new WeakSet<PuppetBear>();
+const wearingHat = new WeakSet<Bear>();
 
 /** Maybe a surprise; `done` is called right away if not, or when the surprise is over. */
-export function maybeSurprise(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+export function maybeSurprise(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   if (Math.random() > CHANCE) {
     done();
     return;
@@ -38,7 +38,7 @@ export function maybeSurprise(scene: Phaser.Scene, bear: PuppetBear, done: () =>
 }
 
 /** A party hat drops onto his head (and stays there). */
-function hat(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+function hat(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   wearingHat.add(bear);
   const h = bear.wear('chars.party-hat');
   h.setScale(h.scaleX * 1.3);
@@ -57,7 +57,7 @@ function hat(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
 }
 
 /** Hic! Hic! Hic! A bubble floats out of his mouth each time. */
-function hiccups(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+function hiccups(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   app.voice.say('bear.surprise.hiccups', { interrupt: false });
   for (let i = 0; i < 3; i++) {
     scene.time.delayedCall(300 + i * 700, () => {
@@ -87,7 +87,7 @@ function hiccups(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void 
 }
 
 /** A happy dance: he sways side to side while music notes float up. */
-function dance(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+function dance(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   app.voice.say('bear.surprise.dance', { interrupt: false });
   bear.happy();
   const c = bear.container;
@@ -108,7 +108,7 @@ function dance(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
 }
 
 /** A butterfly flutters in, lands on his nose (he looks at it), then flies away. */
-function butterfly(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+function butterfly(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   const n = bear.nose();
   const fly = addArt(scene, n.x - 700, n.y - 320, 'chars.butterfly').setDepth(140);
   const s = fly.scaleX * 0.8;
@@ -151,7 +151,7 @@ function butterfly(scene: Phaser.Scene, bear: PuppetBear, done: () => void): voi
 }
 
 /** A balloon floats up from behind him; he watches it go up, up, up. */
-function balloon(scene: Phaser.Scene, bear: PuppetBear, done: () => void): void {
+function balloon(scene: Phaser.Scene, bear: Bear, done: () => void): void {
   const c = bear.container;
   const b = addArt(scene, c.x + 200, c.y + 40, 'chars.balloon').setDepth(85).setAngle(-6);
   b.setTint([0x5cb8ff, 0xff7ab8, 0xffd84d, 0x6fdc8c][Phaser.Math.Between(0, 3)]);

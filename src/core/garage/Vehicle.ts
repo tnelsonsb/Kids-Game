@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { imageSize } from '../../manifests/images';
 import { addArt, setBaseScale } from '../art';
-import { PuppetBear } from '../ui/PuppetBear';
+import { type Bear, createBear } from '../ui/Bear';
 import type { Buildable } from '../decorate/types';
 import type { VehiclePiece, VehicleRecipe } from './types';
 
@@ -20,7 +20,7 @@ export class Vehicle implements Buildable {
   private paintables: Phaser.GameObjects.Image[] = [];
   private seat?: Phaser.GameObjects.Image;
   private stickers?: Phaser.GameObjects.Container;
-  driver?: PuppetBear;
+  driver?: Bear;
   color: number;
   painted = false;
 
@@ -104,9 +104,9 @@ export class Vehicle implements Buildable {
   }
 
   /** Bear climbs into the driver's seat. */
-  seatDriver(): PuppetBear {
+  seatDriver(): Bear {
     const d = this.recipe.driver;
-    const bear = new PuppetBear(this.scene, d.at.x, d.at.y);
+    const bear = createBear(this.scene, d.at.x, d.at.y, { small: true, pose: 'drive' });
     bear.container.setScale(d.scale);
     setBaseScale(bear.container, d.scale);
     const i = this.seat ? this.container.getIndex(this.seat) + 1 : 0;

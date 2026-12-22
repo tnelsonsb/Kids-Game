@@ -4,7 +4,7 @@ import { Road } from '../construction/Road';
 import { popIn } from '../fx/juice';
 import { VIEW_EDGE } from '../layout';
 import { Bins } from '../ui/Bins';
-import { PuppetBear } from '../ui/PuppetBear';
+import { type Bear, createBear } from '../ui/Bear';
 import { Animal } from './Animal';
 import { Basket } from './Basket';
 import { Garden } from './Garden';
@@ -22,7 +22,7 @@ export const OFF_RIGHT = VIEW_EDGE.right + 300;
  * hay bales the baler leaves on the field.
  */
 export class Farm {
-  readonly bear: PuppetBear;
+  readonly bear: Bear;
   readonly bale?: Phaser.GameObjects.Image;
   /** Hay bales lying on the field (the baler drops them; the trailer picks them up). */
   readonly bales: Phaser.GameObjects.Image[] = [];
@@ -39,7 +39,7 @@ export class Farm {
     readonly recipe: FarmRecipe,
   ) {
     const f = recipe.farm;
-    this.bear = new PuppetBear(scene, f.bear.x, f.bear.y);
+    this.bear = createBear(scene, f.bear.x, f.bear.y);
     this.bear.container.setScale(f.bear.scale).setDepth(70);
     setBaseScale(this.bear.container, f.bear.scale);
     this.bear.wear(recipe.hat).setPosition(0, -196).setAngle(-4);

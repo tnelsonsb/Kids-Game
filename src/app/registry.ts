@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import type { View3D } from '../core/three/mode';
 
 /**
  * THE REGISTRY: the WORLDS on the home screen (the kitchen, the garage...) and the
@@ -67,6 +68,8 @@ export interface ActivityDefinition {
   nameVoice?: string;
   /** Every sticker this activity can award (image keys), for the sticker book. */
   stickers?: string[];
+  /** Played in 3D? Left out = always 2D; 'test' = only with ?3d in the address; 'on' = always. */
+  view3d?: View3D;
   /** Hidden from the hub (e.g. test/dev activities). */
   hidden?: boolean;
 }

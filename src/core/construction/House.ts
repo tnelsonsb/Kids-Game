@@ -1,7 +1,7 @@
 import type Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import type { Buildable } from '../decorate/types';
-import type { PuppetBear } from '../ui/PuppetBear';
+import type { Bear } from '../ui/Bear';
 import type { HouseSpec } from './types';
 
 type P = { x: number; y: number };
@@ -61,7 +61,7 @@ export class House implements Buildable {
   }
 
   /** Bear goes inside: just in front of the inside wall, behind the walls (he peeks out of a window). */
-  takeIn(bear: PuppetBear, at: P, scale: number): void {
+  takeIn(bear: Bear, at: P, scale: number): void {
     this.container.addAt(bear.container, this.inside ? this.container.getIndex(this.inside) + 1 : 0);
     bear.container.setPosition(at.x, at.y).setScale(scale).setAlpha(1);
     setBaseScale(bear.container, scale);

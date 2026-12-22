@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { popIn } from '../fx/juice';
 import { DESIGN, RENDER_SCALE, VIEW_EDGE } from '../layout';
-import { PuppetBear } from '../ui/PuppetBear';
+import { type Bear, createBear } from '../ui/Bear';
 import { DecoTree } from './DecoTree';
 import { Lights } from './Lights';
 import { Snowman } from './Snowman';
@@ -16,7 +16,7 @@ export class Sled {
   readonly container: Phaser.GameObjects.Container;
   readonly image: Phaser.GameObjects.Image;
 
-  constructor(scene: Phaser.Scene, key: string, at: Point, bear: PuppetBear, bearScale: number) {
+  constructor(scene: Phaser.Scene, key: string, at: Point, bear: Bear, bearScale: number) {
     this.image = addArt(scene, 0, 0, key).setOrigin(0.5, 1);
     this.container = scene.add.container(at.x, at.y, [bear.container, this.image]).setDepth(DEPTH.sled);
     setBaseScale(this.container, 1);
@@ -40,7 +40,7 @@ export interface House {
  * first time a step needs it.
  */
 export class Winter {
-  readonly bear: PuppetBear;
+  readonly bear: Bear;
   /** Every string of lights in the game (the light show recolors them all). */
   readonly allLights: Lights[] = [];
   private _tree?: DecoTree;
@@ -57,7 +57,7 @@ export class Winter {
     readonly recipe: WinterRecipe,
   ) {
     const b = recipe.bear;
-    this.bear = new PuppetBear(scene, b.x, b.y);
+    this.bear = createBear(scene, b.x, b.y);
     this.bear.container.setScale(b.scale).setDepth(DEPTH.bear);
     setBaseScale(this.bear.container, b.scale);
     this.bear.wear(recipe.hat).setPosition(0, -200).setAngle(-6);

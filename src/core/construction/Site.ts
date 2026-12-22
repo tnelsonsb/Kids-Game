@@ -3,7 +3,7 @@ import { app } from '../../app/context';
 import { addArt } from '../art';
 import { puff } from '../fx/particles';
 import { VIEW_EDGE } from '../layout';
-import { PuppetBear } from '../ui/PuppetBear';
+import { type Bear, createBear } from '../ui/Bear';
 import { Crane } from './Crane';
 import { DumpTruck } from './DumpTruck';
 import { Excavator } from './Excavator';
@@ -42,7 +42,7 @@ export class Site {
   crane?: Crane;
   /** The road across the lot (a road job). */
   road?: Road;
-  private _bear?: PuppetBear;
+  private _bear?: Bear;
 
   constructor(
     private scene: Phaser.Scene,
@@ -58,9 +58,9 @@ export class Site {
   }
 
   /** Bear, in his hard hat (made the first time he's needed: he's always put in a seat right away). */
-  get bear(): PuppetBear {
+  get bear(): Bear {
     if (!this._bear) {
-      this._bear = new PuppetBear(this.scene, 0, 0);
+      this._bear = createBear(this.scene, 0, 0);
       this._bear.wear(this.recipe.hardHat).setPosition(0, -196).setAngle(-4);
     }
     return this._bear;

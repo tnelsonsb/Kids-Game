@@ -1,0 +1,58 @@
+import type Phaser from 'phaser';
+import type { Bear, BearOptions } from '../ui/Bear';
+
+/**
+ * THE 2D / 3D SWITCH. Each game says in its registerActivity(...) whether it may be
+ * played in 3D (`view3d`):
+ *   left out   always flat (2D), exactly as before
+ *   'test'     flat, unless the address has ?3d (for trying it out)
+ *   'on'       always 3D
+ * This file is tiny on purpose: the 3D code itself (Three.js, Bear's model) is only
+ * downloaded and started when a 3D game is really opened. If anything goes wrong
+ * there, the game quietly plays in 2D.
+ */
+export type View3D = 'test' | 'on';
+
+const query = new URLSearchParams(location.search);
+/** Adding ?3d to the address (or opening the 3D Bear test screen, ?bear3d) asks for 3D. */
+const ASKED = query.has('3d') || query.has('bear3d');
+
+export function plays3D(view: View3D | undefined): boolean {
+  return view === 'on' || (view === 'test' && ASKED);
+}
+
+/** What the rest of the game may ask of the 3D layer (see Layer3D.ts). */
+export interface ThreeLayer {
+  /** This scene's pictures are drawn by the 3D layer from now until it shuts down. */
+  attach(scene: Phaser.Scene): void;
+  has(scene: Phaser.Scene): boolean;
+  /** Hand pictures to the graphics chip ahead of time, so they don't cause a hiccup later. */
+  prewarm(scene: Phaser.Scene, keys: string[]): void;
+  makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
+  stats(): { triangles: number; sharpness: number; textures: number };
+}
+
+let layer: ThreeLayer | undefined;
+let loading: Promise<ThreeLayer | undefined> | undefined;
+
+/** Gets the 3D layer ready (the first time, this loads it). undefined = play in 2D. */
+export function prepare3D(game: Phaser.Game): Promise<ThreeLayer | undefined> {
+  loading ??= import('./Layer3D')
+    .then(async (m) => (layer = await m.Layer3D.create(game)))
+    .catch((err) => {
+      console.warn('[3d] not available, playing in 2D', err);
+      loading = undefined; // try again next time
+      return undefined;
+    });
+  return loading;
+}
+
+/** Turn 3D on for a scene, if the layer is ready. Call before making any pictures. */
+export function attach3D(scene: Phaser.Scene): void {
+  layer?.attach(scene);
+}
+
+/** The 3D layer, if this scene is being played in 3D. */
+export function layerFor(scene: Phaser.Scene): ThreeLayer | undefined {
+  return layer?.has(scene) ? layer : undefined;
+}
