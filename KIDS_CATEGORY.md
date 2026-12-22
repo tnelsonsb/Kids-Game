@@ -20,7 +20,7 @@ change from time to time.
 | Works without network (nice to have) | ✅ | Fully offline after install. |
 | No requests for permissions | ✅ | No camera/mic/location/notifications. (Do not add push notifications.) |
 | Sign in / accounts | ✅ | None. |
-| Third-party fonts/art/audio licenses | ⬜ Voice to confirm | All art is original. Music and sounds are generated in code. Voice: pre-made clips from ElevenLabs (nothing is sent anywhere during play). **To confirm before submitting:** the ElevenLabs plan used allows commercial use, and the chosen voice may be used in an app. Keep a note of any CC0 assets added later. |
+| Third-party fonts/art/audio licenses | ⬜ Voice to confirm | All art is original. Music and sounds are generated in code. Voice: pre-made clips from ElevenLabs (nothing is sent anywhere during play). The owner confirmed (Dec 2026) that the ElevenLabs plan allows commercial use. **To confirm before submitting:** where the chosen voice comes from (not a clone of a real person without permission). Keep a note of any CC0 assets added later. |
 | Native-port items | ✅ | Capacitor app in `ios/`: native saves (Preferences) and haptics chosen in `src/services/index.ts`; Web Audio works inside the app. No permissions requested. Listing draft and build steps: APP_STORE.md. |
 
 ## Before submitting
