@@ -6,7 +6,9 @@ import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
 import { AS_3D, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
-import type { SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
+import { Liquid3D, rehearsalLiquid } from './Liquid3D';
+import type { FoodPaint, Liquid, SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
+import { FoodPainter } from './Paint3D';
 import { PropModel, Props, rehearsalProps } from './Props';
 import { rehearsalTrails, Trail3D } from './Trail3D';
 
@@ -46,6 +48,7 @@ export class Layer3D implements ThreeLayer {
   private scene3 = new T.Scene();
   private camera = new T.PerspectiveCamera(26, 1, 1, 100);
   private cards: Cards;
+  private painter: FoodPainter;
   private sun: T.DirectionalLight;
   private active?: Phaser.Scene;
   private models = new Set<Model3D>();
@@ -115,6 +118,7 @@ export class Layer3D implements ThreeLayer {
     renderer.shadowMap.autoUpdate = false; // only when a model with shadows is showing
     renderer.localClippingEnabled = true; // (Bear in the water)
     this.cards = new Cards(renderer, (key) => this.props.photos.get(key));
+    this.painter = new FoodPainter(renderer, this.props.photos);
 
     // The approved page's light: soft sky, warm sun from the top left, a cool edge from behind.
     const s = this.scene3;
@@ -152,7 +156,8 @@ export class Layer3D implements ThreeLayer {
     this.photograph();
     // Draw every live model once, unseen, so nothing has to be prepared during play.
     const root = rehearsalProps(this.props.live);
-    root.add(rehearsalTrails());
+    root.add(rehearsalTrails(), rehearsalLiquid());
+    this.painter.rehearse();
     root.position.set(0, 0, -FOCUS);
     this.scene3.add(root);
     await this.renderer.compileAsync(this.scene3, this.camera);
@@ -221,8 +226,20 @@ export class Layer3D implements ThreeLayer {
     return bear;
   }
 
-  makeTrail(scene: Phaser.Scene, look: TrailLook): Trail {
-    return new Trail3D(scene, look);
+  makeTrail(scene: Phaser.Scene, look: TrailLook, color?: number): Trail {
+    return new Trail3D(scene, look, undefined, color);
+  }
+
+  makePaint(scene: Phaser.Scene, size: number): FoodPaint {
+    return this.painter.make(scene, size);
+  }
+
+  makeLiquid(scene: Phaser.Scene, bottom: number, bottomHalf: number): Liquid {
+    return new Liquid3D(scene, bottom, bottomHalf);
+  }
+
+  snapshot(key: string, of: Phaser.GameObjects.Container, size: number): void {
+    this.painter.snapshot(key, of, size);
   }
 
   tryOut(parts?: SpeedParts): void {
@@ -242,6 +259,7 @@ export class Layer3D implements ThreeLayer {
     this.active = undefined;
     this.renderer.domElement.style.display = 'none';
     this.cards.release();
+    this.painter.release();
     for (const p of this.propModels.values()) p.dispose();
     this.propModels.clear();
     for (const t of this.toys.values()) t.root.removeFromParent();

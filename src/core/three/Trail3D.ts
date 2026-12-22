@@ -20,6 +20,8 @@ const LOOKS: Record<TrailLook, T.Material> = {
   snow: new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, emissive: '#8fbcff', emissiveIntensity: 0.2, transparent: true }),
   // The wire the Christmas lights hang on.
   wire: new T.MeshStandardMaterial({ color: '#2b5a34', roughness: 0.6, transparent: true }),
+  // Milk, batter, smoothie: takes the drink's color.
+  pour: new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.25, emissive: '#ffffff', emissiveIntensity: 0.22, transparent: true }),
   // The groove a snowball leaves: its shading is painted on (see groove()).
   track: new T.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, toneMapped: false }),
 };
@@ -44,8 +46,14 @@ export class Trail3D implements Trail {
     scene: Phaser.Scene,
     private look: TrailLook,
     /** Row limit (the rehearsal needs only a few). */
-    private most = MOST,
+    private most = look === 'pour' ? 120 : MOST,
+    color?: number,
   ) {
+    const paint = LOOKS[look];
+    if (color !== undefined && paint instanceof T.MeshStandardMaterial) {
+      paint.color.setHex(color);
+      paint.emissive.setHex(color);
+    }
     const n = (most + ENDS.length) * ACROSS;
     const g = new T.BufferGeometry();
     this.place = new T.BufferAttribute(new Float32Array(n * 3), 3).setUsage(T.DynamicDrawUsage);

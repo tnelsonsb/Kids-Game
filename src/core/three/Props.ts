@@ -15,6 +15,8 @@ const FILES = Object.fromEntries(
 export interface Photo {
   texture: T.Texture;
   margin: number;
+  /** Fills whatever picture shows it, exactly (painted food: Paint3D.ts). */
+  fill?: boolean;
 }
 /** How to take it (written into the model file by scripts/models/garage.ts). */
 interface Pose {

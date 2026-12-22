@@ -60,7 +60,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   cow, pig, hen, bunny; farm.ts, garden.ts, eggs.ts, tractor.ts; clay.ts = the soft clay shapes Bear and the animals
   are made of; Model.repeat() = the same shape hundreds of times, for photographed things like wheat). The winter world:
   scripts/make-winter-models.ts [group]: winter, tree, snowman, sledding, lights .glb from scripts/models/ winter.ts (shared:
-  snow, firs, tree, bulb, sled, gift boxes), xmas.ts, snowplay.ts (snowman + sledding), street.ts. Each model carries the key of the picture it replaces ("garage.wheel").
+  snow, firs, tree, bulb, sled, gift boxes), xmas.ts, snowplay.ts (snowman + sledding), street.ts. The kitchen:
+  scripts/make-kitchen-models.ts [group]: chef, chars, baking, bg, oven, cook, smoothie, sandwich, pancake, pizza, rainbow,
+  cupcake .glb from scripts/models/ kitchen.ts (shared: rooms, oven, pots, bowls, crates, plates), food.ts (fruits, treats),
+  chef.ts, baking.ts, smoothie.ts, pancake.ts (+ sandwich), pizza.ts (+ rainbow), cupcake.ts. Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -117,7 +120,12 @@ src/
                      model at that place; Phaser skips drawing those but keeps touch. Real distance
                      comes from draw order, size is corrected so touch spots match. Depth 600 and up
                      (buttons, stickers, hand), particles, graphics and text stay on the Phaser canvas.
-                     Pictures repainted during play (Dish, Pan, Canvas) don't work as cards yet.
+                     Pictures repainted during play don't work as cards: food has its own painter instead,
+                     Paint3D.ts (`layer.makePaint`, used by Dish and Pan): sauce, butter, syrup build up real
+                     thickness and shine, cheese and sprinkles are stamped 3D photos. The studio's Canvas has none yet.
+                     Liquid3D.ts = the drink in the jar and glass (round, waving top); core/fx/pourStream.ts =
+                     the pouring stream every food uses (2D bar or 3D). An activity's `models` (registry) =
+                     which model groups to load when that differs from its `art` (e.g. the chef).
                      cards.ts draws neighboring cards in one go (up to 4 different pictures), so a hundred
                      lights with glows cost about as much as one card.
                      Trail3D.ts = a line the child draws as something solid (snowy hill, light wire, groove in
@@ -515,7 +523,9 @@ offline packaging, before going native):
    the farm.
    Phase 5 (farm: feed, garden, eggs, tractor, all view3d 'test') built Dec 2026: owner said to
    start winter.
-   Phase 6 (winter: tree, snowman, sledding, lights, all view3d 'test') built Dec 2026: waiting for the owner's
-   iPad test (busiest moments: the lit Christmas tree, and the light show on the houses). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
-   Next: phase 7, kitchen (only after the owner's OK).
+   Phase 6 (winter: tree, snowman, sledding, lights, all view3d 'test') built Dec 2026: owner said to start the kitchen.
+   Phase 7 (kitchen: smoothie, sandwich, pancakes, both pizzas, cupcakes, all view3d 'test', with a 3D Chef) built
+   Dec 2026: waiting for the owner's iPad test (watch: spreading sauce, the pour, Bear eating). Photos take up to about
+   72 MB in a kitchen game (other worlds: up to 41). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
+   Next: phase 8, studio and finish (only after the owner's OK).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

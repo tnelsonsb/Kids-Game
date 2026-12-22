@@ -18,6 +18,8 @@ registerActivity({
   color: 0xb8ecff,
   scenes: [SandwichScene],
   art: ['sandwich'],
+  view3d: 'test',
+  models: ['sandwich', 'chef', 'chars'],
   entryScene: SANDWICH.sceneKey,
   voiceLines: SANDWICH_VOICE,
   nameVoice: 'sandwich.name',

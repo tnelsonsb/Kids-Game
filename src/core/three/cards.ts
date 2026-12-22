@@ -123,7 +123,7 @@ export class Cards {
       tint.setHex(obj.fillColor, T.LinearSRGBColorSpace);
       alpha *= obj.fillAlpha;
     } else if ((photo = this.photoFor(obj))) {
-      const size = imageSize(obj.texture.key);
+      const size = photo.fill ? { width: w, height: h } : imageSize(obj.texture.key);
       map = photo.texture;
       // A photo may stick out a little around the old picture; it is stored upside down.
       const k = w / size.width;

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
+import { layerFor, type Liquid } from '../three/mode';
 import type { VesselShape } from './types';
 
 /**
@@ -17,7 +18,9 @@ export class Vessel {
   color = 0xffffff;
   /** 0 = still; higher = the top of the drink waves (blending, pouring). */
   wave = 0;
-  private liquid: Phaser.GameObjects.Graphics;
+  private liquid?: Phaser.GameObjects.Graphics;
+  /** The drink as a real 3D thing (when playing in 3D). */
+  private solid?: Liquid;
   private t = 0;
 
   constructor(
@@ -27,11 +30,12 @@ export class Vessel {
     readonly shape: VesselShape,
   ) {
     const back = addArt(scene, 0, 0, shape.back);
-    this.liquid = scene.add.graphics();
+    this.solid = layerFor(scene)?.makeLiquid(scene, shape.bottom - 2, shape.bottomHalf - 4);
+    if (!this.solid) this.liquid = scene.add.graphics();
     this.inside = scene.add.container(0, 0);
     const front = addArt(scene, 0, 0, shape.front);
     this.onTop = scene.add.container(0, 0);
-    this.container = scene.add.container(x, y, [back, this.liquid, this.inside, front, this.onTop]);
+    this.container = scene.add.container(x, y, [back, this.solid?.container ?? this.liquid!, this.inside, front, this.onTop]);
     setBaseScale(this.container, 1);
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.UPDATE, this.update, this));
@@ -65,7 +69,13 @@ export class Vessel {
   }
 
   private draw(): void {
-    const g = this.liquid.clear();
+    if (this.solid) {
+      const y = this.surfaceY();
+      this.solid.container.setVisible(this.level > 0.005);
+      this.solid.set(y, this.halfWidthAt(y) - 4, this.color, this.wave, this.t);
+      return;
+    }
+    const g = this.liquid!.clear();
     if (this.level <= 0.005) return;
     const s = this.shape;
     const top = this.surfaceY();

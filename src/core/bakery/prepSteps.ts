@@ -3,6 +3,7 @@ import { app } from '../../app/context';
 import { addArt, setBaseScale } from '../art';
 import { popIn, squash } from '../fx/juice';
 import { sparkleBurst } from '../fx/particles';
+import { pourStream } from '../fx/pourStream';
 import { Oven } from '../ui/Oven';
 import { BakeryStep } from './BakeryStep';
 import type { Cupcake } from './Pan';
@@ -100,7 +101,7 @@ export class PourStep extends BakeryStep {
     const w = this.pan.worldOf(c);
     // Tip the bowl, a stream of batter, the cup fills up.
     scene.tweens.add({ targets: this.bowl, angle: -38, duration: 220, ease: 'Sine.easeOut' });
-    const stream = scene.add.graphics().setDepth(250);
+    const stream = pourStream(scene, 250, 0xfff0b8, 18, 1);
     const fill = { p: c.fill };
     app.audio.playSfx('splat', { volume: 0.7 });
     scene.tweens.add({
@@ -111,8 +112,7 @@ export class PourStep extends BakeryStep {
       onUpdate: () => {
         c.setFill(fill.p);
         const s = this.spout();
-        stream.clear().fillStyle(0xfff0b8, 1).lineStyle(4, 0x4a2c1d, 1);
-        stream.fillRoundedRect(s.x - 9, s.y, 18, Math.max(10, w.y - s.y), 9).strokeRoundedRect(s.x - 9, s.y, 18, Math.max(10, w.y - s.y), 9);
+        stream.draw(s.x, s.y, w.y);
       },
       onComplete: () => {
         stream.destroy();

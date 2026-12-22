@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { addArt, baseScale, setBaseScale } from '../art';
 import { RENDER_SCALE } from '../layout';
+import { type FoodPaint, layerFor } from '../three/mode';
 import type { DishConfig } from './types';
 
 const R = RENDER_SCALE;
@@ -30,7 +31,8 @@ export class Dish {
   readonly pieces: Phaser.GameObjects.Container;
   private tops: Phaser.GameObjects.Container;
   private base: Phaser.GameObjects.Image;
-  private layers = new Map<string, { tex: Phaser.Textures.DynamicTexture; img: Phaser.GameObjects.Image; radius: number }>();
+  /** (In 3D a layer is painted by the 3D side instead: `paint`.) */
+  private layers = new Map<string, { tex?: Phaser.Textures.DynamicTexture; paint?: FoodPaint; img: Phaser.GameObjects.Image; radius: number }>();
   private overlays = new Map<string, Phaser.GameObjects.Image>();
   private stage = -1;
   /** Full-size diameter (finished base), stage px. */
@@ -51,6 +53,12 @@ export class Dish {
 
     const px = Math.round(this.size * R);
     for (const layer of cfg.layers) {
+      const paint = layerFor(scene)?.makePaint(scene, this.size);
+      if (paint) {
+        this.container.add(paint.image);
+        this.layers.set(layer.id, { paint, img: paint.image, radius: layer.radius });
+        continue;
+      }
       const key = `${texturePrefix}.layer.${layer.id}`;
       if (scene.textures.exists(key)) scene.textures.remove(key);
       const tex = scene.textures.addDynamicTexture(key, px, px)!;
@@ -135,9 +143,10 @@ export class Dish {
   stamp(layerId: string, key: string, x: number, y: number, opts: StampOptions = {}): void {
     const layer = this.layers.get(layerId);
     if (!layer) return;
+    if (layer.paint) return layer.paint.stamp(key, x, y, opts);
     const half = this.size / 2;
     // Brush textures are drawn at R x their manifest size, matching this texture's resolution.
-    layer.tex.stamp(key, undefined, (half + x) * R, (half + y) * R, {
+    layer.tex!.stamp(key, undefined, (half + x) * R, (half + y) * R, {
       angle: opts.angle ?? 0,
       scale: opts.scale ?? 1,
       tint: opts.tint ?? 0xffffff,
@@ -146,7 +155,9 @@ export class Dish {
   }
 
   commit(layerId: string): void {
-    this.layers.get(layerId)?.tex.render();
+    const layer = this.layers.get(layerId);
+    layer?.paint?.commit();
+    layer?.tex?.render();
   }
 
   layerImage(id: string): Phaser.GameObjects.Image | undefined {
@@ -190,6 +201,11 @@ export class Dish {
     const px = Math.round(this.size * R);
     if (this.scene.textures.exists(key)) this.scene.textures.remove(key);
     const tex = this.scene.textures.addDynamicTexture(key, px, px)!;
+    const layer3d = layerFor(this.scene);
+    if (layer3d) {
+      layer3d.snapshot(key, this.container, this.size);
+      return this.size;
+    }
     const c = px / 2;
     const base = this.base;
     tex.stamp(base.texture.key, undefined, c, c, { scaleX: base.scaleX * R, scaleY: base.scaleY * R });

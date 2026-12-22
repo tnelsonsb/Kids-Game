@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt } from '../../art';
 import { popIn } from '../../fx/juice';
+import { pourStream } from '../../fx/pourStream';
 import { sparkleBurst } from '../../fx/particles';
 import { DrinkStep } from './DrinkStep';
 
@@ -95,7 +96,7 @@ export class MilkStep extends DrinkStep {
       onComplete: () => {
         jar.color = m.color;
         scene.tweens.add({ targets: this.carton, angle: -70, duration: 320, ease: 'Sine.easeInOut' });
-        const stream = scene.add.graphics().setDepth(250);
+        const stream = pourStream(scene, 250, m.color, 20, 0.8);
         const lvl = { v: jar.level };
         app.audio.playSfx('splat', { volume: 0.6 });
         jar.wave = 0.6;
@@ -108,9 +109,7 @@ export class MilkStep extends DrinkStep {
             jar.level = lvl.v;
             const s = this.spout();
             const ty = jar.y + jar.surfaceY();
-            const w = 20;
-            stream.clear().fillStyle(m.color, 1).lineStyle(4, 0x4a2c1d, 0.8);
-            stream.fillRoundedRect(s.x - w / 2, s.y, w, Math.max(10, ty - s.y), w / 2).strokeRoundedRect(s.x - w / 2, s.y, w, Math.max(10, ty - s.y), w / 2);
+            stream.draw(s.x, s.y, ty);
           },
           onComplete: () => {
             stream.destroy();

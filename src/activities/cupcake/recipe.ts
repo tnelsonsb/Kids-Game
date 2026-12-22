@@ -64,6 +64,7 @@ export const CUPCAKE: BakeryRecipe = {
     cup: C('cup'),
     batter: C('cup-batter'),
     baked: C('cup-baked'),
+    frosting3d: C('frosting'),
     innerRadius: 88,
   },
   bake: {

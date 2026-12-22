@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { CoverageGrid } from '../cooking/CoverageGrid';
 import { RENDER_SCALE as R } from '../layout';
+import { type FoodPaint, layerFor } from '../three/mode';
+import { AS_3D } from '../three/Model3D';
 import type { BakeryRecipe } from './types';
 
 type Layer = 'frost' | 'sprinkles';
@@ -23,7 +25,8 @@ export class Cupcake {
   frostColor = 0xffffff;
   private batter: Phaser.GameObjects.Image;
   private baked: Phaser.GameObjects.Image;
-  private layers: Record<Layer, { tex: Phaser.Textures.DynamicTexture; img: Phaser.GameObjects.Image }>;
+  /** (In 3D the sprinkles are painted by the 3D side, and the frosting is one real swirl that takes the color.) */
+  private layers: Record<Layer, { tex?: Phaser.Textures.DynamicTexture; paint?: FoodPaint; img: Phaser.GameObjects.Image }>;
   private readonly size: number;
 
   constructor(
@@ -39,7 +42,13 @@ export class Cupcake {
     this.batter = addArt(scene, 0, 0, cfg.batter).setVisible(false);
     this.baked = addArt(scene, 0, 0, cfg.baked).setAlpha(0);
     const px = Math.round(this.size * R);
-    const layer = (id: Layer) => {
+    const layer3d = layerFor(scene);
+    const layer = (id: Layer): { tex?: Phaser.Textures.DynamicTexture; paint?: FoodPaint; img: Phaser.GameObjects.Image } => {
+      if (layer3d && id === 'frost') return { img: addArt(scene, 0, 0, cfg.baked).setData(AS_3D, cfg.frosting3d).setVisible(false) };
+      if (layer3d) {
+        const paint = layer3d.makePaint(scene, this.size);
+        return { paint, img: paint.image };
+      }
       const key = `${keyPrefix}.${id}.${index}`;
       if (scene.textures.exists(key)) scene.textures.remove(key);
       const tex = scene.textures.addDynamicTexture(key, px, px)!;
@@ -66,7 +75,13 @@ export class Cupcake {
   /** Stamp a brush picture onto one of this cupcake's paint layers (local coords). */
   stamp(layer: Layer, key: string, x: number, y: number, opts: { tint?: number; angle?: number; scale?: number } = {}): void {
     const half = this.size / 2;
-    this.layers[layer].tex.stamp(key, undefined, (half + x) * R, (half + y) * R, {
+    const l = this.layers[layer];
+    if (l.paint) return l.paint.stamp(key, x, y, opts);
+    if (!l.tex) {
+      l.img.setTint(opts.tint ?? 0xffffff).setVisible(true);
+      return;
+    }
+    l.tex.stamp(key, undefined, (half + x) * R, (half + y) * R, {
       angle: opts.angle ?? 0,
       scale: opts.scale ?? 1,
       tint: opts.tint ?? 0xffffff,
@@ -75,11 +90,12 @@ export class Cupcake {
 
   /** Wipe one paint layer clean (a new frosting color replaces the old one). */
   clearLayer(layer: Layer): void {
-    this.layers[layer].tex.clear();
+    this.layers[layer].tex?.clear();
   }
 
   commit(layer: Layer): void {
-    this.layers[layer].tex.render();
+    this.layers[layer].paint?.commit();
+    this.layers[layer].tex?.render();
   }
 
   /** Bakes the whole cupcake into one picture (for serving). */
@@ -87,6 +103,8 @@ export class Cupcake {
     const px = Math.round(this.size * R);
     if (this.scene.textures.exists(key)) this.scene.textures.remove(key);
     const tex = this.scene.textures.addDynamicTexture(key, px, px)!;
+    const layer3d = layerFor(this.scene);
+    if (layer3d) return layer3d.snapshot(key, this.container, this.size);
     const c = px / 2;
     for (const obj of this.container.list) {
       if (obj === this.pieces) continue;

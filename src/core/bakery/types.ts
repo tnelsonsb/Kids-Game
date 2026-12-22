@@ -44,6 +44,8 @@ export interface BakeryRecipe extends ActivityBasics {
     cup: string;
     batter: string;
     baked: string;
+    /** In 3D: the frosting swirl that sits on top (a 3D model's name; white, it takes the color). */
+    frosting3d: string;
     /** Radius of the cake inside a cup (where frosting/treats go). */
     innerRadius: number;
   };

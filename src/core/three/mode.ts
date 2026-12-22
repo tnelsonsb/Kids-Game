@@ -33,8 +33,9 @@ export interface SpeedParts {
   sharpness: number;
 }
 
-/** snow = the sledding hill, wire = what Christmas lights hang on, track = a groove pressed into the snow. */
-export type TrailLook = 'snow' | 'wire' | 'track';
+/** snow = the sledding hill, wire = what Christmas lights hang on, track = a groove pressed into the snow,
+ *  pour = milk or batter pouring down (takes a color). */
+export type TrailLook = 'snow' | 'wire' | 'track' | 'pour';
 /** A line that grows while the child draws, as something solid (see Trail3D.ts). */
 export interface Trail {
   /** Fade or layer it with this (it starts at the stage's (0, 0), so points are stage px). */
@@ -44,6 +45,21 @@ export interface Trail {
   lift(): void;
   clear(): void;
   destroy(): void;
+}
+
+/** Food being painted on (sauce, butter, cheese shreds, sprinkles), see Paint3D.ts. */
+export interface FoodPaint {
+  /** The picture that shows it. */
+  readonly image: Phaser.GameObjects.Image;
+  /** Dab this brush picture here (stage px from the middle). Shows after commit(). */
+  stamp(brush: string, x: number, y: number, o?: { angle?: number; scale?: number; tint?: number; alpha?: number }): void;
+  commit(): void;
+}
+/** A drink in a see-through jar or glass, see Liquid3D.ts. */
+export interface Liquid {
+  readonly container: Phaser.GameObjects.Container;
+  /** `top` = where its surface is (stage px, down), `half` = half as wide as there. */
+  set(top: number, half: number, color: number, wave: number, time: number): void;
 }
 
 /** What the rest of the game may ask of the 3D layer (see Layer3D.ts). */
@@ -58,7 +74,12 @@ export interface ThreeLayer {
   /** Free them again. */
   releaseGame(): void;
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
-  makeTrail(scene: Phaser.Scene, look: TrailLook): Trail;
+  makeTrail(scene: Phaser.Scene, look: TrailLook, color?: number): Trail;
+  /** A square of food to paint on, `size` stage px wide. */
+  makePaint(scene: Phaser.Scene, size: number): FoodPaint;
+  makeLiquid(scene: Phaser.Scene, bottom: number, bottomHalf: number): Liquid;
+  /** One picture of everything in a container (the finished pizza): pictures with this texture key show it from now on. */
+  snapshot(key: string, of: Phaser.GameObjects.Container, size: number): void;
   /** For the speed test: leave parts out to see what they cost. undefined = back to normal. */
   tryOut(parts?: SpeedParts): void;
   stats(): { triangles: number; sharpness: number; textures: number };

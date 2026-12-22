@@ -46,7 +46,7 @@ export class LoadingScene extends Phaser.Scene {
     const target = this.target;
     void prepare3D(this.game).then(async (layer) => {
       // (A game whose models can't load still plays: its pictures show as flat cards.)
-      await layer?.prepareGame(game!.art).catch((err) => console.warn('[3d] models not loaded', err));
+      await layer?.prepareGame(game!.models ?? game!.art).catch((err) => console.warn('[3d] models not loaded', err));
       layer?.prewarm(this, imagesInGroups(game!.art).map((i) => i.key));
       this.scene.start(target);
     });

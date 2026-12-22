@@ -18,6 +18,8 @@ registerActivity({
   color: 0x8fe0b8,
   scenes: [CupcakeScene],
   art: ['cupcake', 'baking', 'pizza'],
+  view3d: 'test',
+  models: ['cupcake', 'baking', 'oven', 'cook', 'chef', 'chars'],
   entryScene: CUPCAKE.sceneKey,
   voiceLines: CUPCAKE_VOICE,
   nameVoice: 'cupcake.name',

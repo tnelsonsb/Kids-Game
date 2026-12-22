@@ -3,6 +3,7 @@ import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
 import { sparkleBurst } from '../fx/particles';
 import type { Chef } from './Chef';
+import { setToy } from '../three/Model3D';
 import { Spring } from './spring';
 import { RIGS, type ChefPart as RigPart } from './puppetRigs';
 
@@ -119,6 +120,8 @@ export class PuppetChef implements Chef {
     this.head = scene.add.container(0, NECK_Y - FEET_Y, [headBase, ...this.eyes, ...this.brows, this.smile, this.mouth, this.hat]).setScale(HEAD_SIZE);
 
     this.rig = scene.add.container(0, 0, [legs, this.torso, this.apron, this.armL, this.armR, this.head]);
+    // In 3D his pieces are real models that stand together as one solid little chef, turned a bit toward the food.
+    setToy(this.rig, { yaw: 0.22, pitch: 0.06, side: 0, seat: 0, front: 1.6, whole: true });
     const body = scene.add.container(0, FEET_Y, [this.shadow, this.rig]).setScale(SIZE);
     this.container = scene.add.container(x, y, [body]).setScale(scale);
     setBaseScale(this.container, scale);

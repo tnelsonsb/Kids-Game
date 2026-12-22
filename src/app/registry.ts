@@ -70,6 +70,8 @@ export interface ActivityDefinition {
   stickers?: string[];
   /** Played in 3D? Left out = always 2D; 'test' = only with ?3d in the address; 'on' = always. */
   view3d?: View3D;
+  /** Which 3D model files it needs (src/assets/models), if not simply its `art` groups. */
+  models?: string[];
   /** Hidden from the hub (e.g. test/dev activities). */
   hidden?: boolean;
 }

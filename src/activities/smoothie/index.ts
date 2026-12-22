@@ -18,6 +18,8 @@ registerActivity({
   color: 0xffd166,
   scenes: [SmoothieScene],
   art: ['smoothie'],
+  view3d: 'test',
+  models: ['smoothie', 'chef', 'chars'],
   entryScene: SMOOTHIE.sceneKey,
   voiceLines: SMOOTHIE_VOICE,
   nameVoice: 'smoothie.name',
