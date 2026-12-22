@@ -64,6 +64,12 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   scripts/make-kitchen-models.ts [group]: chef, chars, baking, bg, oven, cook, smoothie, sandwich, pancake, pizza, rainbow,
   cupcake .glb from scripts/models/ kitchen.ts (shared: rooms, oven, pots, bowls, crates, plates), food.ts (fruits, treats),
   chef.ts, baking.ts, smoothie.ts, pancake.ts (+ sandwich), pizza.ts (+ rainbow), cupcake.ts. Each model carries the key of the picture it replaces ("garage.wheel").
+- `npm run make-pictures [-- words]`: the FINISHED 3D PICTURES for everything that never turns (stickers, step icons,
+  buttons, menu tiles, menu + studio backdrops) into src/assets/pictures3d/<group>/<name>.webp (never edit by hand; 2 min for
+  all, words = only keys containing them). In 3D, manifests/images.ts uses them instead of the flat drawings. scripts/pictures/:
+  relief.ts = clay made from the flat drawing, scenes.ts + list.ts = little scenes of 3D models (tiles), main.ts. Menu things and
+  places are modelled in scripts/models/menu.ts + places.ts (scripts/make-menu-models.ts -> scripts/pictures/*.glb, not shipped).
+  Run it again after changing a sticker, step icon or tile (new ones: add tiles to list.ts).
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -120,9 +126,13 @@ src/
                      model at that place; Phaser skips drawing those but keeps touch. Real distance
                      comes from draw order, size is corrected so touch spots match. Depth 600 and up
                      (buttons, stickers, hand), particles, graphics and text stay on the Phaser canvas.
+                     MENUS (mode.ts) = the same switch for home, hubs, sticker book, break screen, stickers, icons, buttons.
+                     `setupScene({ music, chef: true })` = a menu with the 3D Chef (his models are never freed).
+                     Draw3D.ts = the art studio's surface (`layer.makeDrawing`, used by studio/Canvas.ts): color + thickness,
+                     lit once per frame only where something changed. light.ts = the light, shared with make-pictures.
                      Pictures repainted during play don't work as cards: food has its own painter instead,
                      Paint3D.ts (`layer.makePaint`, used by Dish and Pan): sauce, butter, syrup build up real
-                     thickness and shine, cheese and sprinkles are stamped 3D photos. The studio's Canvas has none yet.
+                     thickness and shine, cheese and sprinkles are stamped 3D photos.
                      Liquid3D.ts = the drink in the jar and glass (round, waving top); core/fx/pourStream.ts =
                      the pouring stream every food uses (2D bar or 3D). An activity's `models` (registry) =
                      which model groups to load when that differs from its `art` (e.g. the chef).
@@ -529,6 +539,8 @@ offline packaging, before going native):
    Phase 7 (kitchen: smoothie, sandwich, pancakes, both pizzas, cupcakes, all view3d 'test', with a 3D Chef) built
    Dec 2026: owner tested on the iPad 8, "Overall very good"; asked for two fixes (done): the Christmas tree stands IN
    its stand, and Bear holds what he eats and drinks. Photos take up to about
-   72 MB in a kitchen game (other worlds: up to 41). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
-   Next: phase 8, studio and finish (only after the owner's OK).
+   72 MB in a kitchen game (other worlds: up to 41). 
+   Phase 8 (art studio, home, mini-hubs, sticker book, break screen, stickers, icons, buttons, all 'test') built
+   Dec 2026: waiting for the owner's iPad test. Store screenshots: art/store/ipad + iphone.
+   Next: release (only after the owner's OK): every `view3d` and MENUS from 'test' to 'on', then main / TestFlight.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

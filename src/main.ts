@@ -22,7 +22,7 @@ import { StickerBookScene } from './app/StickerBookScene';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
 import { DESIGN, RENDER_SCALE } from './core/layout';
-import { plays3D } from './core/three/mode';
+import { MENUS, plays3D } from './core/three/mode';
 import { BreakScene } from './core/parental/BreakScene';
 import { ParentLayer } from './core/parental/ParentLayer';
 import { PlayTimer } from './core/parental/PlayTimer';
@@ -79,7 +79,7 @@ async function start(): Promise<void> {
   }
 
   // Only when a game can be played in 3D: see-through, so the 3D layer behind it shows.
-  const any3D = allActivities().some((a) => plays3D(a.view3d));
+  const any3D = plays3D(MENUS) || allActivities().some((a) => plays3D(a.view3d));
 
   const game = new Phaser.Game({
     type: Phaser.WEBGL,

@@ -5,9 +5,11 @@ import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
+import { lightUp, setTone, studioLight } from './light';
 import { AS_3D, HELD_3D, type Held, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
+import { DrawingMaker } from './Draw3D';
 import { Liquid3D, rehearsalLiquid } from './Liquid3D';
-import type { FoodPaint, Liquid, SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
+import type { Drawing, FoodPaint, Liquid, SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
 import { FoodPainter } from './Paint3D';
 import { PropModel, Props, rehearsalProps } from './Props';
 import { rehearsalTrails, Trail3D } from './Trail3D';
@@ -51,6 +53,7 @@ export class Layer3D implements ThreeLayer {
   private camera = new T.PerspectiveCamera(26, 1, 1, 100);
   private cards: Cards;
   private painter: FoodPainter;
+  private drawings: DrawingMaker;
   private sun: T.DirectionalLight;
   private active?: Phaser.Scene;
   private models = new Set<Model3D>();
@@ -110,25 +113,23 @@ export class Layer3D implements ThreeLayer {
     canvas.addEventListener('webglcontextlost', () => (this.lost = true));
     canvas.addEventListener('webglcontextrestored', () => {
       // Everything drawn here ourselves has to be drawn again.
-      this.scene3.environment = this.studioLight();
+      this.scene3.environment = studioLight(this.renderer);
       if (this.props.photos.size) this.photograph();
       this.lost = false;
     });
 
     renderer.setClearColor('#ffd9a8');
-    renderer.toneMapping = T.NeutralToneMapping;
-    renderer.toneMappingExposure = 1.04;
-    renderer.shadowMap.enabled = true;
-    renderer.shadowMap.type = T.PCFShadowMap;
+    setTone(renderer);
     renderer.shadowMap.autoUpdate = false; // only when a model with shadows is showing
     renderer.localClippingEnabled = true; // (Bear in the water)
     this.cards = new Cards(renderer, (key) => this.props.photos.get(key));
     this.painter = new FoodPainter(renderer, this.props.photos);
+    this.drawings = new DrawingMaker(renderer, this.props.photos);
 
     // The approved page's light: soft sky, warm sun from the top left, a cool edge from behind.
     const s = this.scene3;
-    s.environment = this.studioLight();
-    this.sun = this.light(s, 768);
+    s.environment = studioLight(this.renderer);
+    this.sun = lightUp(s, 768);
 
     this.camera.rotation.x = -TILT;
     this.camera.add(this.cards.group); // cards always face the camera
@@ -138,30 +139,16 @@ export class Layer3D implements ThreeLayer {
     game.events.on(Phaser.Core.Events.PRE_RENDER, this.frame, this);
   }
 
-  /** Lights a scene; returns its sun (the light that throws shadows). */
-  private light(s: T.Scene, shadowSize: number): T.DirectionalLight {
-    s.add(new T.HemisphereLight('#e2f2ff', '#d79a62', 1.35));
-    const sun = new T.DirectionalLight('#fff0d2', 2.9);
-    // (Always on: switching a light's shadows on or off makes the iPad rebuild every material.)
-    sun.castShadow = true;
-    sun.shadow.mapSize.set(shadowSize, shadowSize);
-    sun.shadow.radius = 5;
-    sun.shadow.normalBias = 0.03;
-    const rim = new T.DirectionalLight('#d5edff', 1.9);
-    rim.position.set(6, 5, -7);
-    s.add(sun, sun.target, rim);
-    s.environmentIntensity = 0.5;
-    return sun;
-  }
-
   // --- the game's own models (Props.ts) -------------------------------------------------------
 
   async prepareGame(groups: string[]): Promise<void> {
-    if (!(await this.props.load(groups))) return;
-    this.photograph();
+    const fresh = await this.props.load(groups);
+    if (!fresh.length) return;
+    this.photograph(fresh);
     // Draw every live model once, unseen, so nothing has to be prepared during play.
     const root = rehearsalProps(this.props.live);
-    root.add(rehearsalTrails(), rehearsalLiquid());
+    const practice = [rehearsalTrails(), rehearsalLiquid()];
+    root.add(...practice);
     this.painter.rehearse();
     root.position.set(0, 0, -FOCUS);
     this.scene3.add(root);
@@ -169,19 +156,20 @@ export class Layer3D implements ThreeLayer {
     this.renderer.shadowMap.needsUpdate = true;
     this.renderer.render(this.scene3, this.camera);
     root.removeFromParent();
+    // (These were made just for this: throw them away, or every game would leave some behind.)
+    for (const p of practice) p.traverse((o) => o instanceof T.Mesh && o.geometry.dispose());
   }
 
   releaseGame(): void {
-    if (this.active) return; // (still playing)
-    this.props.release();
+    this.props.keep([]);
   }
 
   /** Take the pictures of the models that only ever show one side. */
-  private photograph(): void {
+  private photograph(groups?: string[]): void {
     const lit = new T.Scene();
     lit.environment = this.scene3.environment;
-    const sun = this.light(lit, 2048);
-    this.props.photograph(this.renderer, lit, sun);
+    const sun = lightUp(lit, 2048);
+    this.props.photograph(this.renderer, lit, sun, groups);
     sun.dispose();
     this.size = ''; // (the canvas gets its own size back before the next frame)
   }
@@ -239,6 +227,10 @@ export class Layer3D implements ThreeLayer {
     return this.painter.make(scene, size);
   }
 
+  makeDrawing(scene: Phaser.Scene, x: number, y: number, width: number, height: number, res: number): Drawing {
+    return this.drawings.make(scene, x, y, width, height, res);
+  }
+
   makeLiquid(scene: Phaser.Scene, bottom: number, bottomHalf: number): Liquid {
     return new Liquid3D(scene, bottom, bottomHalf);
   }
@@ -265,6 +257,7 @@ export class Layer3D implements ThreeLayer {
     this.renderer.domElement.style.display = 'none';
     this.cards.release();
     this.painter.release();
+    this.drawings.release();
     for (const p of this.propModels.values()) p.dispose();
     this.propModels.clear();
     for (const t of this.toys.values()) t.root.removeFromParent();
@@ -559,24 +552,6 @@ export class Layer3D implements ThreeLayer {
     if (this.sharpness <= 1) return;
     this.speedBefore = fps;
     this.sharpness = Math.max(1, this.sharpness - 0.25);
-  }
-
-  /** What shiny things (eyes, nose, hat) reflect: one big soft window, one strip light. */
-  private studioLight(): T.Texture {
-    const e = new T.Scene();
-    e.background = new T.Color('#a9cfe8');
-    const box = (color: string, k: number, at: T.Vector3Tuple, size: T.Vector3Tuple) => {
-      const m = new T.Mesh(new T.BoxGeometry(...size), new T.MeshBasicMaterial({ color: new T.Color(color).multiplyScalar(k) }));
-      m.position.set(...at);
-      e.add(m);
-    };
-    box('#fff6e6', 5, [-5, 6, 6], [4.5, 3.5, 0.2]);
-    box('#ffffff', 4, [7, 4, 2], [0.2, 5, 1.6]);
-    box('#e0b27a', 1, [0, -5, 0], [30, 0.2, 30]);
-    const maker = new T.PMREMGenerator(this.renderer);
-    const tex = maker.fromScene(e, 0.05).texture;
-    maker.dispose();
-    return tex;
   }
 }
 

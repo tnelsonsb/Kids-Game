@@ -10,6 +10,7 @@
  * the .svg (e.g. test/tomato.png). It's used instead, at the same on-screen size.
  * Make it 2x the size listed here for crisp results.
  */
+import { MENUS, plays3D } from '../core/three/mode';
 import { IMAGES, type ImageEntry } from './imageList';
 
 export { IMAGES, type ImageEntry };
@@ -19,6 +20,12 @@ const found = import.meta.glob('../assets/images/**/*.{svg,png,webp,jpg,jpeg}', 
   query: '?url',
   import: 'default',
 }) as Record<string, string>;
+
+/**
+ * Finished 3D pictures (stickers, buttons, menu tiles, backdrops) by `npm run make-pictures`: used
+ * instead of the flat ones when the game runs in 3D (see MENUS in core/three/mode.ts).
+ */
+const found3D = import.meta.glob('../assets/pictures3d/**/*.webp', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
 
 export interface ResolvedImage extends ImageEntry {
   key: string;
@@ -36,6 +43,7 @@ export function resolveImages(): ResolvedImage[] {
     const isRaster = !rel.endsWith('.svg');
     if (!byKey[key] || isRaster) byKey[key] = url;
   }
+  if (plays3D(MENUS)) for (const [path, url] of Object.entries(found3D)) byKey[path.replace(/^.*\/pictures3d\/|\.webp$/g, '').replaceAll('/', '.')] = url;
   const out: ResolvedImage[] = [];
   for (const [key, entry] of Object.entries(IMAGES)) {
     const url = byKey[key];

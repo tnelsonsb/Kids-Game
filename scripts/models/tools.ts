@@ -206,8 +206,8 @@ export class Model {
   }
 }
 
-/** Saves models as src/assets/models/<name>.glb. */
-export async function save(name: string, models: T.Group[]): Promise<void> {
+/** Saves models as src/assets/models/<name>.glb (or in another folder: models the game itself doesn't need). */
+export async function save(name: string, models: T.Group[], folder = 'src/assets/models'): Promise<void> {
   const all = new T.Group();
   all.name = name;
   all.add(...models);
@@ -216,7 +216,7 @@ export async function save(name: string, models: T.Group[]): Promise<void> {
     if (o instanceof T.Mesh) tris += o.geometry.index!.count / 3;
   });
   const glb = (await new GLTFExporter().parseAsync(all, { binary: true, onlyVisible: false })) as ArrayBuffer;
-  mkdirSync('src/assets/models', { recursive: true });
-  writeFileSync(`src/assets/models/${name}.glb`, Buffer.from(glb));
-  console.log(`src/assets/models/${name}.glb: ${tris.toLocaleString()} triangles, ${(glb.byteLength / 1e6).toFixed(2)} MB`);
+  mkdirSync(folder, { recursive: true });
+  writeFileSync(`${folder}/${name}.glb`, Buffer.from(glb));
+  console.log(`${folder}/${name}.glb: ${tris.toLocaleString()} triangles, ${(glb.byteLength / 1e6).toFixed(2)} MB`);
 }

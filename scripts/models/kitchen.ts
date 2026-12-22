@@ -242,7 +242,7 @@ export interface KitchenLook { wall: string; tile: string; counter: string; edge
 const at = (r: Room, x: number, y: number, z = 0): N3 => r.wall(x, y, z);
 
 /** A window: sky, sun, a cloud, green hills, a frame (curtains if there is a color). */
-function window3d(r: Room, x0: number, y0: number, x1: number, y1: number, sun: string, curtain?: string): void {
+export function window3d(r: Room, x0: number, y0: number, x1: number, y1: number, sun: string, curtain?: string): void {
   const { m } = r;
   const [a, b] = [at(r, x0, y1), at(r, x1, y0)];
   const [w, h] = [b[0] - a[0], b[1] - a[1]];

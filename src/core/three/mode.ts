@@ -13,6 +13,9 @@ import type { Bear, BearOptions } from '../ui/Bear';
  */
 export type View3D = 'test' | 'on';
 
+/** The same for everything around the games: home, menus, sticker book, break screen, stickers and buttons. */
+export const MENUS: View3D = 'test';
+
 const query = new URLSearchParams(location.search);
 /** Adding ?3d to the address (or opening the 3D Bear test screen, ?bear3d) asks for 3D. */
 const ASKED = query.has('3d') || query.has('bear3d');
@@ -55,6 +58,17 @@ export interface FoodPaint {
   stamp(brush: string, x: number, y: number, o?: { angle?: number; scale?: number; tint?: number; alpha?: number }): void;
   commit(): void;
 }
+export type DrawTip = 'crayon' | 'soft' | 'round';
+/** What the child draws in the art studio, see Draw3D.ts. Stage px from its top left corner; shows after commit(). */
+export interface Drawing {
+  readonly image: Phaser.GameObjects.Image;
+  dot(x: number, y: number, radius: number, color: number, alpha: number, tip: DrawTip): void;
+  stamp(key: string, x: number, y: number, size: number, angle: number, tint: number): void;
+  erase(x: number, y: number, radius: number): void;
+  fill(color: number, alpha: number): void;
+  clear(): void;
+  commit(): void;
+}
 /** A drink in a see-through jar or glass, see Liquid3D.ts. */
 export interface Liquid {
   readonly container: Phaser.GameObjects.Container;
@@ -77,6 +91,8 @@ export interface ThreeLayer {
   makeTrail(scene: Phaser.Scene, look: TrailLook, color?: number): Trail;
   /** A square of food to paint on, `size` stage px wide. */
   makePaint(scene: Phaser.Scene, size: number): FoodPaint;
+  /** A surface to draw on, with its middle at (x, y); `res` = dots per stage px. */
+  makeDrawing(scene: Phaser.Scene, x: number, y: number, width: number, height: number, res: number): Drawing;
   makeLiquid(scene: Phaser.Scene, bottom: number, bottomHalf: number): Liquid;
   /** One picture of everything in a container (the finished pizza): pictures with this texture key show it from now on. */
   snapshot(key: string, of: Phaser.GameObjects.Container, size: number): void;

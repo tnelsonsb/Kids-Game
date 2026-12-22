@@ -19,7 +19,7 @@ const DECOS: Array<[string, string]> = [
 ];
 
 /** The steamroller: its big drum in front squashes the gravel flat. */
-const ROLLER: RoadVehicleSpec = {
+export const ROLLER: RoadVehicleSpec = {
   body: { key: R('roller-body'), at: { x: 5, y: -190 } },
   wheels: [
     { key: R('roller-drum'), at: { x: 110, y: -80 }, radius: 80 },

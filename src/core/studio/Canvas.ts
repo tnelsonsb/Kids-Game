@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { RENDER_SCALE } from '../layout';
+import { type Drawing, layerFor } from '../three/mode';
 
 /** The brush tip pictures, drawn in code once (white, so any color can tint them). */
 const BRUSH = 'studio.brush';
@@ -58,7 +59,11 @@ export function makeBrushTextures(scene: Phaser.Scene): void {
  * big surfaces whose lines are soft anyway.
  */
 export class Canvas {
-  readonly image: Phaser.GameObjects.RenderTexture;
+  /** The picture that shows the drawing. */
+  readonly image: Phaser.GameObjects.Image;
+  /** In 2D: what is painted into. In 3D: the same with real thickness (three/Draw3D.ts). */
+  private flat?: Phaser.GameObjects.RenderTexture;
+  private thick?: Drawing;
   readonly left: number;
   readonly top: number;
   private dirty = false;
@@ -74,7 +79,9 @@ export class Canvas {
     makeBrushTextures(scene);
     this.left = x - width / 2;
     this.top = y - height / 2;
-    this.image = scene.add.renderTexture(x, y, Math.round(width * res), Math.round(height * res)).setScale(1 / res);
+    this.thick = layerFor(scene)?.makeDrawing(scene, x, y, width, height, Math.min(res, width > 1200 ? 0.9 : 1.25));
+    if (!this.thick) this.flat = scene.add.renderTexture(x, y, Math.round(width * res), Math.round(height * res)).setScale(1 / res);
+    this.image = this.thick?.image ?? this.flat!;
     // The drawing is copied in once per frame, after all of that frame's dots are in.
     scene.events.on(Phaser.Scenes.Events.POST_UPDATE, this.flush, this);
     this.image.once(Phaser.GameObjects.Events.DESTROY, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, this.flush, this));
@@ -100,32 +107,35 @@ export class Canvas {
 
   /** A round dot of paint (radius in stage px): crayon (grainy), soft (blurry edge) or round (plain). */
   dot(x: number, y: number, radius: number, color: number, alpha = 1, tip: 'crayon' | 'soft' | 'round' = 'crayon'): void {
+    this.dirty = true;
+    this.thick?.dot(x - this.left, y - this.top, radius, color, alpha, tip);
     const r = this.res;
-    this.image.stamp(tip === 'soft' ? SOFT : tip === 'round' ? ROUND : BRUSH, undefined, (x - this.left) * r, (y - this.top) * r, {
+    this.flat?.stamp(tip === 'soft' ? SOFT : tip === 'round' ? ROUND : BRUSH, undefined, (x - this.left) * r, (y - this.top) * r, {
       scale: (radius * 2 * r) / TIP,
       tint: color,
       alpha,
     });
-    this.dirty = true;
   }
 
   /** Any picture stamped on: its middle, how big (stage px, its longer side), angle and tint. */
   stamp(key: string, x: number, y: number, size: number, angle = 0, tint = 0xffffff): void {
+    this.dirty = true;
+    if (this.thick) return this.thick.stamp(key, x - this.left, y - this.top, size, angle, tint);
     const r = this.res;
     const f = this.scene.textures.getFrame(key);
     const scale = (size * r) / Math.max(f.width, f.height);
-    this.image.stamp(key, undefined, (x - this.left) * r, (y - this.top) * r, { scale, angle, tint });
-    this.dirty = true;
+    this.flat!.stamp(key, undefined, (x - this.left) * r, (y - this.top) * r, { scale, angle, tint });
   }
 
   /** Rubs out a round spot (scratch pictures). */
   erase(x: number, y: number, radius: number): void {
+    this.dirty = true;
+    this.thick?.erase(x - this.left, y - this.top, radius);
     const r = this.res;
-    this.image.stamp(SOFT, undefined, (x - this.left) * r, (y - this.top) * r, {
+    this.flat?.stamp(SOFT, undefined, (x - this.left) * r, (y - this.top) * r, {
       scale: (radius * 2 * r) / TIP,
       blendMode: Phaser.BlendModes.ERASE,
     });
-    this.dirty = true;
   }
 
   /** Calls `dot` along the line from a to b, close enough together to look like one line. */
@@ -136,19 +146,22 @@ export class Canvas {
   }
 
   fill(color: number, alpha = 1): void {
-    this.image.fill(color, alpha);
+    this.thick?.fill(color, alpha);
+    this.flat?.fill(color, alpha);
     this.dirty = true;
   }
 
   clear(): void {
-    this.image.clear();
+    this.thick?.clear();
+    this.flat?.clear();
     this.dirty = true;
   }
 
   private flush(): void {
     if (!this.dirty || !this.image.active) return;
     this.dirty = false;
-    this.image.render();
+    this.thick?.commit();
+    this.flat?.render();
   }
 
   destroy(): void {

@@ -20,7 +20,7 @@ export class HomeScene extends BaseScene {
   }
 
   create(): void {
-    this.setupScene({ music: 'title' });
+    this.setupScene({ music: 'title', chef: true });
     // Nothing from any world or game is needed here: free it all.
     releaseGameImages(this);
     addBackdrop(this, 'bg.home');

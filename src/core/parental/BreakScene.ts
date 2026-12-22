@@ -1,8 +1,12 @@
 import Phaser from 'phaser';
+import { queueImages } from '../../app/artLoader';
 import { app } from '../../app/context';
+import { imagesWithKeys } from '../../manifests/images';
 import { sparkleBurst } from '../fx/particles';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { BaseScene } from '../scenes/BaseScene';
+import { layerFor } from '../three/mode';
+import { addBackdrop } from '../ui/Backdrop';
 import { createChef } from '../ui/Chef';
 
 /**
@@ -18,20 +22,19 @@ export class BreakScene extends BaseScene {
     super('Break');
   }
 
+  /** The night picture exists only in 3D (in 2D the sky below is drawn in code). */
+  preload(): void {
+    queueImages(this, imagesWithKeys(['bg.night']));
+  }
+
   create(): void {
-    this.setupScene({ music: 'lullaby' });
+    this.setupScene({ music: 'lullaby', chef: true });
     app.voice.stop();
 
-    // Night sky (drawn larger than the stage, for wide screens).
-    const sky = this.add.graphics().setDepth(-100);
-    sky.fillGradientStyle(0x1d2b5a, 0x1d2b5a, 0x5a4b8a, 0x5a4b8a, 1);
-    sky.fillRect(-600, -400, DESIGN.width + 1200, DESIGN.height + 800);
-
-    // Moon
-    const moon = this.add.circle(1280, 260, 110, 0xfff3c4).setDepth(-90);
-    this.add.circle(1240, 230, 22, 0xf2e2a8).setDepth(-89);
-    this.add.circle(1320, 300, 14, 0xf2e2a8).setDepth(-89);
-    this.tweens.add({ targets: moon, scale: 1.04, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+    if (layerFor(this) && this.textures.exists('bg.night')) {
+      addBackdrop(this, 'bg.night', 0);
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.textures.remove('bg.night')); // (big, and rarely seen)
+    } else this.drawNight();
 
     // Twinkling stars
     for (let i = 0; i < 40; i++) {
@@ -52,11 +55,6 @@ export class BreakScene extends BaseScene {
       });
     }
 
-    // A soft hill to rest on
-    const hill = this.add.graphics().setDepth(-80);
-    hill.fillStyle(0x3b6b4a, 1);
-    hill.fillEllipse(DESIGN.cx, 1220, 2600, 560);
-
     // The chef, fast asleep
     const chef = createChef(this, DESIGN.cx, 860, 0.85);
     chef.sleep();
@@ -75,6 +73,23 @@ export class BreakScene extends BaseScene {
         app.voice.say('common.sleepy');
       }
     });
+  }
+
+  /** The flat night: sky, moon and a soft hill to rest on. */
+  private drawNight(): void {
+    // (Drawn larger than the stage, for wide screens.)
+    const sky = this.add.graphics().setDepth(-100);
+    sky.fillGradientStyle(0x1d2b5a, 0x1d2b5a, 0x5a4b8a, 0x5a4b8a, 1);
+    sky.fillRect(-600, -400, DESIGN.width + 1200, DESIGN.height + 800);
+
+    const moon = this.add.circle(1280, 260, 110, 0xfff3c4).setDepth(-90);
+    this.add.circle(1240, 230, 22, 0xf2e2a8).setDepth(-89);
+    this.add.circle(1320, 300, 14, 0xf2e2a8).setDepth(-89);
+    this.tweens.add({ targets: moon, scale: 1.04, duration: 2600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
+
+    const hill = this.add.graphics().setDepth(-80);
+    hill.fillStyle(0x3b6b4a, 1);
+    hill.fillEllipse(DESIGN.cx, 1220, 2600, 560);
   }
 
   private floatZ(x: number, y: number): void {

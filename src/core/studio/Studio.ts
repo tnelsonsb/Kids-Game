@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
-import { setBaseScale } from '../art';
+import { addArt, setBaseScale } from '../art';
 import { popIn } from '../fx/juice';
+import { layerFor } from '../three/mode';
 import { type Bear, createBear } from '../ui/Bear';
 import { Canvas } from './Canvas';
 import { Picker } from './Picker';
@@ -17,7 +18,7 @@ export const D = { paper: 100, drawing: 110, page: 120, lines: 130, frame: 140, 
  */
 export class Studio {
   readonly bear: Bear;
-  private _paper?: Phaser.GameObjects.Graphics;
+  private _paper?: Phaser.GameObjects.GameObject;
   private _canvas?: Canvas;
   private _palette?: Picker;
   private bearTimer?: Phaser.Time.TimerEvent;
@@ -36,7 +37,9 @@ export class Studio {
   }
 
   /** The white sheet of paper (with a soft shadow and an outline). */
-  get paper(): Phaser.GameObjects.Graphics {
+  get paper(): Phaser.GameObjects.GameObject {
+    // (In 3D it is a picture of a real sheet, with its own shadow.)
+    if (!this._paper && layerFor(this.scene)) this._paper = addArt(this.scene, this.recipe.paper.x, this.recipe.paper.y, 'studio.paper').setDepth(D.paper);
     if (!this._paper) {
       const p = this.recipe.paper;
       const g = this.scene.add.graphics().setDepth(D.paper);

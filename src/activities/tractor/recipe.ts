@@ -5,7 +5,7 @@ const F = (name: string) => `farm.${name}`;
 const T = (name: string) => `tractor.${name}`;
 
 /** Bear's tractor, in pieces (scripts/make-tractor-art.py: (0, 0) = the ground under its middle). */
-const TRACTOR: RoadVehicleSpec = {
+export const TRACTOR: RoadVehicleSpec = {
   body: { key: T('tractor-body'), at: { x: -27, y: -175 } },
   back: { key: T('tractor-seat'), at: { x: -91, y: -211 } },
   wheels: [

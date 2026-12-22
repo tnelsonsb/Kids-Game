@@ -2,6 +2,7 @@ import type Phaser from 'phaser';
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { imageSize } from '../../manifests/images';
+import { MENUS, plays3D } from './mode';
 
 /** Every model file, by picture group ("garage" → garage.glb). Only the address: nothing loads yet. */
 const FILES = Object.fromEntries(
@@ -19,7 +20,7 @@ export interface Photo {
   fill?: boolean;
 }
 /** How to take it (written into the model file by scripts/models/garage.ts). */
-interface Pose {
+export interface Pose {
   yaw: number;
   pitch: number;
   margin: number;
@@ -32,6 +33,32 @@ interface Pose {
   /** Drawn slanted instead of turned: the front stays exactly the old picture, and its depth shows to the right and on top. */
   slant?: [number, number];
 }
+
+/** Gets the model (in `turn`), the camera and the sun ready for a photo of `w` x `h` stage px. */
+export function strikePose(pose: Pose, w: number, h: number, turn: T.Group, camera: T.PerspectiveCamera, sun: T.DirectionalLight): void {
+  turn.rotation.set(pose.pitch, pose.yaw, 0);
+  turn.position.set(pose.at[0], pose.at[1], 0);
+  turn.matrixAutoUpdate = !pose.slant;
+  if (pose.slant) {
+    const [x, y] = pose.slant;
+    turn.matrix.set(1, 0, -x, pose.at[0], 0, 1, -y, pose.at[1], 0, 0, 1, 0, 0, 0, 0, 1);
+    turn.matrixWorldNeedsUpdate = true;
+  }
+  camera.position.z = pose.distance;
+  camera.fov = T.MathUtils.radToDeg(2 * Math.atan(h / 200 / pose.distance));
+  camera.aspect = w / h;
+  camera.near = pose.distance - 25;
+  camera.far = pose.distance + 60;
+  camera.updateProjectionMatrix();
+  // The sun's shadow has to cover what's in the picture.
+  const r = (Math.max(w, h) / 200) * 1.25;
+  sun.position.set(-5, 9, 8).multiplyScalar(Math.max(1, r / 6));
+  Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 60 });
+  sun.shadow.camera.updateProjectionMatrix();
+}
+
+/** Never freed: the Chef, who also waves on the home screen and in the kitchen's menu. */
+const ALWAYS = plays3D(MENUS) ? ['chef'] : [];
 
 /** Photo pixels per stage px: things, and the big soft backgrounds. */
 const SHARP = 1.3;
@@ -49,11 +76,10 @@ export class Props {
   readonly photos = new Map<string, Photo>();
   private groups = new Map<string, T.Object3D>();
 
-  /** Loads these groups' models (skips what's there, drops the rest). True = something new. */
-  async load(groups: string[]): Promise<boolean> {
-    const want = groups.filter((g) => FILES[g]);
-    if (want.length === this.groups.size && want.every((g) => this.groups.has(g))) return false;
-    this.release();
+  /** Loads these groups' models (skips what's there, drops the rest). Returns the new ones. */
+  async load(groups: string[]): Promise<string[]> {
+    this.keep(groups);
+    const want = [...new Set([...ALWAYS, ...groups])].filter((g) => FILES[g] && !this.groups.has(g));
     const loader = new GLTFLoader();
     const files = await Promise.all(want.map((g) => loader.loadAsync(FILES[g])));
     files.forEach((file, i) => {
@@ -73,18 +99,18 @@ export class Props {
         if (!o.userData.photo) this.live.set(o.userData.key as string, o);
       }
     });
-    return true;
+    return want;
   }
 
-  /** Take every photo. `lit` = a scene with the same light as the game. */
-  photograph(renderer: T.WebGLRenderer, lit: T.Scene, sun: T.DirectionalLight): void {
+  /** Take the photos of these groups (or all). `lit` = a scene with the same light as the game. */
+  photograph(renderer: T.WebGLRenderer, lit: T.Scene, sun: T.DirectionalLight, groups = [...this.groups.keys()]): void {
     const camera = new T.PerspectiveCamera();
     const turn = new T.Group();
     lit.add(turn);
     const clear = { color: renderer.getClearColor(new T.Color()), alpha: renderer.getClearAlpha() };
     renderer.setClearColor('#000000', 0);
     renderer.setPixelRatio(1);
-    for (const file of this.groups.values()) {
+    for (const file of groups.map((g) => this.groups.get(g)!)) {
       const models: T.Object3D[] = [];
       file.traverse((o) => o.userData.photo && models.push(o));
       for (const model of models) {
@@ -97,25 +123,7 @@ export class Props {
         const [pw, ph] = [Math.round(w * sharp), Math.round(h * sharp)];
 
         turn.add(model);
-        turn.rotation.set(pose.pitch, pose.yaw, 0);
-        turn.position.set(pose.at[0], pose.at[1], 0);
-        turn.matrixAutoUpdate = !pose.slant;
-        if (pose.slant) {
-          const [x, y] = pose.slant;
-          turn.matrix.set(1, 0, -x, pose.at[0], 0, 1, -y, pose.at[1], 0, 0, 1, 0, 0, 0, 0, 1);
-          turn.matrixWorldNeedsUpdate = true;
-        }
-        camera.position.z = pose.distance;
-        camera.fov = T.MathUtils.radToDeg(2 * Math.atan(h / 200 / pose.distance));
-        camera.aspect = w / h;
-        camera.near = pose.distance - 25;
-        camera.far = pose.distance + 60;
-        camera.updateProjectionMatrix();
-        // The sun's shadow has to cover what's in the picture.
-        const r = (Math.max(w, h) / 200) * 1.25;
-        sun.position.set(-5, 9, 8).multiplyScalar(Math.max(1, r / 6));
-        Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r, near: 0.5, far: 60 });
-        sun.shadow.camera.updateProjectionMatrix();
+        strikePose(pose, w, h, turn, camera, sun);
 
         renderer.setSize(pw, ph, false);
         renderer.shadowMap.needsUpdate = true;
@@ -133,18 +141,23 @@ export class Props {
     renderer.setClearColor(clear.color, clear.alpha);
   }
 
-  release(): void {
-    for (const p of this.photos.values()) p.texture.dispose();
-    this.photos.clear();
-    this.live.clear();
-    for (const g of this.groups.values()) {
+  /** Free every group except these (and the ones the menus always need). */
+  keep(groups: string[]): void {
+    for (const [name, g] of [...this.groups]) {
+      if (ALWAYS.includes(name) || groups.includes(name)) continue;
+      this.groups.delete(name);
       g.traverse((o) => {
+        const key = o.userData.key as string | undefined;
+        if (key) {
+          this.live.delete(key);
+          this.photos.get(key)?.texture.dispose();
+          this.photos.delete(key);
+        }
         if (!(o instanceof T.Mesh)) return;
         o.geometry.dispose();
         (o.material as T.Material).dispose();
       });
     }
-    this.groups.clear();
   }
 }
 

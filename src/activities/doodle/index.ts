@@ -18,6 +18,7 @@ registerActivity({
   color: 0xffd84d,
   scenes: [DoodleScene],
   art: ['studio', 'doodle'],
+  view3d: 'test',
   entryScene: DOODLE.sceneKey,
   voiceLines: DOODLE_VOICE,
   nameVoice: 'doodle.name',

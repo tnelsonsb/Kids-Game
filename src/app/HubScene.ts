@@ -23,7 +23,7 @@ export class HubScene extends BaseScene {
 
   create(): void {
     const world = getWorld((this.registry.get(CURRENT_WORLD) as string | undefined) ?? '');
-    this.setupScene({ music: world.music });
+    this.setupScene({ music: world.music, chef: world.companion === 'chef' });
     // Free the last game's pictures (they reload when it's picked again); keep this world's.
     releaseGameImages(this, world.art);
     addBackdrop(this, world.backdrop);

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { makeFxTextures } from '../core/fx/particles';
+import { MENUS, plays3D, prepare3D } from '../core/three/mode';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
 import { queueImages, startupImages } from './artLoader';
 import { app } from './context';
@@ -37,7 +38,15 @@ export class BootScene extends Phaser.Scene {
     else if (q.has('lab')) this.scene.start('Lab');
     // ?bear3d opens the 3D Bear test screen.
     else if (q.has('bear3d')) this.scene.start('Bear3D');
-    else this.scene.start(app.playTimer.onBreak ? 'Break' : 'Home');
+    else {
+      const first = app.playTimer.onBreak ? 'Break' : 'Home';
+      if (!plays3D(MENUS)) this.scene.start(first);
+      // In 3D the Chef's model has to be there first (if that fails, he shows as a flat drawing).
+      else void prepare3D(this.game)
+        .then((layer) => layer?.prepareGame([]))
+        .catch((err) => console.warn('[3d] models not loaded', err))
+        .then(() => this.scene.start(first));
+    }
   }
 
   private drawLoadingDots(): void {

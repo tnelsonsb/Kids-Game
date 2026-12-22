@@ -3,6 +3,7 @@ import { app } from '../../../app/context';
 import { baseScale, setBaseScale } from '../../art';
 import { confettiBurst, sparkleBurst } from '../../fx/particles';
 import { RENDER_SCALE } from '../../layout';
+import { layerFor } from '../../three/mode';
 import { doneButton } from '../../ui/DoneButton';
 import { D } from '../Studio';
 import type { ColorStepConfig } from '../types';
@@ -41,6 +42,28 @@ function box(d: string): { x: number; y: number; w: number; h: number } {
     y1 = Math.max(y1, n[i + 1]);
   }
   return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+}
+
+/**
+ * In 3D every part looks like a soft cushion: darker toward its bottom right edge, lightest at
+ * the top left. (It is drawn in white and grey; the color the child picks is laid over it.)
+ */
+function puff(c: CanvasRenderingContext2D, path: Path2D): void {
+  const R = RENDER_SCALE;
+  c.save();
+  c.globalCompositeOperation = 'source-atop';
+  c.fillStyle = 'rgba(70,50,90,0.07)';
+  c.fill(path);
+  // Only the shadow of a line far away is used, so the line itself never shows.
+  const far = 5000;
+  c.translate(-far, 0);
+  c.lineWidth = OUTLINE + 6;
+  c.strokeStyle = '#000000';
+  for (const [color, dx, dy, blur] of [['rgba(60,30,80,0.42)', -9, -11, 22], ['rgba(255,255,255,0.95)', 9, 10, 13]] as const) {
+    Object.assign(c, { shadowColor: color, shadowBlur: blur * R, shadowOffsetX: (far + dx) * R, shadowOffsetY: dy * R });
+    c.stroke(path);
+  }
+  c.restore();
 }
 
 /**
@@ -141,6 +164,7 @@ export class ColorStep extends StudioStep<ColorStepConfig> {
       c.lineJoin = 'round';
       c.strokeStyle = '#ffffff';
       c.stroke(path);
+      if (layerFor(scene)) puff(c, path);
       t.refresh();
       const color = cfg.page.start?.[i] ?? 0xffffff;
       const img = scene.add
@@ -164,6 +188,8 @@ export class ColorStep extends StudioStep<ColorStepConfig> {
     c.strokeStyle = INK;
     c.fillStyle = INK;
     c.lineWidth = OUTLINE;
+    // (In 3D the ink lies on top: it throws a soft little shadow.)
+    if (layerFor(scene)) Object.assign(c, { shadowColor: 'rgba(60,30,30,0.35)', shadowBlur: 4 * R, shadowOffsetX: 1.5 * R, shadowOffsetY: 2.5 * R });
     for (const part of cfg.page.parts) c.stroke(new Path2D(part.d));
     for (const l of cfg.page.lines) {
       const path = new Path2D(l.d);

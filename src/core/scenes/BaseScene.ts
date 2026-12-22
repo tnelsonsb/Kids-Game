@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { allActivities, CURRENT_WORLD, getWorld } from '../../app/registry';
-import { attach3D, plays3D } from '../three/mode';
+import { attach3D, MENUS, plays3D } from '../three/mode';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import { IdleHinter, type IdleHinterOptions } from '../ui/IdleHinter';
 import { PointingHand } from '../ui/PointingHand';
@@ -24,11 +24,12 @@ export abstract class BaseScene extends Phaser.Scene {
   protected hinter?: IdleHinter;
   private leaving = false;
 
-  protected setupScene(options: { music?: string } = {}): void {
+  protected setupScene(options: { music?: string; chef?: boolean } = {}): void {
     this.leaving = false;
     this.hinter = undefined;
     // A game that is played in 3D: its pictures and Bear are drawn by the 3D layer.
-    if (plays3D(allActivities().find((a) => a.entryScene === this.scene.key)?.view3d)) attach3D(this);
+    // (A menu needs that only for the 3D Chef: `chef`. The other menus are finished pictures.)
+    if (plays3D(options.chef ? MENUS : allActivities().find((a) => a.entryScene === this.scene.key)?.view3d)) attach3D(this);
     const cam = this.cameras.main;
     cam.setZoom(RENDER_SCALE);
     cam.centerOn(DESIGN.cx, DESIGN.cy);

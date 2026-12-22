@@ -79,7 +79,9 @@ Data collection: **No, we do not collect data from this app.** Result: "Data Not
   2868 x 1320 (or 6.5-inch 2778 x 1284).
 - Real gameplay only, no words over them aimed at kids. Ideas: pizza toppings, Bear eating,
   painting the fire truck, the crane lifting the roof, the sticker book.
-- They can be made on the PC from the browser version at that exact size.
+- **Ready to upload:** `art/store/ipad/` (2752 x 2064) and `art/store/iphone/` (2868 x 1320), real
+  gameplay of the 3D version, in the order they are numbered. Use them only once 3D is switched on
+  in the app: Apple wants the pictures to match what people get.
 
 ## Notes for Apple's reviewer (App Review Information)
 > Theo's Game is a no-text play-and-make game for ages 2 to 5. There is no login, no network
