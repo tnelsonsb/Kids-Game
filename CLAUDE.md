@@ -541,6 +541,6 @@ offline packaging, before going native):
    its stand, and Bear holds what he eats and drinks. Photos take up to about
    72 MB in a kitchen game (other worlds: up to 41). 
    Phase 8 (art studio, home, mini-hubs, sticker book, break screen, stickers, icons, buttons, all 'test') built
-   Dec 2026: waiting for the owner's iPad test. Store screenshots: art/store/ipad + iphone.
+   Dec 2026: owner tested on the iPad 8, "Runs great". Store screenshots: art/store/ipad + iphone.
    Next: release (only after the owner's OK): every `view3d` and MENUS from 'test' to 'on', then main / TestFlight.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
