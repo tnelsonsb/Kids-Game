@@ -18,6 +18,10 @@ export interface Bear {
   mouthClosed(): void;
   /** A chewing nod. */
   nod(): void;
+  /** Takes something in both paws; they stay on its sides wherever it is moved. `half` = half its width
+   *  (stage px, at the size it has now). Only the 3D Bear can: the flat one leaves it on the plate. */
+  hold?(food: Phaser.GameObjects.Container, half: number): void;
+  letGo?(): void;
   /** Happy eyes, clapping, then a lick of the lips. */
   happy(): void;
   wave(ms?: number): void;

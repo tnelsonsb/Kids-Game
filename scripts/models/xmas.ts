@@ -26,11 +26,19 @@ function tools(): T.Group[] {
   for (const r of [0.13, 0.26]) stump.add(ring(r, 0.014, 32, 6), mat('#d3a066', { rough: 0.8 }), [0, 0.485, 0], [Math.PI / 2, 0, 0]);
   for (const [x, z, w] of [[-0.5, 0.2, 0.3], [0.45, 0.28, 0.36], [0, 0.44, 0.3]]) drift(stump, [x, 0, z], w, 0.13, SNOW, 0.22);
 
-  const stand = photo('stand', { yaw: 0, pitch: 0.3, margin: 20, at: [0, -0.3] });
-  stand.add(turned([[0, 0], [1.02, 0], [1.05, 0.06], [0.98, 0.14], [0.72, 0.5], [0.7, 0.56], [0, 0.56]], 56), soft('#ee4148'));
-  stand.add(turned([[0.7, 0.5], [0.8, 0.52], [0.84, 0.6], [0.8, 0.69], [0.62, 0.7], [0.58, 0.62]], 56), soft('#cf2f3a'));
-  stand.add(turned([[0.955, 0.2], [0.965, 0.22], [0.9, 0.29], [0.885, 0.28]], 56), GOLD);
-  return [saw, stump, stand].map((m) => m.done());
+  // The stand is an open pot. Its front is a second picture, so the trunk stands IN it: back, tree, front.
+  const pot = (key: string, front: boolean): Model => {
+    const m = photo(key, { yaw: 0, pitch: 0.3, margin: 20, at: [0, -0.3], size: [240, 100] });
+    const part = (pts: Array<[number, number]>) => new T.LatheGeometry(pts.map(([x, y]) => new T.Vector2(x, y)), 56, front ? -Math.PI / 2 : 0, front ? Math.PI : Math.PI * 2);
+    m.add(part([[0.9, 0], [1.02, 0], [1.05, 0.06], [0.98, 0.14], [0.72, 0.5], [0.7, 0.56]]), soft('#ee4148'));
+    m.add(part([[0.7, 0.5], [0.8, 0.52], [0.84, 0.6], [0.8, 0.69], [0.7, 0.71], [0.6, 0.69], [0.57, 0.6]]), soft('#cf2f3a'));
+    m.add(part([[0.955, 0.2], [0.965, 0.22], [0.9, 0.29], [0.885, 0.28]]), GOLD);
+    if (!front) m.add(part([[0.57, 0.62], [0.55, 0.3], [0, 0.25]]), mat('#7a1a22', { rough: 0.9, both: true }));
+    return m;
+  };
+  const stand = pot('stand', false);
+  const standFront = pot('stand-front', true);
+  return [saw, stump, stand, standFront].map((m) => m.done());
 }
 
 function ornaments(): T.Group[] {

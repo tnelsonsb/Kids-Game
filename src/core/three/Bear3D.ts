@@ -10,7 +10,7 @@ import type { Bear, BearOptions, BearPose } from '../ui/Bear';
 import { RIGS } from '../ui/puppetRigs';
 import { Spring } from '../ui/spring';
 import { bearMaterials } from './bearMaterials';
-import { type Model3D, setModel } from './Model3D';
+import { HELD_3D, type Held, type Model3D, setModel } from './Model3D';
 
 // --- the model files ------------------------------------------------------------------------
 
@@ -64,6 +64,11 @@ const FLOOR = -2.02;
 const UPPER_ARM = 0.7;
 const LOWER_ARM = 0.7;
 const DEG = Math.PI / 180;
+/** Food in his paws: this far in front of his middle, and nearer when it's up at his mouth. */
+const HOLD_Z = 1.5;
+const HOLD_Z_MOUTH = 1.95;
+/** (The camera looks down a little, so what is nearer shows lower: paws go up by this much of their z.) */
+const HOLD_UP = 0.105;
 /** The flat Bear's neck and nose (stage px), so hats and bubbles land in the same spots. */
 const NECK_Y = -70;
 const NOSE_Y = -88;
@@ -132,6 +137,7 @@ export class Bear3D implements Bear {
   private now: BearPose;
   private watching?: { x: number; y: number };
   private grabby = false;
+  private held?: { food: Phaser.GameObjects.Container; half: number; at: Held };
   private open = false;
   private joy = false;
   private swimming = false;
@@ -207,6 +213,16 @@ export class Bear3D implements Bear {
 
   reach(on: boolean): void {
     this.grabby = on;
+  }
+
+  hold(food: Phaser.GameObjects.Container, half: number): void {
+    this.held = { food, half: half / food.scaleX, at: { by: this.model, z: HOLD_Z } };
+    food.setData(HELD_3D, this.held.at);
+    this.grabby = false;
+  }
+  letGo(): void {
+    if (this.held?.food.active) this.held.food.data.remove(HELD_3D);
+    this.held = undefined;
   }
 
   mouthOpen(): void {
@@ -329,6 +345,21 @@ export class Bear3D implements Bear {
         const s = i ? 1 : -1;
         const g = Math.sin(t * 16 + i * 1.4);
         this.paw(i, s * (0.95 + 0.1 * g), 0.75 + 0.16 * g, 1.65, -s * 0.3, 0.2, 1);
+      });
+    }
+    if (this.held && !this.held.food.active) this.held = undefined;
+    if (this.held) {
+      busy = true;
+      const { food, half, at } = this.held;
+      const c = this.container;
+      const x = (food.x - c.x) / 100 / c.scaleX;
+      const y = (c.y - food.y) / 100 / c.scaleY;
+      at.z = HOLD_Z + (HOLD_Z_MOUTH - HOLD_Z) * clamp((y + 0.4) / 0.9, 0, 1);
+      const side = Math.max(0.3, (half * food.scaleX) / 100 / c.scaleX) + 0.06;
+      want({ nod: 0.1, lookY: -0.16, grin: 0.8, brow: 0.5 });
+      this.paws.forEach((_p, i) => {
+        const s = i ? 1 : -1;
+        this.paw(i, x + s * side, y - 0.05 + at.z * HOLD_UP, at.z + 0.02, -s, 0.1, 0.25);
       });
     }
     if (this.open) {

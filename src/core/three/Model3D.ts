@@ -47,6 +47,12 @@ export const AS_3D = 'as3d';
 export const YAW_3D = 'yaw3d';
 /** Data on a picture that rolls: how it has turned so far (see rollBy). */
 export const ROLL_3D = 'roll3d';
+/** Data on a container somebody holds (Bear and his food): whose hands, and how far in front of their middle (units). */
+export const HELD_3D = 'held3d';
+export interface Held {
+  by: Model3D;
+  z: number;
+}
 const MODEL = 'model3d';
 const TOY = 'toy3d';
 

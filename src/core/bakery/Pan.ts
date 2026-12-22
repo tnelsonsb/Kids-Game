@@ -27,7 +27,8 @@ export class Cupcake {
   private baked: Phaser.GameObjects.Image;
   /** (In 3D the sprinkles are painted by the 3D side, and the frosting is one real swirl that takes the color.) */
   private layers: Record<Layer, { tex?: Phaser.Textures.DynamicTexture; paint?: FoodPaint; img: Phaser.GameObjects.Image }>;
-  private readonly size: number;
+  /** Its width in the pan (px). */
+  readonly size: number;
 
   constructor(
     private scene: Phaser.Scene,

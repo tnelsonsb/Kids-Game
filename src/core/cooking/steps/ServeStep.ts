@@ -30,6 +30,7 @@ export class ServeStep extends Step<ServeStepConfig> {
       d.setVisible(false);
       slices = [whole];
     }
+    const half = d.radius * cfg.foodScale * (this.ctx.shared.slices?.length ? 0.5 : 1);
     const homes = new Map<Phaser.GameObjects.Container, { x: number; y: number }>();
     for (const s of slices) {
       const home = { x: cfg.foodAt.x + (s.x - d.x) * cfg.foodScale, y: cfg.foodAt.y + (s.y - d.y) * cfg.foodScale };
@@ -39,7 +40,7 @@ export class ServeStep extends Step<ServeStepConfig> {
     if (cfg.voice.intro) scene.time.delayedCall(500, () => app.voice.say(cfg.voice.intro!, { interrupt: false }));
 
     const feeder = new Feeder(scene, table, [...slices], homes, { x: cfg.plate.x, y: cfg.plate.y - 20 }, (food) =>
-      table.eat(scene, food, cfg.chomps, () =>
+      table.eat(scene, food, cfg.chomps, half, () =>
         table.celebrate(scene, cfg.yumVoice, () => {
           feeder.busy = false;
           if (++this.fed === 1) this.finish();

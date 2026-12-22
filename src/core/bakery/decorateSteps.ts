@@ -466,7 +466,7 @@ export class BakeryServeStep extends BakeryStep {
     if (s.voice.intro) scene.time.delayedCall(500, () => app.voice.say(s.voice.intro!, { interrupt: false }));
 
     const feeder = new Feeder(scene, table, treats, homes, { x: s.plate.x, y: s.plate.y - 30 }, (food) =>
-      table.eat(scene, food, s.chomps, () =>
+      table.eat(scene, food, s.chomps, (pan.cupcakes[0].size / 2) * s.waitScale, () =>
         table.celebrate(scene, s.yumVoice, () => {
           feeder.busy = false;
           if (++this.fed === 1) this.finish();

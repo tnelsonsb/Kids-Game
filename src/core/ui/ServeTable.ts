@@ -9,6 +9,11 @@ import { type Bear, createBear } from './Bear';
 
 type Point = { x: number; y: number };
 
+/** Food in Bear's paws: in front of his chest, and at his mouth (px below his middle); the widest he holds (half). */
+const CHEST = 70;
+const MOUTH = -92;
+const HELD_HALF = 118;
+
 /**
  * THE BEAR'S TABLE (shared by every food's last step): the puppet bear sitting
  * behind the table, and his plate (or coaster) in front of him.
@@ -27,8 +32,9 @@ export class BearTable {
     app.audio.playSfx('boing');
   }
 
-  /** Bear eats something in a few bites (it shrinks, crumbs fly), then `done`. */
-  eat(scene: Phaser.Scene, food: Phaser.GameObjects.Container, chomps: number, done: () => void): void {
+  /** Bear eats something in a few bites (it shrinks, crumbs fly), then `done`. `half` = half its width on the stage. */
+  eat(scene: Phaser.Scene, food: Phaser.GameObjects.Container, chomps: number, half: number, done: () => void): void {
+    if (this.bear.hold) return this.eatHeld(scene, food, chomps, half, done);
     const gap = 520;
     for (let i = 0; i < chomps; i++) {
       scene.time.delayedCall(250 + i * gap, () => {
@@ -47,6 +53,40 @@ export class BearTable {
     scene.time.delayedCall(250 + chomps * gap + 150, () => {
       food.destroy();
       done();
+    });
+  }
+
+  /** The 3D Bear picks it up in both paws, brings it to his mouth for each bite, and munches in between. */
+  private eatHeld(scene: Phaser.Scene, food: Phaser.GameObjects.Container, chomps: number, half: number, done: () => void): void {
+    const { bear } = this;
+    const { x, y } = bear.container;
+    const full = baseScale(food).x;
+    const size = Math.min(1, HELD_HALF / half); // (a whole pancake gets a bit smaller, so his face still shows)
+    const [lift, gap] = [420, 720];
+    bear.hold!(food, half);
+    scene.tweens.add({ targets: food, x, y: y + CHEST, scale: full * size, duration: lift, ease: 'Sine.easeInOut' });
+    for (let i = 0; i < chomps; i++) {
+      scene.time.delayedCall(lift + 200 + i * gap, () => {
+        const left = 1 - i / chomps;
+        bear.mouthOpen();
+        // (Its top edge goes to his mouth.)
+        scene.tweens.add({ targets: food, y: y + MOUTH + half * size * left * 0.75, duration: 190, ease: 'Sine.easeOut' });
+        scene.time.delayedCall(220, () => {
+          bear.nod();
+          bear.mouthClosed();
+          app.audio.playSfx('chomp', { pitch: 0.9 + Math.random() * 0.2 });
+          app.haptics.play('light');
+          crumbs(scene, x, y + MOUTH + 20, 'chars.crumb', 5);
+          const now = Math.max(0.05, 1 - (i + 1) / chomps);
+          scene.tweens.add({ targets: food, scale: full * size * now, duration: 120 });
+          if (i < chomps - 1) scene.tweens.add({ targets: food, y: y + CHEST, delay: 120, duration: 240, ease: 'Sine.easeInOut' });
+        });
+      });
+    }
+    scene.time.delayedCall(lift + 200 + (chomps - 1) * gap + 380, () => {
+      bear.letGo!();
+      food.destroy();
+      scene.time.delayedCall(350, done); // (one last munch)
     });
   }
 

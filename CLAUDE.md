@@ -148,6 +148,8 @@ src/
                      the right and on top (house blocks, crane: seams still fit). Containers inside a toy
                      (truck bed, digger arm) turn as solid parts; `userData.turns` + setData('turn3d') spins the
                      mixer's drum. Live pieces inside Bear's container (swim ring) are worn by the 3D Bear.
+                     `bear.hold?.(food, half)` / `letGo` = the 3D Bear holds a container in both paws (HELD_3D puts it at
+                     the depth of his paws); the flat Bear has no hold, so his food stays on the plate (ServeTable, SipStep).
                      `img.setData(AS_3D, name)` = use another 3D model than the picture's own key (each animal's eyes
                      and mouth lie on its own face; the simpler hay bale that rides on the trailer);
                      `container.setData(YAW_3D, angle)` = a part inside a toy looks to the side (animal heads).
@@ -525,7 +527,8 @@ offline packaging, before going native):
    start winter.
    Phase 6 (winter: tree, snowman, sledding, lights, all view3d 'test') built Dec 2026: owner said to start the kitchen.
    Phase 7 (kitchen: smoothie, sandwich, pancakes, both pizzas, cupcakes, all view3d 'test', with a 3D Chef) built
-   Dec 2026: waiting for the owner's iPad test (watch: spreading sauce, the pour, Bear eating). Photos take up to about
+   Dec 2026: owner tested on the iPad 8, "Overall very good"; asked for two fixes (done): the Christmas tree stands IN
+   its stand, and Bear holds what he eats and drinks. Photos take up to about
    72 MB in a kitchen game (other worlds: up to 41). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
    Next: phase 8, studio and finish (only after the owner's OK).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

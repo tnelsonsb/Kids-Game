@@ -5,7 +5,7 @@ import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
-import { AS_3D, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
+import { AS_3D, HELD_3D, type Held, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
 import { Liquid3D, rehearsalLiquid } from './Liquid3D';
 import type { FoodPaint, Liquid, SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
 import { FoodPainter } from './Paint3D';
@@ -24,6 +24,8 @@ const TILT = Phaser.Math.DegToRad(6);
 const FARTHEST = 90;
 const CARD_STEP = 0.02;
 const NEAREST = 3;
+/** A thing being held is this thin (part of its real thickness), so it fits between the hands. */
+const HELD_THIN = 0.08;
 /** 3D pixels per screen point: above this nobody sees the difference, but it costs a lot. */
 const SHARPEST = 1.5;
 
@@ -63,6 +65,9 @@ export class Layer3D implements ThreeLayer {
   private parts = new WeakMap<Phaser.GameObjects.Container, T.Group>();
   private distance = FARTHEST;
   private order = 0;
+  /** Where each model stands this frame (for what it holds). */
+  private places = new WeakMap<Model3D, { distance: number; size: number }>();
+  private thin = 1;
   private sharpness = Math.min(window.devicePixelRatio || 1, SHARPEST);
   private slow = 0;
   /** The speed before the last time it was made less sharp (0 = not waiting to see). */
@@ -300,6 +305,18 @@ export class Layer3D implements ThreeLayer {
     if (!o.visible) return;
     const alpha = parentAlpha * (o.alpha ?? 1);
     if (alpha <= 0) return;
+    const held = obj.data ? (obj.getData(HELD_3D) as Held | undefined) : undefined;
+    const holder = held && this.thin === 1 && this.places.get(held.by);
+    if (holder) {
+      // In somebody's hands: at the depth of the paws, which then close around its edges.
+      const before = this.distance;
+      this.distance = holder.distance * (1 - (held.z * holder.size) / FOCUS);
+      this.thin = HELD_THIN;
+      this.visit(obj, parentAlpha);
+      this.thin = 1;
+      this.distance = Math.min(before, this.distance);
+      return;
+    }
     if (obj instanceof Phaser.GameObjects.Container) {
       const toy = toyOf(obj);
       if (toy && obj.list.some((c) => this.liveOf(c))) return this.placeToy(obj, toy, alpha);
@@ -341,17 +358,18 @@ export class Layer3D implements ThreeLayer {
     const sy = Math.hypot(w.c, w.d);
     if (sx < 0.002 || sy < 0.002) return;
     const size = (sx + sy) / 2;
-    this.nearer((model.back * size * this.distance) / FOCUS);
+    this.nearer((model.back * this.thin * size * this.distance) / FOCUS);
+    this.places.set(model, { distance: this.distance, size });
     const k = this.distance / FOCUS;
     this.p.set(((w.tx - DESIGN.cx) / UNIT) * k, ((DESIGN.cy - w.ty) / UNIT) * k, -this.distance);
     const root = model.root;
     root.position.copy(this.camera.localToWorld(this.p));
     root.rotation.set(model.facing ? -TILT : 0, 0, -Math.atan2(w.b * mirrored, w.a * mirrored));
-    root.scale.set(sx * k * mirrored, sy * k, size * k);
+    root.scale.set(sx * k * mirrored, sy * k, size * k * this.thin);
     root.updateMatrixWorld(true);
     model.placed?.(alpha, ++this.order);
     this.shown.add(model);
-    this.nearer((model.front * size * this.distance) / FOCUS);
+    this.nearer((model.front * this.thin * size * this.distance) / FOCUS);
   }
 
   /** The 3D model that replaces this picture, if it is a live one. */
