@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { popIn, squash } from '../../fx/juice';
 import { confettiBurst, sparkleBurst } from '../../fx/particles';
-import { hopBear, jumpBear } from '../bearMoves';
+import { bearShadow, hopBear, jumpBear } from '../bearMoves';
 import type { MoveInStepConfig } from '../types';
 import { ConstructionStep } from './ConstructionStep';
 
@@ -26,6 +26,8 @@ export class MoveInStep extends ConstructionStep<MoveInStepConfig> {
     crane.container.remove(bear.container);
     scene.add.existing(bear.container);
     bear.container.setPosition(from.x, from.y).setDepth(130);
+    bear.pose('stand');
+    bearShadow(scene, bear, site.house.container.y - 75);
 
     // The door: the one the child stuck on, or a new one now.
     const house = site.house;

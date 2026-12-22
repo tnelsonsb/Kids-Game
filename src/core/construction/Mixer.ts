@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addArt } from '../art';
+import { layerFor } from '../three/mode';
 import { MIXER as RIG } from './rigs';
 import { Truck } from './Truck';
 
@@ -18,9 +19,12 @@ export class Mixer extends Truck {
   private chute: Phaser.GameObjects.Image;
   private turn = 0;
   private frame = 0;
+  /** In 3D the drum really turns (one picture instead of four). */
+  private solid: boolean;
 
   constructor(scene: Phaser.Scene, x: number, y: number, depth: number) {
     super(scene, x, y, depth, RIG.wheelRadius, RIG.driver);
+    this.solid = !!layerFor(scene);
     const at = (p: P, key: string) => addArt(scene, p.x, p.y, K + key);
     const interior = at(RIG.interior, 'truck-interior');
     const body = at(RIG.body, 'mixer-body');
@@ -74,6 +78,10 @@ export class Mixer extends Truck {
     if (!this.container.visible) return; // (driven away: nothing to turn)
     // A slow turn all the time; spin() adds to it.
     this.turn += delta * 0.05;
+    if (this.solid) {
+      this.drum.setData('turn3d', (this.turn / (4 * PER_FRAME)) * Math.PI);
+      return;
+    }
     const f = Math.floor(this.turn / PER_FRAME) % 4;
     if (f !== this.frame) {
       this.frame = f;

@@ -17,6 +17,7 @@ registerActivity({
   icon: 'ui.tile-road',
   color: 0x5b5f69,
   scenes: [RoadScene],
+  view3d: 'test',
   art: ['construction', 'road'],
   entryScene: ROAD.sceneKey,
   voiceLines: ROAD_VOICE,

@@ -3,6 +3,7 @@ import { app } from '../../../app/context';
 import { addArt, baseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
 import { puff, sparkleBurst } from '../../fx/particles';
+import { layerFor } from '../../three/mode';
 import { HoldButton } from '../../ui/HoldButton';
 import type { FillStepConfig } from '../types';
 import { ConstructionStep } from './ConstructionStep';
@@ -141,7 +142,9 @@ export class FillStep extends ConstructionStep<FillStepConfig> {
       new Phaser.Math.Vector2(to.x, to.y),
     );
     const pts = curve.getPoints(20);
-    this.stream.lineStyle(20, INK, 0.5).strokePoints(pts);
+    // (3D has no ink outlines: a deeper blue edge instead.)
+    if (layerFor(this.scene)) this.stream.lineStyle(19, 0x2f9bd6, 1).strokePoints(pts);
+    else this.stream.lineStyle(20, INK, 0.5).strokePoints(pts);
     this.stream.lineStyle(14, WATER, 1).strokePoints(pts);
     this.stream.lineStyle(5, WATER_LIGHT, 1).strokePoints(pts);
   }

@@ -17,6 +17,7 @@ registerActivity({
   icon: 'ui.tile-playground',
   color: 0x7ed957,
   scenes: [PlaygroundScene],
+  view3d: 'test',
   art: ['construction', 'playground'],
   entryScene: PLAYGROUND.sceneKey,
   voiceLines: PLAYGROUND_VOICE,

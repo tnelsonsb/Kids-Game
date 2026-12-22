@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
+import { layerFor } from '../three/mode';
 import type { Bear } from '../ui/Bear';
 import { CRANE as RIG } from './rigs';
 
@@ -22,6 +23,7 @@ const HOOK_H = 90;
 export class Crane {
   readonly container: Phaser.GameObjects.Container;
   private interiorIndex: number;
+  private solid: boolean;
   private trolley: Phaser.GameObjects.Image;
   private hook: Phaser.GameObjects.Image;
   private cable: Phaser.GameObjects.Graphics;
@@ -37,6 +39,7 @@ export class Crane {
   ) {
     this.container = scene.add.container(base.x, base.y).setDepth(40);
     setBaseScale(this.container, 1);
+    this.solid = !!layerFor(scene);
     const at = (p: P, key: string) => addArt(scene, p.x, p.y, K + key);
     const tower = at(RIG.tower, 'crane-tower');
     const jib = at(RIG.jib, 'crane-jib');
@@ -69,8 +72,11 @@ export class Crane {
   /** Bear climbs into the cab at the top. */
   seat(bear: Bear): void {
     this.container.addAt(bear.container, this.interiorIndex + 1);
-    bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(BEAR_SCALE).setAlpha(1);
-    setBaseScale(bear.container, BEAR_SCALE);
+    bear.pose('drive');
+    // (In 3D he is a bit smaller: his hat fits under the roof, his feet stay inside.)
+    const scale = this.solid ? 0.2 : BEAR_SCALE;
+    bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(scale).setAlpha(1);
+    setBaseScale(bear.container, scale);
   }
 
   /** Where Bear is on the stage right now (for jumping out). */
@@ -145,7 +151,7 @@ export class Crane {
 
     this.trolley.setPosition(this.pos.x, this.trolleyY);
     this.hook.setPosition(this.pos.x, this.pos.y).setAngle(angle * 0.5);
-    this.cable.clear().lineStyle(5, 0x4a2c1d, 1).lineBetween(this.pos.x, this.trolleyY + 16, this.pos.x, this.pos.y + 4);
+    this.cable.clear().lineStyle(5, this.solid ? 0x66717f : 0x4a2c1d, 1).lineBetween(this.pos.x, this.trolleyY + 16, this.pos.x, this.pos.y + 4);
     const l = this.load;
     if (l) {
       const r = Phaser.Math.DegToRad(angle);

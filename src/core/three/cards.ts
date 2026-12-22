@@ -25,6 +25,9 @@ void main() {
 }`;
 
 type Picture = Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle;
+interface Cropped {
+  _crop: { x: number; y: number; width: number; height: number };
+}
 
 /** A square from (0, 0) to (1, 1) with y going down, like a picture. */
 function unitSquare(): T.BufferGeometry {
@@ -88,12 +91,22 @@ export class Cards {
       ch = (size.height + 2 * photo.margin) * (h / size.height);
       x0 = (w - cw) / 2;
       y0 = (h - ch) / 2;
-      part.set(obj.flipX ? 1 : 0, 1, obj.flipX ? -1 : 1, -1);
+      part.set(0, 1, 1, -1);
+      if (obj.isCropped) {
+        // Only a piece of it, side to side (a stretch of road) and from the top down.
+        const c = (obj as unknown as Cropped)._crop;
+        part.set((c.x - x0) / cw, 1 - (c.y - y0) / ch, c.width / cw, -c.height / ch);
+        x0 = obj.flipX ? w - c.x - c.width : c.x;
+        y0 = c.y;
+        cw = c.width;
+        ch = c.height;
+      }
+      if (obj.flipX) part.set(part.x + part.z, part.y, -part.z, part.w);
       (u.tint.value as T.Color).setHex(obj.tintTopLeft, T.LinearSRGBColorSpace);
     } else {
       const f = obj.frame;
       const src = f.source;
-      const crop = (obj as unknown as { _crop: { x: number; y: number; width: number; height: number } })._crop;
+      const crop = (obj as unknown as Cropped)._crop;
       if (obj.isCropped) {
         cw = crop.width;
         ch = crop.height;

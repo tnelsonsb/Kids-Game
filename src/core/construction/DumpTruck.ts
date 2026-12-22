@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
-import { addArt } from '../art';
+import { addArt, baseScale } from '../art';
+import { layerFor } from '../three/mode';
 import { DUMP_TRUCK as RIG } from './rigs';
 import { Truck } from './Truck';
 
@@ -48,7 +49,7 @@ export class DumpTruck extends Truck {
       this.dirt.setVisible(false);
       return;
     }
-    this.dirt.setTexture(key).setVisible(true).setPosition(RIG.dirtAt.x, RIG.dirtAt.y).setAlpha(1);
+    this.dirt.setTexture(key).setVisible(true).setPosition(RIG.dirtAt.x, RIG.dirtAt.y).setAlpha(1).setScale(baseScale(this.dirt).x);
   }
 
   /** Tip the bed up to `degrees` (0 = down) in `ms`. */
@@ -63,6 +64,9 @@ export class DumpTruck extends Truck {
   setTilt(degrees: number, out: number): void {
     this.bed.setAngle(-degrees);
     if (!this.dirt.visible) return;
-    this.dirt.setPosition(RIG.dirtAt.x - out * 230, RIG.dirtAt.y + out * 60).setAlpha(1 - out * out);
+    this.dirt.setPosition(RIG.dirtAt.x - out * 230, RIG.dirtAt.y + out * 60);
+    // (A solid heap can't fade away: in 3D it gets smaller until it's gone.)
+    if (layerFor(this.scene)) this.dirt.setPosition(RIG.dirtAt.x - out * 170, RIG.dirtAt.y + out * 175).setScale(baseScale(this.dirt).x * (1 - out * 0.98));
+    else this.dirt.setAlpha(1 - out * out);
   }
 }

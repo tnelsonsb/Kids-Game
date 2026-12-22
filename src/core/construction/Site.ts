@@ -60,7 +60,7 @@ export class Site {
   /** Bear, in his hard hat (made the first time he's needed: he's always put in a seat right away). */
   get bear(): Bear {
     if (!this._bear) {
-      this._bear = createBear(this.scene, 0, 0);
+      this._bear = createBear(this.scene, 0, 0, { small: true });
       this._bear.wear(this.recipe.hardHat).setPosition(0, -196).setAngle(-4);
     }
     return this._bear;

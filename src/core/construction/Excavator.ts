@@ -1,8 +1,11 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
+import { groundShadow } from '../three/groundShadow';
+import { layerFor } from '../three/mode';
+import { setToy } from '../three/Model3D';
 import type { Bear } from '../ui/Bear';
 import { EXCAVATOR as RIG } from './rigs';
-import { onStage } from './Truck';
+import { MACHINE_3D, onStage } from './Truck';
 
 const K = 'construction.';
 /** Bear's size in the cab. */
@@ -39,6 +42,8 @@ export class Excavator {
   ) {
     this.container = scene.add.container(x, y).setDepth(100);
     setBaseScale(this.container, 1);
+    setToy(this.container, { ...MACHINE_3D, side: 0.5, seat: -0.1, front: 3 });
+    groundShadow(scene, this.container, { width: 520, height: 100, feet: 0 });
     const at = (p: P, key: string) => addArt(scene, p.x, p.y, K + key);
     const interior = at(RIG.interior, 'exc-interior');
     const body = at(RIG.body, 'exc-body');
@@ -61,8 +66,10 @@ export class Excavator {
   /** Bear climbs into the cab. */
   seat(bear: Bear): void {
     this.container.addAt(bear.container, SEAT_INDEX);
-    bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(BEAR_SCALE);
-    setBaseScale(bear.container, BEAR_SCALE);
+    bear.pose('drive');
+    const scale = layerFor(this.scene) ? 0.24 : BEAR_SCALE; // (in 3D his hat has to fit under a real roof)
+    bear.container.setPosition(RIG.driver.x, RIG.driver.y).setScale(scale);
+    setBaseScale(bear.container, scale);
   }
 
   /** Trundle away (or back) to x in `ms`, rocking a little on its tracks. */

@@ -29,6 +29,8 @@ export interface Toy {
   side: number;
   /** How far in front of the middle a passenger sits. */
   seat: number;
+  /** How far it sticks out toward us (units), for a machine with a long arm. */
+  front?: number;
   /** For a loose part: where its middle belongs on the whole toy (stage px), so it lands exactly right. */
   anchor?: { x: number; y: number };
   /** Drawn as a pale see-through outline ("this goes here"). */

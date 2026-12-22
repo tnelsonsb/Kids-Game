@@ -1,7 +1,11 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { VIEW_EDGE } from '../layout';
+import { groundShadow } from '../three/groundShadow';
+import { layerFor } from '../three/mode';
+import { setToy, type Toy } from '../three/Model3D';
 import type { Bear } from '../ui/Bear';
+import { DUMP_TRUCK } from './rigs';
 
 type P = { x: number; y: number };
 
@@ -9,6 +13,9 @@ type P = { x: number; y: number };
 export function onStage(x: number): boolean {
   return x > VIEW_EDGE.left - 500 && x < VIEW_EDGE.right + 500;
 }
+
+/** In 3D: how the site's machines are turned (like the garage's vehicles). */
+export const MACHINE_3D: Toy = { yaw: -0.28, pitch: 0.14, side: 1.05, seat: -0.2, whole: true };
 
 /** Bear's size in a truck's cab. */
 const BEAR_SCALE = 0.3;
@@ -32,6 +39,8 @@ export abstract class Truck {
   ) {
     this.container = scene.add.container(x, y).setDepth(depth);
     setBaseScale(this.container, 1);
+    setToy(this.container, MACHINE_3D);
+    groundShadow(scene, this.container, { width: 720, height: 100, feet: DUMP_TRUCK.groundOffset });
   }
 
   get x(): number {
@@ -46,8 +55,11 @@ export abstract class Truck {
   /** Bear climbs in: he sits behind the cab, just in front of its inside (index 1). */
   seat(bear: Bear): void {
     this.container.addAt(bear.container, 1);
-    bear.container.setPosition(this.driver.x, this.driver.y).setScale(BEAR_SCALE);
-    setBaseScale(bear.container, BEAR_SCALE);
+    bear.pose('drive');
+    // (In 3D the cab has a real roof: he sits a bit smaller, so his hat fits under it.)
+    const [scale, y] = layerFor(this.scene) ? [0.26, this.driver.y + 8] : [BEAR_SCALE, this.driver.y];
+    bear.container.setPosition(this.driver.x, y).setScale(scale);
+    setBaseScale(bear.container, scale);
   }
 
   /**

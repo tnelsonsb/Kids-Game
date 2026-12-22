@@ -3,6 +3,7 @@ import { app } from '../../../app/context';
 import { addArt } from '../../art';
 import { squash, stretch } from '../../fx/juice';
 import { sparkleBurst } from '../../fx/particles';
+import { layerFor } from '../../three/mode';
 import { HoldButton } from '../../ui/HoldButton';
 import type { PourStepConfig } from '../types';
 import { OFF_STAGE } from '../Site';
@@ -159,8 +160,15 @@ export class PourStep extends ConstructionStep<PourStepConfig> {
       new Phaser.Math.Vector2(to.x, to.y),
     );
     const pts = curve.getPoints(18);
-    this.stream.lineStyle(34, INK, 1).strokePoints(pts);
-    this.stream.lineStyle(22, CEMENT, 1).strokePoints(pts);
+    if (layerFor(this.scene)) {
+      // 3D has no ink outlines: a darker edge and a light streak make it look round.
+      this.stream.lineStyle(28, 0x98a0ab, 1).strokePoints(pts);
+      this.stream.lineStyle(20, CEMENT, 1).strokePoints(pts);
+      this.stream.lineStyle(6, 0xdfe4ea, 1).strokePoints(pts.map((p) => new Phaser.Math.Vector2(p.x - 4, p.y - 3)));
+    } else {
+      this.stream.lineStyle(34, INK, 1).strokePoints(pts);
+      this.stream.lineStyle(22, CEMENT, 1).strokePoints(pts);
+    }
     this.stream.fillStyle(CEMENT, 1).fillEllipse(to.x, to.y, 60, 22);
   }
 

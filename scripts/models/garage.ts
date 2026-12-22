@@ -6,33 +6,10 @@
  */
 import * as T from 'three';
 import { CAMERA_TILT, CHROME, DARK, RED, STEEL, TIRE, TURN, WHITE, YELLOW } from './look.ts';
+import { bare, bins, cans, curve, patch, photosOf, pic, PLACE, place, star } from './photos.ts';
 import { ball, box, cut, fading, mat, Model, type N3, outline, type P2, pipe, ring, rod, sheet, turned } from './tools.ts';
 
-/** How a model is photographed: turned how, and how far things may stick out of the old picture (stage px). */
-interface Photo {
-  yaw?: number;
-  pitch?: number;
-  margin?: number;
-  /** How far away the camera is (units). */
-  distance?: number;
-  /** Where the model's middle is in the picture (units from the picture's middle). */
-  at?: [number, number];
-}
-const photo = (key: string, p: Photo = {}) => new Model(`garage.${key}`, { photo: { yaw: -0.3, pitch: 0.26, margin: 30, distance: 26, at: [0, 0], ...p } });
-/** The same outline, a bit smaller, for a second layer. */
-const star = (r: number, r2: number, n = 5): P2[] => Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI / 2 + (i * Math.PI) / n; const k = i % 2 ? r2 : r; return [Math.cos(a) * k, Math.sin(a) * k]; });
-/** Points of a 120 x 120 drawing (y down) as units around its middle. */
-const pic = (pts: P2[], w = 120, h = w): P2[] => pts.map(([x, y]) => [(x - w / 2) / 100, (h / 2 - y) / 100]);
-const curve = (d: Array<[P2, P2, P2, P2]>, w = 120, h = w): T.Shape => {
-  const s = new T.Shape();
-  d.forEach((c, i) => {
-    const [a, b, e, f] = pic(c, w, h);
-    if (!i) s.moveTo(...a);
-    s.bezierCurveTo(...b, ...e, ...f);
-  });
-  return s;
-};
-
+const photo = photosOf('garage');
 function wheel(): T.Group[] {
   const m = new Model('garage.wheel');
   const R = 0.84;
@@ -65,44 +42,6 @@ function lift(): T.Group {
   for (const y of [0.45, 0.05, -0.35]) m.add(box(1.36, 0.07, 1.26, 0.03), STEEL, [0, y, -0.1]);
   m.add(box(3, 0.32, 2, 0.12), STEEL, [0, -0.86, -0.1]);
   return m.done();
-}
-
-function cans(): T.Group[] {
-  const how = { yaw: 0, pitch: 0.42, margin: 24, at: [0, -0.1] as [number, number] };
-  const body = photo('can-body', how);
-  const paint = photo('can-paint', how);
-  const R = 0.58;
-  body.add(turned([[0, -0.6], [R - 0.05, -0.6], [R, -0.55], [R, 0.48], [R + 0.04, 0.5], [R + 0.04, 0.56], [R - 0.04, 0.56], [R - 0.06, 0.4], [0, 0.4]], 40), CHROME);
-  body.add(pipe([[-R - 0.03, 0.42, 0], [-0.45, 0.95, -0.12], [0, 1.12, -0.16], [0.45, 0.95, -0.12], [R + 0.03, 0.42, 0]], 0.035), STEEL);
-  for (const s of [-1, 1]) body.add(ball(0.08, 14), STEEL, [s * (R + 0.02), 0.42, 0]);
-  const p = mat('#ffffff', { rough: 0.22, coat: 1, glow: 0.14, glowColor: '#9cc8ff' });
-  // The paint itself, a fat drip over the rim, and a label in its color.
-  paint.add(turned([[R - 0.04, 0.46], [R - 0.1, 0.49], [0, 0.49]], 40), p);
-  for (const [a, len, r] of [[-0.8, 0.22, 0.085], [-0.5, 0.52, 0.1], [0.05, 0.2, 0.09], [0.6, 0.36, 0.085]]) {
-    const x = Math.sin(a) * (R + 0.02);
-    const z = Math.cos(a) * (R + 0.02);
-    paint.add(bare(new T.CapsuleGeometry(r, len, 6, 14)), p, [x, 0.5 - len / 2, z]);
-    paint.add(ball(r * 1.15, 16), p, [x, 0.52, z - 0.03]);
-  }
-  paint.add(turned([[R - 0.02, -0.42], [R + 0.02, -0.4], [R + 0.02, -0.1], [R - 0.02, -0.08]], 40), p);
-  return [body.done(), paint.done()];
-}
-const bare = (g: T.BufferGeometry) => (g.deleteAttribute('uv'), g);
-
-function bins(): T.Group[] {
-  const blue = mat('#5b9fe0', { rough: 0.42, coat: 0.4 });
-  const deep = mat('#3a78bd', { rough: 0.6 });
-  const back = photo('bin-back', { yaw: 0, pitch: 0.2, margin: 16 });
-  back.add(box(2.44, 1.5, 0.14, 0.07), blue, [0, 0.02, -0.5]);
-  back.add(box(2.1, 1.2, 0.1, 0.05), deep, [0, 0, -0.41]);
-  for (const s of [-1, 1]) back.add(box(0.14, 1.42, 1, 0.07), blue, [s * 1.15, -0.04, -0.05]);
-  back.add(box(2.3, 0.14, 1, 0.06), deep, [0, -0.7, -0.05]);
-  const front = photo('bin-front', { yaw: 0, pitch: 0.2, margin: 16 });
-  const light = mat('#86bdf2', { rough: 0.38, coat: 0.6 });
-  front.add(box(2.48, 1.14, 0.2, 0.1, 5), light);
-  front.add(box(2.02, 0.7, 0.1, 0.05, 4), mat('#9dcdfa', { rough: 0.38, coat: 0.6 }), [0, -0.02, 0.09]);
-  for (const x of [-1.12, 1.12]) for (const y of [-0.42, 0.42]) front.add(ball(0.055, 12), CHROME, [x, y, 0.09], [0, 0, 0], [1, 1, 0.6]);
-  return [back.done(), front.done()];
 }
 
 /** The things to stick on: puffy, like foam stickers. */
@@ -210,9 +149,6 @@ function campfire(): T.Group[] {
   return [logs.done(), flame.done()];
 }
 
-/** A soft dark patch on the ground, so things stand on it instead of floating. */
-const patch = (m: Model, w: number, d: number, x = 0) => m.add(rod(1, 0.01, 'y', 40), mat('#28203a', { alpha: 0.2, flat: true, name: 'no-shadow-patch' }), [x, 0.01, 0], [0, 0, 0], [w, 1, d]);
-
 /** What the special moments need: the ramp and toy cars, the finish line and flag, a duck. */
 function moments(): T.Group[] {
   // The ramp (its flat picture is 280 x 150, standing on its bottom edge).
@@ -318,31 +254,8 @@ function bigWheel(): T.Group[] {
 
 // --- the two places --------------------------------------------------------------------------------
 
-/**
- * A place is a floor (y = 0) and a back wall (z = 0) seen a little from above. `wall` and
- * `floor` turn a spot in the old 2000 x 1400 picture into a spot on them.
- */
-const PLACE = { pitch: 0.38, distance: 60 };
-function place(key: string, lineY: number) {
-  const { pitch, distance: D } = PLACE;
-  const up = (y: number) => (700 - y) / 100;
-  const m = photo(key, { yaw: 0, pitch, margin: 0, distance: D, at: [0, up(lineY)] });
-  const [s, c, Yp] = [Math.sin(pitch), Math.cos(pitch), up(lineY)];
-  const wall = (x: number, y: number, z = 0): N3 => {
-    const q = up(y);
-    const h = ((q - Yp) * D) / (c * D + q * s);
-    return [((x - 1000) / 100) * ((D - h * s) / D), h, z];
-  };
-  const floor = (x: number, y: number, h = 0): N3 => {
-    const q = up(y);
-    const z = ((Yp - q) * D) / (s * D - q * c);
-    return [((x - 1000) / 100) * ((D - z * c) / D), h, z];
-  };
-  return { m, wall, floor };
-}
-
 function room(): T.Group {
-  const { m, wall, floor } = place('bg-room', 862);
+  const { m, wall, floor } = place('garage.bg-room', 862);
   m.add(sheet(26, 14), mat('#b4d6f7', { rough: 0.9, glow: 0.3, glowColor: '#8fc2f5' }), [0, 7, 0]);
   // Wall boards.
   for (let i = 0; i < 9; i++) m.add(box(26, 0.05, 0.05, 0.02, 1), mat('#d6eafd', { rough: 0.9, glow: 0.3, glowColor: '#a9d2fa' }), [0, 1.05 + i * 1.05, 0]);
@@ -429,7 +342,7 @@ function room(): T.Group {
 }
 
 function road(): T.Group {
-  const { m, floor } = place('bg-road', 860);
+  const { m, floor } = place('garage.bg-road', 860);
   m.add(fading(60, 16, '#4fb4f2', '#dff5ff'), mat('#ffffff', { flat: true, fade: true }), [0, 5, -14]);
   const cloud = mat('#ffffff', { rough: 0.95, glow: 0.4, glowColor: '#bfe0ff', name: 'no-shadow-cloud' });
   for (const [x, y, s] of [[-5.6, 5, 1], [3.6, 5.9, 0.8], [7.6, 3.9, 0.6]]) for (const [dx, dy, r] of [[-1, 0, 0.55], [-0.35, 0.35, 0.75], [0.45, 0.2, 0.65], [1.05, -0.05, 0.45], [0, -0.1, 0.6]]) m.add(ball(r * s, 26), cloud, [x + dx * s, y + dy * s, -6], [0, 0, 0], [1, 0.85, 0.7]);
@@ -448,5 +361,5 @@ function road(): T.Group {
 }
 
 export function garage(): T.Group[] {
-  return [...wheel(), ...bigWheel(), lift(), ...cans(), ...bins(), ...stickers(), ...roadside(), ...campfire(), ...moments(), room(), road()];
+  return [...wheel(), ...bigWheel(), lift(), ...cans('garage'), ...bins('garage', { box: '#5b9fe0', inside: '#3a78bd', front: '#86bdf2', panel: '#9dcdfa' }), ...stickers(), ...roadside(), ...campfire(), ...moments(), room(), road()];
 }

@@ -4,7 +4,7 @@ import { addArt } from '../../art';
 import { squash } from '../../fx/juice';
 import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
 import { doneButton } from '../../ui/DoneButton';
-import { hopBear, jumpBear } from '../bearMoves';
+import { bearShadow, hopBear, jumpBear } from '../bearMoves';
 import type { PlaySpot, PlayStepConfig } from '../types';
 import { ConstructionStep } from './ConstructionStep';
 
@@ -46,6 +46,8 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
     crane.container.remove(bear.container);
     scene.add.existing(bear.container);
     bear.container.setPosition(from.x, from.y).setDepth(130);
+    bear.pose('stand');
+    bearShadow(scene, bear, site.house.container.y - 75, () => this.wet.length > 0);
     scene.time.delayedCall(400, () => {
       app.audio.playSfx('boing');
       jumpBear(scene, bear, from, cfg.land, 900, cfg.walkScale, () => {
@@ -161,6 +163,7 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
         const curve = new Phaser.Curves.CubicBezier(new Phaser.Math.Vector2(a.x, a.y), new Phaser.Math.Vector2(b.x, b.y), new Phaser.Math.Vector2(cc.x, cc.y), new Phaser.Math.Vector2(d.x, d.y));
         const t = { v: 0 };
         app.audio.playSfx('whoosh');
+        bear.pose('sit');
         bear.wave(900);
         scene.tweens.add({
           targets: t,
@@ -173,6 +176,7 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
           },
           onComplete: () => {
             c.setAngle(0);
+            bear.pose('stand');
             squash(scene, c, 0.18);
             puff(scene, d.x + 30, d.y + 40, 0xd9c6a8, 6);
             app.audio.playSfx('boing');
@@ -227,11 +231,13 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
               if (n++ < SWINGS * 2) return swingOnce();
               seat.setAngle(0);
               c.setAngle(0);
+              bear.pose('stand');
               bear.wave(900);
               jumpBear(scene, bear, { x: c.x, y: c.y }, this.world(s.ground), 500, c.scaleX, () => scene.time.delayedCall(300, done));
             },
           });
         };
+        bear.pose('sit');
         bear.happy();
         swingOnce();
       });
@@ -244,6 +250,7 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
     const bear = this.site.bear;
     const at = this.world(s.sit);
     hopBear(scene, bear, at, () => {
+      bear.pose('sit');
       let n = 0;
       const scoop = () => {
         bear.hop(22);
@@ -252,7 +259,10 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
         if (++n < 5) scene.time.delayedCall(380, scoop);
         else {
           bear.happy();
-          scene.time.delayedCall(1100, done);
+          scene.time.delayedCall(1100, () => {
+            bear.pose('stand');
+            done();
+          });
         }
       };
       scoop();
@@ -333,11 +343,15 @@ export class PlayStep extends ConstructionStep<PlayStepConfig> {
     const { scene } = this;
     const bear = this.site.bear;
     hopBear(scene, bear, this.world(s.sit), () => {
+      bear.pose('sit');
       squash(scene, bear.container, 0.12);
       app.audio.playSfx('pop', { pitch: 0.8 });
       bear.happy();
       sparkleBurst(scene, bear.container.x, bear.container.y - 80, 8);
-      scene.time.delayedCall(1800, done);
+      scene.time.delayedCall(1800, () => {
+        bear.pose('stand');
+        done();
+      });
     });
   }
 

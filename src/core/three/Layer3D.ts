@@ -55,6 +55,8 @@ export class Layer3D implements ThreeLayer {
   private props = new Props();
   private toys = new Map<Phaser.GameObjects.Container, ToyModel>();
   private propModels = new Map<Phaser.GameObjects.Image, PropModel>();
+  /** Containers inside a toy (the dump truck's bed, the digger's bucket). */
+  private parts = new WeakMap<Phaser.GameObjects.Container, T.Group>();
   private distance = FARTHEST;
   private order = 0;
   private sharpness = Math.min(window.devicePixelRatio || 1, SHARPEST);
@@ -238,6 +240,7 @@ export class Layer3D implements ThreeLayer {
     this.propModels.clear();
     for (const t of this.toys.values()) t.root.removeFromParent();
     this.toys.clear();
+    this.parts = new WeakMap();
   }
 
   // --- every frame ----------------------------------------------------------------------------
@@ -281,7 +284,11 @@ export class Layer3D implements ThreeLayer {
         if (model.root.parent !== this.scene3) this.scene3.add(model.root);
         this.placeModel(obj, model, alpha);
       }
-      for (const child of obj.list) this.visit(child, alpha);
+      for (const child of obj.list) {
+        // (Something real he wears, like his swim ring, goes round him.)
+        if (model && this.liveOf(child)) this.placeLive(child as Phaser.GameObjects.Image, model.root, true, true, alpha);
+        else this.visit(child, alpha);
+      }
     } else if (obj instanceof Phaser.GameObjects.Image || (obj instanceof Phaser.GameObjects.Rectangle && obj.isFilled)) {
       if (obj.data && obj.getData('hidden3d')) return; // (a handle whose 3D version already shows)
       this.nearer(CARD_STEP);
@@ -297,6 +304,7 @@ export class Layer3D implements ThreeLayer {
 
   private placeModel(handle: Phaser.GameObjects.Container, model: Model3D, alpha: number): void {
     const w = handle.getWorldTransformMatrix();
+    const mirrored = w.a * w.d - w.b * w.c < 0 ? -1 : 1; // (a car facing left)
     const sx = Math.hypot(w.a, w.b);
     const sy = Math.hypot(w.c, w.d);
     if (sx < 0.002 || sy < 0.002) return;
@@ -306,8 +314,8 @@ export class Layer3D implements ThreeLayer {
     this.p.set(((w.tx - DESIGN.cx) / UNIT) * k, ((DESIGN.cy - w.ty) / UNIT) * k, -this.distance);
     const root = model.root;
     root.position.copy(this.camera.localToWorld(this.p));
-    root.rotation.set(0, 0, -Math.atan2(w.b, w.a));
-    root.scale.set(sx * k, sy * k, size * k);
+    root.rotation.set(0, 0, -Math.atan2(w.b * mirrored, w.a * mirrored));
+    root.scale.set(sx * k * mirrored, sy * k, size * k);
     root.updateMatrixWorld(true);
     model.placed?.(alpha, ++this.order);
     this.shown.add(model);
@@ -334,7 +342,7 @@ export class Layer3D implements ThreeLayer {
       const part = new T.Vector3(a.x / 100, -a.y / 100, 0);
       const turned = part.clone().applyEuler(inner.rotation);
       inner.position.set(turned.x - part.x - near.x, turned.y - part.y - near.y, 0);
-      model = { root, inner, front: 2.2, back: 2.2, shadows: !!toy.whole, dispose: () => undefined };
+      model = { root, inner, front: toy.front ?? 2.2, back: 2.2, shadows: !!toy.whole, dispose: () => undefined };
       this.toys.set(c, model);
       const made = model;
       c.once(Phaser.GameObjects.Events.DESTROY, () => {
@@ -342,50 +350,72 @@ export class Layer3D implements ThreeLayer {
         this.toys.delete(c);
       });
     }
-    const { inner } = model;
-    for (const o of inner.children) o.visible = false;
+    for (const o of model.inner.children) o.visible = false;
     const flat: Phaser.GameObjects.GameObject[] = [];
+    this.fillToy(c, model.inner, toy, alpha, flat);
+    this.placeModel(c, model, alpha);
+    for (const child of flat) this.visit(child, alpha);
+  }
+
+  /** Puts a container's pictures into a toy; a container inside it (a tipping bed) moves as one part. */
+  private fillToy(c: Phaser.GameObjects.Container, into: T.Object3D, toy: Toy, alpha: number, flat: Phaser.GameObjects.GameObject[]): void {
     for (const child of c.list) {
-      const source = this.liveOf(child);
       const o = child as Phaser.GameObjects.Image | Phaser.GameObjects.Container;
-      const rider = child instanceof Phaser.GameObjects.Container ? modelOf(child) : undefined;
-      if (!source && !rider) {
-        flat.push(child);
-        continue;
-      }
       const show = o.visible && o.alpha > 0 && Math.abs(o.scaleX) > 0.002;
+      const rider = child instanceof Phaser.GameObjects.Container ? modelOf(child) : undefined;
       if (rider) {
         if (!show) continue;
-        inner.add(rider.root);
+        into.add(rider.root);
         rider.root.position.set(o.x / 100, -o.y / 100, toy.seat);
         rider.root.rotation.set(0, 0, -o.rotation);
         rider.root.scale.set(o.scaleX, o.scaleY, o.scaleX);
         rider.placed?.(alpha * o.alpha, ++this.order);
         rider.root.visible = true;
         this.shown.add(rider);
-        continue;
-      }
-      const img = child as Phaser.GameObjects.Image;
-      let p = this.propModels.get(img);
-      if (!p) {
-        p = new PropModel(source!, !!toy.ghost);
-        this.propModels.set(img, p);
-        inner.add(p.node);
+      } else if (child instanceof Phaser.GameObjects.Container && child.list.some((g) => this.liveOf(g))) {
+        let part = this.parts.get(child);
+        if (!part) {
+          part = new T.Group();
+          this.parts.set(child, part);
+          into.add(part);
+        }
+        part.visible = show;
+        part.position.set(o.x / 100, -o.y / 100, 0);
+        part.rotation.z = -o.rotation;
+        part.scale.set(o.scaleX, o.scaleY, o.scaleX);
+        this.fillToy(child, part, toy, alpha * o.alpha, flat);
+      } else if (this.liveOf(child)) {
+        this.placeLive(child as Phaser.GameObjects.Image, into, show, !!toy.whole, alpha, !!toy.ghost);
+      } else flat.push(child);
+    }
+  }
+
+  /** One picture's live model, standing in a toy (or worn by Bear). */
+  private placeLive(img: Phaser.GameObjects.Image, into: T.Object3D, show: boolean, whole: boolean, alpha: number, ghost = false): void {
+    const source = this.liveOf(img)!;
+    let p = this.propModels.get(img);
+    if (p && p.source !== source) {
+      p.dispose(); // (it turned into another picture)
+      p = undefined;
+    }
+    if (!p) {
+      if (!this.propModels.has(img)) {
         img.once(Phaser.GameObjects.Events.DESTROY, () => {
           this.propModels.get(img)?.dispose();
           this.propModels.delete(img);
         });
       }
-      const k = img.frame.width / imageSize(img.texture.key).width;
-      p.node.visible = show;
-      p.node.position.set(img.x / 100, -img.y / 100, 0);
-      p.node.rotation.z = -img.rotation;
-      p.node.scale.set(img.scaleX * k, img.scaleY * k, img.scaleX * k);
-      p.update(img, !!toy.whole, alpha * img.alpha, ++this.order, !!toy.ghost);
-      this.takeOver(img);
+      p = new PropModel(source, ghost);
+      this.propModels.set(img, p);
+      into.add(p.node);
     }
-    this.placeModel(c, model, alpha);
-    for (const child of flat) this.visit(child, alpha);
+    const k = img.frame.width / imageSize(img.texture.key).width;
+    p.node.visible = show;
+    p.node.position.set(img.x / 100, -img.y / 100, 0);
+    p.node.rotation.z = -img.rotation;
+    p.node.scale.set(img.scaleX * k, img.scaleY * k, img.scaleX * k);
+    p.update(img, whole, alpha * img.alpha, ++this.order, ghost);
+    this.takeOver(img);
   }
 
   private nearer(by: number): void {
@@ -410,11 +440,11 @@ export class Layer3D implements ThreeLayer {
   /** Live shadows follow the biggest model that has them. */
   private aimSun(): void {
     let main: Model3D | undefined;
-    for (const m of this.shown) if (m.shadows && (!main || m.root.scale.x > main.root.scale.x)) main = m;
+    for (const m of this.shown) if (m.shadows && (!main || m.root.scale.y > main.root.scale.y)) main = m;
     const sun = this.sun;
     this.renderer.shadowMap.needsUpdate = !!main && (this.testing?.shadows ?? true) && main.root.visible;
     const at = main ? main.root.position : this.p.set(0, 0, 0);
-    const s = main ? main.root.scale.x : 1;
+    const s = main ? main.root.scale.y : 1;
     sun.target.position.copy(at);
     sun.position.set(-5, 9, 8).multiplyScalar(s).add(at);
     if (!main) return;

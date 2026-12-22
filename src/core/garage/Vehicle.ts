@@ -3,7 +3,7 @@ import { imageSize } from '../../manifests/images';
 import { addArt, setBaseScale } from '../art';
 import { type Bear, createBear } from '../ui/Bear';
 import type { Buildable } from '../decorate/types';
-import { layerFor } from '../three/mode';
+import { groundShadow } from '../three/groundShadow';
 import { setToy, type Toy } from '../three/Model3D';
 import type { VehiclePiece, VehicleRecipe } from './types';
 
@@ -26,7 +26,7 @@ export class Vehicle implements Buildable {
   private seat?: Phaser.GameObjects.Image;
   private stickers?: Phaser.GameObjects.Container;
   driver?: Bear;
-  /** In 3D: the ground's height (stage y) once it drives; before that, its wheels' (see castShadow). */
+  /** In 3D: the ground's height (stage y) once it drives; before that, its wheels' (see groundShadow). */
   groundY?: number;
   color: number;
   painted = false;
@@ -39,7 +39,7 @@ export class Vehicle implements Buildable {
     this.container = scene.add.container(at.x, at.y).setDepth(100);
     setBaseScale(this.container, 1);
     setToy(this.container, { ...VEHICLE_3D, whole: true });
-    if (layerFor(scene)) this.castShadow();
+    groundShadow(scene, this.container, { width: 680, height: 92, feet: Vehicle.groundOffset(recipe), dx: 10 }, () => this.groundY);
     this.color = recipe.primer;
     for (const p of recipe.frame) this.add(p);
   }
@@ -53,33 +53,6 @@ export class Vehicle implements Buildable {
   /** Where to point at it (a little above its middle). */
   get middle(): { x: number; y: number } {
     return { x: this.container.x, y: this.container.y - 40 };
-  }
-
-  /** In 3D: a soft shadow on the ground under it (it stays there when the vehicle hops). */
-  private castShadow(): void {
-    const { scene, container } = this;
-    const bottom = Vehicle.groundOffset(this.recipe);
-    if (!scene.textures.exists('fx.shadow')) {
-      const tex = scene.textures.createCanvas('fx.shadow', 128, 128)!;
-      const g = tex.context.createRadialGradient(64, 64, 0, 64, 64, 64);
-      g.addColorStop(0, 'rgba(40,30,45,1)');
-      g.addColorStop(0.55, 'rgba(40,30,45,0.75)');
-      g.addColorStop(1, 'rgba(40,30,45,0)');
-      tex.context.fillStyle = g;
-      tex.context.fillRect(0, 0, 128, 128);
-      tex.refresh();
-    }
-    const shadow = scene.add.image(0, 0, 'fx.shadow').setAngle(3);
-    const follow = () => {
-      const s = container.scaleX;
-      const wheels = container.y + bottom * s;
-      const high = Math.max(0, (this.groundY ?? wheels) - wheels);
-      shadow.setPosition(container.x + 10 * s, (this.groundY ?? wheels) - 22 * s).setDepth(container.depth - 1);
-      shadow.setDisplaySize(680 * s, 92 * s).setAlpha((0.5 * container.alpha) / (1 + high / 120)).setVisible(container.visible && s > 0.01);
-    };
-    follow();
-    scene.events.on(Phaser.Scenes.Events.POST_UPDATE, follow);
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.POST_UPDATE, follow));
   }
 
   /** Put a piece on (no animation). */

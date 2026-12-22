@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import type { Bear } from '../ui/Bear';
-import { onStage } from './Truck';
+import { groundShadow } from '../three/groundShadow';
+import { setToy } from '../three/Model3D';
+import { MACHINE_3D, onStage } from './Truck';
 import type { RoadVehicleSpec } from './types';
 
 /**
@@ -25,6 +27,10 @@ export class RoadVehicle {
   ) {
     this.container = scene.add.container(x, y).setDepth(depth);
     setBaseScale(this.container, 1);
+    // (In 3D it is as wide as its biggest wheel makes it.)
+    const side = Math.max(...spec.wheels.map((w) => 1.05 * (w.scale ?? 0.85)));
+    setToy(this.container, { ...MACHINE_3D, side, seat: 0 });
+    groundShadow(scene, this.container, { width: 420, height: 40 + 50 * side, feet: 0 });
     if (spec.back) this.container.add(addArt(scene, spec.back.at.x, spec.back.at.y, spec.back.key));
     this.seatIndex = this.container.length;
     this.body = addArt(scene, spec.body.at.x, spec.body.at.y, spec.body.key);
@@ -47,6 +53,7 @@ export class RoadVehicle {
   /** Bear climbs in: behind the body, in front of the seat. */
   seat(bear: Bear): void {
     this.container.addAt(bear.container, this.seatIndex);
+    bear.pose('drive');
     bear.container.setPosition(this.spec.driver.x, this.spec.driver.y).setScale(this.spec.driverScale).setAngle(0);
     setBaseScale(bear.container, this.spec.driverScale);
   }

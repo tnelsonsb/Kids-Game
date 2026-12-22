@@ -52,7 +52,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   (scripts/make-bear-model.ts) and the garage (scripts/make-garage-models.ts: one .glb per picture group,
   from scripts/models/garage.ts = shared things + the special moments' props, one file per vehicle
   (firetruck, monstertruck, racecar, policecar) built from vehicle.ts (arches, windows, lights, axles);
-  look.ts = shared materials, tools.ts = shape helpers). Each model carries the key of the picture it replaces ("garage.wheel").
+  look.ts = shared materials, tools.ts = shape helpers,
+  photos.ts = photographed things: cans, bins, places), and the construction world
+  (scripts/make-construction-models.ts [group]: construction, road, pool, playground .glb from scripts/models/
+  machines.ts = the vehicles, construction.ts, road.ts, pool.ts, playground.ts, dirt.ts = heaps and stones). Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -121,7 +124,14 @@ src/
                      nothing. Prefer photos. Live ones only show inside a TOY: a container with
                      setToy() (Model3D.ts), whose pictures stand together as one solid thing turned
                      toward us (Vehicle.ts VEHICLE_3D; same angles in scripts/models/look.ts). Material
-                     names matter: "paint" and "flash" take the picture's tint, "no-shadow..." throws none.
+                     names matter: "paint" and "flash" take the picture's tint, "no-shadow..." throws none,
+                     "no-shadow-hole" is invisible ground that hides what's below it (the pit, the pool).
+                     A photo pose with `slant` keeps the front exactly the old picture and shows the depth to
+                     the right and on top (house blocks, crane: seams still fit). Containers inside a toy
+                     (truck bed, digger arm) turn as solid parts; `userData.turns` + setData('turn3d') spins the
+                     mixer's drum. Live pieces inside Bear's container (swim ring) are worn by the 3D Bear.
+                     groundShadow.ts = soft shadow under vehicles and Bear. Live pieces can't fade: shrink them.
+                     Bear out of the big serving spots is `small: true` (much cheaper, looks the same).
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
     parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
                      gate + settings, parent.css), PlayTimer (session/today minutes, break state
@@ -487,6 +497,8 @@ offline packaging, before going native):
    After that: 55-60 fps on the iPad 8, no drops; owner OK'd phase 2.
    Phase 2 (fire truck, start to finish, with ?3d) built Dec 2026: owner tested it on the iPad 8, "looks and runs great".
    Phase 3 (monster truck, race car, police car + ramp, toy cars, finish line, ducks; all four vehicles
-   have view3d 'test') built Dec 2026: waiting for the owner's iPad test. The hub, reward stickers, buttons
-   and pointing hand are still 2D. Next: phase 4, construction.
+   have view3d 'test'): owner tested on the iPad 8, "Love it".
+   Phase 4 (construction: house, road, pool, playground, all view3d 'test') built Dec 2026: waiting for the
+   owner's iPad test. The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
+   Next: phase 5, the farm (only after the owner's OK).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

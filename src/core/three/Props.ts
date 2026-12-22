@@ -23,6 +23,8 @@ interface Pose {
   margin: number;
   distance: number;
   at: [number, number];
+  /** Drawn slanted instead of turned: the front stays exactly the old picture, and its depth shows to the right and on top. */
+  slant?: [number, number];
 }
 
 /** Photo pixels per stage px: things, and the big soft backgrounds. */
@@ -52,11 +54,13 @@ export class Props {
       this.groups.set(want[i], file.scene);
       // (Collect first: the list changes when models are taken out.)
       const found: T.Object3D[] = [];
-      file.scene.traverse((o) => o.userData.key && !o.userData.whole && found.push(o));
+      file.scene.traverse((o) => o.userData.key && !o.userData.whole && !o.userData.turns && found.push(o));
       for (const o of found) {
         o.traverse((m) => {
           if (!(m instanceof T.Mesh)) return;
           const made = m.material as T.Material;
+          // "Hole" ground: invisible, but hides what is below it (the sides of the pit).
+          if (made.name === 'no-shadow-hole') Object.assign(made, { blending: T.NoBlending, transparent: false, opacity: 0, depthWrite: true });
           m.castShadow = m.receiveShadow = !made.transparent && !made.name.startsWith('no-shadow');
           if (m.material instanceof T.MeshBasicMaterial) m.material.toneMapped = false;
         });
@@ -89,6 +93,12 @@ export class Props {
         turn.add(model);
         turn.rotation.set(pose.pitch, pose.yaw, 0);
         turn.position.set(pose.at[0], pose.at[1], 0);
+        turn.matrixAutoUpdate = !pose.slant;
+        if (pose.slant) {
+          const [x, y] = pose.slant;
+          turn.matrix.set(1, 0, -x, pose.at[0], 0, 1, -y, pose.at[1], 0, 0, 1, 0, 0, 0, 0, 1);
+          turn.matrixWorldNeedsUpdate = true;
+        }
         camera.position.z = pose.distance;
         camera.fov = T.MathUtils.radToDeg(2 * Math.atan(h / 200 / pose.distance));
         camera.aspect = w / h;
@@ -145,12 +155,18 @@ export class PropModel {
   private flash?: { m: T.MeshStandardMaterial; color: T.Color; glow: number };
   private hidden: T.Object3D[] = [];
   private tint = -1;
+  /** The part that turns round its own length (the mixer's drum). */
+  private turning?: T.Object3D;
 
-  constructor(source: T.Object3D, ghost: boolean) {
+  constructor(
+    readonly source: T.Object3D,
+    ghost: boolean,
+  ) {
     this.node = source.clone();
     const meshes: T.Mesh[] = [];
     this.node.traverse((o) => {
       if (o.userData.whole) this.hidden.push(o);
+      if (o.userData.turns) this.turning = o;
       if (o instanceof T.Mesh) meshes.push(o);
     });
     for (const m of meshes) {
@@ -176,6 +192,7 @@ export class PropModel {
 
   update(img: Phaser.GameObjects.Image, whole: boolean, alpha: number, order: number, ghost: boolean): void {
     for (const h of this.hidden) h.visible = whole;
+    if (this.turning) this.turning.rotation.x = (img.getData('turn3d') as number | undefined) ?? 0;
     if (ghost) outline.opacity = Math.min(1, alpha * 2);
     this.node.traverse((o) => (o.renderOrder = order - (o.userData.first ? 0.5 : 0)));
     if (img.tintTopLeft === this.tint) return;

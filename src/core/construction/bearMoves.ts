@@ -3,9 +3,12 @@ import { app } from '../../app/context';
 import { setBaseScale } from '../art';
 import { squash } from '../fx/juice';
 import { puff } from '../fx/particles';
+import { groundShadow } from '../three/groundShadow';
 import type { Bear } from '../ui/Bear';
 
 type P = { x: number; y: number };
+/** How far below his middle Bear's feet are when he stands (his own px). */
+const FEET = 200;
 /** How far Bear gets with each hop. */
 const HOP = 110;
 
@@ -48,6 +51,24 @@ export function jumpBear(
       app.audio.playSfx(land.sfx ?? 'thud', { volume: 0.6 });
       done();
     },
+  });
+}
+
+/**
+ * In 3D: a soft shadow under Bear while he's on the ground (it stays down there when he
+ * hops). Above `top` (stage y of his middle) he's up on something: no shadow. The same
+ * while `off` says so (in the water).
+ */
+export function bearShadow(scene: Phaser.Scene, bear: Bear, top: number, off: () => boolean = () => false): void {
+  const c = bear.container;
+  const seen: Array<{ t: number; y: number }> = [];
+  groundShadow(scene, c, { width: 300, height: 70, feet: FEET }, () => {
+    // The lowest he has been in the last moment = the ground he hops on.
+    const now = scene.time.now;
+    seen.push({ t: now, y: c.y });
+    while (seen[0].t < now - 320) seen.shift();
+    const floor = Math.max(...seen.map((s) => s.y));
+    return floor < top || off() ? null : floor + FEET * Math.abs(c.scaleY);
   });
 }
 
