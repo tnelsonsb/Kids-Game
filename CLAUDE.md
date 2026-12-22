@@ -37,15 +37,23 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run icons`: regenerate home-screen icons from `art/icon.svg` (also the iOS app icon, RGB with
   no alpha as Apple requires, and the launch screen in ios/App/App/Assets.xcassets).
 - `npm run make-voice`: generate voice clips into src/assets/voice/<id>.mp3 for new/changed lines
-  (`-- --force` all, `-- --sample`, `-- --voice heart|kristin|ljspeech` to compare). The game's
-  voice is **"teacher"**: Kokoro (kokoro-onnx, Apache-2.0) with af_heart + af_sky blended 50/50 at
-  0.85 speed, chosen by the owner for a warm, sing-song preschool-teacher sound (like the style of
-  popular kids' shows; never clone a real person's voice). Lines are written in that style too
-  ("Swirl, swirl, swirl the sauce... all around!"). Clips are trimmed and loudness-matched.
+  (`-- --dry-run` = count clips + credits, `-- --check` = look for missing/silent/odd clips, free, writes
+  tools/voicegen/samples/relisten.html; `-- --only <id>` = a new take of single lines, `-- --sample` = 15
+  samples, `-- --force` = buy everything again, `-- --voice teacher|heart|kristin|ljspeech`).
+  The game's voice is **"elevenlabs"** (Dec 2026, chosen by the owner): model `eleven_v4`, voice + settings at the
+  top of scripts/make_voice.py (v4 has stability and similarity only, no speed). Made online and PAID per
+  letter, so --dry-run first. The key is ELEVENLABS_API_KEY in the git-ignored `.env`: never print or commit it,
+  never a VITE_ name, never in game code (the game only plays the MP3s, offline). Every recording is kept in
+  tools/voicegen/elevenlabs-cache/ and reused for the same words, so a stopped run carries on for free.
+  Delivery tags ([whispers], [giggles]) go in scripts/voiceTags.json by clip id, sparingly, NEVER in the line's
+  words (the device's backup voice would read them aloud). scripts/check_voice.py = the check.
+  **"teacher"** = the voice before it, free and offline: Kokoro (Apache-2.0), af_heart + af_sky blended 50/50 at
+  0.85 speed. Lines are written for a warm, sing-song preschool teacher ("Swirl, swirl, swirl the
+  sauce... all around!"); never clone a real person's voice yourself (the current one is a voice actor's, from the public ElevenLabs Voice Library). Clips are trimmed and loudness-matched.
   Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with kokoro-onnx, piper-tts,
-  onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices).
-  Generated ids are tracked in src/assets/voice/_generated.json; parent recordings
-  (.m4a/.wav/.aac) always win and are never overwritten.
+  onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices); a second
+  git worktree borrows the main folder's toolbox. Generated ids are tracked in src/assets/voice/_generated.json;
+  parent recordings (.m4a/.wav/.aac, or an .mp3 not in that list) always win and are never overwritten.
   iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
   which is why voice lines ship as generated clips; device TTS is only the last fallback.
 - `npm run make-models`: the 3D model files in src/assets/models/ (never edit those by hand): Bear

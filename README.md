@@ -54,10 +54,10 @@ No code needed: just drop files in with the right name.
 | Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
 | Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `pizza/topping-olive.png` (optional: the art is drawn in code, see [ASSETS.md](ASSETS.md)); check them at `?gallery` |
 
-**The voice:** every line is pre-made as a small MP3 in a warm, sing-song "teacher" voice (Kokoro,
-free and offline),
-so it sounds the same on every device and works offline. After changing any words in a voice-line
-file, run `npm run make-voice` to remake just the changed lines. (iPad voices you download in
+**The voice:** every line is pre-made as a small MP3 in a warm, friendly voice made
+with ElevenLabs, so it sounds the same on every device and works offline. After changing any words in a voice-line
+file, run `npm run make-voice` to remake just the changed lines. That uses a few ElevenLabs credits
+(add `-- --dry-run` to see how many first) and needs your key in the private `.env` file. (iPad voices you download in
 Settings can't be used by web apps; the native app version will be able to.)
 
 Use **.m4a** or **.mp3** for audio (older iPads can't play .ogg). The iPhone Voice Memos app
@@ -76,7 +76,7 @@ records .m4a.
 | `npm run build` | Make the final version in `dist/` |
 | `npm run preview` | Try the final version (with offline support) on this PC |
 | `npm run icons` | Rebuild the home-screen icons from `art/icon.svg` |
-| `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox) |
+| `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox and the ElevenLabs key in `.env`) |
 | `npm run draw-art` | Shade all the flat drawings and redraw the chef and bear puppets (see [ASSETS.md](ASSETS.md)) |
 | `npm run voice-list` | Refresh VOICE_LINES.md (what to record, and which you've done) |
 

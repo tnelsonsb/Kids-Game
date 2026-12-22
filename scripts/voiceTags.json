@@ -1,0 +1,20 @@
+{
+  "common.breakTime": "[softly]",
+  "common.sleepy": "[whispers]",
+  "chef.giggle": "[giggles]",
+  "bear.surprise.hiccups": "[playfully, with hiccups]",
+  "bear.surprise.hiccups~2": "[playfully, with hiccups]",
+  "bear.surprise.butterfly": "[softly, with wonder]",
+  "stickers.pageDone": "[excited]",
+  "eggs.hatch.crack~2": "[curious]",
+  "garden.plant.done": "[softly]",
+  "magic.fireworks.done": "[excited]",
+  "monstertruck.drive.cheer": "[excited]",
+  "park.play.slide": "[excited]",
+  "pool.play.dive": "[excited]",
+  "racecar.drive.cheer": "[excited]",
+  "scratch.sea.intro": "[curious]",
+  "scratch.space.done": "[excited]",
+  "snowman.play.hint~2": "[giggles]",
+  "tree.star.done": "[with wonder]"
+}
