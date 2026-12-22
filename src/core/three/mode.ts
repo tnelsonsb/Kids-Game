@@ -21,6 +21,18 @@ export function plays3D(view: View3D | undefined): boolean {
   return view === 'on' || (view === 'test' && ASKED);
 }
 
+/** What to draw during one round of the speed test (test screen only). */
+export interface SpeedParts {
+  /** The 3D canvas at all? */
+  canvas3d: boolean;
+  /** 3D models (Bear)? */
+  models: boolean;
+  shadows: boolean;
+  /** The game's own canvas in front? */
+  front: boolean;
+  sharpness: number;
+}
+
 /** What the rest of the game may ask of the 3D layer (see Layer3D.ts). */
 export interface ThreeLayer {
   /** This scene's pictures are drawn by the 3D layer from now until it shuts down. */
@@ -29,6 +41,8 @@ export interface ThreeLayer {
   /** Hand pictures to the graphics chip ahead of time, so they don't cause a hiccup later. */
   prewarm(scene: Phaser.Scene, keys: string[]): void;
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
+  /** For the speed test: leave parts out to see what they cost. undefined = back to normal. */
+  tryOut(parts?: SpeedParts): void;
   stats(): { triangles: number; sharpness: number; textures: number };
 }
 

@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { attach3D, layerFor, prepare3D } from '../core/three/mode';
+import { attach3D, layerFor, prepare3D, type SpeedParts } from '../core/three/mode';
 import { hopBear } from '../core/construction/bearMoves';
 import { addArt, setBaseScale } from '../core/art';
 import { DESIGN } from '../core/layout';
@@ -16,6 +16,16 @@ const TEXT: Phaser.Types.GameObjects.Text.TextStyle = {
 const BACKDROP = 'construction.bg-site';
 const HARD_HAT = 'construction.hard-hat';
 const PARTY_HAT = 'chars.party-hat';
+/** The speed test: draw a little more or less each round, and see what it costs. */
+const ALL: SpeedParts = { canvas3d: true, models: true, shadows: true, front: true, sharpness: 1.5 };
+const ROUNDS: Array<[string, SpeedParts]> = [
+  ['A  No 3D at all', { ...ALL, canvas3d: false }],
+  ['B  3D without Bear', { ...ALL, models: false }],
+  ['C  Everything', ALL],
+  ['D  Everything, less sharp', { ...ALL, sharpness: 1 }],
+  ['E  No shadows', { ...ALL, shadows: false }],
+  ['F  Only the 3D canvas', { ...ALL, front: false }],
+];
 const FRONT = 700; // buttons stay on the front canvas
 
 /**
@@ -58,6 +68,7 @@ export class Bear3DScene extends BaseScene {
     setBaseScale(little.container, 0.4);
     this.bears = [big, little];
     this.data.set('bears', this.bears); // for testing from the browser console
+    this.data.set('layer', layerFor(this));
 
     const all = (fn: (b: Bear) => void) => () => this.bears.forEach(fn);
     let reaching = false;
@@ -89,6 +100,8 @@ export class Bear3DScene extends BaseScene {
       ['Swim', () => ((swimming = !swimming), this.bears.forEach((b) => b.swim(swimming)))],
     ]);
 
+    this.button(1330, 1110, 'Speed test (25 s)', 440, () => this.speedTest());
+
     // Speed, bottom left.
     const stats = this.add.text(60, 1110, '', { ...TEXT, fontSize: '34px', backgroundColor: '#fffaf0', padding: { x: 16, y: 10 } }).setDepth(FRONT);
     let frames = 0;
@@ -118,6 +131,46 @@ export class Bear3DScene extends BaseScene {
     this.input.on(Phaser.Input.Events.POINTER_UP, () => this.bears.forEach((b) => b.stopWatching()));
   }
 
+  /** Runs every round for a few seconds and shows the results, to photograph for Claude. */
+  private speedTest(): void {
+    const layer = layerFor(this);
+    if (!layer || this.data.get('testing')) return;
+    this.data.set('testing', true);
+    this.data.get('results')?.destroy();
+    const lines: string[] = [];
+    let i = -1;
+    let started = 0;
+    let last = 0;
+    let frames = 0;
+    let worst = 0;
+    const next = () => {
+      if (i >= 0) lines.push(`${ROUNDS[i][0]}:  ${Math.round((frames * 1000) / (last - started - 800))} a second,  slowest frame ${Math.round(worst)} ms`);
+      i++;
+      frames = worst = 0;
+      started = last = performance.now();
+      layer.tryOut(ROUNDS[i]?.[1]);
+      if (i < ROUNDS.length) return;
+      this.events.off(Phaser.Scenes.Events.POST_UPDATE, tick);
+      this.data.set('testing', false);
+      const note = `Screen ${window.innerWidth} x ${window.innerHeight} at ${window.devicePixelRatio}x`;
+      const box = this.add.text(DESIGN.cx, 660, ['Speed test', ...lines, note].join('\n'), { ...TEXT, fontSize: '40px', lineSpacing: 14, backgroundColor: '#fffaf0', padding: { x: 36, y: 28 } });
+      this.data.set('results', box.setOrigin(0.5).setDepth(FRONT + 5).setInteractive().on('pointerup', () => box.destroy()));
+    };
+    const tick = () => {
+      const now = performance.now();
+      // The first moment of each round is for settling down.
+      if (now - started > 800) {
+        frames++;
+        worst = Math.max(worst, now - last);
+      }
+      last = now;
+      if (now - started > 4000) next();
+    };
+    this.events.on(Phaser.Scenes.Events.POST_UPDATE, tick);
+    this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => layer.tryOut());
+    next();
+  }
+
   /** Put a hat on both Bears; the same button again takes it off. */
   private wear(key: string): void {
     const had = this.hats.some((h) => h.texture.key === key);
@@ -126,11 +179,12 @@ export class Bear3DScene extends BaseScene {
   }
 
   private row(y: number, actions: Array<[string, () => void]>): void {
-    actions.forEach(([label, fn], i) => {
-      const x = 107 + i * 198;
-      const bg = this.add.rectangle(x, y, 184, 66, 0xfffaf0).setStrokeStyle(4, 0x4a2c1d).setDepth(FRONT).setInteractive();
-      this.add.text(x, y, label, TEXT).setOrigin(0.5).setDepth(FRONT + 1);
-      bg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, fn);
-    });
+    actions.forEach(([label, fn], i) => this.button(107 + i * 198, y, label, 184, fn));
+  }
+
+  private button(x: number, y: number, label: string, width: number, fn: () => void): void {
+    const bg = this.add.rectangle(x, y, width, 66, 0xfffaf0).setStrokeStyle(4, 0x4a2c1d).setDepth(FRONT).setInteractive();
+    this.add.text(x, y, label, TEXT).setOrigin(0.5).setDepth(FRONT + 1);
+    bg.on(Phaser.Input.Events.GAMEOBJECT_POINTER_UP, fn);
   }
 }

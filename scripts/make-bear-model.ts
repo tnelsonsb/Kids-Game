@@ -195,8 +195,8 @@ function addMorphs(g: T.BufferGeometry, others: Array<{ pos: Float32Array }>): v
 }
 
 function makeBear(small: boolean): T.Group {
-  const q = small ? 3.5 : 1.7; // how much coarser than the approved page
-  const seg = (n: number) => Math.max(6, Math.round(n / (small ? 3 : 1.6)));
+  const q = small ? 3.5 : 2.4; // how much coarser than the approved page
+  const seg = (n: number) => Math.max(6, Math.round(n / (small ? 3 : 2)));
   const mats = new Map<string, T.Material>();
   const mat = (name: string) => {
     if (!mats.has(name)) mats.set(name, Object.assign(new T.MeshStandardMaterial(), { name }));
@@ -259,7 +259,7 @@ function makeBear(small: boolean): T.Group {
     const geo = clay(f, [-1.95, -2.2, -1.5], [1.95, 1.4, 2.2], 0.042 * q, [0, 0, 0], (p, n) => {
       const s = Math.abs(p.x);
       const clear = name === 'sit' ? sstep(0.03, 0.1, limb(s, p.y, p.z, legA, legB, 0.46, 0.5)) : sstep(-1.42, -1.3, p.y);
-      const belly = sstep(1.03, 0.97, Math.hypot(p.x / 0.98, (p.y + 0.62) / 1)) * sstep(0.2, 0.45, p.z) * clear;
+      const belly = sstep(1.05, 0.95, Math.hypot(p.x / 0.98, (p.y + 0.62) / 1)) * sstep(0.2, 0.45, p.z) * clear;
       let c = mix(FUR, CREAM, belly);
       if (name === 'sit' && p.z > 1.6) {
         const a = p.x > 0 ? 1.14 : -1.14;
@@ -303,7 +303,7 @@ function makeBear(small: boolean): T.Group {
   const headG = clay(headF, [-1.95, 0.1, -1.55], [1.95, 3.4, 1.95], 0.038 * q, NECK, (p, n) => {
     const mz = ell(p.x, p.y, p.z, ...MZ);
     const blush = p.z > 0.4 ? sstep(1, 0.15, Math.hypot((Math.abs(p.x) - 1.2) / 0.42, (p.y - 1.42) / 0.28)) : 0;
-    return crease(mix(mix(FUR, PINK, blush * 0.8), CREAM, sstep(0.072, 0.032, mz)), p, n, p.y < 0.8 ? 1 : 0.6);
+    return crease(mix(mix(FUR, PINK, blush * 0.8), CREAM, sstep(0.1, 0.015, mz)), p, n, p.y < 0.8 ? 1 : 0.6);
   });
   const hp = headG.attributes.position;
   addMorphs(headG, (small ? pull.slice(0, 1) : pull).map((f) => {

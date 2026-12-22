@@ -99,7 +99,9 @@ async function start(): Promise<void> {
     },
     // We use our own AudioService instead of Phaser's sound system.
     audio: { noAudio: true },
-    render: { antialias: true, powerPreference: 'high-performance' },
+    // (antialiasGL smooths the edges of drawn shapes. With a 3D layer behind, this canvas has
+    // almost none, and leaving it out saves the iPad a lot of work.)
+    render: { antialias: true, antialiasGL: !any3D, powerPreference: 'high-performance' },
     fps: { target: 60 },
     banner: false,
     // ParentLayer is last so it is always drawn on top of everything.

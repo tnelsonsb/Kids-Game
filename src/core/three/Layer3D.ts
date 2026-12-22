@@ -2,10 +2,10 @@ import Phaser from 'phaser';
 import * as T from 'three';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
-import { Bear3D, loadBearModels } from './Bear3D';
+import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
 import { type Model3D, modelOf } from './Model3D';
-import type { ThreeLayer } from './mode';
+import type { SpeedParts, ThreeLayer } from './mode';
 
 /** From this depth up (tracker, buttons, stickers, the hand), things stay on the front canvas. */
 const FRONT_DEPTH = 600;
@@ -19,6 +19,8 @@ const TILT = Phaser.Math.DegToRad(6);
 const FARTHEST = 90;
 const CARD_STEP = 0.02;
 const NEAREST = 3;
+/** 3D pixels per screen point: above this nobody sees the difference, but it costs a lot. */
+const SHARPEST = 1.5;
 
 type Steppable = Phaser.GameObjects.GameObject & { _renderSteps: unknown[]; addRenderStep(fn: (...a: never[]) => void, i: number): void };
 
@@ -48,8 +50,14 @@ export class Layer3D implements ThreeLayer {
   private hooked = new WeakSet<object>();
   private distance = FARTHEST;
   private order = 0;
-  private sharpness = Math.min(window.devicePixelRatio || 1, 2);
+  private sharpness = Math.min(window.devicePixelRatio || 1, SHARPEST);
   private slow = 0;
+  /** The speed before the last time it was made less sharp (0 = not waiting to see). */
+  private speedBefore = 0;
+  private settled = false;
+  private testing?: SpeedParts;
+  /** Holds on to everything that was made ready while loading (see rehearse). */
+  ready?: unknown;
   private frames = 0;
   private since = 0;
   private size = '';
@@ -67,7 +75,9 @@ export class Layer3D implements ThreeLayer {
       renderer.forceContextLoss();
       throw err;
     }
-    return new Layer3D(game, renderer);
+    const layer = new Layer3D(game, renderer);
+    await layer.rehearse();
+    return layer;
   }
 
   private constructor(
@@ -87,6 +97,7 @@ export class Layer3D implements ThreeLayer {
     renderer.toneMappingExposure = 1.04;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = T.PCFShadowMap;
+    renderer.shadowMap.autoUpdate = false; // only when a model with shadows is showing
     renderer.localClippingEnabled = true; // (Bear in the water)
     this.cards = new Cards(renderer);
 
@@ -94,7 +105,9 @@ export class Layer3D implements ThreeLayer {
     const s = this.scene3;
     s.add(new T.HemisphereLight('#e2f2ff', '#d79a62', 1.35));
     this.sun = new T.DirectionalLight('#fff0d2', 2.9);
-    this.sun.shadow.mapSize.set(1024, 1024);
+    // (Always on: switching a light's shadows on or off makes the iPad rebuild every material.)
+    this.sun.castShadow = true;
+    this.sun.shadow.mapSize.set(768, 768);
     this.sun.shadow.radius = 5;
     this.sun.shadow.normalBias = 0.03;
     const rim = new T.DirectionalLight('#d5edff', 1.9);
@@ -109,6 +122,21 @@ export class Layer3D implements ThreeLayer {
     this.camera.updateMatrixWorld(true);
 
     game.events.on(Phaser.Core.Events.PRE_RENDER, this.frame, this);
+  }
+
+  /** Draw every piece of both Bears once, unseen, so nothing has to be prepared during play. */
+  private async rehearse(): Promise<void> {
+    const { root, materials } = rehearsalBears();
+    root.position.set(0, 0, -FOCUS);
+    this.scene3.add(root);
+    for (const water of [null, [new T.Plane(new T.Vector3(0, 1, 0), 100)]]) {
+      for (const m of materials) m.clippingPlanes = water;
+      await this.renderer.compileAsync(this.scene3, this.camera);
+      this.renderer.shadowMap.needsUpdate = true;
+      this.renderer.render(this.scene3, this.camera);
+    }
+    root.removeFromParent();
+    this.ready = materials;
   }
 
   // --- what the game asks for ---------------------------------------------------------------
@@ -141,6 +169,15 @@ export class Layer3D implements ThreeLayer {
     return bear;
   }
 
+  tryOut(parts?: SpeedParts): void {
+    if (!this.testing && parts) this.settled = true; // (keep the sharpness steady meanwhile)
+    this.testing = parts;
+    if (parts) this.sharpness = parts.sharpness;
+    const front = parts?.front ?? true;
+    this.game.canvas.style.visibility = front ? '' : 'hidden';
+    for (const s of this.game.scene.getScenes(true)) s.cameras.main.setVisible(front);
+  }
+
   stats(): { triangles: number; sharpness: number; textures: number } {
     return { triangles: this.renderer.info.render.triangles, sharpness: this.sharpness, textures: this.cards.textureCount };
   }
@@ -167,7 +204,11 @@ export class Layer3D implements ThreeLayer {
       if (((obj as unknown as { depth?: number }).depth ?? 0) < FRONT_DEPTH) this.visit(obj, 1);
     }
     this.cards.end();
-    for (const m of this.models) m.root.visible = this.shown.has(m);
+    for (const m of this.models) m.root.visible = this.shown.has(m) && (this.testing?.models ?? true);
+    if (this.testing && !this.testing.canvas3d) {
+      this.renderer.domElement.style.display = 'none';
+      return;
+    }
     this.aimSun();
     this.renderer.render(this.scene3, this.camera);
     this.renderer.domElement.style.display = 'block';
@@ -240,7 +281,7 @@ export class Layer3D implements ThreeLayer {
     let main: Model3D | undefined;
     for (const m of this.shown) if (m.shadows && (!main || m.root.scale.x > main.root.scale.x)) main = m;
     const sun = this.sun;
-    sun.castShadow = !!main;
+    this.renderer.shadowMap.needsUpdate = !!main && (this.testing?.shadows ?? true) && main.root.visible;
     const at = main ? main.root.position : this.p.set(0, 0, 0);
     const s = main ? main.root.scale.x : 1;
     sun.target.position.copy(at);
@@ -269,7 +310,11 @@ export class Layer3D implements ThreeLayer {
     this.camera.updateProjectionMatrix();
   }
 
-  /** Too slow for two seconds in a row? Draw the 3D picture a little less sharp. */
+  /**
+   * Too slow for a few seconds in a row? Draw the 3D picture a little less sharp. If that
+   * doesn't make it faster (say the iPad itself is limiting the speed, as Low Power Mode
+   * does), go back to sharp: no point in a blurry picture for nothing.
+   */
   private keepSmooth(time: number): void {
     this.frames++;
     if (time - this.since < 1000) return;
@@ -278,10 +323,18 @@ export class Layer3D implements ThreeLayer {
     this.frames = 0;
     this.since = time;
     if (gap > 1500) return; // (just started, or the app was in the background)
-    this.slow = fps < 45 ? this.slow + 1 : 0;
-    if (this.slow < 2 || this.sharpness <= 1) return;
-    this.sharpness = Math.max(1, this.sharpness - 0.25);
+    if (this.settled) return;
+    this.slow = fps < 50 ? this.slow + 1 : 0;
+    if (this.slow < 3) return;
     this.slow = 0;
+    if (this.speedBefore && fps < this.speedBefore * 1.08) {
+      this.sharpness += 0.25;
+      this.settled = true;
+      return;
+    }
+    if (this.sharpness <= 1) return;
+    this.speedBefore = fps;
+    this.sharpness = Math.max(1, this.sharpness - 0.25);
   }
 
   /** What shiny things (eyes, nose, hat) reflect: one big soft window, one strip light. */

@@ -24,6 +24,38 @@ export async function loadBearModels(): Promise<void> {
   files = { full: full.scene.getObjectByName('bear')!, small: small.scene.getObjectByName('bear')! };
 }
 
+type Materials = ReturnType<typeof bearMaterials>;
+/** Only these throw live shadows (his head and arms, onto his bib and tummy); fewer = faster. */
+const CASTS = /^(face|ear|arm|hat-(dome|brim))/;
+
+/** A fresh Bear from the model file, dressed in his materials. */
+function dressed(small: boolean): { body: T.Object3D; materials: Materials } {
+  const materials = bearMaterials(small);
+  const body = clone(small ? files!.small : files!.full);
+  body.traverse((o) => {
+    o.frustumCulled = false;
+    if (!(o instanceof T.Mesh)) return;
+    const name = (o.material as T.Material).name;
+    o.material = materials[name];
+    if (small) return;
+    o.castShadow = CASTS.test(o.name);
+    o.receiveShadow = name !== 'white' && name !== 'mouth';
+  });
+  return { body, materials };
+}
+
+/**
+ * Both Bears with EVERYTHING showing (both poses, open mouth, hat). The 3D layer draws this
+ * once while the game loads, so the iPad has every piece ready; otherwise it stalls for a
+ * moment the first time a pose or the hat appears. Keep the result: it holds the pieces.
+ */
+export function rehearsalBears(): { root: T.Object3D; materials: T.Material[] } {
+  const root = new T.Group();
+  const all = [false, true].map(dressed);
+  for (const { body } of all) root.add(body);
+  return { root, materials: all.flatMap((b) => Object.values(b.materials)) };
+}
+
 // --- his measurements (3D units, y up; the same joints as the flat Bear) ----------------------
 
 const WAIST = -1;
@@ -66,7 +98,7 @@ export class Bear3D implements Bear {
   private headHandle: Phaser.GameObjects.Container;
   private inner = new T.Group(); // turning and squashing
   private part = new Map<string, T.Object3D>();
-  private materials: ReturnType<typeof bearMaterials>;
+  private materials: Materials;
   private arms: Array<{ side: number; bones: T.Object3D[]; home: T.Vector3 }>;
   private paws: Array<{ at: Spring[]; palm: T.Vector3; want: T.Vector3 }>;
   private lickPath: V3[];
@@ -124,21 +156,13 @@ export class Bear3D implements Bear {
   ) {
     const small = !!options.small;
     this.now = options.pose ?? 'sit';
-    this.materials = bearMaterials(small);
+    const { body, materials } = dressed(small);
+    this.materials = materials;
 
     const root = new T.Group();
-    const body = clone(small ? files!.small : files!.full);
     root.add(this.inner);
     this.inner.add(body);
-    body.traverse((o) => {
-      this.part.set(o.name, o);
-      o.frustumCulled = false;
-      if (!(o instanceof T.Mesh)) return;
-      const name = (o.material as T.Material).name;
-      o.material = this.materials[name];
-      if (small || name === 'white' || name === 'mouth') return;
-      o.castShadow = o.receiveShadow = true;
-    });
+    body.traverse((o) => this.part.set(o.name, o));
     this.lickPath = body.userData.lick as V3[];
     this.get('hard-hat').visible = false;
 

@@ -305,7 +305,8 @@ src/
 - **Painted art overrides** (ASSETS.md): a `.png` next to an `.svg` with the same name replaces it.
   `?gallery` opens GalleryScene: every asset at in-game size + checks for fake transparency, wrong
   shape and size; JPGs are ignored and listed.
-- **3D Bear test screen**: `?bear3d` = every pose and move, with frames per second.
+- **3D Bear test screen**: `?bear3d` = every pose and move, with frames per second, and a
+  25-second speed test (rounds A to F leave parts out, to see what costs time on the iPad).
 - **Art lab**: `?lab` = LabScene: the chef and bear puppets with buttons for every move.
 - **Art style**: warm cartoon, thick `#4a2c1d` outlines (~7–10 px at stage size), soft
   gradient shading, white highlight shapes at ~0.5 opacity, bright warm palette.
@@ -467,5 +468,8 @@ offline packaging, before going native):
    wrong answers: a wrong drop just slides back with a gentle "try the other one!".
 16. 3D UPGRADE (branch `3d`, plan + phases in Docs/3D_PLAN.md; stop for the owner's OK after each
    phase). Phase 1 (foundation + 3D Bear) built Dec 2026; the fire truck plays with ?3d as flat cards with
-   the 3D Bear driving. Not measured on the iPad 8 yet. Next: phase 2, the fire truck in 3D.
+   the 3D Bear driving. First iPad 8 test: about 30 fps, lows of 25, stalls on
+   pose changes. Then lightened: every Bear piece is drawn once while loading (Layer3D.rehearse; new
+   3D models must be added there), 3D sharpness at most 1.5, fewer triangles and shadow casters.
+   Waiting for the new iPad numbers. Next: phase 2, the fire truck in 3D.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
