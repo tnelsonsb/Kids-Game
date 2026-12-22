@@ -49,7 +49,7 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   words (the device's backup voice would read them aloud). scripts/check_voice.py = the check.
   **"teacher"** = the voice before it, free and offline: Kokoro (Apache-2.0), af_heart + af_sky blended 50/50 at
   0.85 speed. Lines are written for a warm, sing-song preschool teacher ("Swirl, swirl, swirl the
-  sauce... all around!"); never clone a real person's voice. Clips are trimmed and loudness-matched.
+  sauce... all around!"); never clone a real person's voice yourself (the current one is a voice actor's, from the public ElevenLabs Voice Library). Clips are trimmed and loudness-matched.
   Needs the local, git-ignored toolbox tools/voicegen/ (Python venv with kokoro-onnx, piper-tts,
   onnxruntime, lameenc; voices/ holds kokoro-v1.0.onnx + voices-v1.0.bin and the Piper voices); a second
   git worktree borrows the main folder's toolbox. Generated ids are tracked in src/assets/voice/_generated.json;
