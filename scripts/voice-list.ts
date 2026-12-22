@@ -36,7 +36,7 @@ random each time, so it doesn't sound the same over and over. Record as many as 
 \`{name}\` = your child's name (set in the parent settings). When you record those lines, just
 say the name, or leave it out to keep them usable for any child.
 
-Lines without your own recording use the generated "teacher" voice (\`npm run make-voice\`).
+Lines without your own recording use the generated voice (\`npm run make-voice\`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
 Recorded by you so far: **${recorded.size}** of ${groups.reduce((n, [, g]) => n + Object.keys(g).length, 0)}.
