@@ -20,6 +20,7 @@ registerActivity({
   art: ['farm', 'feed'],
   entryScene: FEED.sceneKey,
   voiceLines: FEED_VOICE,
+  view3d: 'test',
   nameVoice: 'feed.name',
   stickers: FEED.stickers,
 });

@@ -25,6 +25,7 @@ export function bearMaterials(small: boolean): Record<string, T.MeshStandardMate
     tongue: std({ color: '#ff7d7a', roughness: 0.3 }),
     cloth: std({ map: dots(), roughness: 0.85, side: T.DoubleSide }),
     hem: std({ color: '#ec4438', roughness: 0.6 }),
+    straw: std({ color: '#f0c65a', roughness: 0.8, side: T.DoubleSide }),
     hat: shiny({ color: '#ffc42e', roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
   };
 }

@@ -2,6 +2,8 @@ import type Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { RoadVehicle } from '../construction/RoadVehicle';
 import { VIEW_EDGE } from '../layout';
+import { groundShadow } from '../three/groundShadow';
+import { AS_3D } from '../three/Model3D';
 import type { Bear } from '../ui/Bear';
 import type { Hitched, TractorSpec } from './types';
 
@@ -28,6 +30,8 @@ export class Tractor {
     this.vehicle = new RoadVehicle(scene, spec.vehicle, TRACTOR_OFF_LEFT, spec.fieldY, 70);
     this.vehicle.seat(bear);
     this.vehicle.container.setVisible(false);
+    // (3D: whatever it pulls has a shadow of its own. null = nothing hitched, no shadow.)
+    groundShadow(scene, this.container, { width: 330, height: 80, feet: 0, dx: -400 }, () => (this.hitched ? undefined : null));
   }
 
   get container(): Phaser.GameObjects.Container {
@@ -58,7 +62,7 @@ export class Tractor {
   /** A picture rides on the trailer at `at` (tractor units), keeping its size on screen. */
   load(img: Phaser.GameObjects.Image, at: { x: number; y: number }): void {
     this.container.add(img);
-    img.setPosition(at.x, at.y).setAngle(0);
+    img.setPosition(at.x, at.y).setAngle(0).setData(AS_3D, `${img.texture.key}-riding`);
     setBaseScale(img, img.scaleX, img.scaleY);
     this.cargo.push(img);
   }

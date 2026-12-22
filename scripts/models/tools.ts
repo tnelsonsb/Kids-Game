@@ -172,6 +172,20 @@ export class Model {
   }
   private middle: N3;
 
+  private many: T.Mesh[] = [];
+  /** The same shape many times (a field of wheat): kept once in the file. Only for photographed models. */
+  repeat(g: T.BufferGeometry, m: T.Material, places: Array<[at: N3, turn: N3, size: number | N3]>): this {
+    for (const [at, turn, size] of places) {
+      const o = new T.Mesh(g, m);
+      o.position.set(at[0], at[1], at[2]);
+      o.rotation.set(turn[0], turn[1], turn[2]);
+      if (typeof size === 'number') o.scale.setScalar(size);
+      else o.scale.set(size[0], size[1], size[2]);
+      this.many.push(o);
+    }
+    return this;
+  }
+
   add(g: T.BufferGeometry, m: T.Material, at: N3 = [0, 0, 0], turn: N3 = [0, 0, 0], size: number | N3 = 1): this {
     const s: N3 = typeof size === 'number' ? [size, size, size] : size;
     const c = g.clone().applyMatrix4(new T.Matrix4().compose(new T.Vector3(...at), new T.Quaternion().setFromEuler(new T.Euler(...turn)), new T.Vector3(...s)));
@@ -187,6 +201,7 @@ export class Model {
       g.normalizeNormals();
       this.group.add(new T.Mesh(g, m));
     }
+    if (this.many.length) this.group.add(...this.many);
     return this.group;
   }
 }

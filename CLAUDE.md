@@ -55,7 +55,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   look.ts = shared materials, tools.ts = shape helpers,
   photos.ts = photographed things: cans, bins, places), and the construction world
   (scripts/make-construction-models.ts [group]: construction, road, pool, playground .glb from scripts/models/
-  machines.ts = the vehicles, construction.ts, road.ts, pool.ts, playground.ts, dirt.ts = heaps and stones). Each model carries the key of the picture it replaces ("garage.wheel").
+  machines.ts = the vehicles, construction.ts, road.ts, pool.ts, playground.ts, dirt.ts = heaps and stones), and the farm
+  (scripts/make-farm-models.ts [group]: farm, feed, garden, eggs, tractor .glb from scripts/models/ animals.ts =
+  cow, pig, hen, bunny; farm.ts, garden.ts, eggs.ts, tractor.ts; clay.ts = the soft clay shapes Bear and the animals
+  are made of; Model.repeat() = the same shape hundreds of times, for photographed things like wheat). Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -130,6 +133,9 @@ src/
                      the right and on top (house blocks, crane: seams still fit). Containers inside a toy
                      (truck bed, digger arm) turn as solid parts; `userData.turns` + setData('turn3d') spins the
                      mixer's drum. Live pieces inside Bear's container (swim ring) are worn by the 3D Bear.
+                     `img.setData(AS_3D, name)` = use another 3D model than the picture's own key (each animal's eyes
+                     and mouth lie on its own face; the simpler hay bale that rides on the trailer);
+                     `container.setData(YAW_3D, angle)` = a part inside a toy looks to the side (animal heads).
                      groundShadow.ts = soft shadow under vehicles and Bear. Live pieces can't fade: shrink them.
                      Bear out of the big serving spots is `small: true` (much cheaper, looks the same).
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
@@ -498,7 +504,9 @@ offline packaging, before going native):
    Phase 2 (fire truck, start to finish, with ?3d) built Dec 2026: owner tested it on the iPad 8, "looks and runs great".
    Phase 3 (monster truck, race car, police car + ramp, toy cars, finish line, ducks; all four vehicles
    have view3d 'test'): owner tested on the iPad 8, "Love it".
-   Phase 4 (construction: house, road, pool, playground, all view3d 'test') built Dec 2026: waiting for the
-   owner's iPad test. The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
-   Next: phase 5, the farm (only after the owner's OK).
+   Phase 4 (construction: house, road, pool, playground, all view3d 'test') built Dec 2026: owner said to start
+   the farm.
+   Phase 5 (farm: feed, garden, eggs, tractor, all view3d 'test') built Dec 2026: waiting for the owner's
+   iPad test (busiest moment: Tractor Day's last step, four animals + tractor + loaded trailer). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
+   Next: phase 6, winter (only after the owner's OK).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

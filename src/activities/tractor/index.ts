@@ -20,6 +20,7 @@ registerActivity({
   art: ['farm', 'tractor'],
   entryScene: TRACTOR_DAY.sceneKey,
   voiceLines: TRACTOR_VOICE,
+  view3d: 'test',
   nameVoice: 'tractor.name',
   stickers: TRACTOR_DAY.stickers,
 });

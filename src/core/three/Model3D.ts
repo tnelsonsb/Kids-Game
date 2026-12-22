@@ -39,6 +39,10 @@ export interface Toy {
   whole?: boolean;
 }
 
+/** Data on a picture in a toy: the name of the 3D model to use instead of its own key's. */
+export const AS_3D = 'as3d';
+/** Data on a container in a toy: how far it is turned to the side (radians), like a head looking around. */
+export const YAW_3D = 'yaw3d';
 const MODEL = 'model3d';
 const TOY = 'toy3d';
 

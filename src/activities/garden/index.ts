@@ -20,6 +20,7 @@ registerActivity({
   art: ['farm', 'garden'],
   entryScene: GARDEN.sceneKey,
   voiceLines: GARDEN_VOICE,
+  view3d: 'test',
   nameVoice: 'garden.name',
   stickers: GARDEN.stickers,
 });

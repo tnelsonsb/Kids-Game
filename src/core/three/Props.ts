@@ -23,6 +23,8 @@ interface Pose {
   margin: number;
   distance: number;
   at: [number, number];
+  /** Photo pixels per stage px, for a small thing the game shows bigger than its picture. */
+  sharp?: number;
   /** Drawn slanted instead of turned: the front stays exactly the old picture, and its depth shows to the right and on top. */
   slant?: [number, number];
 }
@@ -87,7 +89,7 @@ export class Props {
         const size = imageSize(key);
         const w = size.width + 2 * pose.margin;
         const h = size.height + 2 * pose.margin;
-        const sharp = w > 1500 ? SHARP_BIG : SHARP;
+        const sharp = pose.sharp ?? (w > 1500 ? SHARP_BIG : SHARP);
         const [pw, ph] = [Math.round(w * sharp), Math.round(h * sharp)];
 
         turn.add(model);

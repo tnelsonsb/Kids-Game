@@ -15,6 +15,8 @@ export interface Photo {
   distance?: number;
   /** Where the model's middle is in the picture (units from the picture's middle). */
   at?: [number, number];
+  /** Photo pixels per stage px (normally 1.3), for a small thing the game shows bigger. */
+  sharp?: number;
   /** Slanted instead of turned: the front (z = 0) stays exactly the old picture; what is behind it shows to the right and on top. */
   slant?: [number, number];
 }

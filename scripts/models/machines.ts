@@ -38,8 +38,8 @@ export function bar(m: Model, look: T.Material, a: N3, b: N3, r: number, seg = 1
   const mid = p.add(e).multiplyScalar(0.5);
   return m.add(rod(r, d.length(), 'y', seg), look, [mid.x, mid.y, mid.z], [turn.x, turn.y, turn.z]);
 }
-const piece = (key: string, x = 0, y = 0) => new Model(key, {}, [x / 100, -y / 100, 0]);
-const spot = (x: number, y: number, z: number): N3 => [x / 100, -y / 100, z];
+export const piece = (key: string, x = 0, y = 0) => new Model(key, {}, [x / 100, -y / 100, 0]);
+export const spot = (x: number, y: number, z: number): N3 => [x / 100, -y / 100, z];
 
 /** A yellow and dark hazard stripe on the near side. */
 function hazard(m: Model, x0: number, y0: number, x1: number, y1: number, z: number, step = 30): void {

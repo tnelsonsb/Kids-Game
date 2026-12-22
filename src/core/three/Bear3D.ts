@@ -70,7 +70,7 @@ const NOSE_Y = -88;
 /** How much of his body shows when he swims (from the top), like the flat Bear. */
 const SWIM_CUT = 0.58;
 /** Hats that exist in 3D. Any other hat is a flat card on his head for now. */
-const HATS_3D: Record<string, string> = { 'construction.hard-hat': 'hard-hat' };
+const HATS_3D: Record<string, string> = { 'construction.hard-hat': 'hard-hat', 'farm.straw-hat': 'straw-hat' };
 
 type V3 = [number, number, number];
 /** Where his paws rest (right paw; the left one mirrors it), which way the palms face, how far he is turned. */
@@ -164,7 +164,7 @@ export class Bear3D implements Bear {
     this.inner.add(body);
     body.traverse((o) => this.part.set(o.name, o));
     this.lickPath = body.userData.lick as V3[];
-    this.get('hard-hat').visible = false;
+    for (const hat of Object.values(HATS_3D)) this.get(hat).visible = false;
 
     this.arms = [-1, 1].map((side) => {
       const k = side < 0 ? 'l' : 'r';

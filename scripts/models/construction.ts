@@ -314,7 +314,7 @@ function decorations(): T.Group[] {
 
 const cloudLook = mat('#ffffff', { rough: 0.95, glow: 0.4, glowColor: '#bfe0ff', name: 'no-shadow-cloud' });
 /** Sky, sun, clouds and hills behind a lot. */
-function outdoors(m: Model): void {
+export function outdoors(m: Model): void {
   m.add(fading(60, 16, '#4fb4f2', '#dff5ff'), mat('#ffffff', { flat: true, fade: true }), [0, 5, -14]);
   // (The pale sky goes on lower down, so no gap shows between the hills.)
   m.add(sheet(60, 14), mat('#dff5ff', { flat: true, name: 'no-shadow-low-sky' }), [0, -9.9, -14.02]);

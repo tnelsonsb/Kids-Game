@@ -1,7 +1,15 @@
 import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
+import { groundShadow } from '../three/groundShadow';
+import { layerFor } from '../three/mode';
+import { AS_3D, setToy, YAW_3D } from '../three/Model3D';
 import { ANIMAL_RIGS, type AnimalKind, type AnimalRig } from './animalRigs';
+
+/** In 3D: turned a little so its side and chest both show; its head turns back to face the child. */
+const BODY_YAW = 0.3;
+/** How wide each one's shadow is (stage px). */
+const SHADOW: Record<AnimalKind, number> = { cow: 430, pig: 380, chicken: 230, bunny: 250 };
 
 /**
  * A FARM ANIMAL (cow, pig, chicken, bunny): a body and a head that moves on its neck,
@@ -26,6 +34,11 @@ export class Animal {
   private talking = 0;
   private timers: Phaser.Time.TimerEvent[] = [];
   private walking = false;
+  /** Where the ground is while it hops (its shadow stays there). */
+  private ground?: number;
+  /** Played in 3D? Then it can't fade: it gets smaller instead. */
+  private readonly solid: boolean;
+  private turn = 0;
 
   constructor(
     private scene: Phaser.Scene,
@@ -49,6 +62,11 @@ export class Animal {
     this.head = scene.add.container(r.neck.x, r.neck.y, [headImg, ...this.eyes, this.mouth]);
     this.container = scene.add.container(x, y, [this.body, this.head]).setDepth(depth).setScale(scale);
     setBaseScale(this.container, scale);
+    this.solid = !!layerFor(scene);
+    setToy(this.container, { yaw: BODY_YAW, pitch: 0.1, side: 1, seat: 0, whole: true });
+    this.eyes.forEach((e, i) => e.setData(AS_3D, `farm.${kind}-eye-${i + 1}`));
+    this.mouth.setData(AS_3D, `farm.${kind}-mouth`);
+    groundShadow(scene, this.container, { width: SHADOW[kind], height: 80, feet: 0 }, () => this.ground);
 
     scene.events.on(Phaser.Scenes.Events.UPDATE, this.update, this);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.destroy());
@@ -130,7 +148,18 @@ export class Animal {
     const c = this.container;
     const y = c.y;
     const b = baseScale(c);
-    this.scene.tweens.add({ targets: c, y: y - height, duration: 170, yoyo: true, ease: 'Sine.easeOut', onComplete: () => c.setY(y) });
+    this.ground ??= y;
+    this.scene.tweens.add({
+      targets: c,
+      y: y - height,
+      duration: 170,
+      yoyo: true,
+      ease: 'Sine.easeOut',
+      onComplete: () => {
+        c.setY(y);
+        this.ground = undefined;
+      },
+    });
     this.scene.tweens.add({ targets: c, scaleY: b.y * 1.06, scaleX: b.x * 0.96, duration: 170, yoyo: true });
     app.audio.playSfx('boing', { volume: 0.5, pitch: 1 + Math.random() * 0.2 });
   }
@@ -183,7 +212,7 @@ export class Animal {
   goIn(door: { x: number; y: number }, ms: number, done?: () => void): void {
     const c = this.container;
     this.walkTo(door.x, door.y, ms, () => {
-      this.scene.tweens.add({ targets: c, alpha: 0, scale: c.scaleY * 0.7, duration: 350, onComplete: () => { c.setVisible(false); done?.(); } });
+      this.scene.tweens.add({ targets: c, alpha: this.solid ? 1 : 0, scale: c.scaleY * (this.solid ? 0.01 : 0.7), duration: 350, onComplete: () => { c.setVisible(false); done?.(); } });
     });
   }
 
@@ -191,7 +220,8 @@ export class Animal {
   comeOut(door: { x: number; y: number }, x: number, y: number, ms: number, done?: () => void): void {
     const c = this.container;
     const b = baseScale(c);
-    c.setPosition(door.x, door.y).setVisible(true).setAlpha(0).setScale(b.x * 0.7, b.y * 0.7);
+    const from = this.solid ? 0.02 : 0.7;
+    c.setPosition(door.x, door.y).setVisible(true).setAlpha(this.solid ? 1 : 0).setScale(b.x * from, b.y * from);
     this.scene.tweens.add({ targets: c, alpha: 1, scaleX: b.x, scaleY: b.y, duration: 320, ease: 'Sine.easeOut' });
     this.scene.time.delayedCall(330, () => this.walkTo(x, y, ms, done));
   }
@@ -215,7 +245,7 @@ export class Animal {
     this.head.angle = Phaser.Math.Linear(this.head.angle, bobA + this.tilt, 0.2);
     const r = this.rig;
     this.head.y = Phaser.Math.Linear(this.head.y, r.neck.y + this.dip + step + Math.sin(t * 2.4) * 2, 0.25);
-    // Eyes look toward what it's watching.
+    // Eyes (and in 3D the whole head) look toward what it's watching.
     const dir = this.container.scaleX < 0 ? -1 : 1;
     let ex = 0;
     let ey = 0;
@@ -225,6 +255,10 @@ export class Animal {
       ex = ((this.look.x - f.x) / d) * 5 * dir;
       ey = ((this.look.y - f.y) / d) * 5;
     }
+    // (It faces the child; with nothing to watch it glances around a little.)
+    const wish = -BODY_YAW + (this.look ? ex * 0.07 : Math.sin(t * 0.7) * 0.09);
+    this.turn = Phaser.Math.Linear(this.turn, wish, 0.12);
+    this.head.setData(YAW_3D, this.turn);
     this.eyes.forEach((e, i) => e.setPosition(r.eyes[i].x + ex, r.eyes[i].y + ey));
   }
 

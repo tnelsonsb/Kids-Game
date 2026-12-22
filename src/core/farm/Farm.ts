@@ -39,7 +39,7 @@ export class Farm {
     readonly recipe: FarmRecipe,
   ) {
     const f = recipe.farm;
-    this.bear = createBear(scene, f.bear.x, f.bear.y);
+    this.bear = createBear(scene, f.bear.x, f.bear.y, { small: true });
     this.bear.container.setScale(f.bear.scale).setDepth(70);
     setBaseScale(this.bear.container, f.bear.scale);
     this.bear.wear(recipe.hat).setPosition(0, -196).setAngle(-4);

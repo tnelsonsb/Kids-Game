@@ -5,7 +5,7 @@ import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
-import { type Model3D, modelOf, type Toy, toyOf } from './Model3D';
+import { AS_3D, type Model3D, modelOf, type Toy, toyOf, YAW_3D } from './Model3D';
 import type { SpeedParts, ThreeLayer } from './mode';
 import { PropModel, Props, rehearsalProps } from './Props';
 
@@ -324,7 +324,9 @@ export class Layer3D implements ThreeLayer {
 
   /** The 3D model that replaces this picture, if it is a live one. */
   private liveOf(obj: Phaser.GameObjects.GameObject): T.Object3D | undefined {
-    return obj instanceof Phaser.GameObjects.Image ? this.props.live.get(obj.texture.key) : undefined;
+    if (!(obj instanceof Phaser.GameObjects.Image)) return undefined;
+    // (One picture may have several 3D versions: the cow's eye and the pig's eye.)
+    return this.props.live.get((obj.data && (obj.getData(AS_3D) as string)) || obj.texture.key);
   }
 
   /** A toy: its pictures' models (and Bear in his seat) as one solid thing; stickers go in front. */
@@ -381,7 +383,7 @@ export class Layer3D implements ThreeLayer {
         }
         part.visible = show;
         part.position.set(o.x / 100, -o.y / 100, 0);
-        part.rotation.z = -o.rotation;
+        part.rotation.set(0, (child.data && (child.getData(YAW_3D) as number)) || 0, -o.rotation);
         part.scale.set(o.scaleX, o.scaleY, o.scaleX);
         this.fillToy(child, part, toy, alpha * o.alpha, flat);
       } else if (this.liveOf(child)) {
