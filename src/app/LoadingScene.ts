@@ -44,7 +44,9 @@ export class LoadingScene extends Phaser.Scene {
     }
     // A 3D game also needs the 3D layer and Bear's model (if that fails, it plays in 2D).
     const target = this.target;
-    void prepare3D(this.game).then((layer) => {
+    void prepare3D(this.game).then(async (layer) => {
+      // (A game whose models can't load still plays: its pictures show as flat cards.)
+      await layer?.prepareGame(game!.art).catch((err) => console.warn('[3d] models not loaded', err));
       layer?.prewarm(this, imagesInGroups(game!.art).map((i) => i.key));
       this.scene.start(target);
     });

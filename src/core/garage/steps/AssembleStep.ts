@@ -3,7 +3,9 @@ import { app } from '../../../app/context';
 import { addArt, setBaseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
 import { sparkleBurst, trailSparkle } from '../../fx/particles';
+import { setToy } from '../../three/Model3D';
 import type { AssemblyPart } from '../types';
+import { VEHICLE_3D } from '../Vehicle';
 import { GarageStep } from './GarageStep';
 
 /**
@@ -101,7 +103,9 @@ export class AssembleStep extends GarageStep {
         else if (p.paint) img.setTint(this.vehicle.color);
         return img;
       });
-      return scene.add.container(0, 0, imgs);
+      const c = scene.add.container(0, 0, imgs);
+      setToy(c, { ...VEHICLE_3D, anchor, ghost: tint !== undefined });
+      return c;
     };
     // The outline: a pale see-through copy, gently pulsing, where the part goes.
     const target = this.targetOf(part);

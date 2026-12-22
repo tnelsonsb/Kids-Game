@@ -48,7 +48,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   (.m4a/.wav/.aac) always win and are never overwritten.
   iPadOS Safari exposes only "super-compact" system voices to web pages (no Enhanced/Premium),
   which is why voice lines ship as generated clips; device TTS is only the last fallback.
-- `npm run make-models`: Bear's 3D model files (scripts/make-bear-model.ts → src/assets/models/*.glb).
+- `npm run make-models`: the 3D model files in src/assets/models/ (never edit those by hand): Bear
+  (scripts/make-bear-model.ts) and the garage (scripts/make-garage-models.ts: one .glb per picture group,
+  from scripts/models/garage.ts = shared things, firetruck.ts = the truck, look.ts = shared materials,
+  tools.ts = shape helpers). Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -109,6 +112,15 @@ src/
                      Bear3D = the 3D Bear: same words as PuppetBear (ui/Bear.ts `Bear`; make him with
                      createBear(), `small: true` in cabs), plus pose('sit' | 'stand' | 'drive').
                      Hats without a 3D model (HATS_3D) are cards on his head.
+                     Props.ts = a game's own models, by picture key, loaded by LoadingScene for the activity's
+                     `art` groups (a group without a .glb stays flat) and freed at the hub. Two kinds:
+                     LIVE (things that turn or change: the truck's pieces, wheels) and PHOTOS (model has
+                     `photo` facts: room, road, lift, cans, bins, stickers, trees, campfire): one picture
+                     is taken of the 3D model while loading and shown as a card, so it costs almost
+                     nothing. Prefer photos. Live ones only show inside a TOY: a container with
+                     setToy() (Model3D.ts), whose pictures stand together as one solid thing turned
+                     toward us (Vehicle.ts VEHICLE_3D; same angles in scripts/models/look.ts). Material
+                     names matter: "paint" and "flash" take the picture's tint, "no-shadow..." throws none.
     voice/VoicePlayer.ts  say(id): name clip (<id>@<name>) → clip → TTS fallback; onSpeaking events
     parental/        ParentLayer (always-on top scene: faint gear, 3 s hold), ParentPanel (DOM
                      gate + settings, parent.css), PlayTimer (session/today minutes, break state
@@ -471,5 +483,8 @@ offline packaging, before going native):
    the 3D Bear driving. First iPad 8 test: about 30 fps, lows of 25, stalls on
    pose changes. Then lightened: every Bear piece is drawn once while loading (Layer3D.rehearse; new
    3D models must be added there), 3D sharpness at most 1.5, fewer triangles and shadow casters.
-   Waiting for the new iPad numbers. Next: phase 2, the fire truck in 3D.
+   After that: 55-60 fps on the iPad 8, no drops; owner OK'd phase 2.
+   Phase 2 (fire truck, start to finish, with ?3d) built Dec 2026: waiting for the owner's iPad test.
+   The hub, stickers, buttons and pointing hand are still 2D. Next: phase 3, the other three vehicles
+   (new: one scripts/models/<vehicle>.ts each + photos of the ramp, toy cars, flag, ducks...).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

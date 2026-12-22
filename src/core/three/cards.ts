@@ -1,5 +1,7 @@
 import Phaser from 'phaser';
 import * as T from 'three';
+import { imageSize } from '../../manifests/images';
+import type { Photo } from './Props';
 
 /**
  * FLAT CARDS: a picture with no 3D model yet stands in the 3D scene as a flat card with
@@ -42,7 +44,11 @@ export class Cards {
   private white: T.DataTexture;
   private local = new T.Matrix4();
 
-  constructor(private renderer: T.WebGLRenderer) {
+  constructor(
+    private renderer: T.WebGLRenderer,
+    /** The photo of a 3D model that replaces this picture, if there is one. */
+    private photoOf: (key: string) => Photo | undefined,
+  ) {
     this.white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
     this.white.needsUpdate = true;
   }
@@ -72,6 +78,18 @@ export class Cards {
       part.set(0, 0, 1, 1);
       (u.tint.value as T.Color).setHex(obj.fillColor, T.LinearSRGBColorSpace);
       alpha *= obj.fillAlpha;
+    } else if (this.photoOf(obj.texture.key)) {
+      const photo = this.photoOf(obj.texture.key)!;
+      const size = imageSize(obj.texture.key);
+      u.map.value = photo.texture;
+      // A photo may stick out a little around the old picture; it is stored upside down.
+      const k = w / size.width;
+      cw = (size.width + 2 * photo.margin) * k;
+      ch = (size.height + 2 * photo.margin) * (h / size.height);
+      x0 = (w - cw) / 2;
+      y0 = (h - ch) / 2;
+      part.set(obj.flipX ? 1 : 0, 1, obj.flipX ? -1 : 1, -1);
+      (u.tint.value as T.Color).setHex(obj.tintTopLeft, T.LinearSRGBColorSpace);
     } else {
       const f = obj.frame;
       const src = f.source;

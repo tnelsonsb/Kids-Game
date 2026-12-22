@@ -17,7 +17,38 @@ export interface Model3D {
   dispose(): void;
 }
 
+/**
+ * A TOY put together from several pictures (a vehicle: body, wheels, ladder, Bear in the
+ * cab). In 3D those stand together as one solid thing, turned a little toward the viewer.
+ */
+export interface Toy {
+  /** How it is turned (radians): toward us, and seen from above. */
+  yaw: number;
+  pitch: number;
+  /** How far in front of its middle its near side is (units). That side stays exactly where the flat picture was. */
+  side: number;
+  /** How far in front of the middle a passenger sits. */
+  seat: number;
+  /** For a loose part: where its middle belongs on the whole toy (stage px), so it lands exactly right. */
+  anchor?: { x: number; y: number };
+  /** Drawn as a pale see-through outline ("this goes here"). */
+  ghost?: boolean;
+  /** Finished enough to have its hidden parts too (the wheels on the far side). */
+  whole?: boolean;
+}
+
 const MODEL = 'model3d';
+const TOY = 'toy3d';
+
+/** In 3D, everything in this container is one toy (no effect in 2D). */
+export function setToy(container: Phaser.GameObjects.Container, toy: Toy): void {
+  container.setData(TOY, toy);
+}
+
+export function toyOf(container: Phaser.GameObjects.GameObject): Toy | undefined {
+  return container.data ? (container.getData(TOY) as Toy | undefined) : undefined;
+}
+
 
 /** Makes `handle` move this model. */
 export function setModel(handle: Phaser.GameObjects.Container, model: Model3D): void {

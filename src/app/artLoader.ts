@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { RENDER_SCALE } from '../core/layout';
+import { release3D } from '../core/three/mode';
 import { imageGroup, isBackground, isSharedImage, resolveImages, type ResolvedImage } from '../manifests/images';
 
 /**
@@ -39,6 +40,7 @@ const PAINTED = /^(cooking\.final|bakery\.|[\w-]+\.layer\.)/;
  * except the groups listed in `keep` (the open world's own pictures).
  */
 export function releaseGameImages(scene: Phaser.Scene, keep: string[] = []): number {
+  release3D();
   let n = 0;
   const kept = new Set(keep);
   for (const img of resolveImages()) {

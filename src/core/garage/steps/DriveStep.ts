@@ -57,6 +57,7 @@ export class DriveStep extends GarageStep {
       onComplete: () => {
         // Its normal size is the road size now (bounces like squash() spring back to it).
         setBaseScale(v.container, DRIVE_SCALE);
+        v.groundY = this.groundY;
         this.seatBear();
       },
     });

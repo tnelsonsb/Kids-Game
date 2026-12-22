@@ -14,7 +14,7 @@
     "voice-list": "node scripts/voice-list.ts",
     "make-voice": "node scripts/make-voice.ts",
     "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts",
-    "make-models": "node scripts/make-bear-model.ts"
+    "make-models": "node scripts/make-bear-model.ts && node scripts/make-garage-models.ts"
   },
   "dependencies": {
     "@capacitor/core": "^9.0.0",

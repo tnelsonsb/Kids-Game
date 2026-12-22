@@ -1,11 +1,13 @@
 import Phaser from 'phaser';
 import * as T from 'three';
+import { imageSize } from '../../manifests/images';
 import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
-import { type Model3D, modelOf } from './Model3D';
+import { type Model3D, modelOf, type Toy, toyOf } from './Model3D';
 import type { SpeedParts, ThreeLayer } from './mode';
+import { PropModel, Props, rehearsalProps } from './Props';
 
 /** From this depth up (tracker, buttons, stickers, the hand), things stay on the front canvas. */
 const FRONT_DEPTH = 600;
@@ -30,7 +32,9 @@ type Steppable = Phaser.GameObjects.GameObject & { _renderSteps: unknown[]; addR
  * frame, just before Phaser draws, this walks through the scene's pictures from back to
  * front and shows each one here instead:
  *   - a container with a model (setModel) → the 3D model, at that place, size and angle
- *   - any other picture or rectangle      → a flat card (cards.ts)
+ *   - a toy (setToy: a vehicle)            → its pictures' 3D models, as one solid thing
+ *   - any other picture or rectangle      → a flat card (cards.ts), which may show a photo
+ *                                           of a 3D model instead (Props.ts)
  * Phaser then skips drawing those, but still uses them for touch.
  *
  * DEPTH: things are placed in the order Phaser would draw them (setDepth, order in a
@@ -48,6 +52,9 @@ export class Layer3D implements ThreeLayer {
   /** Pictures being drawn here this frame (Phaser skips them). */
   private drawn = new WeakSet<object>();
   private hooked = new WeakSet<object>();
+  private props = new Props();
+  private toys = new Map<Phaser.GameObjects.Container, ToyModel>();
+  private propModels = new Map<Phaser.GameObjects.Image, PropModel>();
   private distance = FARTHEST;
   private order = 0;
   private sharpness = Math.min(window.devicePixelRatio || 1, SHARPEST);
@@ -67,7 +74,7 @@ export class Layer3D implements ThreeLayer {
 
   static async create(game: Phaser.Game): Promise<Layer3D> {
     const canvas = document.createElement('canvas');
-    const renderer = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     try {
       await loadBearModels();
     } catch (err) {
@@ -90,7 +97,12 @@ export class Layer3D implements ThreeLayer {
     game.canvas.parentElement!.prepend(canvas);
     // If the iPad takes the graphics memory away, Phaser draws the pictures until it's back.
     canvas.addEventListener('webglcontextlost', () => (this.lost = true));
-    canvas.addEventListener('webglcontextrestored', () => (this.lost = false));
+    canvas.addEventListener('webglcontextrestored', () => {
+      // Everything drawn here ourselves has to be drawn again.
+      this.scene3.environment = this.studioLight();
+      if (this.props.photos.size) this.photograph();
+      this.lost = false;
+    });
 
     renderer.setClearColor('#ffd9a8');
     renderer.toneMapping = T.NeutralToneMapping;
@@ -99,22 +111,12 @@ export class Layer3D implements ThreeLayer {
     renderer.shadowMap.type = T.PCFShadowMap;
     renderer.shadowMap.autoUpdate = false; // only when a model with shadows is showing
     renderer.localClippingEnabled = true; // (Bear in the water)
-    this.cards = new Cards(renderer);
+    this.cards = new Cards(renderer, (key) => this.props.photos.get(key));
 
     // The approved page's light: soft sky, warm sun from the top left, a cool edge from behind.
     const s = this.scene3;
-    s.add(new T.HemisphereLight('#e2f2ff', '#d79a62', 1.35));
-    this.sun = new T.DirectionalLight('#fff0d2', 2.9);
-    // (Always on: switching a light's shadows on or off makes the iPad rebuild every material.)
-    this.sun.castShadow = true;
-    this.sun.shadow.mapSize.set(768, 768);
-    this.sun.shadow.radius = 5;
-    this.sun.shadow.normalBias = 0.03;
-    const rim = new T.DirectionalLight('#d5edff', 1.9);
-    rim.position.set(6, 5, -7);
-    s.add(this.sun, this.sun.target, rim);
     s.environment = this.studioLight();
-    s.environmentIntensity = 0.5;
+    this.sun = this.light(s, 768);
 
     this.camera.rotation.x = -TILT;
     this.camera.add(this.cards.group); // cards always face the camera
@@ -122,6 +124,52 @@ export class Layer3D implements ThreeLayer {
     this.camera.updateMatrixWorld(true);
 
     game.events.on(Phaser.Core.Events.PRE_RENDER, this.frame, this);
+  }
+
+  /** Lights a scene; returns its sun (the light that throws shadows). */
+  private light(s: T.Scene, shadowSize: number): T.DirectionalLight {
+    s.add(new T.HemisphereLight('#e2f2ff', '#d79a62', 1.35));
+    const sun = new T.DirectionalLight('#fff0d2', 2.9);
+    // (Always on: switching a light's shadows on or off makes the iPad rebuild every material.)
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(shadowSize, shadowSize);
+    sun.shadow.radius = 5;
+    sun.shadow.normalBias = 0.03;
+    const rim = new T.DirectionalLight('#d5edff', 1.9);
+    rim.position.set(6, 5, -7);
+    s.add(sun, sun.target, rim);
+    s.environmentIntensity = 0.5;
+    return sun;
+  }
+
+  // --- the game's own models (Props.ts) -------------------------------------------------------
+
+  async prepareGame(groups: string[]): Promise<void> {
+    if (!(await this.props.load(groups))) return;
+    this.photograph();
+    // Draw every live model once, unseen, so nothing has to be prepared during play.
+    const root = rehearsalProps(this.props.live);
+    root.position.set(0, 0, -FOCUS);
+    this.scene3.add(root);
+    await this.renderer.compileAsync(this.scene3, this.camera);
+    this.renderer.shadowMap.needsUpdate = true;
+    this.renderer.render(this.scene3, this.camera);
+    root.removeFromParent();
+  }
+
+  releaseGame(): void {
+    if (this.active) return; // (still playing)
+    this.props.release();
+  }
+
+  /** Take the pictures of the models that only ever show one side. */
+  private photograph(): void {
+    const lit = new T.Scene();
+    lit.environment = this.scene3.environment;
+    const sun = this.light(lit, 2048);
+    this.props.photograph(this.renderer, lit, sun);
+    sun.dispose();
+    this.size = ''; // (the canvas gets its own size back before the next frame)
   }
 
   /** Draw every piece of both Bears once, unseen, so nothing has to be prepared during play. */
@@ -154,7 +202,7 @@ export class Layer3D implements ThreeLayer {
   }
 
   prewarm(scene: Phaser.Scene, keys: string[]): void {
-    for (const key of keys) if (scene.textures.exists(key)) this.cards.prewarm(scene.textures.get(key).source[0]);
+    for (const key of keys) if (scene.textures.exists(key) && !this.props.photos.has(key) && !this.props.live.has(key)) this.cards.prewarm(scene.textures.get(key).source[0]);
   }
 
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear {
@@ -186,6 +234,10 @@ export class Layer3D implements ThreeLayer {
     this.active = undefined;
     this.renderer.domElement.style.display = 'none';
     this.cards.release();
+    for (const p of this.propModels.values()) p.dispose();
+    this.propModels.clear();
+    for (const t of this.toys.values()) t.root.removeFromParent();
+    this.toys.clear();
   }
 
   // --- every frame ----------------------------------------------------------------------------
@@ -204,7 +256,7 @@ export class Layer3D implements ThreeLayer {
       if (((obj as unknown as { depth?: number }).depth ?? 0) < FRONT_DEPTH) this.visit(obj, 1);
     }
     this.cards.end();
-    for (const m of this.models) m.root.visible = this.shown.has(m) && (this.testing?.models ?? true);
+    for (const m of [...this.models, ...this.toys.values()]) m.root.visible = this.shown.has(m) && (this.testing?.models ?? true);
     if (this.testing && !this.testing.canvas3d) {
       this.renderer.domElement.style.display = 'none';
       return;
@@ -222,8 +274,13 @@ export class Layer3D implements ThreeLayer {
     const alpha = parentAlpha * (o.alpha ?? 1);
     if (alpha <= 0) return;
     if (obj instanceof Phaser.GameObjects.Container) {
+      const toy = toyOf(obj);
+      if (toy && obj.list.some((c) => this.liveOf(c))) return this.placeToy(obj, toy, alpha);
       const model = modelOf(obj);
-      if (model) this.placeModel(obj, model, alpha);
+      if (model) {
+        if (model.root.parent !== this.scene3) this.scene3.add(model.root);
+        this.placeModel(obj, model, alpha);
+      }
       for (const child of obj.list) this.visit(child, alpha);
     } else if (obj instanceof Phaser.GameObjects.Image || (obj instanceof Phaser.GameObjects.Rectangle && obj.isFilled)) {
       if (obj.data && obj.getData('hidden3d')) return; // (a handle whose 3D version already shows)
@@ -255,6 +312,80 @@ export class Layer3D implements ThreeLayer {
     model.placed?.(alpha, ++this.order);
     this.shown.add(model);
     this.nearer((model.front * size * this.distance) / FOCUS);
+  }
+
+  /** The 3D model that replaces this picture, if it is a live one. */
+  private liveOf(obj: Phaser.GameObjects.GameObject): T.Object3D | undefined {
+    return obj instanceof Phaser.GameObjects.Image ? this.props.live.get(obj.texture.key) : undefined;
+  }
+
+  /** A toy: its pictures' models (and Bear in his seat) as one solid thing; stickers go in front. */
+  private placeToy(c: Phaser.GameObjects.Container, toy: Toy, alpha: number): void {
+    let model = this.toys.get(c);
+    if (!model) {
+      const root = new T.Group();
+      const inner = new T.Group();
+      root.add(inner);
+      this.scene3.add(root);
+      inner.rotation.set(toy.pitch, toy.yaw, 0);
+      // Keep the near side exactly where the flat picture was (and a loose part where it will land).
+      const a = toy.anchor ?? { x: 0, y: 0 };
+      const near = new T.Vector3(0, 0, toy.side).applyEuler(inner.rotation);
+      const part = new T.Vector3(a.x / 100, -a.y / 100, 0);
+      const turned = part.clone().applyEuler(inner.rotation);
+      inner.position.set(turned.x - part.x - near.x, turned.y - part.y - near.y, 0);
+      model = { root, inner, front: 2.2, back: 2.2, shadows: !!toy.whole, dispose: () => undefined };
+      this.toys.set(c, model);
+      const made = model;
+      c.once(Phaser.GameObjects.Events.DESTROY, () => {
+        made.root.removeFromParent();
+        this.toys.delete(c);
+      });
+    }
+    const { inner } = model;
+    for (const o of inner.children) o.visible = false;
+    const flat: Phaser.GameObjects.GameObject[] = [];
+    for (const child of c.list) {
+      const source = this.liveOf(child);
+      const o = child as Phaser.GameObjects.Image | Phaser.GameObjects.Container;
+      const rider = child instanceof Phaser.GameObjects.Container ? modelOf(child) : undefined;
+      if (!source && !rider) {
+        flat.push(child);
+        continue;
+      }
+      const show = o.visible && o.alpha > 0 && Math.abs(o.scaleX) > 0.002;
+      if (rider) {
+        if (!show) continue;
+        inner.add(rider.root);
+        rider.root.position.set(o.x / 100, -o.y / 100, toy.seat);
+        rider.root.rotation.set(0, 0, -o.rotation);
+        rider.root.scale.set(o.scaleX, o.scaleY, o.scaleX);
+        rider.placed?.(alpha * o.alpha, ++this.order);
+        rider.root.visible = true;
+        this.shown.add(rider);
+        continue;
+      }
+      const img = child as Phaser.GameObjects.Image;
+      let p = this.propModels.get(img);
+      if (!p) {
+        p = new PropModel(source!, !!toy.ghost);
+        this.propModels.set(img, p);
+        inner.add(p.node);
+        img.once(Phaser.GameObjects.Events.DESTROY, () => {
+          this.propModels.get(img)?.dispose();
+          this.propModels.delete(img);
+        });
+      }
+      const k = img.frame.width / imageSize(img.texture.key).width;
+      p.node.visible = show;
+      p.node.position.set(img.x / 100, -img.y / 100, 0);
+      p.node.rotation.z = -img.rotation;
+      p.node.scale.set(img.scaleX * k, img.scaleY * k, img.scaleX * k);
+      p.update(img, !!toy.whole, alpha * img.alpha, ++this.order, !!toy.ghost);
+      this.takeOver(img);
+    }
+    this.placeModel(c, model, alpha);
+    for (const child of flat) this.visit(child, alpha);
   }
 
   private nearer(by: number): void {
@@ -354,4 +485,9 @@ export class Layer3D implements ThreeLayer {
     maker.dispose();
     return tex;
   }
+}
+
+/** A toy in the 3D scene: `root` follows its container, `inner` is turned toward us. */
+interface ToyModel extends Model3D {
+  inner: T.Group;
 }

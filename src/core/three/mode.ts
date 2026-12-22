@@ -40,6 +40,10 @@ export interface ThreeLayer {
   has(scene: Phaser.Scene): boolean;
   /** Hand pictures to the graphics chip ahead of time, so they don't cause a hiccup later. */
   prewarm(scene: Phaser.Scene, keys: string[]): void;
+  /** Load the 3D models of these picture groups, and take the pictures of the ones that never turn. */
+  prepareGame(groups: string[]): Promise<void>;
+  /** Free them again. */
+  releaseGame(): void;
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
   /** For the speed test: leave parts out to see what they cost. undefined = back to normal. */
   tryOut(parts?: SpeedParts): void;
@@ -59,6 +63,11 @@ export function prepare3D(game: Phaser.Game): Promise<ThreeLayer | undefined> {
       return undefined;
     });
   return loading;
+}
+
+/** Back at a hub: free the last game's 3D models. */
+export function release3D(): void {
+  layer?.releaseGame();
 }
 
 /** Turn 3D on for a scene, if the layer is ready. Call before making any pictures. */
