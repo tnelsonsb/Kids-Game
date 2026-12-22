@@ -360,6 +360,34 @@ function makeBear(small: boolean): T.Group {
   }
   add('straw-weave', strawG, 'straw', [0, 0, 0], straw);
   add('straw-band', new T.LatheGeometry([[0.96, 0.05], [1.0, 0.07], [0.965, 0.25], [0.92, 0.27]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'hem', [0, 0, 0], straw);
+
+  // The winter hat: knitted (ribs all round), a fluffy white cuff and a pompom.
+  const wool = node('wool-hat', [0, 2.06, 0.02], head);
+  wool.scale.setScalar(1.1);
+  const ribs = 22, round = small ? ribs * 2 : ribs * 4;
+  const knit = new T.LatheGeometry([[1.03, 0], [1.05, 0.2], [0.99, 0.5], [0.82, 0.82], [0.55, 1.05], [0.25, 1.17], [0, 1.2]].map((p) => new T.Vector2(p[0], p[1])), round);
+  {
+    const p = knit.attributes.position;
+    for (let i = 0; i < p.count; i++) {
+      const [x, z] = [p.getX(i), p.getZ(i)], k = 1 + 0.028 * Math.cos(Math.atan2(z, x) * ribs);
+      p.setXYZ(i, x * k, p.getY(i), z * k);
+    }
+    knit.computeVertexNormals();
+  }
+  add('wool-knit', knit, 'knit', [0, 0, 0], wool);
+  const fluffy = (g: T.BufferGeometry, much: number) => {
+    const p = g.attributes.position, n = g.attributes.normal;
+    for (let i = 0; i < p.count; i++) {
+      const [x, y, z] = [p.getX(i), p.getY(i), p.getZ(i)], k = much * Math.sin(x * 13 + 1) * Math.sin(y * 14 + 2) * Math.sin(z * 12);
+      p.setXYZ(i, x + n.getX(i) * k, y + n.getY(i) * k, z + n.getZ(i) * k);
+    }
+    g.computeVertexNormals();
+    return g;
+  };
+  const cuff = new T.TorusGeometry(1.04, 0.2, small ? 8 : 14, small ? 36 : 72);
+  cuff.rotateX(Math.PI / 2);
+  add('wool-cuff', fluffy(cuff, 0.05), 'wool', [0, 0.06, 0], wool);
+  add('wool-pompom', fluffy(new T.SphereGeometry(0.33, small ? 16 : 30, small ? 12 : 22), 0.05), 'wool', [0, 1.36, 0], wool);
   return root;
 }
 
@@ -367,7 +395,7 @@ mkdirSync('src/assets/models', { recursive: true });
 for (const small of [false, true]) {
   const bear = makeBear(small);
   let tris = 0; // on screen at once: one body (sitting or standing), no hat
-  bear.traverse((o) => { const g = (o as T.Mesh).geometry; if (g && !/stand|^hat|^straw/.test(o.name)) tris += (g.index ? g.index.count : g.attributes.position.count) / 3; });
+  bear.traverse((o) => { const g = (o as T.Mesh).geometry; if (g && !/stand|^hat|^straw|^wool/.test(o.name)) tris += (g.index ? g.index.count : g.attributes.position.count) / 3; });
   const glb = (await new GLTFExporter().parseAsync(bear, { binary: true, onlyVisible: false })) as ArrayBuffer;
   const file = `src/assets/models/bear${small ? '-small' : ''}.glb`;
   writeFileSync(file, Buffer.from(glb));

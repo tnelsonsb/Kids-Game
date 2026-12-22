@@ -15,7 +15,7 @@ export interface ShadowSpot {
  * ground is (stage y); then the shadow stays there, fading, when the thing hops. Without
  * it the shadow simply follows; null = no shadow just now. Does nothing in 2D.
  */
-export function groundShadow(scene: Phaser.Scene, of: Phaser.GameObjects.Container, spot: ShadowSpot, groundY?: () => number | undefined | null): void {
+export function groundShadow(scene: Phaser.Scene, of: Phaser.GameObjects.Container | Phaser.GameObjects.Image, spot: ShadowSpot, groundY?: () => number | undefined | null): void {
   if (!layerFor(scene)) return;
   if (!scene.textures.exists('fx.shadow')) {
     const tex = scene.textures.createCanvas('fx.shadow', 128, 128)!;

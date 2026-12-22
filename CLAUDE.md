@@ -58,7 +58,9 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   machines.ts = the vehicles, construction.ts, road.ts, pool.ts, playground.ts, dirt.ts = heaps and stones), and the farm
   (scripts/make-farm-models.ts [group]: farm, feed, garden, eggs, tractor .glb from scripts/models/ animals.ts =
   cow, pig, hen, bunny; farm.ts, garden.ts, eggs.ts, tractor.ts; clay.ts = the soft clay shapes Bear and the animals
-  are made of; Model.repeat() = the same shape hundreds of times, for photographed things like wheat). Each model carries the key of the picture it replaces ("garage.wheel").
+  are made of; Model.repeat() = the same shape hundreds of times, for photographed things like wheat). The winter world:
+  scripts/make-winter-models.ts [group]: winter, tree, snowman, sledding, lights .glb from scripts/models/ winter.ts (shared:
+  snow, firs, tree, bulb, sled, gift boxes), xmas.ts, snowplay.ts (snowman + sledding), street.ts. Each model carries the key of the picture it replaces ("garage.wheel").
 - `npm run voice-list`: regenerate VOICE_LINES.md (every voice line + the file name to record it as).
   Voice-line files (`manifests/voiceLines.ts`, `activities/*/voice.ts`) must stay import-free
   plain data so this Node script can read them.
@@ -116,6 +118,11 @@ src/
                      comes from draw order, size is corrected so touch spots match. Depth 600 and up
                      (buttons, stickers, hand), particles, graphics and text stay on the Phaser canvas.
                      Pictures repainted during play (Dish, Pan, Canvas) don't work as cards yet.
+                     cards.ts draws neighboring cards in one go (up to 4 different pictures), so a hundred
+                     lights with glows cost about as much as one card.
+                     Trail3D.ts = a line the child draws as something solid (snowy hill, light wire, groove in
+                     the snow): `layerFor(scene)?.makeTrail(scene, look)`, undefined in 2D (then use Canvas).
+                     rollBy(img, dx, dy, r) really turns a ball; setToy() also works on a single picture.
                      Bear3D = the 3D Bear: same words as PuppetBear (ui/Bear.ts `Bear`; make him with
                      createBear(), `small: true` in cabs), plus pose('sit' | 'stand' | 'drive').
                      Hats without a 3D model (HATS_3D) are cards on his head.
@@ -506,7 +513,9 @@ offline packaging, before going native):
    have view3d 'test'): owner tested on the iPad 8, "Love it".
    Phase 4 (construction: house, road, pool, playground, all view3d 'test') built Dec 2026: owner said to start
    the farm.
-   Phase 5 (farm: feed, garden, eggs, tractor, all view3d 'test') built Dec 2026: waiting for the owner's
-   iPad test (busiest moment: Tractor Day's last step, four animals + tractor + loaded trailer). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
-   Next: phase 6, winter (only after the owner's OK).
+   Phase 5 (farm: feed, garden, eggs, tractor, all view3d 'test') built Dec 2026: owner said to
+   start winter.
+   Phase 6 (winter: tree, snowman, sledding, lights, all view3d 'test') built Dec 2026: waiting for the owner's
+   iPad test (busiest moments: the lit Christmas tree, and the light show on the houses). The hub, reward stickers, step icons, buttons and pointing hand are still 2D.
+   Next: phase 7, kitchen (only after the owner's OK).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

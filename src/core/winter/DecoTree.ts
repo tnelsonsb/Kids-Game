@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import type { Buildable } from '../decorate/types';
+import { groundShadow } from '../three/groundShadow';
+import { layerFor, type Trail } from '../three/mode';
 import { Lights } from './Lights';
 import type { Point } from './types';
 
@@ -20,8 +22,9 @@ export class DecoTree implements Buildable {
   readonly image: Phaser.GameObjects.Image;
   /** Its lights (they live inside the tree). */
   readonly lights: Lights;
-  /** The wire the lights hang on (under the bulbs). */
-  readonly wire: Phaser.GameObjects.Graphics;
+  /** The wire the lights hang on (under the bulbs); in 3D a real one. */
+  private wire: Phaser.GameObjects.Graphics;
+  private wire3d?: Trail;
   color = 0xffffff;
   painted = false;
 
@@ -40,6 +43,35 @@ export class DecoTree implements Buildable {
     this.container = scene.add.container(x, y, [this.image, this.wire]).setDepth(depth).setScale(scale);
     setBaseScale(this.container, scale);
     this.lights = new Lights(scene, bulb, colors, this.container);
+    this.wire3d = layerFor(scene)?.makeTrail(scene, 'wire');
+    if (this.wire3d) this.container.add(this.wire3d.container);
+    // (In 3D: its shadow, only while it stands.)
+    groundShadow(scene, this.container, { width: 420, height: 90, feet: 0 }, () => (Math.abs(this.container.angle) < 2 ? undefined : null));
+  }
+
+  /** A piece of wire from one light to the next (own units), drooping a little between them. */
+  string(from: Point, to: Point): void {
+    const k = 1 / Math.abs(this.container.scaleX);
+    const mx = (from.x + to.x) / 2;
+    const my = (from.y + to.y) / 2 + 14 * k;
+    const pts = [from];
+    for (let t = 0.25; t <= 1.001; t += 0.25) {
+      const a = (1 - t) * (1 - t);
+      const b = 2 * (1 - t) * t;
+      const c = t * t;
+      pts.push({ x: a * from.x + b * mx + c * to.x, y: a * from.y + b * my + c * to.y });
+    }
+    if (this.wire3d) {
+      this.wire3d.lift();
+      pts.forEach((p) => this.wire3d!.draw(p.x, p.y, 3 * k));
+      return;
+    }
+    const w = this.wire;
+    w.lineStyle(5 * k, 0x2b4a2b, 1);
+    w.beginPath();
+    w.moveTo(from.x, from.y);
+    pts.slice(1).forEach((p) => w.lineTo(p.x, p.y));
+    w.strokePath();
   }
 
   /** The picture's height in the tree's own units. */

@@ -4,7 +4,11 @@ import { addArt, setBaseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
 import { puff, sparkleBurst } from '../../fx/particles';
 import { DESIGN } from '../../layout';
+import { groundShadow } from '../../three/groundShadow';
+import { layerFor, type Trail } from '../../three/mode';
+import { rollBy, setToy } from '../../three/Model3D';
 import { Canvas } from '../../studio/Canvas';
+import { SNOW_3D } from '../Snowman';
 import type { Point, RollStepConfig } from '../types';
 import { DEPTH } from '../Winter';
 import { WinterStep } from './WinterStep';
@@ -23,7 +27,9 @@ const TAP_ROLL = 240;
  * Three snowballs, biggest first: a snowman!
  */
 export class RollStep extends WinterStep<RollStepConfig> {
-  private tracks!: Canvas;
+  /** The tracks in the snow: painted, or in 3D a real groove. */
+  private tracks?: Canvas;
+  private groove?: Trail;
   private ball?: Phaser.GameObjects.Image;
   private index = 0;
   private rolled = 0;
@@ -33,8 +39,10 @@ export class RollStep extends WinterStep<RollStepConfig> {
 
   start(): void {
     const { scene, cfg } = this;
-    this.tracks = new Canvas(scene, DESIGN.cx, DESIGN.cy, DESIGN.width, DESIGN.height, 1).setDepth(DEPTH.thing - 5);
-    this.onCleanup(() => this.tracks.destroy());
+    this.groove = layerFor(scene)?.makeTrail(scene, 'track');
+    if (this.groove) this.groove.container.setDepth(DEPTH.thing - 5);
+    else this.tracks = new Canvas(scene, DESIGN.cx, DESIGN.cy, DESIGN.width, DESIGN.height, 1).setDepth(DEPTH.thing - 5);
+    this.onCleanup(() => (this.groove ?? this.tracks)?.destroy());
     app.voice.say(cfg.voice.intro, { interrupt: false });
     this.newBall();
 
@@ -68,6 +76,9 @@ export class RollStep extends WinterStep<RollStepConfig> {
     const ball = addArt(scene, at.x, at.y, cfg.ball).setDepth(DEPTH.thing + 10);
     this.ball = ball;
     this.setSize(START);
+    setToy(ball, SNOW_3D);
+    this.groove?.lift();
+    groundShadow(scene, ball, { width: ball.width * 1.05, height: ball.width * 0.3, feet: ball.width * 0.46 }, () => (this.ball === ball && !this.busy ? undefined : null));
     popIn(scene, ball, 100);
     puff(scene, at.x, at.y + 30, 0xffffff, 10);
     app.audio.playSfx('pop');
@@ -118,8 +129,13 @@ export class RollStep extends WinterStep<RollStepConfig> {
     if (d < 1) return;
     // A track of packed snow under it.
     const ground = { x: b.x, y: b.y + r * 0.7 };
-    Canvas.along(ground, { x, y: y + r * 0.7 }, 10, (tx, ty) => this.tracks.dot(tx, ty, r * 0.55, this.cfg.track, 0.35, 'soft'));
-    b.angle += ((x - b.x) / r) * (180 / Math.PI);
+    if (this.groove) {
+      this.groove.draw(x, y + r * 0.7, r * 0.55);
+      rollBy(b, x - b.x, y - b.y, r);
+    } else {
+      Canvas.along(ground, { x, y: y + r * 0.7 }, 10, (tx, ty) => this.tracks?.dot(tx, ty, r * 0.55, this.cfg.track, 0.35, 'soft'));
+      b.angle += ((x - b.x) / r) * (180 / Math.PI);
+    }
     b.setPosition(x, y);
     this.rolled += d;
     const grown = Math.min(1, this.rolled / this.cfg.rollDistance);
@@ -146,11 +162,16 @@ export class RollStep extends WinterStep<RollStepConfig> {
     app.audio.playSfx('sparkle');
     const size = this.target;
     // (Up and over, onto the stack.)
-    scene.tweens.add({ targets: b, x: spot.x, duration: 700, ease: 'Sine.easeInOut' });
+    let was = b.x;
+    const rolling = () => {
+      if (this.groove) rollBy(b, b.x - was, 0, size / 2);
+      was = b.x;
+    };
+    scene.tweens.add({ targets: b, x: spot.x, duration: 700, ease: 'Sine.easeInOut', onUpdate: rolling });
     scene.tweens.add({
       targets: b,
       y: { from: b.y, to: spot.y },
-      angle: b.angle + (spot.x > b.x ? 200 : -200),
+      angle: this.groove ? 0 : b.angle + (spot.x > b.x ? 200 : -200),
       duration: 700,
       ease: this.index === 0 ? 'Sine.easeInOut' : 'Back.easeOut',
       onComplete: () => {

@@ -18,6 +18,7 @@ registerActivity({
   color: 0xff9a3d,
   scenes: [SleddingScene],
   art: ['winter', 'sledding'],
+  view3d: 'test',
   entryScene: SLEDDING.sceneKey,
   voiceLines: SLEDDING_VOICE,
   nameVoice: 'sledding.name',

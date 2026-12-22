@@ -82,23 +82,7 @@ export class LightsStep extends WinterStep<LightsStepConfig> {
     }
     this.run = 0;
     const l = tree.toLocal(pt.x, pt.y);
-    if (this.prev) {
-      const w = tree.wire;
-      const k = 1 / Math.abs(tree.container.scaleX);
-      w.lineStyle(5 * k, 0x2b4a2b, 1);
-      // (A little droop between the two lights.)
-      const mx = (this.prev.x + l.x) / 2;
-      const my = (this.prev.y + l.y) / 2 + 14 * k;
-      w.beginPath();
-      w.moveTo(this.prev.x, this.prev.y);
-      for (let t = 0.25; t <= 1.001; t += 0.25) {
-        const a = (1 - t) * (1 - t);
-        const b = 2 * (1 - t) * t;
-        const c = t * t;
-        w.lineTo(a * this.prev.x + b * mx + c * l.x, a * this.prev.y + b * my + c * l.y);
-      }
-      w.strokePath();
-    }
+    if (this.prev) tree.string(this.prev, l);
     this.prev = l;
     tree.lights.add(l.x, l.y, Phaser.Math.Between(-12, 12));
     this.count++;

@@ -3,6 +3,8 @@ import { app } from '../../../app/context';
 import { addArt, setBaseScale } from '../../art';
 import { popIn, squash } from '../../fx/juice';
 import { sparkleBurst } from '../../fx/particles';
+import { layerFor } from '../../three/mode';
+import { AS_3D } from '../../three/Model3D';
 import type { HousesStepConfig, Point } from '../types';
 import { addGlow } from '../Lights';
 import { DEPTH, type House } from '../Winter';
@@ -78,13 +80,17 @@ export class HousesStep extends WinterStep<HousesStepConfig> {
     // The windows glow.
     const after = pts.length * POP_MS;
     scene.time.delayedCall(after, () => {
+      // (In 3D the house has real windows: it changes to the same house with its lamps on.)
+      const solid = !!layerFor(scene);
+      if (solid) h.img.setData(AS_3D, `${h.spec.key}-lit`);
       h.spec.windows.forEach((w) => {
         const tl = this.at(h, { x: w.x, y: w.y });
         const br = this.at(h, { x: w.x + w.w, y: w.y + w.h });
         const glowW = scene.add
           .rectangle((tl.x + br.x) / 2, (tl.y + br.y) / 2, br.x - tl.x, br.y - tl.y, 0xffd66b)
           .setDepth(DEPTH.street + 1)
-          .setAlpha(0);
+          .setAlpha(0)
+          .setVisible(!solid);
         const halo = addGlow(scene, glowW.x, glowW.y, (br.x - tl.x) * 3, 0xffc24d).setDepth(DEPTH.street + 2).setAlpha(0);
         scene.tweens.add({ targets: glowW, alpha: 0.95, duration: 500 });
         scene.tweens.add({ targets: halo, alpha: 0.35, duration: 500 });

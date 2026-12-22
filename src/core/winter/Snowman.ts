@@ -1,10 +1,15 @@
 import type Phaser from 'phaser';
 import { addArt, baseScale, setBaseScale } from '../art';
 import type { Buildable } from '../decorate/types';
+import { groundShadow } from '../three/groundShadow';
+import { setToy } from '../three/Model3D';
 import type { Point } from './types';
 
 /** How much each snowball sinks into the one below (part of its own size). */
 const SINK = 0.16;
+
+/** In 3D: a snowball is a real ball; the things stuck on go in front of it. */
+export const SNOW_3D = { yaw: 0, pitch: 0, side: 0, seat: 0, front: 1.6, whole: true };
 
 /**
  * THE SNOWMAN: a stack of snowballs in a container whose (0, 0) is the bottom of the
@@ -24,6 +29,7 @@ export class Snowman implements Buildable {
   ) {
     this.container = scene.add.container(base.x, base.y).setDepth(depth);
     setBaseScale(this.container, 1);
+    setToy(this.container, SNOW_3D);
   }
 
   /** Where the next snowball of size `size` (stage px across) sits, on the stage. */
@@ -36,6 +42,7 @@ export class Snowman implements Buildable {
 
   /** A rolled snowball joins the stack (it should already be at its nextSpot()). */
   addBall(img: Phaser.GameObjects.Image, size: number): void {
+    if (!this.balls.length) groundShadow(this.scene, this.container, { width: size * 1.15, height: 80, feet: 0 }, () => this.base.y);
     const spot = this.nextSpot(size);
     const local = { x: 0, y: spot.y - this.base.y };
     this.container.add(img);

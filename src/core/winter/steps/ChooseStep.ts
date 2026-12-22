@@ -3,6 +3,7 @@ import { app } from '../../../app/context';
 import { addArt, baseScale, setBaseScale } from '../../art';
 import { idleWiggle, popIn, wobble } from '../../fx/juice';
 import { puff, sparkleBurst } from '../../fx/particles';
+import { groundShadow } from '../../three/groundShadow';
 import type { ChooseStepConfig } from '../types';
 import { DEPTH } from '../Winter';
 import { WinterStep } from './WinterStep';
@@ -27,6 +28,7 @@ export class ChooseStep extends WinterStep<ChooseStepConfig> {
       setBaseScale(img, s);
       popIn(scene, img, 150 + i * 120);
       this.onCleanup(idleWiggle(scene, img, 1600, 4200));
+      groundShadow(scene, img, { width: img.width * 0.8, height: img.width * 0.17, feet: 0 });
       this.trees.push(img);
     });
     this.onCleanup(() => this.trees.forEach((tr) => tr.destroy()));

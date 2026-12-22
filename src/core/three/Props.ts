@@ -23,6 +23,8 @@ interface Pose {
   margin: number;
   distance: number;
   at: [number, number];
+  /** The picture's size (stage px), for a photo that isn't a picture of the 2D game (a house lit up). */
+  size?: [number, number];
   /** Photo pixels per stage px, for a small thing the game shows bigger than its picture. */
   sharp?: number;
   /** Drawn slanted instead of turned: the front stays exactly the old picture, and its depth shows to the right and on top. */
@@ -86,7 +88,7 @@ export class Props {
       for (const model of models) {
         const key = model.userData.key as string;
         const pose = model.userData.photo as Pose;
-        const size = imageSize(key);
+        const size = pose.size ? { width: pose.size[0], height: pose.size[1] } : imageSize(key);
         const w = size.width + 2 * pose.margin;
         const h = size.height + 2 * pose.margin;
         const sharp = pose.sharp ?? (w > 1500 ? SHARP_BIG : SHARP);

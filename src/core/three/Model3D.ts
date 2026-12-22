@@ -12,6 +12,8 @@ export interface Model3D {
   readonly back: number;
   /** Casts live shadows on itself (only for a big model). */
   readonly shadows: boolean;
+  /** Always squarely facing us, like a picture (a line being drawn), so it stays exactly under the finger. */
+  readonly facing?: boolean;
   /** Called every frame after it is placed: `alpha` = the handle's see-through-ness, `order` = its turn, back to front. */
   placed?(alpha: number, order: number): void;
   dispose(): void;
@@ -39,15 +41,31 @@ export interface Toy {
   whole?: boolean;
 }
 
-/** Data on a picture in a toy: the name of the 3D model to use instead of its own key's. */
+/** Data on a picture: the name of the 3D model (or photo) to use instead of its own key's. */
 export const AS_3D = 'as3d';
 /** Data on a container in a toy: how far it is turned to the side (radians), like a head looking around. */
 export const YAW_3D = 'yaw3d';
+/** Data on a picture that rolls: how it has turned so far (see rollBy). */
+export const ROLL_3D = 'roll3d';
 const MODEL = 'model3d';
 const TOY = 'toy3d';
 
-/** In 3D, everything in this container is one toy (no effect in 2D). */
-export function setToy(container: Phaser.GameObjects.Container, toy: Toy): void {
+/**
+ * A ball rolls this far over the ground (stage px; down = toward us). It really turns that
+ * way, on top of how it has turned before (so its lumps move and the light stays put).
+ */
+export function rollBy(img: Phaser.GameObjects.Image, dx: number, dy: number, radius: number): void {
+  const far = Math.hypot(dx, dy);
+  if (far < 0.01) return;
+  const [w0, x0, y0, z0] = (img.getData(ROLL_3D) as number[] | undefined) ?? [1, 0, 0, 0];
+  const half = far / radius / 2;
+  const s = Math.sin(half) / far;
+  const [w, x, z] = [Math.cos(half), dy * s, -dx * s];
+  img.setData(ROLL_3D, [w * w0 - x * x0 - z * z0, w * x0 + x * w0 - z * y0, w * y0 - x * z0 + z * x0, w * z0 + x * y0 + z * w0]);
+}
+
+/** In 3D, everything in this container is one toy (no effect in 2D). A single picture can be one too. */
+export function setToy(container: Phaser.GameObjects.Container | Phaser.GameObjects.Image, toy: Toy): void {
   container.setData(TOY, toy);
 }
 

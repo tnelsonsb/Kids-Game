@@ -101,5 +101,11 @@ export function place(key: string, lineY: number) {
     const z = ((Yp - q) * D) / (s * D - q * c);
     return [((x - 1000) / 100) * ((D - z * c) / D), h, z];
   };
-  return { m, wall, floor };
+  /** A spot in the sky or on the far hills: `z` = how far behind the wall (minus). */
+  const far = (x: number, y: number, z: number): N3 => {
+    const q = up(y);
+    const h = (q * (D - z * c) - D * Yp + D * z * s) / (D * c + q * s);
+    return [((x - 1000) / 100) * ((D - h * s - z * c) / D), h, z];
+  };
+  return { m, wall, floor, far };
 }

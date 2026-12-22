@@ -5,9 +5,10 @@ import { DESIGN, RENDER_SCALE } from '../layout';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
-import { AS_3D, type Model3D, modelOf, type Toy, toyOf, YAW_3D } from './Model3D';
-import type { SpeedParts, ThreeLayer } from './mode';
+import { AS_3D, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
+import type { SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
 import { PropModel, Props, rehearsalProps } from './Props';
+import { rehearsalTrails, Trail3D } from './Trail3D';
 
 /** From this depth up (tracker, buttons, stickers, the hand), things stay on the front canvas. */
 const FRONT_DEPTH = 600;
@@ -53,7 +54,7 @@ export class Layer3D implements ThreeLayer {
   private drawn = new WeakSet<object>();
   private hooked = new WeakSet<object>();
   private props = new Props();
-  private toys = new Map<Phaser.GameObjects.Container, ToyModel>();
+  private toys = new Map<Handle, ToyModel>();
   private propModels = new Map<Phaser.GameObjects.Image, PropModel>();
   /** Containers inside a toy (the dump truck's bed, the digger's bucket). */
   private parts = new WeakMap<Phaser.GameObjects.Container, T.Group>();
@@ -151,6 +152,7 @@ export class Layer3D implements ThreeLayer {
     this.photograph();
     // Draw every live model once, unseen, so nothing has to be prepared during play.
     const root = rehearsalProps(this.props.live);
+    root.add(rehearsalTrails());
     root.position.set(0, 0, -FOCUS);
     this.scene3.add(root);
     await this.renderer.compileAsync(this.scene3, this.camera);
@@ -217,6 +219,10 @@ export class Layer3D implements ThreeLayer {
       bear.model.dispose();
     });
     return bear;
+  }
+
+  makeTrail(scene: Phaser.Scene, look: TrailLook): Trail {
+    return new Trail3D(scene, look);
   }
 
   tryOut(parts?: SpeedParts): void {
@@ -291,6 +297,14 @@ export class Layer3D implements ThreeLayer {
       }
     } else if (obj instanceof Phaser.GameObjects.Image || (obj instanceof Phaser.GameObjects.Rectangle && obj.isFilled)) {
       if (obj.data && obj.getData('hidden3d')) return; // (a handle whose 3D version already shows)
+      const toy = toyOf(obj);
+      if (toy && this.liveOf(obj)) {
+        // One picture that is a real 3D thing all by itself (the rolling snowball).
+        const model = this.toyModel(obj, toy);
+        this.placeLive(obj as Phaser.GameObjects.Image, model.inner, true, true, alpha, false, true);
+        this.placeModel(obj, model, alpha);
+        return;
+      }
       this.nearer(CARD_STEP);
       const w = obj.getWorldTransformMatrix();
       const k = this.distance / FOCUS / UNIT;
@@ -302,7 +316,7 @@ export class Layer3D implements ThreeLayer {
     }
   }
 
-  private placeModel(handle: Phaser.GameObjects.Container, model: Model3D, alpha: number): void {
+  private placeModel(handle: Handle, model: Model3D, alpha: number): void {
     const w = handle.getWorldTransformMatrix();
     const mirrored = w.a * w.d - w.b * w.c < 0 ? -1 : 1; // (a car facing left)
     const sx = Math.hypot(w.a, w.b);
@@ -314,7 +328,7 @@ export class Layer3D implements ThreeLayer {
     this.p.set(((w.tx - DESIGN.cx) / UNIT) * k, ((DESIGN.cy - w.ty) / UNIT) * k, -this.distance);
     const root = model.root;
     root.position.copy(this.camera.localToWorld(this.p));
-    root.rotation.set(0, 0, -Math.atan2(w.b * mirrored, w.a * mirrored));
+    root.rotation.set(model.facing ? -TILT : 0, 0, -Math.atan2(w.b * mirrored, w.a * mirrored));
     root.scale.set(sx * k * mirrored, sy * k, size * k);
     root.updateMatrixWorld(true);
     model.placed?.(alpha, ++this.order);
@@ -331,6 +345,16 @@ export class Layer3D implements ThreeLayer {
 
   /** A toy: its pictures' models (and Bear in his seat) as one solid thing; stickers go in front. */
   private placeToy(c: Phaser.GameObjects.Container, toy: Toy, alpha: number): void {
+    const model = this.toyModel(c, toy);
+    for (const o of model.inner.children) o.visible = false;
+    const flat: Phaser.GameObjects.GameObject[] = [];
+    this.fillToy(c, model.inner, toy, alpha, flat);
+    this.placeModel(c, model, alpha);
+    for (const child of flat) this.visit(child, alpha);
+  }
+
+  /** The 3D stand-in for a toy (made the first time). */
+  private toyModel(c: Handle, toy: Toy): ToyModel {
     let model = this.toys.get(c);
     if (!model) {
       const root = new T.Group();
@@ -352,11 +376,7 @@ export class Layer3D implements ThreeLayer {
         this.toys.delete(c);
       });
     }
-    for (const o of model.inner.children) o.visible = false;
-    const flat: Phaser.GameObjects.GameObject[] = [];
-    this.fillToy(c, model.inner, toy, alpha, flat);
-    this.placeModel(c, model, alpha);
-    for (const child of flat) this.visit(child, alpha);
+    return model;
   }
 
   /** Puts a container's pictures into a toy; a container inside it (a tipping bed) moves as one part. */
@@ -393,7 +413,7 @@ export class Layer3D implements ThreeLayer {
   }
 
   /** One picture's live model, standing in a toy (or worn by Bear). */
-  private placeLive(img: Phaser.GameObjects.Image, into: T.Object3D, show: boolean, whole: boolean, alpha: number, ghost = false): void {
+  private placeLive(img: Phaser.GameObjects.Image, into: T.Object3D, show: boolean, whole: boolean, alpha: number, ghost = false, alone = false): void {
     const source = this.liveOf(img)!;
     let p = this.propModels.get(img);
     if (p && p.source !== source) {
@@ -409,13 +429,18 @@ export class Layer3D implements ThreeLayer {
       }
       p = new PropModel(source, ghost);
       this.propModels.set(img, p);
-      into.add(p.node);
     }
+    if (p.node.parent !== into) into.add(p.node); // (new, or it moved: the snowball joins the snowman)
     const k = img.frame.width / imageSize(img.texture.key).width;
     p.node.visible = show;
-    p.node.position.set(img.x / 100, -img.y / 100, 0);
-    p.node.rotation.z = -img.rotation;
-    p.node.scale.set(img.scaleX * k, img.scaleY * k, img.scaleX * k);
+    if (alone) p.node.scale.setScalar(k); // (its toy already has its place and size)
+    else {
+      p.node.position.set(img.x / 100, -img.y / 100, 0);
+      p.node.rotation.z = -img.rotation;
+      p.node.scale.set(img.scaleX * k, img.scaleY * k, img.scaleX * k);
+    }
+    const roll = img.getData(ROLL_3D) as number[] | undefined;
+    if (roll) p.node.quaternion.set(roll[1], roll[2], roll[3], roll[0]);
     p.update(img, whole, alpha * img.alpha, ++this.order, ghost);
     this.takeOver(img);
   }
@@ -518,6 +543,9 @@ export class Layer3D implements ThreeLayer {
     return tex;
   }
 }
+
+/** What the game moves on the stage. */
+type Handle = Phaser.GameObjects.Container | Phaser.GameObjects.Image | Phaser.GameObjects.Rectangle;
 
 /** A toy in the 3D scene: `root` follows its container, `inner` is turned toward us. */
 interface ToyModel extends Model3D {

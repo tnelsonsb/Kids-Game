@@ -18,6 +18,7 @@ registerActivity({
   color: 0x2f8a3e,
   scenes: [TreeScene],
   art: ['winter', 'tree'],
+  view3d: 'test',
   entryScene: TREE.sceneKey,
   voiceLines: TREE_VOICE,
   nameVoice: 'tree.name',

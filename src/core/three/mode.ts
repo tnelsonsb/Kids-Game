@@ -33,6 +33,19 @@ export interface SpeedParts {
   sharpness: number;
 }
 
+/** snow = the sledding hill, wire = what Christmas lights hang on, track = a groove pressed into the snow. */
+export type TrailLook = 'snow' | 'wire' | 'track';
+/** A line that grows while the child draws, as something solid (see Trail3D.ts). */
+export interface Trail {
+  /** Fade or layer it with this (it starts at the stage's (0, 0), so points are stage px). */
+  readonly container: Phaser.GameObjects.Container;
+  /** The line goes on to here (the first point after lift() begins a new one). `radius` = half as wide as. */
+  draw(x: number, y: number, radius: number): void;
+  lift(): void;
+  clear(): void;
+  destroy(): void;
+}
+
 /** What the rest of the game may ask of the 3D layer (see Layer3D.ts). */
 export interface ThreeLayer {
   /** This scene's pictures are drawn by the 3D layer from now until it shuts down. */
@@ -45,6 +58,7 @@ export interface ThreeLayer {
   /** Free them again. */
   releaseGame(): void;
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
+  makeTrail(scene: Phaser.Scene, look: TrailLook): Trail;
   /** For the speed test: leave parts out to see what they cost. undefined = back to normal. */
   tryOut(parts?: SpeedParts): void;
   stats(): { triangles: number; sharpness: number; textures: number };

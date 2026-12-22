@@ -2,6 +2,9 @@ import Phaser from 'phaser';
 import { addArt, setBaseScale } from '../art';
 import { popIn } from '../fx/juice';
 import { DESIGN, RENDER_SCALE, VIEW_EDGE } from '../layout';
+import { bearShadow } from '../construction/bearMoves';
+import { layerFor } from '../three/mode';
+import { AS_3D, setToy } from '../three/Model3D';
 import { type Bear, createBear } from '../ui/Bear';
 import { DecoTree } from './DecoTree';
 import { Lights } from './Lights';
@@ -10,6 +13,11 @@ import type { HouseSpec, Point, WinterRecipe } from './types';
 
 /** Depths: the snowman / tree, things on the street, Bear, the falling snow. */
 export const DEPTH = { dark: 90, thing: 100, street: 120, lights: 200, bear: 300, sled: 310, snow: 450 };
+
+/** In 3D: how the sled Bear rides is turned toward us. */
+const SLED_3D = { yaw: -0.24, pitch: 0.16, side: 0.5, seat: 0, front: 1.5 };
+/** In 3D: Bear stands on the ground when his middle is below this (stage y), so he has a shadow. */
+const ON_GROUND = 900;
 
 /** Bear's sled: the sled picture with Bear sitting in it (his legs hidden behind its front). */
 export class Sled {
@@ -22,6 +30,13 @@ export class Sled {
     setBaseScale(this.container, 1);
     // (His feet are about 215 of his own units below his middle: they rest just inside the seat.)
     bear.container.setPosition(-20, -this.image.displayHeight * 0.5 - 215 * bearScale).setScale(bearScale);
+    if (layerFor(scene)) {
+      // In 3D it's a real sled: Bear sits on top of its seat, turned the way it slides.
+      this.image.setData(AS_3D, 'winter.sled-ride');
+      setToy(this.container, SLED_3D);
+      bear.pose('drive');
+      bear.container.setPosition(-25, -98 - 202 * bearScale);
+    }
     setBaseScale(bear.container, bearScale);
   }
 }
@@ -57,7 +72,8 @@ export class Winter {
     readonly recipe: WinterRecipe,
   ) {
     const b = recipe.bear;
-    this.bear = createBear(scene, b.x, b.y);
+    this.bear = createBear(scene, b.x, b.y, { small: true, pose: 'stand' });
+    bearShadow(scene, this.bear, ON_GROUND);
     this.bear.container.setScale(b.scale).setDepth(DEPTH.bear);
     setBaseScale(this.bear.container, b.scale);
     this.bear.wear(recipe.hat).setPosition(0, -200).setAngle(-6);

@@ -5,6 +5,7 @@ import { popIn } from '../../fx/juice';
 import { puff, sparkleBurst } from '../../fx/particles';
 import { DESIGN } from '../../layout';
 import { Canvas } from '../../studio/Canvas';
+import { layerFor, type Trail } from '../../three/mode';
 import type { Point, SledStepConfig } from '../types';
 import { DEPTH } from '../Winter';
 import { WinterStep } from './WinterStep';
@@ -20,7 +21,9 @@ const HILL = { r: 34, edge: 0xa9c8e8, snow: 0xffffff, speed: 0.75 };
  * the sled zips back for another go. A tap makes Bear bounce in his sled.
  */
 export class SledStep extends WinterStep<SledStepConfig> {
-  private canvas!: Canvas;
+  /** The hill: painted, or in 3D a real roll of snow. */
+  private canvas?: Canvas;
+  private snow?: Trail;
   private points: Point[] = [];
   private tail: Point[] = [];
   private drawing = false;
@@ -30,8 +33,10 @@ export class SledStep extends WinterStep<SledStepConfig> {
 
   start(): void {
     const { scene, cfg } = this;
-    this.canvas = new Canvas(scene, DESIGN.cx, DESIGN.cy, DESIGN.width, DESIGN.height, 1).setDepth(DEPTH.thing);
-    this.onCleanup(() => this.canvas.destroy());
+    this.snow = layerFor(scene)?.makeTrail(scene, 'snow');
+    if (this.snow) this.snow.container.setDepth(DEPTH.thing);
+    else this.canvas = new Canvas(scene, DESIGN.cx, DESIGN.cy, DESIGN.width, DESIGN.height, 1).setDepth(DEPTH.thing);
+    this.onCleanup(() => (this.snow ?? this.canvas)?.destroy());
     app.voice.say(cfg.voice.intro, { interrupt: false });
 
     this.onInput('pointerdown', (p: Phaser.Input.Pointer) => {
@@ -45,7 +50,8 @@ export class SledStep extends WinterStep<SledStepConfig> {
     });
     this.onInput('pointermove', (p: Phaser.Input.Pointer) => {
       if (!this.drawing || !p.isDown) return;
-      const pt = this.canvas.clamp(this.stagePoint(p));
+      const at = this.stagePoint(p);
+      const pt = { x: Phaser.Math.Clamp(at.x, 0, DESIGN.width), y: Phaser.Math.Clamp(at.y, 0, DESIGN.height) };
       const last = this.points[this.points.length - 1];
       if (Phaser.Math.Distance.BetweenPoints(pt, last) < 6) return;
       this.ink(last, pt);
@@ -72,12 +78,15 @@ export class SledStep extends WinterStep<SledStepConfig> {
   /** The hill as it's drawn: a band of white snow with a pale blue edge. */
   private ink(a: Point, b: Point): void {
     const c = this.canvas;
-    const fresh: Point[] = a === b ? [a] : [];
-    Canvas.along(a, b, 8, (x, y) => fresh.push({ x, y }));
-    fresh.forEach((q) => c.dot(q.x, q.y + 6, HILL.r + 6, HILL.edge, 1, 'round'));
-    this.tail.push(...fresh);
-    this.tail.forEach((q) => c.dot(q.x, q.y, HILL.r, HILL.snow, 1, 'round'));
-    this.tail.splice(0, Math.max(0, this.tail.length - 8));
+    this.snow?.draw(b.x, b.y, HILL.r);
+    if (c) {
+      const fresh: Point[] = a === b ? [a] : [];
+      Canvas.along(a, b, 8, (x, y) => fresh.push({ x, y }));
+      fresh.forEach((q) => c.dot(q.x, q.y + 6, HILL.r + 6, HILL.edge, 1, 'round'));
+      this.tail.push(...fresh);
+      this.tail.forEach((q) => c.dot(q.x, q.y, HILL.r, HILL.snow, 1, 'round'));
+      this.tail.splice(0, Math.max(0, this.tail.length - 8));
+    }
     const now = this.scene.time.now;
     if (now - this.lastSound > 130 && a !== b) {
       this.lastSound = now;
@@ -92,14 +101,14 @@ export class SledStep extends WinterStep<SledStepConfig> {
   }
 
   private wipe(delay = 0): void {
-    const img = this.canvas.image;
+    const img = this.snow?.container ?? this.canvas!.image;
     this.scene.tweens.add({
       targets: img,
       alpha: 0,
       delay,
       duration: 450,
       onComplete: () => {
-        this.canvas.clear();
+        (this.snow ?? this.canvas)?.clear();
         img.setAlpha(1);
       },
     });

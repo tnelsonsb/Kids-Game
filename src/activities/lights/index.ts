@@ -18,6 +18,7 @@ registerActivity({
   color: 0x5b6aa8,
   scenes: [LightsScene],
   art: ['winter', 'lights'],
+  view3d: 'test',
   entryScene: LIGHTS.sceneKey,
   voiceLines: LIGHTS_VOICE,
   nameVoice: 'lights.name',
