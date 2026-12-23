@@ -90,8 +90,10 @@ const server = await createServer({
           }
           if (url.pathname === '/__save') {
             const [group, name] = url.searchParams.get('key')!.split('.');
-            mkdirSync(path.join(OUT, group), { recursive: true });
-            writeFileSync(path.join(OUT, group, `${name}.webp`), body);
+            // (The app icon isn't part of the game: npm run icons takes it from art/icon/.)
+            const file = group === 'icon' ? path.join(ROOT, 'art/icon', `${name}.png`) : path.join(OUT, group, `${name}.webp`);
+            mkdirSync(path.dirname(file), { recursive: true });
+            writeFileSync(file, body);
             saved++;
           } else if (url.pathname === '/__say') {
             failed = true;

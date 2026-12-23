@@ -15,7 +15,7 @@ import { Bear3D, loadBearModels } from '../../src/core/three/Bear3D';
 import { lightUp, setTone, studioLight } from '../../src/core/three/light';
 import { type Pose, strikePose } from '../../src/core/three/Props';
 import { imageSize } from '../../src/manifests/images';
-import { type Thing, type Tile, TILES } from './list';
+import { ICONS, type Thing, type Tile, TILES } from './list';
 
 /** Takes the pictures of the menu tiles (list.ts): little 3D scenes in a thick frame, in the game's own light. */
 
@@ -97,10 +97,12 @@ async function vehicle(t: Thing): Promise<T.Object3D> {
   const recipe = RECIPES[t.car!];
   if (recipe) {
     for (const p of [...recipe.frame, ...recipe.parts.flatMap((q) => q.pieces)]) { const o = await model(p.key); dress(o, p.paint ? t.color : undefined); put(g, o, p.at); }
-    const b = await bear('drive');
-    b.position.set(recipe.driver.at.x / 100, -recipe.driver.at.y / 100, -0.2);
-    b.scale.setScalar(recipe.driver.scale);
-    g.add(b);
+    if (!t.empty) {
+      const b = await bear('drive');
+      b.position.set(recipe.driver.at.x / 100, -recipe.driver.at.y / 100, -0.2);
+      b.scale.setScalar(recipe.driver.scale);
+      g.add(b);
+    }
   } else if (t.car === 'excavator') {
     for (const k of ['interior', 'body', 'glass'] as const) { const o = await model(`construction.exc-${k}`); dress(o); put(g, o, EXC[k]); }
     const [a, b] = [-0.95, 0.95];
@@ -113,6 +115,14 @@ async function vehicle(t: Thing): Promise<T.Object3D> {
     b3.position.set(EXC.driver.x / 100, -EXC.driver.y / 100, -0.1);
     b3.scale.setScalar(0.24);
     g.add(b3);
+  } else if (t.car === 'train') {
+    // (Where everything is: src/core/city/Train.ts.)
+    for (const k of ['engine-back', 'engine']) { const o = await model(`train.${k}`); dress(o); put(g, o, { x: 0, y: -155 }); }
+    for (const [x, k] of [[-134, 0.94], [-24, 0.94], [84, 0.64], [156, 0.64]]) { const o = await model('train.wheel'); dress(o); put(g, o, { x, y: -50 * k }, k); }
+    const b = await bear('drive', 'train.cap');
+    b.position.set(-1.24, 1.4, -0.12);
+    b.scale.setScalar(0.25);
+    g.add(b);
   } else if (t.car === 'garbage-truck') {
     const box = new T.Group();
     box.position.set(GARBAGE.hinge.x / 100, -GARBAGE.hinge.y / 100, 0);
@@ -307,7 +317,38 @@ async function makePlace(key: string, scale: number): Promise<HTMLCanvasElement>
   return out;
 }
 
+/** The app icon: things on a plain sky, right to the edges. */
+async function makeIcon(key: string): Promise<HTMLCanvasElement> {
+  const { wall, things } = ICONS[key];
+  const { renderer, light } = studio();
+  const scene = new T.Scene();
+  scene.environment = light;
+  const sun = lightUp(scene, 4096);
+  sun.position.set(-4, 7.5, 8);
+  sun.shadow.radius = 7;
+  sun.shadow.intensity = 0.55;
+  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 26 });
+  for (const t of things) scene.add(await thing(t));
+  const camera = new T.PerspectiveCamera(T.MathUtils.radToDeg(2 * Math.atan(1.7 / 16)), 1, 1, 60);
+  camera.position.z = 16;
+  renderer.setSize(2048, 2048, false);
+  renderer.render(scene, camera);
+  const out = document.createElement('canvas');
+  out.width = out.height = 1024;
+  const c = out.getContext('2d')!;
+  const fade = c.createLinearGradient(0, 0, 0, 1024);
+  fade.addColorStop(0, wall[0]);
+  fade.addColorStop(1, wall[1]);
+  c.fillStyle = fade;
+  c.fillRect(0, 0, 1024, 1024);
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(renderer.domElement, 0, 0, 1024, 1024);
+  sun.dispose();
+  return out;
+}
+
 export async function makeScene(key: string, scale: number): Promise<HTMLCanvasElement> {
+  if (ICONS[key]) return makeIcon(key);
   if (!TILES[key]) return makePlace(key, scale);
   const tile = TILES[key];
   const { renderer, light } = studio();

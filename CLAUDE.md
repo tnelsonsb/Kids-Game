@@ -70,7 +70,9 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 
   build number = run number; secrets + setup in TESTFLIGHT.md). The owner has no Mac.
 
-- `npm run icons`: regenerate home-screen icons from `art/icon.svg` (also the iOS app icon, RGB with
+- `npm run icons`: regenerate home-screen icons from the 3D picture art/icon/<ICON>.png (ICON is set in
+
+  scripts/make-icons.mjs; the pictures come from ICONS in scripts/pictures/list.ts, `npm run make-pictures -- icon.`; also the iOS app icon, RGB with
 
   no alpha as Apple requires, and the launch screen in ios/App/App/Assets.xcassets).
 
@@ -142,6 +144,9 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 
   plain data so this Node script can read them.
 
+- `npm run play-all [-- worlds]`: plays every game to its sticker with random taps, from the offline copy with the server switched
+  off (after `npm run build`). `npm run store-shots`: App Store pictures of home, train and plane into art/store/. Both drive an
+  invisible Edge through scripts/play/browser.ts; run one at a time, they are heavy.
 - `npm run typecheck`
 
 
@@ -1063,7 +1068,9 @@ offline packaging, before going native):
    (the town picture: saves 11 MB in every city game).
    Phase 5 (TRAIN YARD) built Dec 2026, not yet on the iPad: photos 51 MB, about 170 draw calls at most.
    Phase 6 (AIRPORT, the last of the four city games) built Dec 2026, not yet on the iPad: photos 40 MB, about 100 draw
-   calls. Next: phase 7 (icon, launch screen, home layout, store text, screenshots), after the owner's OK.
+   calls.
+   Phase 7 (icon = Bear behind the fire truck in 3D, launch screen, the name "Theo's Game" everywhere, store text, screenshots, all
+   30 games played offline on the PC) built Dec 2026, not yet on the iPad. Next, the owner's decision: iPad test, merge into main, TestFlight.
    The owner holds the next TestFlight build until there is more to test.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

@@ -2,7 +2,7 @@
   "name": "kids-kitchen",
   "private": true,
   "version": "0.1.0",
-  "description": "A toddler-friendly cooking game for iPad, starting with pizza.",
+  "description": "Theo's Game: a gentle play-and-make game for toddlers on iPad.",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -15,7 +15,9 @@
     "make-voice": "node scripts/make-voice.ts",
     "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts",
     "make-models": "node scripts/make-bear-model.ts && node scripts/make-garage-models.ts && node scripts/make-construction-models.ts && node scripts/make-farm-models.ts && node scripts/make-winter-models.ts && node scripts/make-kitchen-models.ts && node scripts/make-city-models.ts && node scripts/make-menu-models.ts",
-    "make-pictures": "node scripts/make-pictures.ts"
+    "make-pictures": "node scripts/make-pictures.ts",
+    "play-all": "node scripts/play/play-all.ts",
+    "store-shots": "node scripts/play/store-shots.ts"
   },
   "dependencies": {
     "@capacitor/core": "^9.0.0",

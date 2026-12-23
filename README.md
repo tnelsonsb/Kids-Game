@@ -1,8 +1,8 @@
-# Kids Kitchen 🍕
+# Theo's Game 🐻
 
 A play-and-make game for little ones (ages 2–5), made for iPad. The home screen has
-"worlds": the **Kitchen** (pizza, rainbow pizza, cupcakes, smoothies, pancakes, sandwiches) and the **Garage**
-(a car builder: fire truck, monster truck, race car, police car). It works offline and has no ads, tracking or internet use
+seven "worlds" with 30 games: the **Kitchen**, the **Garage** (build a vehicle), the **Building Site**, the **Farm**,
+the **Art Studio**, **Bear City** (garbage truck, fire rescue, train yard, airport) and **Winter**. It works offline and has no ads, tracking or internet use
 during play.
 
 ## Run it on your PC and play on the iPad (same Wi-Fi)
@@ -75,7 +75,7 @@ records .m4a.
 | `npm run dev` | Play-test server for the iPad over Wi-Fi |
 | `npm run build` | Make the final version in `dist/` |
 | `npm run preview` | Try the final version (with offline support) on this PC |
-| `npm run icons` | Rebuild the home-screen icons from `art/icon.svg` |
+| `npm run icons` | Rebuild the home-screen icons from the 3D picture in `art/icon/` |
 | `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox and the ElevenLabs key in `.env`) |
 | `npm run draw-art` | Shade all the flat drawings and redraw the chef and bear puppets (see [ASSETS.md](ASSETS.md)) |
 | `npm run voice-list` | Refresh VOICE_LINES.md (what to record, and which you've done) |

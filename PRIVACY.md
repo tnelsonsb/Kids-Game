@@ -2,8 +2,8 @@
 
 _Last updated: December 3, 2026_
 
-Theo's Game is a play-and-make game for young children (cooking, building cars, building a
-house). On the web it is also called Kids Kitchen. It is designed to collect **nothing**.
+Theo's Game is a play-and-make game for young children (cooking, building cars, looking
+after animals, drawing and more). It is designed to collect **nothing**.
 
 ## What we collect
 **Nothing.** Theo's Game does not collect, store, send or share any personal information,

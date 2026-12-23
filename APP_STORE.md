@@ -26,7 +26,7 @@ rules, all met) and PRIVACY.md.
 | App name (store) | theos game | Registered in App Store Connect as "theos game" (Apple refused "Theo's Game"). It can be edited before submitting (App Information → Name), e.g. to "Theos Game" if Apple accepts it. |
 | Name under the icon | Theo's Game | `appName` in capacitor.config.ts; can change any time. |
 | Price | Free | Kids Category apps can be free or paid; no in-app purchases. |
-| App icon | pizza + fire truck + crane (art/icon.svg) | One picture from each world. |
+| App icon | Bear behind the fire truck, in 3D (art/icon/fire-truck.png) | Two others are ready: `hard-hat` and `train` in art/icon/. To switch: change `ICON` in scripts/make-icons.mjs, then `npm run icons`. |
 
 ## Store listing (draft)
 **Subtitle** (30 max): Cook, build and play
@@ -34,12 +34,12 @@ rules, all met) and PRIVACY.md.
 **Age rating questionnaire**: answer "None" to everything → 4+.
 
 **Promotional text** (170 max):
-Make a pizza, build a fire truck, help Bear build a house! A gentle play-and-make game for
-little hands: no reading, no ads, nothing to buy.
+New: Bear City! Drive the train, fly the plane, rescue a kitten and sort the trash. A gentle
+play-and-make game for little hands: no reading, no ads.
 
 **Description**:
 Little chefs and builders, welcome! Theo's Game is a calm, cheerful play-and-make game for
-children aged 2 to 5.
+children aged 2 to 5, with 30 little games in seven worlds.
 
 THE KITCHEN: stretch pizza dough, swirl the sauce and add toppings. Bake cupcakes, flip
 pancakes, build a sandwich, blend a fruit smoothie. Then serve it all to a very hungry Bear.
@@ -48,7 +48,18 @@ THE GARAGE: put together a fire truck, a monster truck, a race car or a police c
 any color, stick on fun extras, then take it for a drive.
 
 THE BUILDING SITE: dig with the excavator, fill the dump truck, mix and pour cement, lift
-walls and a roof with the crane, then watch Bear move into his new house.
+walls and a roof with the crane, then watch Bear move into his new house. Build a playground,
+a road and a swimming pool, too.
+
+THE FARM: feed the animals, grow a garden, hunt for eggs and spend a day on the tractor.
+
+THE ART STUDIO: draw with crayons and sparkles, color a picture, scratch off a surprise, and
+watch your drawings come to life.
+
+BEAR CITY: drive the garbage truck and sort what's inside. Rescue a kitten with the fire truck.
+Hook up a train and take the animals for a ride. Pack the bags and fly a plane to catch stars.
+
+WINTER: decorate a Christmas tree, build a snowman, go sledding and light up the houses.
 
 MADE FOR LITTLE ONES
 • No reading needed: a friendly voice and a pointing hand show the way
@@ -62,8 +73,12 @@ MADE FOR PARENTS
 • A parents' area behind a grown-up gate: sound, voice, the child's name, and an optional
   play-time limit with a sleepy goodnight screen
 
+**What's New** (only asked for an update of an app that's already in the store; also handy as the TestFlight note):
+Welcome to Bear City! Four new games: Garbage Truck, Fire Rescue, Train Yard and Airport. Plus a
+new look for the app icon, and the music and voice now start by themselves when the app opens.
+
 **Keywords** (100 max, commas, no spaces needed):
-toddler,preschool,cooking,pizza,trucks,construction,builder,kids games,2 year old,3 year old,4
+toddler,preschool,cooking,trucks,train,airplane,farm,construction,coloring,garbage truck,snowman
 
 **Support URL**: https://github.com/tnelsonsb/Kids-Game/issues
 **Privacy Policy URL**: https://tnelsonsb.github.io/Kids-Game/privacy.html
@@ -80,8 +95,8 @@ Data collection: **No, we do not collect data from this app.** Result: "Data Not
 - Real gameplay only, no words over them aimed at kids. Ideas: pizza toppings, Bear eating,
   painting the fire truck, the crane lifting the roof, the sticker book.
 - **Ready to upload:** `art/store/ipad/` (2752 x 2064) and `art/store/iphone/` (2868 x 1320), real
-  gameplay of the 3D version, in the order they are numbered. Use them only once 3D is switched on
-  in the app: Apple wants the pictures to match what people get.
+  gameplay of the 3D version, in the order they are numbered (10 each, the most Apple allows).
+  `npm run store-shots` makes 1, 5 and 8 again.
 
 ## Notes for Apple's reviewer (App Review Information)
 > Theo's Game is a no-text play-and-make game for ages 2 to 5. There is no login, no network

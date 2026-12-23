@@ -66,9 +66,9 @@ export default defineConfig(({ mode }) => ({
       filename: 'sw.js',
       includeAssets: ['icons/*.png'],
       manifest: {
-        name: 'Kids Kitchen',
-        short_name: 'Kitchen',
-        description: 'A cooking game for little chefs.',
+        name: "Theo's Game",
+        short_name: "Theo's Game",
+        description: 'A gentle play-and-make game for little hands.',
         start_url: './',
         scope: './',
         display: 'fullscreen',

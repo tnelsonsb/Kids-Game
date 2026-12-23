@@ -9,7 +9,7 @@ interface Job { key: string; kind: 'relief' | 'scene'; svg?: string; scale: numb
 const say = (text: string) => fetch('/__say', { method: 'POST', body: text });
 
 async function save(key: string, canvas: HTMLCanvasElement): Promise<void> {
-  const blob = await new Promise<Blob>((ok) => canvas.toBlob((b) => ok(b!), 'image/webp', 0.9));
+  const blob = await new Promise<Blob>((ok) => canvas.toBlob((b) => ok(b!), key.startsWith('icon.') ? 'image/png' : 'image/webp', 0.9));
   await fetch(`/__save?key=${key}`, { method: 'POST', body: blob });
 }
 

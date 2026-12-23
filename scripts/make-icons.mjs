@@ -1,25 +1,48 @@
-// Turns art/icon.svg into the PNG icons the iPad home screen needs.
+// Turns one 3D picture (art/icon/<name>.png, made by `npm run make-pictures -- icon.`) into every icon:
+// the app's, the website's, and the launch screen.
 // Run with:  npm run icons
 import { Resvg } from '@resvg/resvg-js';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const svg = readFileSync('art/icon.svg', 'utf8');
+/** The chosen picture. The others in art/icon/ are 'hard-hat' and 'train': change the name and run this again. */
+const ICON = 'fire-truck';
+const photo = readFileSync(`art/icon/${ICON}.png`).toString('base64');
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><image width="1024" height="1024" href="data:image/png;base64,${photo}"/></svg>`;
 mkdirSync('public/icons', { recursive: true });
 
-function render(size, file, padding = 0) {
-  // "Maskable" icons get extra margin so Android/iOS can crop them into shapes.
-  const source = padding
-    ? `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#bfe6ff"/><g transform="translate(${padding} ${padding}) scale(${(1024 - padding * 2) / 1024})">${svg}</g></svg>`
-    : svg;
-  const png = new Resvg(source, { fitTo: { mode: 'width', value: size } }).render().asPng();
-  writeFileSync(`public/icons/${file}`, png);
+/** The picture made smaller: every new dot is the average of all the old dots it covers (stays smooth). */
+function smaller(size) {
+  const from = new Resvg(svg, { fitTo: { mode: 'width', value: 1024 } }).render();
+  const old = from.pixels;
+  const k = 1024 / size;
+  const pixels = Buffer.alloc(size * size * 4, 255);
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const sum = [0, 0, 0];
+      let all = 0;
+      for (let v = Math.floor(y * k); v < (y + 1) * k; v++) {
+        const high = Math.min(v + 1, (y + 1) * k) - Math.max(v, y * k);
+        for (let u = Math.floor(x * k); u < (x + 1) * k; u++) {
+          const part = high * (Math.min(u + 1, (x + 1) * k) - Math.max(u, x * k));
+          for (let c = 0; c < 3; c++) sum[c] += old[(v * 1024 + u) * 4 + c] * part;
+          all += part;
+        }
+      }
+      for (let c = 0; c < 3; c++) pixels[(y * size + x) * 4 + c] = Math.round(sum[c] / all);
+    }
+  }
+  return { width: size, height: size, pixels };
+}
+
+function render(size, file) {
+  writeFileSync(`public/icons/${file}`, rgbPng(smaller(size)));
   console.log('wrote', file);
 }
 
 render(180, 'icon-180.png'); // iPad/iPhone home screen
 render(192, 'icon-192.png');
 render(512, 'icon-512.png');
-render(512, 'icon-maskable-512.png', 110);
+render(512, 'icon-maskable-512.png'); // (the one Android cuts into shapes: the sky and truck reach the edges, Bear's face stays inside)
 
 // ---------------------------------------------------------------------------
 // The App Store app's pictures (Capacitor project in ios/). Apple refuses an app

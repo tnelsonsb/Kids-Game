@@ -6,7 +6,9 @@ export interface Thing {
   /** A 3D model by its key... */
   key?: string;
   /** ...or a whole vehicle, or an animal, or Bear. */
-  car?: 'fire-truck' | 'monster-truck' | 'race-car' | 'police-car' | 'tractor' | 'roller' | 'excavator' | 'dump-truck' | 'garbage-truck';
+  car?: 'fire-truck' | 'monster-truck' | 'race-car' | 'police-car' | 'tractor' | 'roller' | 'excavator' | 'dump-truck' | 'garbage-truck' | 'train';
+  /** Nobody at the wheel (the big Bear is somewhere else in the picture). */
+  empty?: boolean;
   animal?: 'cow' | 'pig' | 'chicken' | 'bunny';
   bear?: 'sit' | 'stand' | 'drive';
   snowman?: boolean;
@@ -98,9 +100,19 @@ export const TILES: Record<string, Tile> = {
   'ui.tile-lights': { frame: '#5a64c8', wall: NIGHT, floor: '#c9d6f5', stars: STARS, things: [{ key: 'lights.house-3-lit', x: 0, y: G, z: -0.28, deep: 0.3, h: 2.25, yaw: 0.2, pitch: 0.04 }, { key: 'lights.wreath', x: 0.92, y: G + 0.55, z: 0.7, hang: true, h: 0.7 }] },
 };
 
+/**
+ * THE APP ICON and two others to choose from: 1024 x 1024, no frame, right to the edges (Apple rounds the
+ * corners). Saved as art/icon/<name>.png; `npm run icons` turns the chosen one into every icon.
+ */
+export const ICONS: Record<string, Pick<Tile, 'wall' | 'things'>> = {
+  'icon.fire-truck': { wall: ['#4db4f5', '#bfe8ff'], things: [{ bear: 'stand', x: 0, y: -2.24, z: 0, h: 3.76 }, { car: 'fire-truck', empty: true, x: 0.02, y: -2.3, z: 2.2, w: 2.95, color: '#ff4d4d' }] },
+  'icon.hard-hat': { wall: ['#4db4f5', '#bfe8ff'], things: [{ bear: 'stand', hat: 'construction.hard-hat', x: 0, y: -2.5, z: 0, h: 4.05 }] },
+  'icon.train': { wall: ['#4db4f5', '#bfe8ff'], things: [{ car: 'train', x: 2.32, y: -4.35, z: 0, w: 10.4, yaw: -0.12, pitch: 0.05 }] },
+};
+
 /** Whole places, the paper and the frame: a photo of one 3D model, at this many dots per stage px. */
 const BACKDROPS = ['bg.home', 'bg.night', 'bg.kitchen', 'garage.bg-room', 'construction.bg-site', 'farm.bg-farm', 'winter.bg-snow', 'city.bg-city', 'studio.bg-studio', 'magic.bg-meadow', 'magic.bg-night'];
 const PLACES = { ...Object.fromEntries(BACKDROPS.map((k) => [k, 1])), 'scratch.bg-space': 1.2, 'scratch.bg-sea': 1.2, 'scratch.bg-sky': 1.2, 'studio.paper': 1, 'studio.frame': 1.2 };
 
 /** Every picture scenes.ts makes, and how many dots per stage px (left out = the usual). */
-export const SCENES: Record<string, number | undefined> = { ...Object.fromEntries(Object.keys(TILES).map((k) => [k, undefined])), ...PLACES };
+export const SCENES: Record<string, number | undefined> = { ...Object.fromEntries(Object.keys(TILES).map((k) => [k, undefined])), ...PLACES, ...Object.fromEntries(Object.keys(ICONS).map((k) => [k, 1])) };
