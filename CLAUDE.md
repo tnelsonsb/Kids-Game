@@ -1031,10 +1031,10 @@ offline packaging, before going native):
    Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
    again if not, or always after 20 s away. The website still needs the first tap.
    Phase 2 (Bear City world, city engine, GARBAGE TRUCK; Fire Rescue, Train Yard, Airport are "coming soon" tiles) built
-   Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). The words still play
-   in the device's backup voice: the owner approves them first, then Phase 3 records them (paid).
-   Phase 3 (words): all lines are written, waiting for the owner's OK in Docs/CITY_WORDS.md (made by
-   `node scripts/city-words.ts` from the voice.ts files). fire-rescue/, train-yard/ and airport/ hold ONLY a voice.ts
+   Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
+   Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
+   still has to listen (`node scripts/city-words.ts --listen` makes the page). The ElevenLabs key is only in the
+   Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder. fire-rescue/, train-yard/ and airport/ hold ONLY a voice.ts
    so far: use those ids when building the games.
    The owner holds the next TestFlight build until there is more to test.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

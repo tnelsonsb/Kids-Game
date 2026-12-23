@@ -1,6 +1,7 @@
 // Writes Docs/CITY_WORDS.md: every Bear City voice line on one page, for the owner to read
 // and approve before the recordings are bought. Run: node scripts/city-words.ts
-import { writeFileSync } from 'node:fs';
+// Add --listen for a page that plays every recording (tools/voicegen/samples/city-listen.html, stays on this PC).
+import { readFileSync, writeFileSync } from 'node:fs';
 import { clipLines, voiceGroups } from './voiceSources.ts';
 
 const GAMES = ['Garbage truck', 'Fire rescue', 'Train yard', 'Airport'];
@@ -32,3 +33,20 @@ ${clips} clips, about ${letters} letters. Lines side by side are different ways 
 (Made by scripts/city-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 ${body}`);
 console.log(`${clips} clips, ${letters} letters`);
+
+if (process.argv.includes('--listen')) {
+  const esc = (t: string) => t.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+  let html = '';
+  for (const p of parts) {
+    html += `<h2>${esc(p.title)}</h2>`;
+    for (const [id, text] of Object.entries(clipLines(p.lines))) {
+      const mp3 = readFileSync(`src/assets/voice/${id}.mp3`).toString('base64');
+      html += `<section><p>${esc(text)}</p><audio controls preload="none" src="data:audio/mpeg;base64,${mp3}"></audio><code>${id}</code></section>`;
+    }
+  }
+  writeFileSync('tools/voicegen/samples/city-listen.html', `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Bear City voice</title>
+<style>body{font:18px system-ui;max-width:760px;margin:24px auto;padding:0 16px;background:#fff8ec;color:#4a2c1d}section{background:#fff;border-radius:12px;padding:12px 16px;margin:10px 0}p{margin:0 0 8px}audio{width:100%}code{font-size:13px;opacity:.6}button{font:inherit;padding:10px 18px;border-radius:12px;border:0;background:#4c9a56;color:#fff;position:sticky;top:8px}.on{outline:4px solid #4c9a56}</style>
+<h1>Bear City voice: ${clips} clips</h1><p>Tap one, or play them all in a row. Note the small name under any line you want recorded again.</p><button>Play all from here</button>${html}
+<script>const a=[...document.querySelectorAll('audio')];let row=false,at=0;a.forEach((x,i)=>{x.onplay=()=>{a.forEach(y=>y!==x&&y.pause());at=i;document.querySelectorAll('.on').forEach(e=>e.classList.remove('on'));x.parentElement.classList.add('on')};x.onended=()=>{if(row&&a[i+1]){a[i+1].play();a[i+1].parentElement.scrollIntoView({block:'center',behavior:'smooth'})}}});const b=document.querySelector('button');b.onclick=()=>{row=!row;b.textContent=row?'Stop':'Play all from here';row?a[at].play():a[at].pause()}</script></html>`);
+  console.log('Listen: tools/voicegen/samples/city-listen.html');
+}
