@@ -56,6 +56,8 @@ only uses them on GitHub's Mac. Never paste them into a chat, an issue or a file
 ## Part 2: make a build (every time you want a new version on the iPad)
 1. github.com → the repo → **Actions** → **iPad app → TestFlight** (left side) →
    **Run workflow** → **Run workflow**.
+   If a build waits 15 minutes and then fails without running any step, GitHub had no free
+   Mac: run it again with **Which Mac builds the app** set to **Intel**.
 2. It takes about 10-20 minutes. Green tick = uploaded. Red cross = tell Claude, it can read
    the error log.
 3. Apple then checks the build for 5-15 minutes. You get an email when it's ready.

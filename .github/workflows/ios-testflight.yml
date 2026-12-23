@@ -12,6 +12,16 @@ name: iPad app → TestFlight
 
 on:
   workflow_dispatch:
+    inputs:
+      # GitHub sometimes runs out of free Apple-chip Macs: the build then waits 15 minutes and
+      # fails without running a step. The Intel Macs are a separate group with the same Xcode.
+      mac:
+        description: Which Mac builds the app
+        type: choice
+        default: Normal
+        options:
+          - Normal
+          - Intel
 
 permissions:
   contents: read
@@ -22,7 +32,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: ${{ inputs.mac == 'Intel' && 'macos-26-intel' || 'macos-latest' }}
     timeout-minutes: 45
     env:
       KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
