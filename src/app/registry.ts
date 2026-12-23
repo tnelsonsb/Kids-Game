@@ -64,13 +64,15 @@ export interface ActivityDefinition {
    * pizza's oven and plate). Shared pictures (ui, chef, bear, stickers) are always there.
    */
   art: string[];
+  /** Single pictures it borrows from other groups ("farm.cow-head"), so the whole group needn't load. */
+  pictures?: string[];
   /** Voice line said when its hub tile is tapped (e.g. "Pizza!"). */
   nameVoice?: string;
   /** Every sticker this activity can award (image keys), for the sticker book. */
   stickers?: string[];
   /** Played in 3D? Left out = always 2D; 'test' = only with ?3d in the address; 'on' = always. */
   view3d?: View3D;
-  /** Which 3D model files it needs (src/assets/models), if not simply its `art` groups. */
+  /** Which 3D model files it needs (src/assets/models), if not simply its `art` groups ("farm#cow|pig" = only those of the farm). */
   models?: string[];
   /** Hidden from the hub (e.g. test/dev activities). */
   hidden?: boolean;

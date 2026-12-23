@@ -78,14 +78,23 @@ export class Props {
   readonly photos = new Map<string, Photo>();
   private groups = new Map<string, T.Object3D>();
 
-  /** Loads these groups' models (skips what's there, drops the rest). Returns the new ones. */
+  /**
+   * Loads these groups' models (skips what's there, drops the rest). Returns the new ones.
+   * "farm#cow|pig" = only those models of the group whose names start with cow or pig: the
+   * train borrows the animals without the whole farmyard.
+   */
   async load(groups: string[]): Promise<string[]> {
     this.keep(groups);
-    const want = [...new Set([...ALWAYS, ...groups])].filter((g) => FILES[g] && !this.groups.has(g));
+    const want = [...new Set([...ALWAYS, ...groups])].filter((g) => FILES[g.split('#')[0]] && !this.groups.has(g));
     const loader = new GLTFLoader();
-    const files = await Promise.all(want.map((g) => loader.loadAsync(FILES[g])));
+    const files = await Promise.all(want.map((g) => loader.loadAsync(FILES[g.split('#')[0]])));
     files.forEach((file, i) => {
       this.groups.set(want[i], file.scene);
+      const [group, names] = want[i].split('#');
+      if (names) {
+        const wanted = new RegExp(`^${group}\\.(${names})`);
+        for (const o of [...file.scene.children]) dropUnwanted(o, wanted);
+      }
       // (Collect first: the list changes when models are taken out.)
       const found: T.Object3D[] = [];
       file.scene.traverse((o) => o.userData.key && !o.userData.whole && !o.userData.turns && found.push(o));
@@ -161,6 +170,15 @@ export class Props {
       });
     }
   }
+}
+
+/** Takes out (and frees) the models whose keys don't match. */
+function dropUnwanted(o: T.Object3D, wanted: RegExp): void {
+  const key = o.userData.key as string | undefined;
+  if (key === undefined) return [...o.children].forEach((c) => dropUnwanted(c, wanted));
+  if (wanted.test(key)) return;
+  o.removeFromParent();
+  o.traverse((m) => m instanceof T.Mesh && m.geometry.dispose());
 }
 
 /** The pale outline that shows where a part goes: one even see-through color. */

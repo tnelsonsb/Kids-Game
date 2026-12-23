@@ -24,6 +24,7 @@ import './eggs';
 import './tractor';
 import './garbage-truck';
 import './fire-rescue';
+import './train-yard';
 import './doodle';
 import './coloring';
 import './magic';

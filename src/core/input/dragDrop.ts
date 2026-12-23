@@ -164,6 +164,8 @@ export function makeDraggable(scene: Phaser.Scene, item: DraggableItem, opts: Dr
     disable() {
       enabled = false;
       dragging = false;
+      // (Leaving the game: its touch parts may be gone already.)
+      if (!item.input) return;
       scene.input.setDraggable(item, false);
       item.disableInteractive();
     },

@@ -1,9 +1,10 @@
 import type { Point } from '../cooking/types';
+import type { AnimalKind } from '../farm/animalRigs';
 import type { ActivityBasics } from '../scenes/ActivityScene';
 
 /**
- * THE CITY ENGINE's data. A city GAME (the garbage truck, fire rescue; later the train
- * yard, the airport) is a CityRecipe: where things stand, and a list of steps picked from
+ * THE CITY ENGINE's data. A city GAME (the garbage truck, fire rescue, the train
+ * yard; later the airport) is a CityRecipe: where things stand, and a list of steps picked from
  * the city step library (CityScene's STEP_TYPES), the same way the farm and construction
  * games pick theirs. A new game = a recipe + art + voice; a new step type only when
  * nothing in the library fits.
@@ -18,7 +19,32 @@ export interface CityRecipe extends ActivityBasics {
   truck: { x: number; groundY: number };
   /** The street that rolls past (steps that drive). */
   street?: StreetSpec;
+  /** The train (train games). */
+  train?: TrainSpec;
   steps: CityStepConfig[];
+}
+
+/** Bear's train: where its engine stands, its cars, and who wants a ride. */
+export interface TrainSpec {
+  /** The engine's middle, and the top of the near rail. */
+  x: number;
+  railY: number;
+  /** One piece of rail (it repeats). */
+  rail: string;
+  cars: Array<{ color: number; voice: string }>;
+  /** At most two for every car. The voice can count to five. */
+  passengers: PassengerSpec[];
+}
+
+/** A farm animal, or a box of apples (`key` = its picture). */
+export interface PassengerSpec {
+  kind: AnimalKind | 'apples';
+  key?: string;
+  /** Its name, said when it's picked up. */
+  voice: string;
+  scale: number;
+  /** A long animal sits this much farther back in its car (3D, 100 px = 1), so its front stays inside. */
+  back?: number;
 }
 
 /** A street with stops: at each one a house, and something waiting on the sidewalk. */
@@ -147,6 +173,47 @@ export interface SprayStepConfig extends CityStepBase {
   voice: { intro: string; hint: string; out: string; bear: string; done: string };
 }
 
+// --- THE TRAIN YARD ------------------------------------------------------------------------------
+
+/** HITCH: drag the cars from the siding behind the engine, in any order. */
+export interface HitchStepConfig extends CityStepBase {
+  type: 'hitch';
+  siding: { y: number; x: number[] };
+  voice: { intro: string; hint: string; first: string; next: string; last: string; done: string };
+}
+
+/** BOARD: everyone hops into a car, one at a time, counted aloud. */
+export interface BoardStepConfig extends CityStepBase {
+  type: 'board';
+  row: { y: number; x: number[] };
+  voice: { intro: string; hint: string; done: string };
+}
+
+/** RIDE: slide to drive, tap to whistle; a bridge, a tunnel, and a hen on the roof. */
+export interface RideStepConfig extends CityStepBase {
+  type: 'ride';
+  /** Where the engine stays, and how big the train is (smaller = more to see ahead). */
+  x: number;
+  size: number;
+  /** How far it is (stage px). */
+  distance: number;
+  /** What stands behind the rails, far away, and right in front. */
+  scenery: string[];
+  far: string;
+  near: string;
+  /** Their middles, along the way. */
+  bridge: { at: number; river: string; side: string };
+  tunnel: { at: number; key: string; dark: string };
+  voice: { intro: string; hint: string; bridge: string; tunnel: string; surprise: string; done: string };
+}
+
+/** ARRIVE: tap a car, and its passenger hops off onto the platform. */
+export interface ArriveStepConfig extends CityStepBase {
+  type: 'arrive';
+  row: { y: number; x: number[] };
+  voice: { intro: string; hint: string; off: string; done: string };
+}
+
 export type CityStepConfig =
   | CollectStepConfig
   | CrushStepConfig
@@ -155,4 +222,8 @@ export type CityStepConfig =
   | ReadyStepConfig
   | SirenStepConfig
   | LadderStepConfig
-  | SprayStepConfig;
+  | SprayStepConfig
+  | HitchStepConfig
+  | BoardStepConfig
+  | RideStepConfig
+  | ArriveStepConfig;

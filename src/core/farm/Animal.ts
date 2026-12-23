@@ -3,7 +3,7 @@ import { app } from '../../app/context';
 import { addArt, baseScale, setBaseScale } from '../art';
 import { groundShadow } from '../three/groundShadow';
 import { layerFor } from '../three/mode';
-import { AS_3D, setToy, YAW_3D } from '../three/Model3D';
+import { AS_3D, BACK_3D, setToy, YAW_3D } from '../three/Model3D';
 import { ANIMAL_RIGS, type AnimalKind, type AnimalRig } from './animalRigs';
 
 /** In 3D: turned a little so its side and chest both show; its head turns back to face the child. */
@@ -39,6 +39,8 @@ export class Animal {
   /** Played in 3D? Then it can't fade: it gets smaller instead. */
   private readonly solid: boolean;
   private turn = 0;
+  /** How far its body is turned (its head turns back by the same, to face the child). */
+  private bodyYaw = BODY_YAW;
 
   constructor(
     private scene: Phaser.Scene,
@@ -75,6 +77,12 @@ export class Animal {
 
   get x(): number {
     return this.container.x;
+  }
+
+  /** It sits in something that carries it (a train car), its body turned by `yaw` and `back` a little; nothing = on its own feet again. */
+  ride(yaw?: number, back = 0): void {
+    this.bodyYaw = yaw ?? BODY_YAW;
+    this.container.setData({ [YAW_3D]: yaw ?? 0, [BACK_3D]: back });
   }
 
   /** Where its mouth is on the stage (food goes there). */
@@ -256,7 +264,7 @@ export class Animal {
       ey = ((this.look.y - f.y) / d) * 5;
     }
     // (It faces the child; with nothing to watch it glances around a little.)
-    const wish = -BODY_YAW + (this.look ? ex * 0.07 : Math.sin(t * 0.7) * 0.09);
+    const wish = -this.bodyYaw + (this.look ? ex * 0.07 : Math.sin(t * 0.7) * 0.09);
     this.turn = Phaser.Math.Linear(this.turn, wish, 0.12);
     this.head.setData(YAW_3D, this.turn);
     this.eyes.forEach((e, i) => e.setPosition(r.eyes[i].x + ex, r.eyes[i].y + ey));

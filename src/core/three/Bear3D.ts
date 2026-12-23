@@ -75,7 +75,7 @@ const NOSE_Y = -88;
 /** How much of his body shows when he swims (from the top), like the flat Bear. */
 const SWIM_CUT = 0.58;
 /** Hats that exist in 3D. Any other hat is a flat card on his head for now. */
-const HATS_3D: Record<string, string> = { 'construction.hard-hat': 'hard-hat', 'farm.straw-hat': 'straw-hat', 'winter.hat': 'wool-hat', 'city.cap': 'city-cap', 'rescue.helmet': 'fire-helmet' };
+const HATS_3D: Record<string, string> = { 'construction.hard-hat': 'hard-hat', 'farm.straw-hat': 'straw-hat', 'winter.hat': 'wool-hat', 'city.cap': 'city-cap', 'rescue.helmet': 'fire-helmet', 'train.cap': 'engine-cap' };
 
 type V3 = [number, number, number];
 /** Where his paws rest (right paw; the left one mirrors it), which way the palms face, how far he is turned. */

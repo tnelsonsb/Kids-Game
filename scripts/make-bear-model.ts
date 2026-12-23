@@ -370,6 +370,18 @@ function makeBear(small: boolean): T.Group {
   add('cap-button', new T.SphereGeometry(0.1, seg(18), seg(12)), 'capPeak', [0, 0.88, 0], cap);
   add('cap-badge', new T.SphereGeometry(0.25, seg(28), seg(16)), 'capBadge', [0, 0.42, 1.0], cap).scale.set(1, 1, 0.3);
 
+  // The engine driver's cap: a puffy blue top with white stripes, a dark band and a peak.
+  const driver = node('engine-cap', [0, 2.06, 0.02], head);
+  driver.scale.setScalar(1.1);
+  add('driver-dome', new T.LatheGeometry([[1.0, 0.1], [1.1, 0.3], [1.12, 0.56], [1.0, 0.78], [0.7, 0.92], [0.3, 0.98], [0, 0.98]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'driverCap', [0, 0, 0], driver);
+  for (let i = 0; i < 8; i++) {
+    const a = (i / 8) * Math.PI * 2;
+    const line = [[1.02, 0.12], [1.12, 0.32], [1.14, 0.56], [1.02, 0.79], [0.71, 0.935], [0.3, 0.99]].map(([r, y]) => new T.Vector3(Math.sin(a) * r, y, Math.cos(a) * r));
+    add(`driver-stripe-${i}`, new T.TubeGeometry(new T.CatmullRomCurve3(line), small ? 8 : 16, 0.05, 6), 'capBadge', [0, 0, 0], driver);
+  }
+  add('driver-band', new T.LatheGeometry([[0.98, -0.06], [1.06, -0.04], [1.06, 0.16], [0.98, 0.18]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'driverBand', [0, 0, 0], driver);
+  add('driver-peak', new T.SphereGeometry(1, seg(40), seg(16)), 'driverBand', [0, 0.0, 0.78], driver).scale.set(0.86, 0.075, 0.78);
+
   // The fire helmet: a red dome with a comb, a brim that is longer behind, a gold badge.
   const fire = node('fire-helmet', [0, 2.06, 0.02], head);
   fire.scale.setScalar(1.1);

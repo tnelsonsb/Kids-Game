@@ -2981,6 +2981,110 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 128,
     "height": 128
   },
+  "train.apples": {
+    "width": 164,
+    "height": 156
+  },
+  "train.bg-ride": {
+    "width": 2000,
+    "height": 1400
+  },
+  "train.bg-station": {
+    "width": 2000,
+    "height": 1400
+  },
+  "train.bg-yard": {
+    "width": 2000,
+    "height": 1400
+  },
+  "train.bridge": {
+    "width": 1400,
+    "height": 250
+  },
+  "train.bush": {
+    "width": 240,
+    "height": 140
+  },
+  "train.cap": {
+    "width": 190,
+    "height": 124
+  },
+  "train.car-back": {
+    "width": 380,
+    "height": 180
+  },
+  "train.car": {
+    "width": 380,
+    "height": 180
+  },
+  "train.engine-back": {
+    "width": 460,
+    "height": 310
+  },
+  "train.engine": {
+    "width": 460,
+    "height": 310
+  },
+  "train.house": {
+    "width": 360,
+    "height": 420
+  },
+  "train.river": {
+    "width": 1500,
+    "height": 560
+  },
+  "train.step-arrive": {
+    "width": 90,
+    "height": 90
+  },
+  "train.step-hitch": {
+    "width": 90,
+    "height": 90
+  },
+  "train.step-load": {
+    "width": 90,
+    "height": 90
+  },
+  "train.step-ride": {
+    "width": 90,
+    "height": 90
+  },
+  "train.sticker-apples": {
+    "width": 240,
+    "height": 240
+  },
+  "train.sticker-engine": {
+    "width": 240,
+    "height": 240
+  },
+  "train.sticker-hen": {
+    "width": 240,
+    "height": 240
+  },
+  "train.sticker-tunnel": {
+    "width": 240,
+    "height": 240
+  },
+  "train.track": {
+    "width": 248,
+    "height": 90
+  },
+  "train.tree": {
+    "width": 220,
+    "height": 320
+  },
+  "train.tunnel-dark": {
+    "width": 1260,
+    "height": 290
+  },
+  "train.tunnel": {
+    "width": 1700,
+    "height": 700
+  },
+  "train.wheel": {
+    "width": 100,
+    "height": 100
+  },
   "tree.bg-cabin": {
     "width": 2000,
     "height": 1400

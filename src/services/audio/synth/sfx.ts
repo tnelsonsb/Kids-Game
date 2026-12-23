@@ -282,6 +282,20 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     tone(s, t + 0.44, { f0: 420 * p, f1: 760 * p, dur: 0.08, peak: 0.14 });
   },
 
+  /** A steam whistle: two breathy notes together, "whoo-whoo!" */
+  whistle(s, t, p) {
+    for (const [at, dur] of [[0, 0.22], [0.3, 0.5]]) {
+      for (const [f, peak] of [[622, 0.13], [784, 0.1], [932, 0.06]]) tone(s, t + at, { type: 'triangle', f0: f * 0.96 * p, f1: f * p, dur, peak, attack: 0.04 });
+      noiseBurst(s, t + at, { dur, peak: 0.06, filter: 'bandpass', freq: 2400 * p, freqEnd: 2000 * p, q: 1, attack: 0.03 });
+    }
+  },
+
+  /** One "chug" of a little steam engine: a soft puff with a thump under it. */
+  chug(s, t, p) {
+    noiseBurst(s, t, { dur: 0.14, peak: 0.16, filter: 'bandpass', freq: 900 * p, freqEnd: 420 * p, q: 0.9, attack: 0.015 });
+    tone(s, t, { f0: 130 * p, f1: 70 * p, dur: 0.1, peak: 0.16 });
+  },
+
   /** A kitten's little "meow": up, then down. */
   meow(s, t, p) {
     tone(s, t, { type: 'triangle', f0: 520 * p, f1: 900 * p, dur: 0.16, peak: 0.2, attack: 0.03 });

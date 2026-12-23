@@ -83,7 +83,7 @@ function road(): T.Group {
 }
 
 /** The toy houses along the street (360 x 420, standing on the picture's bottom edge). */
-function houses(): T.Group[] {
+export function houses(): T.Group[] {
   return (['#fff1d6|#ff6b5a|#5fbcf5', '#a9d6ff|#5a7fd6|#ffcf4a', '#ffcfe0|#a77bf0|#7bd148']).map((colors, i) => {
     const [wall, roof, door] = colors.split('|');
     const m = photo(`house-${i + 1}`, { ...standing(420, -0.24), margin: 60 });

@@ -90,26 +90,26 @@ export const patch = (m: Model, w: number, d: number, x = 0) => m.add(rod(1, 0.0
  * `floor` turn a spot in the old 2000 x 1400 picture into a spot on them.
  */
 export const PLACE = { pitch: 0.38, distance: 60 };
-export function place(key: string, lineY: number) {
+export function place(key: string, lineY: number, w = 2000, h = 1400) {
   const { pitch, distance: D } = PLACE;
-  const up = (y: number) => (700 - y) / 100;
+  const up = (y: number) => (h / 2 - y) / 100;
   const m = new Model(key, { photo: { yaw: 0, pitch, margin: 0, distance: D, at: [0, up(lineY)] } });
   const [s, c, Yp] = [Math.sin(pitch), Math.cos(pitch), up(lineY)];
   const wall = (x: number, y: number, z = 0): N3 => {
     const q = up(y);
     const h = ((q - Yp) * D) / (c * D + q * s);
-    return [((x - 1000) / 100) * ((D - h * s) / D), h, z];
+    return [((x - w / 2) / 100) * ((D - h * s) / D), h, z];
   };
   const floor = (x: number, y: number, h = 0): N3 => {
     const q = up(y);
     const z = ((Yp - q) * D) / (s * D - q * c);
-    return [((x - 1000) / 100) * ((D - z * c) / D), h, z];
+    return [((x - w / 2) / 100) * ((D - z * c) / D), h, z];
   };
   /** A spot in the sky or on the far hills: `z` = how far behind the wall (minus). */
   const far = (x: number, y: number, z: number): N3 => {
     const q = up(y);
     const h = (q * (D - z * c) - D * Yp + D * z * s) / (D * c + q * s);
-    return [((x - 1000) / 100) * ((D - h * s - z * c) / D), h, z];
+    return [((x - w / 2) / 100) * ((D - h * s - z * c) / D), h, z];
   };
   return { m, wall, floor, far };
 }

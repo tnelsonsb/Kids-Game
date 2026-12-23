@@ -2,8 +2,7 @@
  * Everything the "Train yard" game says. To use your own voice, record a clip and save it as
  * src/assets/voice/<id>.m4a, e.g. src/assets/voice/train.intro.m4a
  * (A list = a few ways of saying it; one is picked at random. {name} = the child's name.)
- * (The game itself isn't built yet: the words come first, so they can be recorded together.
- * Plain data with no imports, so the voice scripts can read it.)
+ * (Plain data with no imports, so the voice scripts can read it.)
  */
 export const TRAIN_YARD_VOICE: Record<string, string | string[]> = {
   'train.name': 'The train!',

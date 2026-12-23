@@ -50,7 +50,7 @@ export class HubScene extends BaseScene {
 
     games.forEach((a, i) => {
       grid.add(a.icon, spots[i], i, () => {
-        this.goTo('Loading', { target: a.entryScene, groups: a.art }); // (goTo stops any voice, so speak after it)
+        this.goTo('Loading', { target: a.entryScene, groups: a.art, keys: a.pictures }); // (goTo stops any voice, so speak after it)
         if (a.nameVoice) app.voice.say(a.nameVoice);
       }, { onDown: () => chef?.cheer() });
     });

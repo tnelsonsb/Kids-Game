@@ -4,8 +4,11 @@ import { bearShadow } from '../construction/bearMoves';
 import { VIEW_EDGE } from '../layout';
 import { type Bear, createBear } from '../ui/Bear';
 import { GarbageTruck } from './GarbageTruck';
+import { Passenger } from './Passenger';
+import { Rails } from './Rails';
 import { RescueTruck } from './RescueTruck';
 import { Street } from './Street';
+import { Train, TrainCar } from './Train';
 import type { CityRecipe } from './types';
 
 /** Just past the edges of the widest screen, where vehicles wait and go. */
@@ -25,6 +28,9 @@ export class City {
   /** Bear's hat (hide it until he puts it on). */
   hat?: Phaser.GameObjects.Image;
   private _street?: Street;
+  private _rails?: Rails;
+  private _train?: Train;
+  private _passengers?: Passenger[];
 
   constructor(
     private scene: Phaser.Scene,
@@ -57,6 +63,40 @@ export class City {
   get street(): Street {
     if (!this._street) this._street = new Street(this.scene, this.recipe.street!, this.recipe.truck.x + GarbageTruck.BIN_X);
     return this._street;
+  }
+
+  get rails(): Rails {
+    this._rails ??= new Rails(this.scene, this.recipe.train!.rail, this.recipe.train!.railY);
+    return this._rails;
+  }
+
+  /** Bear's train (only the engine, until the child hooks the cars on). */
+  get train(): Train {
+    if (!this._train) {
+      const t = this.recipe.train!;
+      this._train = new Train(this.scene, t.x, t.railY, 100);
+      this._train.engine.seat(this.bear);
+    }
+    return this._train;
+  }
+
+  /** Everyone who wants to take the train (made just off the left edge). */
+  get passengers(): Passenger[] {
+    this._passengers ??= this.recipe.train!.passengers.map((p, i) => new Passenger(this.scene, p, OFF_STAGE.left, 1100, 150 + i));
+    return this._passengers;
+  }
+
+  /** A step that needs the whole train (and everyone on board) gets it, whatever came before. */
+  completeTrain(boarded = false): void {
+    const { train, passengers } = this;
+    const spec = this.recipe.train!;
+    spec.cars.slice(train.cars.length).forEach((c) => train.hook(new TrainCar(this.scene, c.color, c.voice, 0, spec.railY, 90)));
+    if (!boarded) return;
+    for (const p of passengers) {
+      if (train.riders.includes(p)) continue;
+      const car = train.cars.find((c) => c.freeSeat() >= 0);
+      car?.board(p, car.freeSeat());
+    }
   }
 
   /** Off to another place: the houses and trees stay behind. */

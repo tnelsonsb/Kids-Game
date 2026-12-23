@@ -6,7 +6,7 @@ import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
 import { lightUp, setTone, studioLight } from './light';
-import { AS_3D, HELD_3D, type Held, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
+import { AS_3D, BACK_3D, HELD_3D, type Held, type Model3D, modelOf, ROLL_3D, type Toy, toyOf, YAW_3D } from './Model3D';
 import { DrawingMaker } from './Draw3D';
 import { Liquid3D, rehearsalLiquid } from './Liquid3D';
 import type { Drawing, FoodPaint, Liquid, SpeedParts, ThreeLayer, Trail, TrailLook } from './mode';
@@ -428,10 +428,10 @@ export class Layer3D implements ThreeLayer {
         if (!part) {
           part = new T.Group();
           this.parts.set(child, part);
-          into.add(part);
         }
+        if (part.parent !== into) into.add(part); // (new, or it moved: the hen hops onto the engine)
         part.visible = show;
-        part.position.set(o.x / 100, -o.y / 100, 0);
+        part.position.set(o.x / 100, -o.y / 100, -((child.data && (child.getData(BACK_3D) as number)) || 0));
         part.rotation.set(0, (child.data && (child.getData(YAW_3D) as number)) || 0, -o.rotation);
         part.scale.set(o.scaleX, o.scaleY, o.scaleX);
         this.fillToy(child, part, toy, alpha * o.alpha, flat);

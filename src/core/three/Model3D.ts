@@ -45,6 +45,8 @@ export interface Toy {
 export const AS_3D = 'as3d';
 /** Data on a container in a toy: how far it is turned to the side (radians), like a head looking around. */
 export const YAW_3D = 'yaw3d';
+/** In 3D: a container inside a toy sits this much farther back (100 stage px = 1): `container.setData(BACK_3D, 0.4)`. */
+export const BACK_3D = 'back3d';
 /** Data on a picture that rolls: how it has turned so far (see rollBy). */
 export const ROLL_3D = 'roll3d';
 /** Data on a container somebody holds (Bear and his food): whose hands, and how far in front of their middle (units). */

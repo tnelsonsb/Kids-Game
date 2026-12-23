@@ -75,6 +75,8 @@ const SFX: Record<string, AudioEntry> = {
   crunch: { synth: 'crunch', volume: 0.8 },
   burp: { synth: 'burp', volume: 0.9 },
   // Bear City.
+  whistle: { synth: 'whistle', volume: 0.8 },
+  chug: { synth: 'chug', volume: 0.6 },
   meow: { synth: 'meow', volume: 0.8 },
   giggle: { synth: 'giggle', volume: 0.8 },
 };
