@@ -28,17 +28,27 @@ export class HomeScene extends BaseScene {
     const chef = createChef(this, 200, 870, 0.6).setDepth(20);
     popIn(this, chef.container, 200, 600);
     this.time.delayedCall(700, () => chef.wave());
-    // The game opens straight onto this screen. iPads only allow sound after the first
-    // touch, so until then the hello waits: a first tap on empty space says it (a tap
-    // on a tile just goes there, and that world says its own name).
-    if (app.audio.unlocked) this.time.delayedCall(400, () => app.voice.say('home.hello', { interrupt: false }));
+    // The game opens straight onto this screen. In the iPad app the sound starts by itself, so
+    // the hello comes right away (or as soon as the sound is ready, within a second). On the
+    // website sound needs a touch first, so until then the hello waits: a first tap on empty
+    // space says it (a tap on a tile just goes there, and that world says its own name).
+    const hello = () => this.time.delayedCall(400, () => app.voice.say('home.hello', { interrupt: false }));
+    if (app.audio.unlocked) hello();
     else {
+      let waiting = true;
+      this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => (waiting = false));
       const greetOnTap = (pointer: Phaser.Input.Pointer, over: Phaser.GameObjects.GameObject[]) => {
+        waiting = false;
         this.input.off(Phaser.Input.Events.POINTER_UP, greetOnTap);
         const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;
         if (!over.length && !chef.hitTest(p.x, p.y)) app.voice.say('home.hello'); // (the chef giggles instead)
       };
       this.input.on(Phaser.Input.Events.POINTER_UP, greetOnTap);
+      void app.audio.whenRunning(1000).then((running) => {
+        if (!running || !waiting) return; // no sound yet, or a tap came first
+        this.input.off(Phaser.Input.Events.POINTER_UP, greetOnTap);
+        hello();
+      });
     }
     this.input.on(Phaser.Input.Events.POINTER_DOWN, (pointer: Phaser.Input.Pointer) => {
       const p = pointer.positionToCamera(this.cameras.main) as Phaser.Math.Vector2;

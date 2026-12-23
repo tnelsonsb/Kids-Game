@@ -553,4 +553,9 @@ offline packaging, before going native):
    Phase 8 (art studio, home, mini-hubs, sticker book, break screen, stickers, icons, buttons, all 'test') built
    Dec 2026: owner tested on the iPad 8, "Runs great". Store screenshots: art/store/ipad + iphone.
    Release (owner's OK, Dec 2026): every `view3d` and MENUS are 'on' and 3D is merged into main (website + TestFlight). Last 2D-only main: commit e4897fb.
+17. BEAR CITY world (branch `city`, plan + phases in Docs/CITY_PLAN.md; stop for the owner's OK after each phase).
+   Phase 1 (sound at launch, app only) built Dec 2026, not yet tested on the iPad: platform/launchSound.ts →
+   audio.startWithoutTap(). A muted iPad stays quiet until the first tap (audio session "ambient", then "playback").
+   Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
+   again if not, or always after 20 s away. The website still needs the first tap.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

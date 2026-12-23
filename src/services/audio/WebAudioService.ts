@@ -14,6 +14,16 @@ interface CurrentMusic {
 /** Music sits well under effects and voice. */
 const MUSIC_LEVEL = 0.55;
 const DUCK_LEVEL = 0.3;
+/** App only: away for longer than this, and the sound is set up fresh on return. */
+const LONG_AWAY_MS = 20000;
+
+/**
+ * How the iPad treats our sound: "ambient" stays quiet when the iPad is muted,
+ * "playback" plays anyway (like a video does).
+ */
+type SessionType = 'ambient' | 'playback';
+
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
  * Web Audio version of AudioService. Sound flows through three volume
@@ -33,12 +43,25 @@ export class WebAudioService implements AudioService {
   private musicVolume = 0.5;
   private sfxVolume = 0.9;
   private ducked = false;
+  private session: SessionType = 'playback';
+  /** True in the iPad app, where sound may start without a tap. */
+  private tapFree = false;
+  /** App only: the last wake-up didn't bring the sound back, so the next tap tries again. */
+  private stuck = false;
+  private wakeRun = 0;
+  private waking = false;
+  private hiddenAt = 0;
 
   constructor(private manifest: ResolvedAudioManifest) {
     // When the app comes back from the background, wake the audio back up.
     document.addEventListener('visibilitychange', () => {
       if (!this.ctx) return;
-      if (document.hidden) void this.ctx.suspend();
+      if (document.hidden) {
+        this.hiddenAt = Date.now();
+        this.wakeRun++; // stop any wake-up that is still going
+        this.waking = false;
+        void this.ctx.suspend();
+      } else if (this.tapFree) this.comeBack();
       else void this.ctx.resume();
     });
   }
@@ -47,7 +70,28 @@ export class WebAudioService implements AudioService {
     return this.ctx?.state === 'running';
   }
 
+  startWithoutTap(): void {
+    if (this.ctx) return;
+    this.tapFree = true;
+    // Until the first tap a muted iPad stays quiet (set before any sound exists).
+    this.setSession('ambient');
+    this.createGraph();
+    void this.wakeUp();
+  }
+
+  async whenRunning(timeoutMs: number): Promise<boolean> {
+    if (this.tapFree) {
+      for (let waited = 0; waited < timeoutMs && !this.unlocked; waited += 50) await wait(50);
+    }
+    return this.unlocked;
+  }
+
   unlock(): void {
+    // The child touched the screen: from now on, sound plays on a muted iPad too.
+    if (this.session !== 'playback') this.setSession('playback');
+    // App only: the sound was lost. (Never while a wake-up is busy: a child who keeps tapping
+    // would start it over and over, and it would never get to its last, strongest try.)
+    if (this.tapFree && !this.waking && (this.stuck || !this.unlocked)) void this.wakeUp();
     if (!this.ctx) {
       this.createGraph();
     }
@@ -74,8 +118,9 @@ export class WebAudioService implements AudioService {
     out.connect(this.sfxBus);
 
     if (entry.file) {
+      const ctx = this.ctx;
       void this.loadBuffer(entry.file).then((buf) => {
-        if (!buf || !this.ctx) return;
+        if (!buf || this.ctx !== ctx) return; // (the sound was set up again meanwhile)
         const src = this.ctx.createBufferSource();
         src.buffer = buf;
         src.playbackRate.value = pitch;
@@ -176,18 +221,79 @@ export class WebAudioService implements AudioService {
 
   // ---------------------------------------------------------------------------
 
+  private setSession(type: SessionType): void {
+    this.session = type;
+    // Safari 16.4+
+    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
+    if (!session) return;
+    try {
+      session.type = type;
+    } catch {
+      /* ignore */
+    }
+  }
+
+  /**
+   * App only: the app is on screen again. iPads have a bug where the sound says it is running
+   * but nothing is heard. After a longer time away we don't trust it and set it up fresh
+   * (the music simply starts again); after a short one, wakeUp checks it.
+   */
+  private comeBack(): void {
+    if (Date.now() - this.hiddenAt > LONG_AWAY_MS) this.rebuild();
+    void this.wakeUp();
+  }
+
+  /** App only: get the sound going, trying a bit harder each time. */
+  private async wakeUp(): Promise<void> {
+    const run = ++this.wakeRun;
+    this.stuck = false;
+    this.waking = true;
+    for (const attempt of ['resume', 'restart', 'rebuild'] as const) {
+      if (attempt === 'restart') void this.ctx!.suspend().catch(() => undefined);
+      if (attempt === 'rebuild') this.rebuild();
+      // (Not waited for: on a stuck iPad this can stay unanswered forever.)
+      void this.ctx!.resume().catch(() => undefined);
+      const alive = await this.clockMoves();
+      if (run !== this.wakeRun) return; // hidden again, or a newer wake-up took over
+      if (alive) {
+        this.waking = false;
+        return;
+      }
+    }
+    this.waking = false;
+    this.stuck = true;
+  }
+
+  /**
+   * Is the sound really running? Its state can say "running" while it's frozen, so we watch
+   * its clock for up to about a second. (Counted in looks, not in time, so a busy moment
+   * while pictures load isn't mistaken for broken sound.)
+   */
+  private async clockMoves(): Promise<boolean> {
+    const start = this.ctx!.currentTime;
+    for (let look = 0; look < 12; look++) {
+      await wait(100);
+      if (this.unlocked && this.ctx!.currentTime > start + 0.05) return true;
+    }
+    return false;
+  }
+
+  /** Throws the sound system away and makes a new one; the music starts again by itself. */
+  private rebuild(): void {
+    const old = this.ctx;
+    this.stopClip(); // (so whoever waits for a voice line to end isn't left waiting)
+    this.music?.player?.stop();
+    this.music = undefined;
+    void old?.close().catch(() => undefined);
+    this.createGraph();
+  }
+
   private createGraph(): void {
     const ctx = new AudioContext({ latencyHint: 'interactive' });
     this.ctx = ctx;
     // Safari 16.4+: play even when the device's silent switch is on (like a game should).
-    const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-    if (session) {
-      try {
-        session.type = 'playback';
-      } catch {
-        /* ignore */
-      }
-    }
+    // (In the app that starts at the first tap: see startWithoutTap.)
+    this.setSession(this.session);
     // A gentle limiter so lots of sounds at once never get harsh.
     const limiter = ctx.createDynamicsCompressor();
     limiter.threshold.value = -10;
@@ -211,7 +317,10 @@ export class WebAudioService implements AudioService {
     if (this.wantedMusic) {
       const id = this.wantedMusic;
       // Wait one moment for the context to be running.
-      setTimeout(() => this.playMusic(id), 50);
+      // (If another song was asked for in that moment, that one is already playing.)
+      setTimeout(() => {
+        if (this.wantedMusic === id) this.playMusic(id);
+      }, 50);
     }
   }
 

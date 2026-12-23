@@ -14,6 +14,18 @@ export interface AudioService {
   unlock(): void;
   readonly unlocked: boolean;
 
+  /**
+   * The iPad app only: start the sound right away, without a tap. On a muted iPad it stays
+   * quiet until the first tap (unlock). Also keeps a closer eye on the sound afterwards:
+   * if it doesn't come back after the app was in the background, it is set up again.
+   */
+  startWithoutTap(): void;
+  /**
+   * After startWithoutTap: waits up to `timeoutMs` for the sound to be running.
+   * On the website the answer comes at once, because waiting without a tap is pointless there.
+   */
+  whenRunning(timeoutMs: number): Promise<boolean>;
+
   playSfx(id: string, options?: PlaySfxOptions): void;
 
   /** Starts a music loop, crossfading from whatever is playing. Same id = no-op. */

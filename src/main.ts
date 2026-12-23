@@ -32,6 +32,7 @@ import { COMMON_VOICE_LINES, VOICE_FILES } from './manifests/voice';
 import { keepSaving } from './offline/keepSaving';
 import { installDebugOverlay } from './platform/debugOverlay';
 import { installFirstTapUnlock } from './platform/firstTapUnlock';
+import { startSoundAtLaunch } from './platform/launchSound';
 import { installPageGuards } from './platform/pageGuards';
 import { readSafeArea } from './platform/safeArea';
 import { installStuckTouchGuard, installTouchFilter } from './platform/touchFilter';
@@ -68,6 +69,8 @@ async function start(): Promise<void> {
     services.audio.unlock();
     services.speech.unlock();
   });
+  // (iPad app only; on the website the first tap above starts the sound.)
+  startSoundAtLaunch(services.audio);
 
   // The developer's test kitchen exists only on the dev server, never in the real game.
   if (import.meta.env.DEV) await import('./activities/test-kitchen');
