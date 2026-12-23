@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1202.
+Recorded by you so far: **0** of 1337.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -136,6 +136,61 @@ Recorded by you so far: **0** of 1202.
 | 🤖 | `number.8.m4a` | Eight! |
 | 🤖 | `number.9.m4a` | Nine! |
 | 🤖 | `number.10.m4a` | Ten! |
+
+## Airport
+
+| Voice | File name | Words |
+|---|---|---|
+|  | `airport.name.m4a` | The airport! |
+|  | `airport.intro.m4a` | Welcome to the airport! |
+|  | `airport.intro~2.m4a` | Hello, {name}! Let's fly in a plane! |
+|  | `airport.again.m4a` | Let's fly again! Up, up, up! |
+|  | `airport.again~2.m4a` | Ready for another plane ride? |
+|  | `airport.bags.intro.m4a` | The bags go on the cart! Little, middle, and big! |
+|  | `airport.bags.hint.m4a` | Drag the bag... to the spot that fits! |
+|  | `airport.bags.hint~2.m4a` | Which spot is just the right size? |
+|  | `airport.bags.big.m4a` | Find the big bag! |
+|  | `airport.bags.big~2.m4a` | Where is the big, big bag? |
+|  | `airport.bags.middle.m4a` | Now the middle bag! |
+|  | `airport.bags.middle~2.m4a` | Not too big, not too small... the middle bag! |
+|  | `airport.bags.small.m4a` | Now the little bag! |
+|  | `airport.bags.small~2.m4a` | Where is the teeny tiny bag? |
+|  | `airport.bags.fits.m4a` | It fits! |
+|  | `airport.bags.fits~2.m4a` | Just right! |
+|  | `airport.bags.other.m4a` | Hmm, a different spot fits better! |
+|  | `airport.bags.other~2.m4a` | Good try! Try another spot! |
+|  | `airport.bags.quack.m4a` | Quack? Did that bag just quack? |
+|  | `airport.bags.quack~2.m4a` | Quack, quack! Is there a duck in there? |
+|  | `airport.bags.done.m4a` | All the bags are on! Great job! |
+|  | `airport.bags.done~2.m4a` | Little, middle, big! You did it! |
+|  | `airport.board.intro.m4a` | Time to get on the plane! Who goes first? |
+|  | `airport.board.hint.m4a` | Tap a friend... and up the stairs they go! |
+|  | `airport.board.hint~2.m4a` | Who is next? Tap to help them hop on! |
+|  | `airport.board.up.m4a` | Hop, hop, hop! Up the stairs! |
+|  | `airport.board.up~2.m4a` | Welcome aboard! |
+|  | `airport.board.up~3.m4a` | Find your seat! |
+|  | `airport.board.done.m4a` | Everyone is on! Seat belts... click! |
+|  | `airport.board.done~2.m4a` | All aboard the plane! Buckle up! |
+|  | `airport.takeoff.intro.m4a` | Ready for takeoff? Here we go! |
+|  | `airport.takeoff.hint.m4a` | Slide your finger... down the runway! |
+|  | `airport.takeoff.hint~2.m4a` | Faster, faster! Slide your finger! |
+|  | `airport.takeoff.done.m4a` | Up, up, and away! |
+|  | `airport.takeoff.done~2.m4a` | Wheee! We are flying! |
+|  | `airport.fly.intro.m4a` | Up and down... through the clouds! |
+|  | `airport.fly.hint.m4a` | Slide up... slide down! Fly the plane! |
+|  | `airport.fly.hint~2.m4a` | Can you catch the stars? Slide up and down! |
+|  | `airport.fly.star.m4a` | A star! |
+|  | `airport.fly.star~2.m4a` | Ooh, twinkle! |
+|  | `airport.fly.star~3.m4a` | You caught it! |
+|  | `airport.fly.cloud.m4a` | Poof! Right through a cloud! |
+|  | `airport.fly.cloud~2.m4a` | So soft and fluffy! |
+|  | `airport.fly.done.m4a` | So many stars! What a good pilot! |
+|  | `airport.fly.done~2.m4a` | Wonderful flying, {name}! |
+|  | `airport.land.intro.m4a` | Time to land! Down, down, down we go! |
+|  | `airport.land.hint.m4a` | Slide down... nice and slow! |
+|  | `airport.land.hint~2.m4a` | Down to the runway! Slide your finger down! |
+|  | `airport.land.done.m4a` | Bump, bump... we landed! So soft! |
+|  | `airport.land.done~2.m4a` | We are here! Thank you, pilot {name}! |
 
 ## Bear house
 
@@ -422,6 +477,53 @@ Recorded by you so far: **0** of 1202.
 | 🤖 | `feed.parade.done~2.m4a` | You fed all the animals! Thank you, farmer! |
 | 🤖 | `feed.again.m4a` | Should we feed them again? |
 | 🤖 | `feed.again~2.m4a` | Want to feed the animals again? |
+
+## Fire rescue
+
+| Voice | File name | Words |
+|---|---|---|
+|  | `rescue.name.m4a` | Fire rescue! |
+|  | `rescue.intro.m4a` | Ding, ding, ding! Someone needs help! |
+|  | `rescue.intro~2.m4a` | Ding, ding! Bear needs a helper! Is that you, {name}? |
+|  | `rescue.again.m4a` | Let's go help again! |
+|  | `rescue.again~2.m4a` | Ding, ding! Ready for another rescue? |
+|  | `rescue.ready.intro.m4a` | Let's get Bear ready! Put his helmet on! |
+|  | `rescue.ready.hint.m4a` | Drag the helmet... onto Bear! |
+|  | `rescue.ready.hint~2.m4a` | Where does the helmet go? On Bear's head! |
+|  | `rescue.ready.helmet.m4a` | Helmet on, Bear! |
+|  | `rescue.ready.helmet~2.m4a` | Ooh, what a shiny helmet! |
+|  | `rescue.ready.pack.m4a` | Now pack the fire truck! |
+|  | `rescue.ready.packHint.m4a` | Drag it... onto the fire truck! |
+|  | `rescue.ready.packHint~2.m4a` | Put it on the truck! |
+|  | `rescue.ready.hose.m4a` | The hose! |
+|  | `rescue.ready.ladder.m4a` | The ladder! |
+|  | `rescue.ready.done.m4a` | All ready! Let's go, go, go! |
+|  | `rescue.ready.done~2.m4a` | Great packing! Hop in, Bear! |
+|  | `rescue.drive.intro.m4a` | Here we go! Tap for the siren! |
+|  | `rescue.drive.hint.m4a` | Tap the truck... wee-woo, wee-woo! |
+|  | `rescue.drive.hint~2.m4a` | Can you make the siren sing? Tap the truck! |
+|  | `rescue.drive.done.m4a` | We made it! Good driving, Bear! |
+|  | `rescue.drive.done~2.m4a` | Here we are! Let's help! |
+|  | `rescue.ladder.intro.m4a` | Meow! A kitty is up in the tree! |
+|  | `rescue.ladder.hint.m4a` | Slide your finger... up, up, up goes the ladder! |
+|  | `rescue.ladder.hint~2.m4a` | Slide up! Make the ladder tall! |
+|  | `rescue.ladder.kitty.m4a` | You saved the kitty! |
+|  | `rescue.ladder.kitty~2.m4a` | Hello, little kitty! Purr, purr! |
+|  | `rescue.ladder.kite.m4a` | Look! A kite, way up high! |
+|  | `rescue.ladder.kiteHint.m4a` | Higher... higher... all the way up! |
+|  | `rescue.ladder.kiteHint~2.m4a` | Slide up, up, up! Reach the kite! |
+|  | `rescue.ladder.done.m4a` | You got the kite! So high! |
+|  | `rescue.ladder.done~2.m4a` | Hooray! Down comes the kite! |
+|  | `rescue.spray.intro.m4a` | Three little campfires! Let's splash them out! |
+|  | `rescue.spray.hint.m4a` | Point the water... at the campfire! |
+|  | `rescue.spray.hint~2.m4a` | Slide your finger... and spray! Pshhh! |
+|  | `rescue.spray.out.m4a` | Poof! All out! |
+|  | `rescue.spray.out~2.m4a` | Psssh! Bye-bye, fire! |
+|  | `rescue.spray.out~3.m4a` | Splash! You did it! |
+|  | `rescue.spray.bear.m4a` | Splash! Bear is all wet! |
+|  | `rescue.spray.bear~2.m4a` | Oh! Bear got a shower! Shake, shake, shake! |
+|  | `rescue.spray.done.m4a` | All the fires are out! Thank you, {name}! |
+|  | `rescue.spray.done~2.m4a` | Everyone is safe! What a great helper! |
 
 ## Fire truck
 
@@ -1306,6 +1408,54 @@ Recorded by you so far: **0** of 1202.
 | 🤖 | `tractor.deliver.hint~2.m4a` | Tap! Give some hay! |
 | 🤖 | `tractor.deliver.done.m4a` | Everybody has hay! Thank you, {name}! |
 | 🤖 | `tractor.deliver.done~2.m4a` | All the animals are happy! Great job! |
+
+## Train yard
+
+| Voice | File name | Words |
+|---|---|---|
+|  | `train.name.m4a` | The train! |
+|  | `train.intro.m4a` | All aboard! Let's build a train! |
+|  | `train.intro~2.m4a` | Choo, choo! Hello, {name}! Let's build a train! |
+|  | `train.again.m4a` | Choo, choo! Let's ride again! |
+|  | `train.again~2.m4a` | All aboard! Another train ride? |
+|  | `train.hitch.intro.m4a` | The engine needs some cars! Hook them on! |
+|  | `train.hitch.hint.m4a` | Drag a car... behind the train! |
+|  | `train.hitch.hint~2.m4a` | Which car is next? Drag it to the train! |
+|  | `train.hitch.first.m4a` | This car goes first! |
+|  | `train.hitch.next.m4a` | Click! One more car! |
+|  | `train.hitch.last.m4a` | And this one is last! |
+|  | `train.car.red.m4a` | The red car! |
+|  | `train.car.yellow.m4a` | The yellow car! |
+|  | `train.car.blue.m4a` | The blue car! |
+|  | `train.hitch.done.m4a` | What a long train! |
+|  | `train.hitch.done~2.m4a` | Clickety-clack! The train is ready! |
+|  | `train.load.intro.m4a` | Who wants a ride? Let's count them! |
+|  | `train.load.hint.m4a` | Drag a friend... onto the train! |
+|  | `train.load.hint~2.m4a` | Who is next? Tap to help them hop on! |
+|  | `train.load.cow.m4a` | The cow! |
+|  | `train.load.pig.m4a` | The pig! |
+|  | `train.load.hen.m4a` | The chicken! |
+|  | `train.load.bunny.m4a` | The bunny! |
+|  | `train.load.apples.m4a` | A box of apples! |
+|  | `train.load.done.m4a` | Everyone is on! All aboard! |
+|  | `train.load.done~2.m4a` | Five on the train! Great counting! |
+|  | `train.ride.intro.m4a` | Slide your finger... and let's go! Chugga, chugga! |
+|  | `train.ride.hint.m4a` | Slide your finger... to drive the train! |
+|  | `train.ride.hint~2.m4a` | Choo, choo! Tap for the whistle! |
+|  | `train.ride.bridge.m4a` | Over the bridge we go! |
+|  | `train.ride.tunnel.m4a` | Into the tunnel! Ooh, so dark! |
+|  | `train.ride.chicken.m4a` | Is that... a chicken on the roof? |
+|  | `train.ride.chicken~2.m4a` | Wait... how did the chicken get up there? |
+|  | `train.ride.done.m4a` | We are here! Good driving, {name}! |
+|  | `train.ride.done~2.m4a` | Chugga, chugga... stop! What a fun ride! |
+|  | `train.arrive.intro.m4a` | Here is the station! Time to hop off! |
+|  | `train.arrive.hint.m4a` | Tap a train car... and hop, off they go! |
+|  | `train.arrive.hint~2.m4a` | Who is still on the train? Tap the car! |
+|  | `train.arrive.off.m4a` | Bye-bye! See you soon! |
+|  | `train.arrive.off~2.m4a` | Hop! Watch your step! |
+|  | `train.arrive.off~3.m4a` | Thank you for the ride! |
+|  | `train.arrive.done.m4a` | Everyone is here! Choo, choo, hooray! |
+|  | `train.arrive.done~2.m4a` | What a great train ride! Good job, {name}! |
 
 ## Tree
 
