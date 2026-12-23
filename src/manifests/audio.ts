@@ -74,6 +74,9 @@ const SFX: Record<string, AudioEntry> = {
   jingle: { synth: 'jingle', volume: 0.8 },
   crunch: { synth: 'crunch', volume: 0.8 },
   burp: { synth: 'burp', volume: 0.9 },
+  // Bear City.
+  meow: { synth: 'meow', volume: 0.8 },
+  giggle: { synth: 'giggle', volume: 0.8 },
 };
 
 const MUSIC: Record<string, AudioEntry> = {

@@ -31,6 +31,7 @@ export function bearMaterials(small: boolean): Record<string, T.MeshStandardMate
     hat: shiny({ color: '#ffc42e', roughness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.2 }),
     cap: std({ color: '#55c264', roughness: 0.7 }),
     capPeak: std({ color: '#379a4b', roughness: 0.6 }),
+    helmetTrim: std({ color: '#c93230', roughness: 0.5 }),
     capBadge: std({ color: '#ffffff', roughness: 0.4 }),
   };
 }

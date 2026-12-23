@@ -370,6 +370,17 @@ function makeBear(small: boolean): T.Group {
   add('cap-button', new T.SphereGeometry(0.1, seg(18), seg(12)), 'capPeak', [0, 0.88, 0], cap);
   add('cap-badge', new T.SphereGeometry(0.25, seg(28), seg(16)), 'capBadge', [0, 0.42, 1.0], cap).scale.set(1, 1, 0.3);
 
+  // The fire helmet: a red dome with a comb, a brim that is longer behind, a gold badge.
+  const fire = node('fire-helmet', [0, 2.06, 0.02], head);
+  fire.scale.setScalar(1.1);
+  add('fire-dome', new T.LatheGeometry([[1.0, -0.04], [1.04, 0.1], [1.0, 0.42], [0.84, 0.74], [0.5, 0.95], [0, 1.0]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'hem', [0, 0, 0], fire);
+  const brim = add('fire-brim', new T.LatheGeometry([[0.9, -0.04], [1.24, -0.14], [1.34, -0.12], [1.34, -0.05], [1.2, 0.03], [0.98, 0.1]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'helmetTrim', [0, 0.02, -0.12], fire);
+  brim.rotation.x = 0.1;
+  brim.scale.z = 1.14;
+  add('fire-comb', new T.TorusGeometry(1, 0.09, small ? 6 : 10, seg(44), Math.PI).rotateY(Math.PI / 2), 'helmetTrim', [0, 0, 0], fire).scale.set(1, 1.04, 1);
+  add('fire-badge', new T.SphereGeometry(1, seg(28), seg(16)), 'hat', [0, 0.45, 1.0], fire).scale.set(0.3, 0.34, 0.1);
+  add('fire-badge-dot', new T.SphereGeometry(1, seg(18), seg(12)), 'capBadge', [0, 0.45, 1.09], fire).scale.set(0.13, 0.13, 0.05);
+
   // The winter hat: knitted (ribs all round), a fluffy white cuff and a pompom.
   const wool = node('wool-hat', [0, 2.06, 0.02], head);
   wool.scale.setScalar(1.1);

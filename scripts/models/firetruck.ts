@@ -2,7 +2,7 @@
 import * as T from 'three';
 import { FIRE_TRUCK_LAYOUT as L } from '../../src/activities/fire-truck/layout.ts';
 import { CHROME, DARK, GLASS, PAINT, RED, STEEL, WHITE, YELLOW } from './look.ts';
-import { ball, box, cut, mat, type N3, outline, type P2, ring, rod } from './tools.ts';
+import { ball, box, cut, mat, type Model, type N3, outline, type P2, ring, rod } from './tools.ts';
 import { arched, as, at, block, paint, pieces, W, X, Y } from './vehicle.ts';
 
 const piece = pieces('firetruck', L);
@@ -49,34 +49,7 @@ export function fireTruck(): T.Group[] {
   const shine = mat('#ffffff', { alpha: 0.5, flat: true });
   glass.add(cut(outline(at([[227, 90], [231, 90], [243, 62], [239, 62]]), 0.03), W - 0.09, W - 0.08, 0), shine);
 
-  // Everything that dresses the body up: stripe, lockers, hose, lights, bumper.
-  const d = piece('details');
-  const stripe = WHITE;
-  d.add(...as(block(22, 110, 288, 122, W - 0.06, W + 0.03, 0.03), stripe));
-  d.add(...as(block(286, 110, 293, 122, -W + 0.05, W, 0.03), stripe));
-  for (const [x0, x1] of [[34, 86], [150, 194]]) {
-    d.add(...as(block(x0, 70, x1, 106, W - 0.06, W + 0.05, 0.05), CHROME));
-    for (let i = 0; i < 5; i++) d.add(...as(block(x0 + 4, 74 + i * 6, x1 - 4, 78.6 + i * 6, W, W + 0.09, 0.04), STEEL_LIGHT));
-    d.add(...as(block((x0 + x1) / 2 - 7, 102, (x0 + x1) / 2 + 7, 104.6, W, W + 0.12, 0.03), DARK));
-  }
-  // The hose, rolled up.
-  const hose: N3 = [X(118), Y(89), W];
-  d.add(rod(0.5, 0.1, 'z', 36), CHROME, [hose[0], hose[1], W + 0.02]);
-  for (const [i, r] of [0.39, 0.27].entries()) d.add(ring(r, 0.075, 36), i ? YELLOW : mat('#ffb52e', { rough: 0.45 }), [hose[0], hose[1], W + 0.12]);
-  d.add(rod(0.15, 0.24, 'z', 24), RED, [hose[0], hose[1], W + 0.1]);
-  // Door handle.
-  d.add(...as(block(226, 105, 242, 109, W - 0.02, W + 0.1, 0.04), CHROME));
-  // The front: headlights, grille, bumper.
-  const lamp = mat('#fff0a8', { glow: 0.55, rough: 0.15, coat: 1 });
-  for (const z of [-0.74, 0.74]) {
-    d.add(rod(0.23, 0.14, 'x', 28), CHROME, [X(291), Y(131), z]);
-    d.add(ball(0.17, 22), lamp, [X(294), Y(131), z], [0, 0, 0], [0.55, 1, 1]);
-  }
-  for (let i = 0; i < 3; i++) d.add(...as(block(288, 126 + i * 5, 293, 129 + i * 5, -0.42, 0.42, 0.03), DARK));
-  d.add(...as(block(284, 141, 302, 152, -W - 0.04, W + 0.04, 0.12), CHROME));
-  // The back: red lights and a step.
-  for (const z of [-0.8, 0.8]) d.add(box(0.1, 0.24, 0.24, 0.04), mat('#ff5a4d', { glow: 0.25, rough: 0.3 }), [X(19), Y(128), z]);
-  d.add(...as(block(10, 143, 26, 150, -0.9, 0.9, 0.05), CHROME));
+  const d = trim(piece('details'), true);
 
   // The ladder: tipped toward us, so its rungs show.
   const ladder = piece('ladder');
@@ -101,3 +74,34 @@ export function fireTruck(): T.Group[] {
 }
 
 const STEEL_LIGHT = mat('#c4ced9', { rough: 0.35, metal: 0.25 });
+
+/** Everything that dresses the body up: stripe, lockers, hose, lights, bumper. (Without the hose = an empty reel.) */
+export function trim(d: Model, hoseOn: boolean): Model {
+  const stripe = WHITE;
+  d.add(...as(block(22, 110, 288, 122, W - 0.06, W + 0.03, 0.03), stripe));
+  d.add(...as(block(286, 110, 293, 122, -W + 0.05, W, 0.03), stripe));
+  for (const [x0, x1] of [[34, 86], [150, 194]]) {
+    d.add(...as(block(x0, 70, x1, 106, W - 0.06, W + 0.05, 0.05), CHROME));
+    for (let i = 0; i < 5; i++) d.add(...as(block(x0 + 4, 74 + i * 6, x1 - 4, 78.6 + i * 6, W, W + 0.09, 0.04), STEEL_LIGHT));
+    d.add(...as(block((x0 + x1) / 2 - 7, 102, (x0 + x1) / 2 + 7, 104.6, W, W + 0.12, 0.03), DARK));
+  }
+  // The hose, rolled up.
+  const hose: N3 = [X(118), Y(89), W];
+  d.add(rod(0.5, 0.1, 'z', 36), CHROME, [hose[0], hose[1], W + 0.02]);
+  if (hoseOn) for (const [i, r] of [0.39, 0.27].entries()) d.add(ring(r, 0.075, 36), i ? YELLOW : mat('#ffb52e', { rough: 0.45 }), [hose[0], hose[1], W + 0.12]);
+  d.add(rod(0.15, 0.24, 'z', 24), RED, [hose[0], hose[1], W + 0.1]);
+  // Door handle.
+  d.add(...as(block(226, 105, 242, 109, W - 0.02, W + 0.1, 0.04), CHROME));
+  // The front: headlights, grille, bumper.
+  const lamp = mat('#fff0a8', { glow: 0.55, rough: 0.15, coat: 1 });
+  for (const z of [-0.74, 0.74]) {
+    d.add(rod(0.23, 0.14, 'x', 28), CHROME, [X(291), Y(131), z]);
+    d.add(ball(0.17, 22), lamp, [X(294), Y(131), z], [0, 0, 0], [0.55, 1, 1]);
+  }
+  for (let i = 0; i < 3; i++) d.add(...as(block(288, 126 + i * 5, 293, 129 + i * 5, -0.42, 0.42, 0.03), DARK));
+  d.add(...as(block(284, 141, 302, 152, -W - 0.04, W + 0.04, 0.12), CHROME));
+  // The back: red lights and a step.
+  for (const z of [-0.8, 0.8]) d.add(box(0.1, 0.24, 0.24, 0.04), mat('#ff5a4d', { glow: 0.25, rough: 0.3 }), [X(19), Y(128), z]);
+  d.add(...as(block(10, 143, 26, 150, -0.9, 0.9, 0.05), CHROME));
+  return d;
+}

@@ -2121,6 +2121,118 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 110,
     "height": 110
   },
+  "rescue.bg-park": {
+    "width": 2000,
+    "height": 1400
+  },
+  "rescue.bg-station": {
+    "width": 2000,
+    "height": 1400
+  },
+  "rescue.fire-logs": {
+    "width": 240,
+    "height": 110
+  },
+  "rescue.flame": {
+    "width": 160,
+    "height": 200
+  },
+  "rescue.helmet": {
+    "width": 200,
+    "height": 140
+  },
+  "rescue.hose-line": {
+    "width": 560,
+    "height": 220
+  },
+  "rescue.hose": {
+    "width": 160,
+    "height": 160
+  },
+  "rescue.kite": {
+    "width": 170,
+    "height": 300
+  },
+  "rescue.kitten": {
+    "width": 170,
+    "height": 172
+  },
+  "rescue.ladder-base": {
+    "width": 350,
+    "height": 64
+  },
+  "rescue.ladder-basket": {
+    "width": 130,
+    "height": 90
+  },
+  "rescue.ladder-item": {
+    "width": 350,
+    "height": 64
+  },
+  "rescue.ladder-top": {
+    "width": 350,
+    "height": 48
+  },
+  "rescue.nozzle": {
+    "width": 190,
+    "height": 80
+  },
+  "rescue.step-drive": {
+    "width": 90,
+    "height": 90
+  },
+  "rescue.step-ladder": {
+    "width": 90,
+    "height": 90
+  },
+  "rescue.step-ready": {
+    "width": 90,
+    "height": 90
+  },
+  "rescue.step-spray": {
+    "width": 90,
+    "height": 90
+  },
+  "rescue.sticker-drop": {
+    "width": 240,
+    "height": 240
+  },
+  "rescue.sticker-helmet": {
+    "width": 240,
+    "height": 240
+  },
+  "rescue.sticker-kite": {
+    "width": 240,
+    "height": 240
+  },
+  "rescue.sticker-kitten": {
+    "width": 240,
+    "height": 240
+  },
+  "rescue.toy-car-blue": {
+    "width": 160,
+    "height": 110
+  },
+  "rescue.toy-car-red": {
+    "width": 160,
+    "height": 110
+  },
+  "rescue.toy-car-yellow": {
+    "width": 160,
+    "height": 110
+  },
+  "rescue.tree": {
+    "width": 800,
+    "height": 960
+  },
+  "rescue.truck-details": {
+    "width": 696,
+    "height": 206
+  },
+  "rescue.wheel": {
+    "width": 173,
+    "height": 173
+  },
   "road.bed-gravel": {
     "width": 412,
     "height": 160

@@ -39,6 +39,7 @@ function street(m: Model, floor: (x: number, y: number) => N3, walk: [number, nu
 
 function town(): T.Group {
   const { m, wall, floor } = place('city.bg-city', 900);
+  m.group.userData.photo.menu = true; // (only the mini-hub shows the town)
   sky(m, [[-4.6, 5.6, 1], [3.8, 6.1, 0.85]]);
   // [left, right, top (all as in the flat picture), color, windows across, floors]
   const list: Array<[number, number, number, string, number, number]> = [

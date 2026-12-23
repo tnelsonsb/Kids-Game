@@ -10,7 +10,7 @@ import { bare, bins, cans, curve, patch, photosOf, pic, PLACE, place, star } fro
 import { ball, box, cut, fading, mat, Model, type N3, outline, type P2, pipe, ring, rod, sheet, turned } from './tools.ts';
 
 const photo = photosOf('garage');
-function wheel(): T.Group[] {
+export function wheel(): T.Group[] {
   const m = new Model('garage.wheel');
   const R = 0.84;
   const tire = turned([[0.5, -0.24], [0.68, -0.26], [0.79, -0.21], [R, -0.1], [R, 0.1], [0.79, 0.21], [0.68, 0.26], [0.5, 0.24], [0.48, 0.1]], 44).rotateX(Math.PI / 2);
@@ -114,7 +114,7 @@ function roadside(): T.Group[] {
   return [tree.done(), house.done()];
 }
 
-function campfire(): T.Group[] {
+export function campfire(): T.Group[] {
   const logs = photo('fire-logs', { at: [0, -0.3], yaw: 0.1, pitch: 0.42, margin: 40 });
   const stone = [mat('#b4bdc8', { rough: 0.85 }), mat('#9ca7b4', { rough: 0.85 })];
   for (let i = 0; i < 11; i++) {
@@ -150,7 +150,7 @@ function campfire(): T.Group[] {
 }
 
 /** What the special moments need: the ramp and toy cars, the finish line and flag, a duck. */
-function moments(): T.Group[] {
+export function moments(): T.Group[] {
   // The ramp (its flat picture is 280 x 150, standing on its bottom edge).
   const ramp = photo('ramp', { at: [0, -0.68], yaw: TURN.yaw, pitch: TURN.pitch + CAMERA_TILT, margin: 80 });
   const plank = mat('#e2a868', { rough: 0.7 });

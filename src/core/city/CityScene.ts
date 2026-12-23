@@ -4,7 +4,11 @@ import { City } from './City';
 import type { CityContext } from './steps/CityStep';
 import { CollectStep } from './steps/CollectStep';
 import { CrushStep } from './steps/CrushStep';
+import { LadderStep } from './steps/LadderStep';
+import { ReadyStep } from './steps/ReadyStep';
+import { SirenStep } from './steps/SirenStep';
 import { SortStep } from './steps/SortStep';
+import { SprayStep } from './steps/SprayStep';
 import { TipStep } from './steps/TipStep';
 import type { CityRecipe, CityStepConfig } from './types';
 
@@ -14,10 +18,14 @@ const STEP_TYPES: { [T in CityStepConfig['type']]: (ctx: CityContext, cfg: Extra
   crush: (ctx, cfg) => new CrushStep(ctx, cfg),
   tip: (ctx, cfg) => new TipStep(ctx, cfg),
   sort: (ctx, cfg) => new SortStep(ctx, cfg),
+  ready: (ctx, cfg) => new ReadyStep(ctx, cfg),
+  siren: (ctx, cfg) => new SirenStep(ctx, cfg),
+  ladder: (ctx, cfg) => new LadderStep(ctx, cfg),
+  spray: (ctx, cfg) => new SprayStep(ctx, cfg),
 };
 
 /**
- * THE CITY ENGINE: plays any CityRecipe (the garbage truck; later fire rescue, the train
+ * THE CITY ENGINE: plays any CityRecipe (the garbage truck, fire rescue; later the train
  * yard, the airport). The shared ActivityScene does the tracker, hints, hold-to-quit and
  * the sticker; this adds the city (Bear, his truck, the street) and runs the recipe's steps.
  *
@@ -33,7 +41,7 @@ export abstract class CityScene extends ActivityScene<CityContext> {
   protected buildWorld(): void {
     this.city = new City(this, this.recipe);
     // A game that starts on the street shows it right away.
-    if (this.recipe.street) this.city.street;
+    if (this.recipe.street && this.recipe.steps[0].type === 'collect') this.city.street;
   }
 
   protected steps(): StepInfo[] {

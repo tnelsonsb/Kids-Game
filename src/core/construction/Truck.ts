@@ -36,11 +36,13 @@ export abstract class Truck {
     depth: number,
     private wheelRadius: number,
     private driver: P,
+    /** How far below its middle the ground is. */
+    feet: number = DUMP_TRUCK.groundOffset,
   ) {
     this.container = scene.add.container(x, y).setDepth(depth);
     setBaseScale(this.container, 1);
     setToy(this.container, MACHINE_3D);
-    groundShadow(scene, this.container, { width: 720, height: 100, feet: DUMP_TRUCK.groundOffset });
+    groundShadow(scene, this.container, { width: 720, height: 100, feet });
   }
 
   get x(): number {

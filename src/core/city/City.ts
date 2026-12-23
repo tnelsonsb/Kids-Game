@@ -4,6 +4,7 @@ import { bearShadow } from '../construction/bearMoves';
 import { VIEW_EDGE } from '../layout';
 import { type Bear, createBear } from '../ui/Bear';
 import { GarbageTruck } from './GarbageTruck';
+import { RescueTruck } from './RescueTruck';
 import { Street } from './Street';
 import type { CityRecipe } from './types';
 
@@ -11,8 +12,8 @@ import type { CityRecipe } from './types';
 export const OFF_STAGE = { left: VIEW_EDGE.left - 700, right: VIEW_EDGE.right + 600 };
 
 /**
- * THE CITY: what stays on screen from one step to the next: Bear in his cap, the garbage
- * truck, the street, the heap at the recycling center. Steps change it; the next step finds
+ * THE CITY: what stays on screen from one step to the next: Bear in his hat, the garbage
+ * truck or the fire truck, the street, the heap at the recycling center. Steps change it; the next step finds
  * it the way the last one left it. Everything is only made when a step first needs it.
  */
 export class City {
@@ -20,6 +21,9 @@ export class City {
   heap?: Phaser.GameObjects.Image;
   private _bear?: Bear;
   private _truck?: GarbageTruck;
+  private _fireTruck?: RescueTruck;
+  /** Bear's hat (hide it until he puts it on). */
+  hat?: Phaser.GameObjects.Image;
   private _street?: Street;
 
   constructor(
@@ -30,7 +34,7 @@ export class City {
   get bear(): Bear {
     if (!this._bear) {
       this._bear = createBear(this.scene, 0, 0, { small: true });
-      this._bear.wear(this.recipe.hat).setPosition(0, -196).setAngle(-4);
+      this.hat = this._bear.wear(this.recipe.hat).setPosition(0, -196).setAngle(-4);
     }
     return this._bear;
   }
@@ -42,6 +46,12 @@ export class City {
       this._truck.seat(this.bear);
     }
     return this._truck;
+  }
+
+  /** The fire truck (made just off the left edge). Bear gets in when a step says so. */
+  get fireTruck(): RescueTruck {
+    this._fireTruck ??= new RescueTruck(this.scene, OFF_STAGE.left, this.recipe.truck.groundY, 100);
+    return this._fireTruck;
   }
 
   get street(): Street {

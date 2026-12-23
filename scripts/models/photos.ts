@@ -21,6 +21,8 @@ export interface Photo {
   sharp?: number;
   /** Slanted instead of turned: the front (z = 0) stays exactly the old picture; what is behind it shows to the right and on top. */
   slant?: [number, number];
+  /** Only a menu shows it: the games take no photo of it. */
+  menu?: boolean;
 }
 /** Makes `photo('tree')` for one picture group. */
 export const photosOf = (group: string) => (key: string, p: Photo = {}) => new Model(`${group}.${key}`, { photo: { yaw: -0.3, pitch: 0.26, margin: 30, distance: 26, at: [0, 0], ...p } });

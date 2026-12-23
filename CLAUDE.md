@@ -464,6 +464,11 @@ src/
                      scripts/make-city-art.py. steps/ CollectStep (slide to drive, hold the button per bin,
                      counted), CrushStep (pull or tap the lever), TipStep (hold), SortStep (drag, or tap twice,
                      into hungry bins; the wrong one burps and hands it back, the right one opens wide).
+                     RescueTruck.ts = the city's fire truck (the garage fire truck's pictures + a ladder that turns and
+                     slides out with a basket; `aim(to)` = how to reach a spot). Fire Rescue steps: ReadyStep (helmet on
+                     Bear, hose + ladder on the truck), SirenStep (drives by itself, tap = siren, cars hop aside),
+                     LadderStep (slide up, or tap: the ladder reaches the kitten, then the kite), SprayStep (hold or
+                     tap: water follows the finger, a fire close by pulls it in; the last splash lands on Bear).
     winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
 
                      Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
@@ -586,6 +591,8 @@ src/
 
                      garbage-truck/ = a CityRecipe (world: city). Art: scripts/make-city-art.py (groups city shared,
                      garbage, ui tiles); 3D: scripts/make-city-models.ts, scripts/models/ city.ts, garbage.ts
+                     fire-rescue/ = a CityRecipe. Art: scripts/make-rescue-art.py (group rescue; the truck itself is the
+                     garage's "firetruck" group); 3D: scripts/models/rescue.ts
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1030,12 +1037,14 @@ offline packaging, before going native):
    audio.startWithoutTap(). A muted iPad stays quiet until the first tap (audio session "ambient", then "playback").
    Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
    again if not, or always after 20 s away. The website still needs the first tap.
-   Phase 2 (Bear City world, city engine, GARBAGE TRUCK; Fire Rescue, Train Yard, Airport are "coming soon" tiles) built
+   Phase 2 (Bear City world, city engine, GARBAGE TRUCK; Train Yard, Airport are "coming soon" tiles) built
    Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
    Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
    still has to listen (`node scripts/city-words.ts --listen` makes the page). The ElevenLabs key is only in the
-   Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder. fire-rescue/, train-yard/ and airport/ hold ONLY a voice.ts
+   Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder. train-yard/ and airport/ hold ONLY a voice.ts
    so far: use those ids when building the games.
+   Phase 4 (FIRE RESCUE) built Dec 2026, not yet on the iPad. A photo pose with `menu: true` is skipped in games
+   (the town picture: saves 11 MB in every city game).
    The owner holds the next TestFlight build until there is more to test.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

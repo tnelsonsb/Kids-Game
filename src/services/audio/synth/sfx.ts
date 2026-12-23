@@ -282,6 +282,18 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     tone(s, t + 0.44, { f0: 420 * p, f1: 760 * p, dur: 0.08, peak: 0.14 });
   },
 
+  /** A kitten's little "meow": up, then down. */
+  meow(s, t, p) {
+    tone(s, t, { type: 'triangle', f0: 520 * p, f1: 900 * p, dur: 0.16, peak: 0.2, attack: 0.03 });
+    tone(s, t + 0.14, { type: 'triangle', f0: 900 * p, f1: 560 * p, dur: 0.34, peak: 0.2, attack: 0.02, vibrato: { rate: 7, depth: 16 } });
+    tone(s, t + 0.14, { type: 'sine', f0: 1800 * p, f1: 1120 * p, dur: 0.3, peak: 0.05, attack: 0.02 });
+  },
+
+  /** Bear giggles: a few soft bouncy "hee-hee"s. */
+  giggle(s, t, p) {
+    for (let i = 0; i < 5; i++) tone(s, t + i * 0.13, { type: 'triangle', f0: (400 - i * 14) * p, f1: (500 - i * 14) * p, dur: 0.09, peak: 0.2, attack: 0.012 });
+  },
+
   /** A footstep (or a snowball) in fresh snow: a soft crunch. */
   crunch(s, t, p) {
     noiseBurst(s, t, { dur: 0.12, peak: 0.16, filter: 'bandpass', freq: 1600 * p, freqEnd: 900 * p, q: 1.2, attack: 0.01 });

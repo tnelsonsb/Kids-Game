@@ -32,6 +32,8 @@ export interface Pose {
   sharp?: number;
   /** Drawn slanted instead of turned: the front stays exactly the old picture, and its depth shows to the right and on top. */
   slant?: [number, number];
+  /** Only a menu shows it (from its finished picture), never a game: no photo, which saves 11 MB. */
+  menu?: boolean;
 }
 
 /** Gets the model (in `turn`), the camera and the sun ready for a photo of `w` x `h` stage px. */
@@ -112,7 +114,7 @@ export class Props {
     renderer.setPixelRatio(1);
     for (const file of groups.map((g) => this.groups.get(g)!)) {
       const models: T.Object3D[] = [];
-      file.traverse((o) => o.userData.photo && models.push(o));
+      file.traverse((o) => o.userData.photo && !(o.userData.photo as Pose).menu && models.push(o));
       for (const model of models) {
         const key = model.userData.key as string;
         const pose = model.userData.photo as Pose;
