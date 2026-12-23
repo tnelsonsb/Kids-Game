@@ -47,8 +47,8 @@ export abstract class Truck {
     return this.container.x;
   }
 
-  protected addWheels(spots: readonly P[]): Phaser.GameObjects.Image[] {
-    this.wheels = spots.map((w) => addArt(this.scene, w.x, w.y, 'construction.wheel'));
+  protected addWheels(spots: readonly P[], key = 'construction.wheel'): Phaser.GameObjects.Image[] {
+    this.wheels = spots.map((w) => addArt(this.scene, w.x, w.y, key));
     return this.wheels;
   }
 
@@ -78,7 +78,7 @@ export abstract class Truck {
       onUpdate: () => {
         const moved = this.container.x - last;
         last = this.container.x;
-        for (const w of this.wheels) w.angle += (moved / this.wheelRadius) * (180 / Math.PI);
+        this.roll(moved);
         // A little bounce on the bumpy ground.
         this.container.y = y + Math.sin(this.container.x / 22) * 2;
       },
@@ -88,6 +88,11 @@ export abstract class Truck {
         done?.();
       },
     });
+  }
+
+  /** Turn the wheels as if it drove this far. */
+  roll(dx: number): void {
+    for (const w of this.wheels) w.angle += (dx / this.wheelRadius) * (180 / Math.PI);
   }
 
   /** A little bounce (something landed on it, or it's happy). */

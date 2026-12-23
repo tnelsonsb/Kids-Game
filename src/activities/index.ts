@@ -22,6 +22,7 @@ import './feed';
 import './garden';
 import './eggs';
 import './tractor';
+import './garbage-truck';
 import './doodle';
 import './coloring';
 import './magic';

@@ -361,6 +361,15 @@ function makeBear(small: boolean): T.Group {
   add('straw-weave', strawG, 'straw', [0, 0, 0], straw);
   add('straw-band', new T.LatheGeometry([[0.96, 0.05], [1.0, 0.07], [0.965, 0.25], [0.92, 0.27]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'hem', [0, 0, 0], straw);
 
+  // The city cap: a soft round top, a button, a peak in front and a white badge.
+  const cap = node('city-cap', [0, 2.06, 0.02], head);
+  cap.scale.setScalar(1.1);
+  add('cap-dome', new T.LatheGeometry([[1.0, -0.04], [1.05, 0.1], [1.06, 0.36], [0.94, 0.62], [0.62, 0.8], [0.25, 0.87], [0, 0.88]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'cap', [0, 0, 0], cap);
+  add('cap-band', new T.TorusGeometry(1.03, 0.07, small ? 6 : 10, seg(56)).rotateX(Math.PI / 2), 'capPeak', [0, 0.02, 0], cap);
+  add('cap-peak', new T.SphereGeometry(1, seg(40), seg(16)), 'capPeak', [0, 0.0, 0.78], cap).scale.set(0.86, 0.075, 0.78);
+  add('cap-button', new T.SphereGeometry(0.1, seg(18), seg(12)), 'capPeak', [0, 0.88, 0], cap);
+  add('cap-badge', new T.SphereGeometry(0.25, seg(28), seg(16)), 'capBadge', [0, 0.42, 1.0], cap).scale.set(1, 1, 0.3);
+
   // The winter hat: knitted (ribs all round), a fluffy white cuff and a pompom.
   const wool = node('wool-hat', [0, 2.06, 0.02], head);
   wool.scale.setScalar(1.1);
@@ -395,7 +404,7 @@ mkdirSync('src/assets/models', { recursive: true });
 for (const small of [false, true]) {
   const bear = makeBear(small);
   let tris = 0; // on screen at once: one body (sitting or standing), no hat
-  bear.traverse((o) => { const g = (o as T.Mesh).geometry; if (g && !/stand|^hat|^straw|^wool/.test(o.name)) tris += (g.index ? g.index.count : g.attributes.position.count) / 3; });
+  bear.traverse((o) => { const g = (o as T.Mesh).geometry; if (g && !/stand|^hat|^straw|^wool|^cap/.test(o.name)) tris += (g.index ? g.index.count : g.attributes.position.count) / 3; });
   const glb = (await new GLTFExporter().parseAsync(bear, { binary: true, onlyVisible: false })) as ArrayBuffer;
   const file = `src/assets/models/bear${small ? '-small' : ''}.glb`;
   writeFileSync(file, Buffer.from(glb));

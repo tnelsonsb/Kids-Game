@@ -244,4 +244,46 @@ const firework = (key: string, colors: string[]) => make(key, (m) => {
 const sparkle = make('sparkle', (m) => { m.add(cut(outline(star(0.3, 0.1, 4), 0.02), -0.05, 0.05, 0.04, 3, 3), mat('#ffd84d', { rough: 0.3, coat: 0.8, glow: 0.2 })); });
 const sun = make('sun', (m) => { const y = mat('#ffc83d', { rough: 0.35, coat: 0.6, glow: 0.15 }); m.add(ball(0.38, 36), y, [0, 0, 0], [0, 0, 0], [1, 1, 0.5]); for (let i = 0; i < 10; i++) { const a = i * 0.628; m.add(new T.CapsuleGeometry(0.05, 0.14, 6, 12).deleteAttribute('uv') as T.BufferGeometry, y, [Math.cos(a) * 0.57, Math.sin(a) * 0.57, 0], [0, 0, a + Math.PI / 2]); } });
 
-export const menu = (): T.Group[] => [pot, garage, barn, easel, palette, brush, crayon('crayon-red', '#ff5a5f'), crayon('crayon-green', '#5cc93f'), crayon('crayon-orange', '#ff9a2e'), doodle, coloring, blob, scratch, stick, cupcake, pancakes, pizza('pizza', false), pizza('rainbow', true), sandwich, smoothie, road, firework('firework-1', RAINBOW), firework('firework-2', ['#ff8fc7', '#ffd84d']), sparkle, sun];
+// --- Bear City's tiles: a tower, a little train, a plane ---
+const tower = (key: string, color: string, floors: number) => make(key, (m) => {
+  const white = mat('#ffffff', { rough: 0.5, glow: 0.12, glowColor: '#a8ceff' });
+  const pane = mat('#a8dcff', { rough: 0.1, coat: 1 });
+  const h = 0.55 + floors * 0.52;
+  m.add(box(1.3, h, 0.9, 0.07), mat(color, { rough: 0.6 }), [0, h / 2, 0]);
+  m.add(box(1.46, 0.16, 1.06, 0.06), white, [0, h + 0.03, 0]);
+  for (let r = 0; r < floors; r++) for (const x of [-0.32, 0.32]) { m.add(box(0.36, 0.36, 0.08, 0.04), white, [x, 0.8 + r * 0.52, 0.45]); m.add(box(0.27, 0.27, 0.1, 0.03), pane, [x, 0.8 + r * 0.52, 0.46]); }
+  m.add(box(0.34, 0.46, 0.1, 0.06), soft('#ff8a4a'), [0, 0.23, 0.45]);
+});
+const train = make('train', (m) => {
+  const [blue, red, dark, gold] = [soft('#3f96f2'), soft('#ff5f57'), mat('#454653', { rough: 0.6 }), GOLD];
+  m.add(box(3.1, 0.22, 1.0, 0.08), dark, [0, 0.55, 0]);
+  m.add(rod(0.52, 1.7, 'x', 44), blue, [0.55, 1.14, 0]);
+  for (const x of [-0.1, 0.55, 1.2]) m.add(rod(0.535, 0.09, 'x', 44), gold, [x, 1.14, 0]);
+  m.add(rod(0.42, 0.14, 'x', 40), METAL, [1.42, 1.14, 0]);
+  for (const z of [-0.17, 0.17]) m.add(ball(0.065, 14), INK, [1.5, 1.24, z]);
+  m.add(turned([[0, 1.5], [0.17, 1.5], [0.17, 1.95], [0.3, 2.2], [0.3, 2.28], [0, 2.28]], 32), red, [1.05, 0, 0]);
+  m.add(ball(0.2, 24), gold, [0.3, 1.66, 0]);
+  const side = outline([[-1.5, 0.62], [-1.5, 2.1], [-0.38, 2.1], [-0.38, 0.62]], 0.08);
+  side.holes.push(outline([[-1.28, 1.25], [-1.28, 1.9], [-0.6, 1.9], [-0.6, 1.25]], 0.08));
+  for (const z of [-0.5, 0.42]) m.add(cut(side, z, z + 0.08, 0.03), blue);
+  m.add(box(1.1, 0.6, 0.86, 0.04), blue, [-0.94, 0.92, 0]);
+  m.add(box(0.1, 1.45, 0.9, 0.04), blue, [-1.46, 1.36, 0]);
+  m.add(box(1.42, 0.16, 1.24, 0.08), red, [-0.94, 2.16, 0]);
+  for (const x of [-0.95, 0, 0.95]) for (const z of [-0.5, 0.5]) { m.add(rod(0.36, 0.14, 'z', 36), red, [x, 0.36, z]); m.add(rod(0.13, 0.2, 'z', 20), gold, [x, 0.36, z]); }
+  m.add(rod(0.06, 1.95, 'x', 12), METAL, [0, 0.36, 0.62]);
+  m.add(cut(outline([[1.5, 0.16], [2.0, 0.16], [1.5, 0.62]], 0.05), -0.42, 0.42, 0.06), red);
+});
+const plane = make('plane', (m) => {
+  const [white, red, pane] = [mat('#ffffff', { rough: 0.3, coat: 0.7, glow: 0.14, glowColor: '#a8ceff' }), soft('#ff5f57'), mat('#8fd0ff', { rough: 0.1, coat: 1 })];
+  m.add(turned([[0, -1.75], [0.16, -1.66], [0.34, -1.1], [0.5, -0.4], [0.54, 0.5], [0.46, 1.05], [0.26, 1.4], [0, 1.52]], 48).rotateZ(-Math.PI / 2), white);
+  m.add(cut(outline([[-1.72, 0.1], [-1.06, 0.2], [-1.42, 1.12], [-1.86, 1.12]], 0.1), -0.07, 0.07, 0.05), red);
+  for (const s of [-1, 1]) {
+    m.add(cut(outline([[0.45, 0], [-0.35, 0], [-0.72, 1.75], [-0.28, 1.75]], 0.14), -0.06, 0.06, 0.05), red, [0, -0.12, 0], [(s * Math.PI) / 2, 0, 0]);
+    m.add(cut(outline([[-1.2, 0], [-1.66, 0], [-1.86, 0.72], [-1.56, 0.72]], 0.08), -0.05, 0.05, 0.04), red, [0, 0.16, 0], [(s * Math.PI) / 2, 0, 0]);
+    m.add(rod(0.17, 0.56, 'x', 26), mat('#ffc62e', { rough: 0.3, coat: 0.8 }), [0.1, -0.32, s * 0.78]);
+    for (const x of [-0.75, -0.35, 0.05, 0.45]) m.add(ball(0.11, 18), pane, [x, 0.18, s * 0.46], [0, 0, 0], [1, 1.15, 0.55]);
+  }
+  m.add(ball(0.3, 28), pane, [1.06, 0.24, 0], [0, 0, -0.5], [0.9, 0.5, 0.95]);
+});
+
+export const menu = (): T.Group[] => [tower('tower-1', '#96bcff', 4), tower('tower-2', '#ffdc78', 3), train, plane, pot, garage, barn, easel, palette, brush, crayon('crayon-red', '#ff5a5f'), crayon('crayon-green', '#5cc93f'), crayon('crayon-orange', '#ff9a2e'), doodle, coloring, blob, scratch, stick, cupcake, pancakes, pizza('pizza', false), pizza('rainbow', true), sandwich, smoothie, road, firework('firework-1', RAINBOW), firework('firework-2', ['#ff8fc7', '#ffd84d']), sparkle, sun];

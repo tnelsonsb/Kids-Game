@@ -275,6 +275,13 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     }
   },
 
+  /** A bin's burp: low, round and wobbly (funny, not rude). */
+  burp(s, t, p) {
+    tone(s, t, { type: 'sawtooth', f0: 150 * p, f1: 85 * p, dur: 0.42, peak: 0.13, attack: 0.03, vibrato: { rate: 24, depth: 28 } });
+    tone(s, t, { type: 'triangle', f0: 190 * p, f1: 100 * p, dur: 0.42, peak: 0.24, attack: 0.03, vibrato: { rate: 24, depth: 30 } });
+    tone(s, t + 0.44, { f0: 420 * p, f1: 760 * p, dur: 0.08, peak: 0.14 });
+  },
+
   /** A footstep (or a snowball) in fresh snow: a soft crunch. */
   crunch(s, t, p) {
     noiseBurst(s, t, { dur: 0.12, peak: 0.16, filter: 'bandpass', freq: 1600 * p, freqEnd: 900 * p, q: 1.2, attack: 0.01 });

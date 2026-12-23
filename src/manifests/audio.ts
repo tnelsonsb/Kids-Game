@@ -73,6 +73,7 @@ const SFX: Record<string, AudioEntry> = {
   saw: { synth: 'saw', volume: 0.8 },
   jingle: { synth: 'jingle', volume: 0.8 },
   crunch: { synth: 'crunch', volume: 0.8 },
+  burp: { synth: 'burp', volume: 0.9 },
 };
 
 const MUSIC: Record<string, AudioEntry> = {
@@ -87,6 +88,7 @@ const MUSIC: Record<string, AudioEntry> = {
   farm: { synth: 'farm' },
   studio: { synth: 'studio' },
   winter: { synth: 'winter' },
+  city: { synth: 'city' },
 };
 
 // Vite looks in these folders at build time and bundles whatever it finds.

@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1153.
+Recorded by you so far: **0** of 1202.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -74,6 +74,13 @@ Recorded by you so far: **0** of 1153.
 | 🤖 | `studio.hello~2.m4a` | Hello, {name}! Welcome to the art studio! |
 | 🤖 | `studio.pick.m4a` | What should we make? Tap a picture! |
 | 🤖 | `studio.pick~2.m4a` | Tap a picture... to make some art! |
+|  | `world.city.m4a` | The city! |
+|  | `city.hello.m4a` | Beep, beep! Welcome to Bear City! |
+|  | `city.hello~2.m4a` | Hello, {name}! Welcome to Bear City! |
+|  | `city.pick.m4a` | Who needs our help today? Tap a picture! |
+|  | `city.pick~2.m4a` | Tap a picture... and help the city! |
+|  | `city.soon.m4a` | Bear is still building this one! It's coming soon! |
+|  | `city.soon~2.m4a` | Not ready yet... but soon! Try another picture! |
 | 🤖 | `world.winter.m4a` | Winter! |
 | 🤖 | `winter.hello.m4a` | Brrr! Welcome to winter! Look at all the snow! |
 | 🤖 | `winter.hello~2.m4a` | Hello, {name}! Welcome to winter! |
@@ -451,6 +458,53 @@ Recorded by you so far: **0** of 1153.
 | 🤖 | `firetruck.drive.cheer~2.m4a` | Splash! The fire is all gone! Thank you, {name}! |
 | 🤖 | `firetruck.again.m4a` | Should we build another fire truck? |
 | 🤖 | `firetruck.again~2.m4a` | Want to build one more? |
+
+## Garbage truck
+
+| Voice | File name | Words |
+|---|---|---|
+|  | `garbage.name.m4a` | Garbage truck! |
+|  | `garbage.intro.m4a` | Trash day! Here comes the garbage truck! |
+|  | `garbage.intro~2.m4a` | Hello, {name}! Beep, beep! Here comes the garbage truck! |
+|  | `garbage.again.m4a` | Drive the garbage truck again! |
+|  | `garbage.again~2.m4a` | Let's go again! Beep, beep! |
+|  | `garbage.collect.intro.m4a` | Let's pick up the bins! Slide your finger... and drive! |
+|  | `garbage.collect.hint.m4a` | Slide your finger... and drive the truck! |
+|  | `garbage.collect.hint~2.m4a` | Down the street we go! Keep driving! |
+|  | `garbage.collect.lift.m4a` | Hold the button... up goes the bin! |
+|  | `garbage.collect.lift~2.m4a` | Here is a bin! Hold the button! |
+|  | `garbage.collect.lift~3.m4a` | Up, up, up! Hold the button! |
+|  | `garbage.collect.liftHint.m4a` | Hold the big green button! |
+|  | `garbage.collect.liftHint~2.m4a` | Press the button... and hold it! |
+|  | `garbage.collect.done.m4a` | All the bins are empty! Great driving! |
+|  | `garbage.collect.done~2.m4a` | The truck is full! Good job, {name}! |
+|  | `garbage.crush.intro.m4a` | The truck is so full! Let's squish it! Pull the lever! |
+|  | `garbage.crush.hint.m4a` | Pull the lever... squish! |
+|  | `garbage.crush.hint~2.m4a` | Pull the big red lever! |
+|  | `garbage.crush.done.m4a` | Squish, squash! Now it is teeny tiny! |
+|  | `garbage.crush.done~2.m4a` | Squished flat! Great pulling! |
+|  | `garbage.tip.intro.m4a` | Here is the recycling center! Let's tip it all out! |
+|  | `garbage.tip.hint.m4a` | Hold the button... and tip it out! |
+|  | `garbage.tip.hint~2.m4a` | Press the orange button... and hold it! |
+|  | `garbage.tip.done.m4a` | Whoosh! Out it all comes! |
+|  | `garbage.tip.done~2.m4a` | What a big pile! Good job! |
+|  | `garbage.sort.intro.m4a` | These bins are hungry! Blue eats paper. Yellow eats bottles and cans! |
+|  | `garbage.sort.hint.m4a` | Where does this one go? |
+|  | `garbage.sort.hint~2.m4a` | Drag it to a hungry bin! |
+|  | `garbage.sort.yum.m4a` | Yum! |
+|  | `garbage.sort.yum~2.m4a` | Yum, yum! Thank you! |
+|  | `garbage.sort.yum~3.m4a` | Chomp! Delicious! |
+|  | `garbage.sort.yum~4.m4a` | Yes! That goes there! |
+|  | `garbage.sort.burp.m4a` | Burp! Oh, excuse me! Try the other one! |
+|  | `garbage.sort.burp~2.m4a` | Burp! Not for me! Try the other bin! |
+|  | `garbage.sort.done.m4a` | Everything is sorted! The city is so clean! |
+|  | `garbage.sort.done~2.m4a` | Hooray, {name}! You helped the whole city! |
+|  | `garbage.item.newspaper.m4a` | A newspaper! |
+|  | `garbage.item.box.m4a` | A box! |
+|  | `garbage.item.letter.m4a` | A letter! |
+|  | `garbage.item.bottle.m4a` | A bottle! |
+|  | `garbage.item.can.m4a` | A can! |
+|  | `garbage.item.jar.m4a` | A jar! |
 
 ## Garden
 

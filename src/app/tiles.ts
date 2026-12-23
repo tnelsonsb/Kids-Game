@@ -19,12 +19,12 @@ export class TileGrid {
 
   /**
    * Lay out tiles in a centered grid: one row for up to 3, then rows of up to 3
-   * (2 x 2 for four). `cx`/`cy` = middle of the grid, `gap` = distance between tiles.
+   * (2 x 2 for four), and rows of 4 from seven tiles on (4 and 3). `cx`/`cy` = middle of the grid, `gap` = distance between tiles.
    */
   static layout(count: number, cx: number, cy: number, gap: number): Array<{ x: number; y: number; scale: number }> {
-    const perRow = count <= 3 ? count : Math.min(3, Math.ceil(count / 2));
+    const perRow = count <= 3 ? count : count > 6 ? 4 : Math.min(3, Math.ceil(count / 2));
     const rows = Math.ceil(count / Math.max(1, perRow));
-    const shrink = rows > 2 ? 0.8 : 1;
+    const shrink = rows > 2 ? 0.8 : perRow > 3 ? 0.96 : 1;
     const spots: Array<{ x: number; y: number; scale: number }> = [];
     for (let i = 0; i < count; i++) {
       const row = Math.floor(i / perRow);

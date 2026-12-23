@@ -113,6 +113,42 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 140,
     "height": 180
   },
+  "city.bg-city": {
+    "width": 2000,
+    "height": 1400
+  },
+  "city.bg-street": {
+    "width": 2000,
+    "height": 1400
+  },
+  "city.cap": {
+    "width": 190,
+    "height": 110
+  },
+  "city.dash": {
+    "width": 120,
+    "height": 20
+  },
+  "city.house-1": {
+    "width": 360,
+    "height": 420
+  },
+  "city.house-2": {
+    "width": 360,
+    "height": 420
+  },
+  "city.house-3": {
+    "width": 360,
+    "height": 420
+  },
+  "city.lamp": {
+    "width": 120,
+    "height": 340
+  },
+  "city.tree": {
+    "width": 220,
+    "height": 320
+  },
   "coloring.step-page-bear": {
     "width": 90,
     "height": 90
@@ -1060,6 +1096,146 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "garage.wheel": {
     "width": 173,
     "height": 173
+  },
+  "garbage.arm": {
+    "width": 400,
+    "height": 156
+  },
+  "garbage.bg-center": {
+    "width": 2000,
+    "height": 1400
+  },
+  "garbage.bin-lid": {
+    "width": 168,
+    "height": 46
+  },
+  "garbage.bin": {
+    "width": 144,
+    "height": 172
+  },
+  "garbage.box-back": {
+    "width": 340,
+    "height": 186
+  },
+  "garbage.box": {
+    "width": 356,
+    "height": 222
+  },
+  "garbage.gate": {
+    "width": 44,
+    "height": 200
+  },
+  "garbage.heap": {
+    "width": 520,
+    "height": 240
+  },
+  "garbage.item-bottle": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.item-box": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.item-can": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.item-jar": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.item-letter": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.item-newspaper": {
+    "width": 160,
+    "height": 160
+  },
+  "garbage.lever-base": {
+    "width": 240,
+    "height": 150
+  },
+  "garbage.lever": {
+    "width": 120,
+    "height": 350
+  },
+  "garbage.lift-button": {
+    "width": 260,
+    "height": 260
+  },
+  "garbage.load": {
+    "width": 296,
+    "height": 156
+  },
+  "garbage.mouth": {
+    "width": 150,
+    "height": 80
+  },
+  "garbage.press": {
+    "width": 60,
+    "height": 164
+  },
+  "garbage.sort-bottles": {
+    "width": 340,
+    "height": 380
+  },
+  "garbage.sort-paper": {
+    "width": 340,
+    "height": 380
+  },
+  "garbage.step-collect": {
+    "width": 90,
+    "height": 90
+  },
+  "garbage.step-crush": {
+    "width": 90,
+    "height": 90
+  },
+  "garbage.step-sort": {
+    "width": 90,
+    "height": 90
+  },
+  "garbage.step-tip": {
+    "width": 90,
+    "height": 90
+  },
+  "garbage.sticker-bottle": {
+    "width": 240,
+    "height": 240
+  },
+  "garbage.sticker-garbage-truck": {
+    "width": 240,
+    "height": 240
+  },
+  "garbage.sticker-happy-bin": {
+    "width": 240,
+    "height": 240
+  },
+  "garbage.sticker-leaf": {
+    "width": 240,
+    "height": 240
+  },
+  "garbage.tip-button": {
+    "width": 260,
+    "height": 260
+  },
+  "garbage.truck-body": {
+    "width": 600,
+    "height": 214
+  },
+  "garbage.truck-glass": {
+    "width": 104,
+    "height": 76
+  },
+  "garbage.truck-interior": {
+    "width": 112,
+    "height": 84
+  },
+  "garbage.wheel": {
+    "width": 140,
+    "height": 140
   },
   "garden.bed": {
     "width": 1100,
@@ -2865,6 +3041,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 220
   },
+  "ui.tile-airport": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-bear-house": {
     "width": 340,
     "height": 340
@@ -2889,7 +3069,15 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-fire-rescue": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-fire-truck": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-garbage-truck": {
     "width": 340,
     "height": 340
   },
@@ -2965,9 +3153,17 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-train-yard": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-tree": {
     "width": 340,
     "height": 340
+  },
+  "ui.world-city": {
+    "width": 460,
+    "height": 460
   },
   "ui.world-construction": {
     "width": 460,

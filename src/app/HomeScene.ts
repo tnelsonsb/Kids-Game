@@ -60,7 +60,9 @@ export class HomeScene extends BaseScene {
     // Two worlds side by side at full size; three or more get a bit smaller so the row
     // still fits between the chef and the right edge.
     const k = worlds.length >= 3 ? 0.8 : 1;
-    const spots = TileGrid.layout(worlds.length, DESIGN.cx + 90, 540, 500 * k).map((s) => ({ ...s, scale: s.scale * k }));
+    // (Two rows of four and three: the top row fits over the chef's hat, the lower one steps aside for him.)
+    const [cx, cy] = worlds.length > 6 ? [DESIGN.cx, 510] : [DESIGN.cx + 90, 540];
+    const spots = TileGrid.layout(worlds.length, cx, cy, 500 * k).map((s) => ({ ...s, x: s.x + (worlds.length > 6 && s.y > cy ? 70 : 0), scale: s.scale * k }));
     worlds.forEach((w, i) => {
       grid.add(w.tile, spots[i], i, () => {
         this.goToWorld(w.id); // (goTo stops any voice, so speak after it)

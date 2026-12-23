@@ -6,7 +6,7 @@ export interface Thing {
   /** A 3D model by its key... */
   key?: string;
   /** ...or a whole vehicle, or an animal, or Bear. */
-  car?: 'fire-truck' | 'monster-truck' | 'race-car' | 'police-car' | 'tractor' | 'roller' | 'excavator' | 'dump-truck';
+  car?: 'fire-truck' | 'monster-truck' | 'race-car' | 'police-car' | 'tractor' | 'roller' | 'excavator' | 'dump-truck' | 'garbage-truck';
   animal?: 'cow' | 'pig' | 'chicken' | 'bunny';
   bear?: 'sit' | 'stand' | 'drive';
   snowman?: boolean;
@@ -58,6 +58,7 @@ export const TILES: Record<string, Tile> = {
   'ui.world-farm': { frame: '#6fc24a', wall: SKY, floor: GRASS, clouds: [[0.8, 1.0, 0.8]], things: [{ key: 'menu.barn', x: -0.55, y: G + 0.2, z: -0.3, h: 2.05, yaw: 0.25, pitch: 0.04 }, { animal: 'cow', x: 0.5, y: G - 0.18, z: 0.6, h: 1.65, yaw: 0.1 }] },
   'ui.world-studio': { frame: '#a77bf0', wall: ['#e2d3ff', '#f6efff'], floor: '#dba566', things: [{ key: 'menu.easel', x: -0.2, y: G, z: -0.1, h: 2.4, yaw: 0.12 }, { key: 'menu.palette', x: 0.78, y: G - 0.14, z: 0.7, w: 1.35, yaw: -0.25, pitch: -0.25 }, { key: 'menu.brush', x: 1.02, y: G + 0.5, z: 1.0, h: 1.2, roll: -0.5 }] },
   'ui.world-winter': { frame: '#6db7ee', wall: ['#8fcaf5', '#eaf7ff'], floor: '#f7fbff', snow: true, things: [{ key: 'winter.tree', x: -0.88, y: G + 0.12, z: -0.35, h: 1.85 }, { key: 'winter.tree', x: 1.0, y: G + 0.16, z: -0.4, h: 1.5 }, { snowman: true, x: 0.08, y: G - 0.14, z: 0.4, h: 2.35 }] },
+  'ui.world-city': { frame: '#5b9cf0', wall: SKY, floor: '#7d889c', clouds: [[-0.95, 1.1, 0.6]], things: [{ key: 'menu.tower-1', x: -0.72, y: G + 0.3, z: -0.4, deep: 0.5, h: 1.95, yaw: 0.12, pitch: 0.04 }, { key: 'menu.tower-2', x: 0.78, y: G + 0.3, z: -0.42, deep: 0.5, h: 1.55, yaw: -0.12, pitch: 0.04 }, { car: 'garbage-truck', x: 0, y: G - 0.08, z: 0.6, w: 2.3 }] },
   // Kitchen
   'ui.tile-pizza': { frame: '#ff6f5a', wall: ['#ffd9b8', '#fff0dc'], things: [{ key: 'menu.pizza', x: 0, y: 0, z: 0.1, hang: true, w: 2.55, yaw: 0, pitch: -0.42 }] },
   'ui.tile-rainbow-pizza': { frame: '#a86cf0', wall: ['#cbb2ff', '#f3e6ff'], stars: [[-1.1, 1.1, 0.9], [1.12, -1.05, 0.8], [1.08, 1.05, 0.5]], things: [{ key: 'menu.rainbow', x: 0, y: 0, z: 0.1, hang: true, w: 2.55, yaw: 0, pitch: -0.42 }] },
@@ -80,6 +81,11 @@ export const TILES: Record<string, Tile> = {
   'ui.tile-garden': { frame: '#5fc53f', wall: SKY, floor: '#a8703f', things: [{ key: 'menu.sun', x: 0.92, y: 0.98, z: -0.35, hang: true, h: 0.85, yaw: 0, pitch: 0 }, { key: 'garden.veg-carrot', x: -0.72, y: G - 0.12, z: 0.35, h: 2.05 }, { key: 'garden.veg-radish', x: 0.18, y: G - 0.12, z: 0.45, h: 1.5 }, { key: 'garden.veg-beet', x: 0.92, y: G - 0.14, z: 0.4, h: 1.35 }] },
   'ui.tile-eggs': { frame: '#ff9fc6', wall: SKY, floor: GRASS, clouds: [[-0.75, 1.0, 0.8]], things: [{ key: 'eggs.hide-bush', x: 0.55, y: G + 0.1, z: -0.3, w: 1.7 }, { key: 'eggs.egg', x: 0.62, y: G - 0.18, z: 0.85, h: 0.85, color: '#ffa0cc', roll: 0.15 }, { key: 'eggs.egg', x: 1.08, y: G - 0.14, z: 0.6, h: 0.72, color: '#6cbcff', roll: -0.2 }, { key: 'eggs.chick', x: -0.55, y: G - 0.14, z: 0.7, h: 1.45, yaw: -0.75 }] },
   'ui.tile-tractor': { frame: '#e8564a', wall: SKY, floor: '#a8703f', clouds: CLOUDS, things: [{ car: 'tractor', bear: 'drive', hat: 'farm.straw-hat', x: 0, y: G - 0.02, z: 0.2, w: 2.35 }] },
+  // Bear City
+  'ui.tile-garbage-truck': { frame: '#4fb95e', wall: SKY, floor: '#8a93a8', clouds: CLOUDS, things: [{ car: 'garbage-truck', x: 0, y: G + 0.06, z: 0.3, w: 2.75 }] },
+  'ui.tile-fire-rescue': { frame: '#ff6f5a', wall: SKY, floor: GRASS, clouds: [[-0.8, 1.0, 0.7]], things: [{ key: 'city.tree', x: 0.95, y: G + 0.16, z: -0.4, h: 2.1 }, { car: 'fire-truck', x: -0.12, y: G + 0.02, z: 0.45, w: 2.35, color: '#ff4d4d' }] },
+  'ui.tile-train-yard': { frame: '#ff9fc6', wall: SKY, floor: '#a9917c', clouds: CLOUDS, things: [{ key: 'menu.train', x: 0, y: G + 0.04, z: 0.2, w: 2.7 }] },
+  'ui.tile-airport': { frame: '#4fc0ee', wall: SKY, clouds: [[-0.8, -0.85, 1.0], [0.85, -1.0, 0.8], [0.7, 1.05, 0.6]], things: [{ key: 'menu.plane', x: 0, y: 0.1, z: 0.3, hang: true, w: 2.7, yaw: -0.45, pitch: 0.2, roll: 0.16 }] },
   // Studio
   'ui.tile-doodle': { frame: '#ffc53a', wall: ['#ffe9ae', '#fff8e2'], things: [{ key: 'menu.doodle', x: -0.02, y: 0.08, z: -0.1, hang: true, w: 2.45, yaw: 0, pitch: 0 }, { key: 'menu.crayon-red', x: 0.55, y: -0.78, z: 0.5, hang: true, h: 1.25, roll: -0.9 }, { key: 'menu.crayon-green', x: 0.95, y: -0.65, z: 0.75, hang: true, h: 1.25, roll: -0.55 }] },
   'ui.tile-coloring': { frame: '#4fc0ee', wall: ['#bfeaff', '#eefaff'], things: [{ key: 'menu.coloring', x: -0.08, y: 0.1, z: -0.1, hang: true, w: 2.35, yaw: 0, pitch: 0 }, { key: 'menu.blob', x: 0.85, y: -0.8, z: 0.55, hang: true, h: 0.95, yaw: 0, pitch: 0 }] },
@@ -93,7 +99,7 @@ export const TILES: Record<string, Tile> = {
 };
 
 /** Whole places, the paper and the frame: a photo of one 3D model, at this many dots per stage px. */
-const BACKDROPS = ['bg.home', 'bg.night', 'bg.kitchen', 'garage.bg-room', 'construction.bg-site', 'farm.bg-farm', 'winter.bg-snow', 'studio.bg-studio', 'magic.bg-meadow', 'magic.bg-night'];
+const BACKDROPS = ['bg.home', 'bg.night', 'bg.kitchen', 'garage.bg-room', 'construction.bg-site', 'farm.bg-farm', 'winter.bg-snow', 'city.bg-city', 'studio.bg-studio', 'magic.bg-meadow', 'magic.bg-night'];
 const PLACES = { ...Object.fromEntries(BACKDROPS.map((k) => [k, 1])), 'scratch.bg-space': 1.2, 'scratch.bg-sea': 1.2, 'scratch.bg-sky': 1.2, 'studio.paper': 1, 'studio.frame': 1.2 };
 
 /** Every picture scenes.ts makes, and how many dots per stage px (left out = the usual). */

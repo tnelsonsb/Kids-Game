@@ -82,6 +82,23 @@ registerWorld({
 });
 
 registerWorld({
+  id: 'city',
+  title: 'Bear City',
+  tile: 'ui.world-city',
+  color: 0x8fc4ff,
+  nameVoice: 'world.city',
+  hello: 'city.hello',
+  pick: 'city.pick',
+  backdrop: 'city.bg-city',
+  music: 'city',
+  companion: 'none',
+  art: ['city'],
+  // (These three are still being built, see Docs/CITY_PLAN.md: a tile vanishes from here by itself once its game exists.)
+  comingSoon: ['ui.tile-fire-rescue', 'ui.tile-train-yard', 'ui.tile-airport'],
+  comingSoonVoice: 'city.soon',
+});
+
+registerWorld({
   id: 'winter',
   title: 'Winter',
   tile: 'ui.world-winter',

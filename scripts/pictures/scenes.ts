@@ -6,6 +6,7 @@ import { POLICE_CAR } from '../../src/activities/police-car/recipe';
 import { RACE_CAR } from '../../src/activities/race-car/recipe';
 import { ROLLER } from '../../src/activities/road/recipe';
 import { TRACTOR } from '../../src/activities/tractor/recipe';
+import { GARBAGE_TRUCK as GARBAGE } from '../../src/core/city/rigs';
 import { EXCAVATOR as EXC } from '../../src/core/construction/rigs';
 import type { RoadVehicleSpec } from '../../src/core/construction/types';
 import { ANIMAL_RIGS } from '../../src/core/farm/animalRigs';
@@ -112,6 +113,16 @@ async function vehicle(t: Thing): Promise<T.Object3D> {
     b3.position.set(EXC.driver.x / 100, -EXC.driver.y / 100, -0.1);
     b3.scale.setScalar(0.24);
     g.add(b3);
+  } else if (t.car === 'garbage-truck') {
+    const box = new T.Group();
+    box.position.set(GARBAGE.hinge.x / 100, -GARBAGE.hinge.y / 100, 0);
+    for (const [k, at] of [['box-back', GARBAGE.boxBack], ['load', GARBAGE.loadAt], ['press', GARBAGE.pressAt], ['box', GARBAGE.box], ['gate', GARBAGE.gateAt]] as Array<[string, Spot]>) { const o = await model(`garbage.${k}`); dress(o); put(box, o, at); }
+    g.add(box);
+    for (const [k, at] of [['truck-interior', GARBAGE.interior], ['truck-body', GARBAGE.body], ['truck-glass', GARBAGE.glass], ...GARBAGE.wheels.map((w) => ['wheel', w])] as Array<[string, Spot]>) { const o = await model(`garbage.${k}`); dress(o); put(g, o, at); }
+    const b = await bear('drive', 'city.cap');
+    b.position.set(GARBAGE.driver.x / 100, -(GARBAGE.driver.y + 36) / 100, -0.2);
+    b.scale.setScalar(0.215);
+    g.add(b);
   } else {
     const spec = ROAD[t.car!];
     for (const p of [...(spec.back ? [spec.back] : []), spec.body, ...spec.wheels] as Array<{ key: string; at: Spot; scale?: number }>) { const o = await model(p.key); dress(o); put(g, o, p.at, p.scale ?? 1); }

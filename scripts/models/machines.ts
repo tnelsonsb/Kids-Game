@@ -151,10 +151,10 @@ function excavator(): T.Group[] {
 
 const WHEEL_Y = 86;
 /** Half as wide as a truck. */
-const W = 1.05;
+export const W = 1.05;
 const TRUCK_WINDOW: P2[] = [[134, -20], [134, -90], [207, -90], [230, -20]];
 
-function wheel(): T.Group[] {
+export function wheel(key = 'construction.wheel', hub: T.Material = YELLOW): T.Group[] {
   const R = 0.6;
   const tire = turned([[0.34, -0.17], [0.5, -0.2], [R - 0.03, -0.15], [R, -0.06], [R, 0.06], [R - 0.03, 0.15], [0.5, 0.2], [0.34, 0.17], [0.32, 0]], 32).rotateX(Math.PI / 2);
   const knob = new T.BoxGeometry(0.13, 0.06, 0.32);
@@ -162,11 +162,11 @@ function wheel(): T.Group[] {
   const put = (to: Model, z: number, s: number) => {
     to.add(tire, TIRE, [0, 0, z]);
     for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; to.add(knob, TIRE, [Math.cos(a) * R, Math.sin(a) * R, z], [0, 0, a + Math.PI / 2]); }
-    to.add(rod(0.34, 0.28, 'z', 24), YELLOW, [0, 0, z]);
+    to.add(rod(0.34, 0.28, 'z', 24), hub, [0, 0, z]);
     to.add(rod(0.13, 0.12, 'z', 18), CHROME, [0, 0, z + s * 0.13]);
     for (let i = 0; i < 5; i++) { const a = (i / 5) * Math.PI * 2; to.add(ball(0.04, 8), STEEL, [Math.cos(a) * 0.23, Math.sin(a) * 0.23, z + s * 0.14]); }
   };
-  const m = new Model('construction.wheel');
+  const m = new Model(key);
   put(m, 0.88, 1);
   const far = new Model('far', { whole: true });
   put(far, -0.88, -1);
@@ -176,7 +176,7 @@ function wheel(): T.Group[] {
 }
 
 /** Chassis and cab: the same for both trucks, in another color. */
-function truckFront(body: Model, look: T.Material, trim: T.Material, back: number, wheels: number[]): void {
+export function truckFront(body: Model, look: T.Material, trim: T.Material, back: number, wheels: number[]): void {
   slab(body, STEEL, back, 30, 262, 72, -0.66, 0.66, 0.08);
   axles(body, wheels.map((x) => D(x, 0)[0]), D(0, WHEEL_Y)[1], 1.7, 0.12);
   const side = arched(Ds([[108, 74], [108, -112], [216, -112], [240, -84], [268, 0], [268, 74]]), [D(180, 0)[0]], D(0, WHEEL_Y)[1], 74 / 2.4, 0.16);
@@ -192,10 +192,15 @@ function truckFront(body: Model, look: T.Material, trim: T.Material, back: numbe
   body.add(rod(0.07, 1, 'y', 14), CHROME, spot(100, -90, -0.8));
 }
 
-function trucks(): T.Group[] {
-  const inside = piece('construction.truck-interior', 180, -54);
+/** What is inside a truck's cab (seat, steering wheel), and its windows. */
+export function truckCab(group: string): T.Group[] {
+  const inside = piece(`${group}.truck-interior`, 180, -54);
   seat(inside, [...D(124, -78), ...D(136, -10)], D(214, -26));
-  const glass = cabGlass('construction.truck-glass', 180, -54, TRUCK_WINDOW, W, [[218, -100], [246, -12]], [[150, -34], [160, -34], [176, -76], [166, -76]]);
+  return [inside.done(), cabGlass(`${group}.truck-glass`, 180, -54, TRUCK_WINDOW, W, [[218, -100], [246, -12]], [[150, -34], [160, -34], [176, -76], [166, -76]])];
+}
+
+function trucks(): T.Group[] {
+  const [inside, glass] = truckCab('construction');
 
   // The dump truck, and its bed (its hinge at 0, 0).
   const body = piece('construction.truck-body', -1, -15);
@@ -243,7 +248,7 @@ function trucks(): T.Group[] {
   chute.add(trough, mat('#c4ced9', { rough: 0.35, metal: 0.25, both: true }), [1.02, 0.02, 0], [Math.PI / 2, 0, -Math.PI / 2]);
   for (const s of [-1, 1]) bar(chute, CHROME, [0, -2, s * 0.21], [205, -2, s * 0.25], 0.035, 8);
   chute.add(rod(0.13, 0.62, 'z', 18), STEEL);
-  return [...[body, bed, mixer, chute].map((m) => m.done()), inside.done(), glass, drum];
+  return [...[body, bed, mixer, chute].map((m) => m.done()), inside, glass, drum];
 }
 
 /** What fills the dump truck's bed, from a little to a big heap (also as gravel). */

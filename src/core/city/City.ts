@@ -1,0 +1,69 @@
+import type Phaser from 'phaser';
+import { setBaseScale } from '../art';
+import { bearShadow } from '../construction/bearMoves';
+import { VIEW_EDGE } from '../layout';
+import { type Bear, createBear } from '../ui/Bear';
+import { GarbageTruck } from './GarbageTruck';
+import { Street } from './Street';
+import type { CityRecipe } from './types';
+
+/** Just past the edges of the widest screen, where vehicles wait and go. */
+export const OFF_STAGE = { left: VIEW_EDGE.left - 700, right: VIEW_EDGE.right + 600 };
+
+/**
+ * THE CITY: what stays on screen from one step to the next: Bear in his cap, the garbage
+ * truck, the street, the heap at the recycling center. Steps change it; the next step finds
+ * it the way the last one left it. Everything is only made when a step first needs it.
+ */
+export class City {
+  /** What the truck tipped out. */
+  heap?: Phaser.GameObjects.Image;
+  private _bear?: Bear;
+  private _truck?: GarbageTruck;
+  private _street?: Street;
+
+  constructor(
+    private scene: Phaser.Scene,
+    readonly recipe: CityRecipe,
+  ) {}
+
+  get bear(): Bear {
+    if (!this._bear) {
+      this._bear = createBear(this.scene, 0, 0, { small: true });
+      this._bear.wear(this.recipe.hat).setPosition(0, -196).setAngle(-4);
+    }
+    return this._bear;
+  }
+
+  /** The truck, with Bear at the wheel (made just off the left edge). */
+  get truck(): GarbageTruck {
+    if (!this._truck) {
+      this._truck = new GarbageTruck(this.scene, OFF_STAGE.left, this.recipe.truck.groundY, 100);
+      this._truck.seat(this.bear);
+    }
+    return this._truck;
+  }
+
+  get street(): Street {
+    if (!this._street) this._street = new Street(this.scene, this.recipe.street!, this.recipe.truck.x + GarbageTruck.BIN_X);
+    return this._street;
+  }
+
+  /** Off to another place: the houses and trees stay behind. */
+  leaveStreet(): void {
+    this._street?.destroy();
+    this._street = undefined;
+  }
+
+  /** Bear climbs out of the truck (while nobody can see) and stands on his own feet. */
+  bearOnFoot(x: number, y: number, scale: number): Bear {
+    const bear = this.bear;
+    bear.container.parentContainer?.remove(bear.container);
+    this.scene.add.existing(bear.container);
+    bear.pose('stand');
+    bear.container.setPosition(x, y).setScale(scale).setDepth(80);
+    setBaseScale(bear.container, scale);
+    bearShadow(this.scene, bear, -9999);
+    return bear;
+  }
+}
