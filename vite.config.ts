@@ -60,6 +60,10 @@ export default defineConfig(({ mode }) => ({
       // reopened. It never reloads the page in the middle of a child's game.
       registerType: 'prompt',
       injectRegister: false,
+      // Our own offline helper: it saves several files at once (see the file).
+      strategies: 'injectManifest',
+      srcDir: 'src/offline',
+      filename: 'sw.js',
       includeAssets: ['icons/*.png'],
       manifest: {
         name: 'Kids Kitchen',
@@ -77,14 +81,12 @@ export default defineConfig(({ mode }) => ({
           { src: 'icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
-      workbox: {
+      injectManifest: {
+        rollupFormat: 'iife',
         // Precache EVERYTHING the game uses, so it runs in airplane mode.
         // (glb = the finished 3D models)
         globPatterns: ['**/*.{js,css,html,svg,png,webp,jpg,json,mp3,m4a,wav,aac,glb}'],
         maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
-        cleanupOutdatedCaches: true,
-        navigateFallback: 'index.html',
-        // No runtimeCaching: the game never fetches anything from the internet.
       },
     }),
   ],

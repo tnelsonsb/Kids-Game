@@ -326,6 +326,8 @@ src/
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
                      outlines. Art: scripts/make-studio-art.py (groups studio, doodle, coloring, magic,
                      scratch + ui tiles)
+  offline/           website only: sw.js = the offline helper (saves 8 files at once, skips what is already saved),
+                     keepSaving.ts = starts the saving again when it was cut off (browsers stop it after about 5 min)
   platform/          browser plumbing: page guards, palm filter, safe area, audio unlock, debug overlay
   assets/            images/<group>/<name>.svg|png, audio/sfx, audio/music, voice/
 ```

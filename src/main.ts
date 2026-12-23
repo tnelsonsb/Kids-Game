@@ -29,6 +29,7 @@ import { PlayTimer } from './core/parental/PlayTimer';
 import { SaveData } from './core/save/SaveData';
 import { VoicePlayer } from './core/voice/VoicePlayer';
 import { COMMON_VOICE_LINES, VOICE_FILES } from './manifests/voice';
+import { keepSaving } from './offline/keepSaving';
 import { installDebugOverlay } from './platform/debugOverlay';
 import { installFirstTapUnlock } from './platform/firstTapUnlock';
 import { installPageGuards } from './platform/pageGuards';
@@ -125,8 +126,9 @@ async function start(): Promise<void> {
     registerSW({
       immediate: true,
       onOfflineReady: () => (status.offline = 'ready ✓'),
-      onRegistered: (reg) => {
+      onRegisteredSW: (address, reg) => {
         if (reg?.active) status.offline = 'ready ✓';
+        if (reg) keepSaving(address, reg, () => (status.offline = 'ready ✓'));
       },
       // A newer version was downloaded. It switches over the next time the app is
       // fully closed and reopened, never in the middle of play.
