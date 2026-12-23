@@ -18,7 +18,7 @@ registerActivity({
   color: 0xb98cff,
   scenes: [RainbowPizzaScene],
   art: ['rainbow', 'pizza'],
-  view3d: 'test',
+  view3d: 'on',
   models: ['rainbow', 'cook', 'chef', 'chars'],
   entryScene: RAINBOW_PIZZA.sceneKey,
   voiceLines: RAINBOW_VOICE,

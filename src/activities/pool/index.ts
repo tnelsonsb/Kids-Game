@@ -17,7 +17,7 @@ registerActivity({
   icon: 'ui.tile-pool',
   color: 0x4fbff5,
   scenes: [PoolScene],
-  view3d: 'test',
+  view3d: 'on',
   art: ['construction', 'pool'],
   entryScene: POOL.sceneKey,
   voiceLines: POOL_VOICE,

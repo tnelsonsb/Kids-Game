@@ -18,7 +18,7 @@ registerActivity({
   color: 0x6b5bd6,
   scenes: [MagicScene],
   art: ['studio', 'magic'],
-  view3d: 'test',
+  view3d: 'on',
   entryScene: MAGIC.sceneKey,
   voiceLines: MAGIC_VOICE,
   nameVoice: 'magic.name',

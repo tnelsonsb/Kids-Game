@@ -21,6 +21,6 @@ registerActivity({
   entryScene: MONSTER_TRUCK.sceneKey,
   voiceLines: MONSTER_TRUCK_VOICE,
   nameVoice: 'monstertruck.name',
-  view3d: 'test',
+  view3d: 'on',
   stickers: MONSTER_TRUCK.stickers,
 });

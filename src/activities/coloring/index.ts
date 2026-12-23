@@ -18,7 +18,7 @@ registerActivity({
   color: 0x6cc4ff,
   scenes: [ColoringScene],
   art: ['studio', 'coloring'],
-  view3d: 'test',
+  view3d: 'on',
   entryScene: COLORING.sceneKey,
   voiceLines: COLORING_VOICE,
   nameVoice: 'coloring.name',

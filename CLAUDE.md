@@ -125,7 +125,7 @@ src/
                      steps ignore touches on it via ctx.ignoreTouch),
                      Chef.ts (interface + createChef) → PuppetChef, PuppetBear (shaded vector puppet
                      pieces moved by springs every frame; chef's mouth follows VoicePlayer.onSpeaking)
-    three/           THE 3D UPGRADE (Docs/3D_PLAN.md; branch `3d`, NEVER main until all worlds match).
+    three/           THE 3D UPGRADE (Docs/3D_PLAN.md; on in every game and menu since Dec 2026).
                      mode.ts = the switch: an activity's `view3d` ('test' = only with ?3d, 'on' =
                      always, left out = 2D); the 3D code loads only when a 3D game opens (LoadingScene),
                      and falls back to 2D if it can't. Layer3D = Three.js canvas behind a see-through
@@ -550,5 +550,5 @@ offline packaging, before going native):
    72 MB in a kitchen game (other worlds: up to 41). 
    Phase 8 (art studio, home, mini-hubs, sticker book, break screen, stickers, icons, buttons, all 'test') built
    Dec 2026: owner tested on the iPad 8, "Runs great". Store screenshots: art/store/ipad + iphone.
-   Next: release (only after the owner's OK): every `view3d` and MENUS from 'test' to 'on', then main / TestFlight.
+   Release (owner's OK, Dec 2026): every `view3d` and MENUS are 'on' and 3D is merged into main (website + TestFlight). Last 2D-only main: commit e4897fb.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.

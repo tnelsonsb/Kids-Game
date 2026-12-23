@@ -18,7 +18,7 @@ registerActivity({
   color: 0xff6b5a,
   scenes: [PizzaScene],
   art: ['pizza', 'bg', 'stickers'],
-  view3d: 'test',
+  view3d: 'on',
   models: ['bg', 'pizza', 'oven', 'cook', 'chef', 'chars'],
   entryScene: PIZZA.sceneKey,
   voiceLines: PIZZA_VOICE,

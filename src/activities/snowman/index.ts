@@ -18,7 +18,7 @@ registerActivity({
   color: 0x4fb3ff,
   scenes: [SnowmanScene],
   art: ['winter', 'snowman'],
-  view3d: 'test',
+  view3d: 'on',
   entryScene: SNOWMAN.sceneKey,
   voiceLines: SNOWMAN_VOICE,
   nameVoice: 'snowman.name',

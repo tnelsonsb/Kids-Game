@@ -21,6 +21,6 @@ registerActivity({
   entryScene: RACE_CAR.sceneKey,
   voiceLines: RACE_CAR_VOICE,
   nameVoice: 'racecar.name',
-  view3d: 'test',
+  view3d: 'on',
   stickers: RACE_CAR.stickers,
 });

@@ -18,7 +18,7 @@ registerActivity({
   color: 0xff8fc7,
   scenes: [ScratchScene],
   art: ['studio', 'scratch'],
-  view3d: 'test',
+  view3d: 'on',
   entryScene: SCRATCH.sceneKey,
   voiceLines: SCRATCH_VOICE,
   nameVoice: 'scratch.name',

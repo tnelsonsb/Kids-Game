@@ -14,7 +14,7 @@ import type { Bear, BearOptions } from '../ui/Bear';
 export type View3D = 'test' | 'on';
 
 /** The same for everything around the games: home, menus, sticker book, break screen, stickers and buttons. */
-export const MENUS: View3D = 'test';
+export const MENUS: View3D = 'on';
 
 const query = new URLSearchParams(location.search);
 /** Adding ?3d to the address (or opening the 3D Bear test screen, ?bear3d) asks for 3D. */

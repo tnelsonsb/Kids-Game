@@ -18,7 +18,7 @@ registerActivity({
   color: 0xffd27a,
   scenes: [PancakeScene],
   art: ['pancake', 'baking'],
-  view3d: 'test',
+  view3d: 'on',
   models: ['pancake', 'baking', 'chef', 'chars'],
   entryScene: PANCAKE.sceneKey,
   voiceLines: PANCAKE_VOICE,

@@ -17,7 +17,7 @@ registerActivity({
   icon: 'ui.tile-bear-house',
   color: 0xffc93d,
   scenes: [BearHouseScene],
-  view3d: 'test',
+  view3d: 'on',
   art: ['construction'],
   entryScene: BEAR_HOUSE.sceneKey,
   voiceLines: BEAR_HOUSE_VOICE,
