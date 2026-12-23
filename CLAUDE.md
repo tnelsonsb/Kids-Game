@@ -475,6 +475,12 @@ src/
                      Steps: HitchStep (drag or tap the cars, any order), BoardStep (one at a time in a queue, so the spoken
                      count is always right), RideStep (hold or slide = drive, tap = whistle + a push; bridge; in the tunnel's
                      dark the hen climbs onto the roof), ArriveStep (tap a car, its passenger hops off).
+                     PLANE (recipe.plane): Plane.ts = Bear's plane (Bear at the front, three Passengers at the windows: only
+                     their heads, Passenger.lookOut; door, wheels that fold away, `ground` = where its shadow lies). Flyby.ts =
+                     rows of things that slide past and come round again (runway, trees, palms). Steps: BagsStep (each bag to the
+                     spot of its size; one quacks), StairsStep (tap a friend, up the stairs), TakeOffStep (hold, slide or tap;
+                     lifts by itself), FlyStep (the plane follows the finger up and down; stars, clouds), LandStep (sinks by
+                     itself too, the last bit is always soft).
     winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
 
                      Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
@@ -602,6 +608,8 @@ src/
                      train-yard/ = a CityRecipe. Art: scripts/make-train-art.py (group train); 3D: scripts/models/train.ts. It
                      borrows the farm's animals: single pictures with `pictures` (registry) and only their models with
                      `models: ['farm#cow|pig|...']` (Props.ts drops the rest of the farm file while loading)
+                     airport/ = a CityRecipe. Art: scripts/make-airport-art.py (group airport); 3D: scripts/models/airport.ts (the
+                     plane's windows and door are real holes cut in its skin). Passengers borrowed like the train's
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1046,15 +1054,16 @@ offline packaging, before going native):
    audio.startWithoutTap(). A muted iPad stays quiet until the first tap (audio session "ambient", then "playback").
    Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
    again if not, or always after 20 s away. The website still needs the first tap.
-   Phase 2 (Bear City world, city engine, GARBAGE TRUCK; Airport is still a "coming soon" tile) built
+   Phase 2 (Bear City world, city engine, GARBAGE TRUCK) built
    Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
    Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
    still has to listen (`node scripts/city-words.ts --listen` makes the page). The ElevenLabs key is only in the
-   Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder. airport/ holds ONLY a voice.ts
-   so far: use those ids when building the game.
+   Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder.
    Phase 4 (FIRE RESCUE) built Dec 2026, not yet on the iPad. A photo pose with `menu: true` is skipped in games
    (the town picture: saves 11 MB in every city game).
    Phase 5 (TRAIN YARD) built Dec 2026, not yet on the iPad: photos 51 MB, about 170 draw calls at most.
+   Phase 6 (AIRPORT, the last of the four city games) built Dec 2026, not yet on the iPad: photos 40 MB, about 100 draw
+   calls. Next: phase 7 (icon, launch screen, home layout, store text, screenshots), after the owner's OK.
    The owner holds the next TestFlight build until there is more to test.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

@@ -296,6 +296,28 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     tone(s, t, { f0: 130 * p, f1: 70 * p, dur: 0.1, peak: 0.16 });
   },
 
+  /** A jet: a soft roar that swells and rises, and fades away. */
+  jet(s, t, p) {
+    noiseBurst(s, t, { dur: 2.6, peak: 0.2, filter: 'bandpass', freq: 320 * p, freqEnd: 1500 * p, q: 0.7, attack: 1.1 });
+    tone(s, t, { type: 'triangle', f0: 150 * p, f1: 420 * p, dur: 2.5, peak: 0.05, attack: 1.0 });
+  },
+
+  /** The seat-belt sign: "bing, bong". */
+  belt(s, t, p) {
+    for (const [at, f] of [[0, 784], [0.32, 622]]) {
+      tone(s, t + at, { f0: f * p, dur: 0.8, peak: 0.2, attack: 0.005 });
+      tone(s, t + at, { f0: f * 2 * p, dur: 0.4, peak: 0.05, attack: 0.005 });
+    }
+  },
+
+  /** "Quack, quack!" */
+  quack(s, t, p) {
+    for (const [at, k] of [[0, 1], [0.24, 0.92]]) {
+      tone(s, t + at, { type: 'sawtooth', f0: 430 * k * p, f1: 270 * k * p, dur: 0.17, peak: 0.13, attack: 0.012 });
+      noiseBurst(s, t + at, { dur: 0.15, peak: 0.13, filter: 'bandpass', freq: 1250 * p, freqEnd: 900 * p, q: 4, attack: 0.01 });
+    }
+  },
+
   /** A kitten's little "meow": up, then down. */
   meow(s, t, p) {
     tone(s, t, { type: 'triangle', f0: 520 * p, f1: 900 * p, dur: 0.16, peak: 0.2, attack: 0.03 });

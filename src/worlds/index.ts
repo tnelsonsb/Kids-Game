@@ -93,9 +93,6 @@ registerWorld({
   music: 'city',
   companion: 'none',
   art: ['city'],
-  // (These three are still being built, see Docs/CITY_PLAN.md: a tile vanishes from here by itself once its game exists.)
-  comingSoon: ['ui.tile-fire-rescue', 'ui.tile-train-yard', 'ui.tile-airport'],
-  comingSoonVoice: 'city.soon',
 });
 
 registerWorld({

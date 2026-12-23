@@ -85,6 +85,11 @@ export class Animal {
     this.container.setData({ [YAW_3D]: yaw ?? 0, [BACK_3D]: back });
   }
 
+  /** It looks out of a small window: only its head shows. */
+  headOnly(on: boolean): void {
+    this.body.setVisible(!on);
+  }
+
   /** Where its mouth is on the stage (food goes there). */
   mouthPoint(): { x: number; y: number } {
     const m = this.head.getWorldTransformMatrix();

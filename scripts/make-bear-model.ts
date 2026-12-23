@@ -382,6 +382,14 @@ function makeBear(small: boolean): T.Group {
   add('driver-band', new T.LatheGeometry([[0.98, -0.06], [1.06, -0.04], [1.06, 0.16], [0.98, 0.18]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'driverBand', [0, 0, 0], driver);
   add('driver-peak', new T.SphereGeometry(1, seg(40), seg(16)), 'driverBand', [0, 0.0, 0.78], driver).scale.set(0.86, 0.075, 0.78);
 
+  // The pilot's cap: a wide flat blue top, a dark band, a shiny black peak and a gold badge.
+  const pilot = node('pilot-cap', [0, 2.06, 0.02], head);
+  pilot.scale.setScalar(1.1);
+  add('pilot-top', new T.LatheGeometry([[0.98, 0.16], [1.26, 0.42], [1.28, 0.52], [1.18, 0.6], [0.7, 0.68], [0, 0.7]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'pilotCap', [0, 0, 0], pilot).rotation.x = 0.08;
+  add('pilot-band', new T.LatheGeometry([[0.98, -0.06], [1.05, -0.04], [1.05, 0.2], [0.98, 0.22]].map((p) => new T.Vector2(p[0], p[1])), seg(56)), 'pilotBand', [0, 0, 0], pilot);
+  add('pilot-peak', new T.SphereGeometry(1, seg(40), seg(16)), 'dark', [0, -0.02, 0.76], pilot).scale.set(0.84, 0.07, 0.7);
+  add('pilot-badge', new T.SphereGeometry(1, seg(28), seg(16)), 'hat', [0, 0.32, 1.13], pilot).scale.set(0.24, 0.24, 0.09);
+
   // The fire helmet: a red dome with a comb, a brim that is longer behind, a gold badge.
   const fire = node('fire-helmet', [0, 2.06, 0.02], head);
   fire.scale.setScalar(1.1);

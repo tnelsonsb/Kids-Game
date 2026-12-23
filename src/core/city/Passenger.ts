@@ -13,7 +13,7 @@ type P = { x: number; y: number };
 const RIDING_YAW = 1.0;
 
 /**
- * SOMEBODY WHO TAKES THE TRAIN: one of the farm's animals, or a box of apples. (0, 0) is the
+ * SOMEBODY WHO TAKES THE TRAIN (or the plane): one of the farm's animals, or a box of apples. (0, 0) is the
  * ground under them. They wait on the platform, hop into a car, ride along, and hop off again.
  */
 export class Passenger {
@@ -107,6 +107,20 @@ export class Passenger {
     // (On a train that is drawn smaller, they are too.)
     this.container.setScale(this.spec.scale).setAngle(0);
     setBaseScale(this.container, this.spec.scale);
+  }
+
+  /** At a window of the plane: its face is at this spot, `scale` big; the rest of it isn't seen (long ears make it smaller: they stay `room` px under the roof). */
+  lookOut(x: number, y: number, scale: number, room: number): void {
+    const { animal, container: c } = this;
+    if (animal) {
+      const face = animal.rig.neck.y - 50;
+      scale = Math.min(scale, room / (animal.rig.height + face));
+      animal.headOnly(true);
+      x -= animal.rig.neck.x * scale;
+      y -= face * scale;
+    }
+    c.setPosition(x, y).setScale(scale).setAngle(0);
+    setBaseScale(c, scale);
   }
 
   /** Out of the train: on the stage again, right where they sat. */

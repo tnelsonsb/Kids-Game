@@ -6,6 +6,7 @@ import { type Bear, createBear } from '../ui/Bear';
 import { GarbageTruck } from './GarbageTruck';
 import { Passenger } from './Passenger';
 import { Rails } from './Rails';
+import { Plane } from './Plane';
 import { RescueTruck } from './RescueTruck';
 import { Street } from './Street';
 import { Train, TrainCar } from './Train';
@@ -30,6 +31,7 @@ export class City {
   private _street?: Street;
   private _rails?: Rails;
   private _train?: Train;
+  private _plane?: Plane;
   private _passengers?: Passenger[];
 
   constructor(
@@ -80,9 +82,24 @@ export class City {
     return this._train;
   }
 
-  /** Everyone who wants to take the train (made just off the left edge). */
+  /** Bear's plane, with Bear at the controls (made just off the left edge). */
+  get plane(): Plane {
+    if (!this._plane) {
+      this._plane = new Plane(this.scene, OFF_STAGE.left, this.recipe.plane!.groundY, 100);
+      this._plane.seat(this.bear);
+    }
+    return this._plane;
+  }
+
+  /** A step that needs everyone in the plane gets it, whatever came before. */
+  completePlane(): void {
+    for (const p of this.passengers) if (!this.plane.riders.includes(p)) this.plane.board(p);
+    this.plane.openDoor(false, 0);
+  }
+
+  /** Everyone who wants to take the train or the plane (made just off the left edge). */
   get passengers(): Passenger[] {
-    this._passengers ??= this.recipe.train!.passengers.map((p, i) => new Passenger(this.scene, p, OFF_STAGE.left, 1100, 150 + i));
+    this._passengers ??= (this.recipe.train ?? this.recipe.plane)!.passengers.map((p, i) => new Passenger(this.scene, p, OFF_STAGE.left, 1100, 150 + i));
     return this._passengers;
   }
 

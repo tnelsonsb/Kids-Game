@@ -33,6 +33,8 @@ export function bearMaterials(small: boolean): Record<string, T.MeshStandardMate
     capPeak: std({ color: '#379a4b', roughness: 0.6 }),
     driverCap: std({ color: '#3f96f2', roughness: 0.7 }),
     driverBand: std({ color: '#2a5fae', roughness: 0.6 }),
+    pilotCap: std({ color: '#3a6fc0', roughness: 0.65 }),
+    pilotBand: std({ color: '#24406e', roughness: 0.6 }),
     helmetTrim: std({ color: '#c93230', roughness: 0.5 }),
     capBadge: std({ color: '#ffffff', roughness: 0.4 }),
   };

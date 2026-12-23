@@ -4,7 +4,7 @@ import type { ActivityBasics } from '../scenes/ActivityScene';
 
 /**
  * THE CITY ENGINE's data. A city GAME (the garbage truck, fire rescue, the train
- * yard; later the airport) is a CityRecipe: where things stand, and a list of steps picked from
+ * yard, the airport) is a CityRecipe: where things stand, and a list of steps picked from
  * the city step library (CityScene's STEP_TYPES), the same way the farm and construction
  * games pick theirs. A new game = a recipe + art + voice; a new step type only when
  * nothing in the library fits.
@@ -21,7 +21,15 @@ export interface CityRecipe extends ActivityBasics {
   street?: StreetSpec;
   /** The train (train games). */
   train?: TrainSpec;
+  /** Bear's plane (the airport). */
+  plane?: PlaneSpec;
   steps: CityStepConfig[];
+}
+
+/** Bear's plane: where it stands on the ground, and who flies along (one per window: three). */
+export interface PlaneSpec {
+  groundY: number;
+  passengers: PassengerSpec[];
 }
 
 /** Bear's train: where its engine stands, its cars, and who wants a ride. */
@@ -214,6 +222,82 @@ export interface ArriveStepConfig extends CityStepBase {
   voice: { intro: string; hint: string; off: string; done: string };
 }
 
+// --- THE AIRPORT ----------------------------------------------------------------------------------
+
+/** BAGS: every bag goes to the spot of its own size on the cart. One of them quacks. */
+export interface BagsStepConfig extends CityStepBase {
+  type: 'bags';
+  /** The cart: its middle, and the ground under its wheels. */
+  cart: { key: string; wheel: string; at: Point };
+  /** From big to small (that's the order the voice asks for them): picture, its spot on the cart, where it waits (its bottom). */
+  bags: Array<{ key: string; spot: number; at: Point; find: string; duck?: string }>;
+  bear: { x: number; y: number; scale: number };
+  voice: { intro: string; hint: string; fits: string; other: string; quack: string; done: string };
+}
+
+/** STAIRS: tap a friend, and up the stairs into the plane they go. */
+export interface StairsStepConfig extends CityStepBase {
+  type: 'stairs';
+  planeX: number;
+  size: number;
+  stairs: string;
+  row: { y: number; x: number[] };
+  voice: { intro: string; hint: string; up: string; done: string };
+}
+
+/** What stands along the runway and rolls past: picture, its bottom, how fast (1 = like the ground), how often. */
+export interface Along {
+  key: string;
+  y: number;
+  speed: number;
+  gap: number;
+  first?: number;
+  size?: number;
+  /** In front of the plane. */
+  near?: boolean;
+}
+
+/** TAKE OFF: slide along the runway; at the end the plane lifts by itself. */
+export interface TakeOffStepConfig extends CityStepBase {
+  type: 'takeoff';
+  x: number;
+  size: number;
+  /** How long the runway is (stage px). */
+  distance: number;
+  along: Along[];
+  voice: { intro: string; hint: string; done: string };
+}
+
+/** FLY: the plane goes up and down with the finger, through clouds, and catches stars. */
+export interface FlyStepConfig extends CityStepBase {
+  type: 'fly';
+  x: number;
+  size: number;
+  /** How high and how low it can go (the plane's middle). */
+  top: number;
+  bottom: number;
+  speed: number;
+  star: string;
+  stars: number;
+  clouds: string[];
+  balloon: string;
+  voice: { intro: string; hint: string; star: string; cloud: string; done: string };
+}
+
+/** LAND: slide down; however it's done, the plane lands softly. */
+export interface LandStepConfig extends CityStepBase {
+  type: 'land';
+  x: number;
+  size: number;
+  /** How high it starts (stage px above the ground). */
+  from: number;
+  /** It sinks by itself too: it's down after this long at most (ms). */
+  longest: number;
+  along: Along[];
+  duck: string;
+  voice: { intro: string; hint: string; done: string };
+}
+
 export type CityStepConfig =
   | CollectStepConfig
   | CrushStepConfig
@@ -226,4 +310,9 @@ export type CityStepConfig =
   | HitchStepConfig
   | BoardStepConfig
   | RideStepConfig
-  | ArriveStepConfig;
+  | ArriveStepConfig
+  | BagsStepConfig
+  | StairsStepConfig
+  | TakeOffStepConfig
+  | FlyStepConfig
+  | LandStepConfig;

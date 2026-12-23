@@ -2,17 +2,22 @@ import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
 import { City } from './City';
 import { ArriveStep } from './steps/ArriveStep';
+import { BagsStep } from './steps/BagsStep';
 import { BoardStep } from './steps/BoardStep';
 import type { CityContext } from './steps/CityStep';
 import { CollectStep } from './steps/CollectStep';
 import { CrushStep } from './steps/CrushStep';
+import { FlyStep } from './steps/FlyStep';
 import { HitchStep } from './steps/HitchStep';
 import { LadderStep } from './steps/LadderStep';
+import { LandStep } from './steps/LandStep';
 import { ReadyStep } from './steps/ReadyStep';
 import { RideStep } from './steps/RideStep';
 import { SirenStep } from './steps/SirenStep';
 import { SortStep } from './steps/SortStep';
 import { SprayStep } from './steps/SprayStep';
+import { StairsStep } from './steps/StairsStep';
+import { TakeOffStep } from './steps/TakeOffStep';
 import { TipStep } from './steps/TipStep';
 import type { CityRecipe, CityStepConfig } from './types';
 
@@ -30,11 +35,16 @@ const STEP_TYPES: { [T in CityStepConfig['type']]: (ctx: CityContext, cfg: Extra
   board: (ctx, cfg) => new BoardStep(ctx, cfg),
   ride: (ctx, cfg) => new RideStep(ctx, cfg),
   arrive: (ctx, cfg) => new ArriveStep(ctx, cfg),
+  bags: (ctx, cfg) => new BagsStep(ctx, cfg),
+  stairs: (ctx, cfg) => new StairsStep(ctx, cfg),
+  takeoff: (ctx, cfg) => new TakeOffStep(ctx, cfg),
+  fly: (ctx, cfg) => new FlyStep(ctx, cfg),
+  land: (ctx, cfg) => new LandStep(ctx, cfg),
 };
 
 /**
  * THE CITY ENGINE: plays any CityRecipe (the garbage truck, fire rescue, the train
- * yard; later the airport). The shared ActivityScene does the tracker, hints, hold-to-quit and
+ * yard, the airport). The shared ActivityScene does the tracker, hints, hold-to-quit and
  * the sticker; this adds the city (Bear, his truck, the street) and runs the recipe's steps.
  *
  * A game is just: `class GarbageScene extends CityScene { constructor() { super(GARBAGE_TRUCK) } }`
