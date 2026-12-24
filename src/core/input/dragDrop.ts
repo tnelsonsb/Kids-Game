@@ -159,6 +159,9 @@ export function makeDraggable(scene: Phaser.Scene, item: DraggableItem, opts: Dr
   return {
     enable() {
       enabled = true;
+      if (!item.input) return;
+      // (disable() switched its touch off altogether: without this it would stay locked.)
+      item.input.enabled = true;
       scene.input.setDraggable(item, true);
     },
     disable() {
