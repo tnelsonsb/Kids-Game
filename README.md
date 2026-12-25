@@ -38,8 +38,8 @@ that are written out in words. From there you can change music and sound volume,
 on/off, enter your child's name, set a play-time limit (a calm "time for a break" screen appears
 when time's up and stays until you end it here, or an hour passes), and reset progress.
 
-**Your child's name in the voice:** the pre-made voice clips leave the name out. To have the voice
-say it, run `npm run make-voice -- --name Sam` on the computer, then publish. Note the repository
+**Your child's name in the voice:** the game starts with the name Theo, and says it. Empty the name in the
+parent settings and it is left out. To have the voice say another name, run `npm run make-voice -- --name Sam` on the computer, then publish. Note the repository
 and website are public, so those clips (with the name) would be public too.
 `npm run make-voice -- --remove-name Sam` removes them again.
 

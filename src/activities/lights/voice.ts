@@ -11,11 +11,11 @@ export const LIGHTS_VOICE: Record<string, string | string[]> = {
 
   'lights.houses.intro': 'Tap a house... and watch the lights come on!',
   'lights.houses.hint': ['Tap a dark house!', 'Which house is still dark? Tap it!'],
-  'lights.houses.done': ['Every house is shining!', 'Look at all the twinkly houses!'],
+  'lights.houses.done': ['Every house is shining!', 'Look at all the twinkly houses, {name}!'],
 
   'lights.tree.intro': "Now the big tree! Tap the tree to add the lights!",
   'lights.tree.hint': ['Tap the tree... more lights!', 'Tap, tap, tap the tree!'],
-  'lights.tree.done': ['And the star on top! What a beautiful tree!', 'The big tree is shining!'],
+  'lights.tree.done': ['And the star on top! What a beautiful tree, {name}!', 'The big tree is shining!'],
 
   'lights.show.intro': "Let's have a light show! Tap anywhere and the colors change!",
   'lights.show.hint': ['Tap anywhere!', 'Tap! Change the colors!'],

@@ -17,19 +17,19 @@ export const AIRPORT_VOICE: Record<string, string | string[]> = {
   'airport.bags.fits': ['It fits!', 'Just right!'],
   'airport.bags.other': ['Hmm, a different spot fits better!', 'Good try! Try another spot!'],
   'airport.bags.quack': ['Quack? Did that bag just quack?', 'Quack, quack! Is there a duck in there?'],
-  'airport.bags.done': ['All the bags are on! Great job!', 'Little, middle, big! You did it!'],
+  'airport.bags.done': ['All the bags are on! Great job, {name}!', 'Little, middle, big! You did it!'],
 
   'airport.board.intro': 'Time to get on the plane! Who goes first?',
   'airport.board.hint': ['Tap a friend... and up the stairs they go!', 'Who is next? Tap to help them hop on!'],
   'airport.board.up': ['Hop, hop, hop! Up the stairs!', 'Welcome aboard!', 'Find your seat!'],
   'airport.board.done': ['Everyone is on! Seat belts... click!', 'All aboard the plane! Buckle up!'],
 
-  'airport.takeoff.intro': 'Ready for takeoff? Here we go!',
+  'airport.takeoff.intro': 'Ready for takeoff, {name}? Here we go!',
   'airport.takeoff.hint': ['Slide your finger... down the runway!', 'Faster, faster! Slide your finger!'],
   'airport.takeoff.done': ['Up, up, and away!', 'Wheee! We are flying!'],
 
   'airport.fly.intro': 'Up and down... through the clouds!',
-  'airport.fly.hint': ['Slide up... slide down! Fly the plane!', 'Can you catch the stars? Slide up and down!'],
+  'airport.fly.hint': ['Slide up... slide down! Fly the plane!', 'Can you catch the stars, {name}? Slide up and down!'],
   'airport.fly.star': ['A star!', 'Ooh, twinkle!', 'You caught it!'],
   'airport.fly.cloud': ['Poof! Right through a cloud!', 'So soft and fluffy!'],
   'airport.fly.done': ['So many stars! What a good pilot!', 'Wonderful flying, {name}!'],

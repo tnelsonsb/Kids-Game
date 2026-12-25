@@ -7,7 +7,7 @@
  */
 export const PLAYGROUND_VOICE: Record<string, string | string[]> = {
   'park.name': 'The playground!',
-  'park.intro': ["Let's build a playground for Bear!", 'Hard hats on! We are building a playground!'],
+  'park.intro': ["Let's build a playground for Bear, {name}!", 'Hard hats on! We are building a playground!'],
 
   'park.dig.intro': 'First, we dig! Move the bucket... over the dirt!',
   'park.dig.done': ['All flat and ready! Super digging!', 'Great digging, {name}!'],
@@ -24,7 +24,7 @@ export const PLAYGROUND_VOICE: Record<string, string | string[]> = {
   'park.crane.done': ['We built a playground! Wow!', 'What a super playground, {name}!'],
 
   'park.paint.intro': "Let's paint the playground! Pick a color!",
-  'park.paint.hint': ['Drag a paint can... onto the slide!', 'Which color do you like? Paint the swings!'],
+  'park.paint.hint': ['Drag a paint can... onto the slide!', 'Which color do you like, {name}? Paint the swings!'],
   'park.paint.done': ['What a bright playground!', 'So colorful! Bear loves it!'],
 
   'park.deco.intro': "Let's make it fun! Balloons, flags, and more!",
@@ -33,10 +33,10 @@ export const PLAYGROUND_VOICE: Record<string, string | string[]> = {
   'park.deco.flag': 'A flag!',
   'park.deco.ball': 'A ball!',
   'park.deco.bucket': 'A bucket!',
-  'park.deco.done': ['What a fun playground!', 'It looks wonderful!'],
+  'park.deco.done': ['What a fun playground, {name}!', 'It looks wonderful!'],
 
   'park.play.intro': 'Bear, come and play!',
-  'park.play.hint': ['Tap the slide... or the swing!', 'Where should Bear play? Tap it!'],
+  'park.play.hint': ['Tap the slide... or the swing!', 'Where should Bear play, {name}? Tap it!'],
   'park.play.slide': ['Up, up, up... and wheee!', 'Down the slide, Bear!'],
   'park.play.swing': ['Swing high, Bear!', 'Back and forth... and back and forth!'],
   'park.play.sand': ['Dig, dig, dig in the sand!', 'Sandy paws! Dig, dig, dig!'],

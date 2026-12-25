@@ -7,7 +7,7 @@
  */
 export const POOL_VOICE: Record<string, string | string[]> = {
   'pool.name': 'The swimming pool!',
-  'pool.intro': ["Let's build a swimming pool for Bear!", 'Hard hats on! We are building a pool! Splash, splash!'],
+  'pool.intro': ["Let's build a swimming pool for Bear, {name}!", 'Hard hats on! We are building a pool! Splash, splash!'],
 
   'pool.dig.intro': 'First, we dig a big hole! Move the bucket... over the dirt!',
   'pool.dig.done': ['What a big hole! Just right for a pool!', 'Super digging, {name}!'],
@@ -24,10 +24,10 @@ export const POOL_VOICE: Record<string, string | string[]> = {
   'pool.crane.board': ['A diving board! Boing, boing!', 'A diving board!'],
   'pool.crane.ladder': ['A ladder!', 'A ladder, to climb out!'],
   'pool.crane.umbrella': ['A big umbrella!', 'An umbrella, for the shade!'],
-  'pool.crane.done': ['What a super swimming pool!', 'We built a pool! Wow!'],
+  'pool.crane.done': ['What a super swimming pool, {name}!', 'We built a pool! Wow!'],
 
   'pool.paint.intro': "Let's paint the pool! Pick a color!",
-  'pool.paint.hint': ['Drag a paint can... onto the diving board!', 'Which color do you like? Paint the umbrella!'],
+  'pool.paint.hint': ['Drag a paint can... onto the diving board!', 'Which color do you like, {name}? Paint the umbrella!'],
   'pool.paint.done': ['So bright and pretty!', 'What lovely colors! Bear loves it!'],
 
   'pool.deco.intro': "Let's make it fun! A duck, a beach ball, and more!",
@@ -41,7 +41,7 @@ export const POOL_VOICE: Record<string, string | string[]> = {
   'pool.deco.shell': 'A seashell!',
 
   'pool.play.intro': 'Bear wants to swim! Where should he go?',
-  'pool.play.hint': ['Tap the diving board... or the water!', 'Where should Bear swim? Tap it!'],
+  'pool.play.hint': ['Tap the diving board... or the water!', 'Where should Bear swim, {name}? Tap it!'],
   'pool.play.dive': ['Boing, boing... SPLASH!', 'Up on the diving board!'],
   'pool.play.float': ['Floating in the water! Splish, splash!', 'In he goes!'],
   'pool.play.rest': ['A little rest in the shade!', 'Ahh, nice and cool!'],

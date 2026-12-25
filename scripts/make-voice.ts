@@ -69,7 +69,7 @@ if (!existsSync(PYTHON) || (VOICE.file && !existsSync(`${TOOLBOX}/${VOICE.file}`
 /** Same rule as the game: "{name}" is left out neatly when there's no name. */
 function withoutName(text: string): string {
   let out = text.replaceAll('{name}', '');
-  out = out.replace(/\s*,\s*([!?.])/g, '$1').replace(/^\s*,\s*/, '').replace(/\s{2,}/g, ' ').trim();
+  out = out.replace(/\s*,\s*([!?.])/g, '$1').replace(/\s+([!?.])/g, '$1').replace(/^\s*,\s*/, '').replace(/\s{2,}/g, ' ').trim();
   return out.charAt(0).toUpperCase() + out.slice(1);
 }
 

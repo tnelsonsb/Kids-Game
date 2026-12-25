@@ -17,7 +17,7 @@ export const TRAIN_YARD_VOICE: Record<string, string | string[]> = {
   'train.car.red': 'The red car!',
   'train.car.yellow': 'The yellow car!',
   'train.car.blue': 'The blue car!',
-  'train.hitch.done': ['What a long train!', 'Clickety-clack! The train is ready!'],
+  'train.hitch.done': ['What a long train, {name}!', 'Clickety-clack! The train is ready!'],
 
   'train.load.intro': "Who wants a ride? Let's count them!",
   'train.load.hint': ['Drag a friend... onto the train!', 'Who is next? Tap to help them hop on!'],
@@ -26,13 +26,13 @@ export const TRAIN_YARD_VOICE: Record<string, string | string[]> = {
   'train.load.hen': 'The chicken!',
   'train.load.bunny': 'The bunny!',
   'train.load.apples': 'A box of apples!',
-  'train.load.done': ['Everyone is on! All aboard!', 'Five on the train! Great counting!'],
+  'train.load.done': ['Everyone is on! All aboard!', 'Five on the train! Great counting, {name}!'],
 
   'train.ride.intro': "Slide your finger... and let's go! Chugga, chugga!",
   'train.ride.hint': ['Slide your finger... to drive the train!', 'Choo, choo! Tap for the whistle!'],
   'train.ride.bridge': 'Over the bridge we go!',
   'train.ride.tunnel': 'Into the tunnel! Ooh, so dark!',
-  'train.ride.chicken': ['Is that... a chicken on the roof?', 'Wait... how did the chicken get up there?'],
+  'train.ride.chicken': ['Is that... a chicken on the roof?', 'Wait... how did the chicken get up there, {name}?'],
   'train.ride.done': ['We are here! Good driving, {name}!', 'Chugga, chugga... stop! What a fun ride!'],
 
   'train.arrive.intro': 'Here is the station! Time to hop off!',

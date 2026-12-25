@@ -6,7 +6,7 @@
  */
 export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
   'smoothie.name': 'Smoothie!',
-  'smoothie.intro': "Let's make a smoothie!",
+  'smoothie.intro': ["Let's make a smoothie!", "Hello, {name}! Let's blend a yummy smoothie!"],
 
   'smoothie.fruits.intro': 'Put some fruit... in the blender!',
   'smoothie.fruits.hint': [
@@ -17,7 +17,7 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
   'smoothie.fruits.done': [
     'Ooh, yummy fruit!',
     'So much fruit!',
-    'Fruity, fruity! Great job!',
+    'Fruity, fruity! Great job, {name}!',
   ],
 
   'fruit.banana': 'Banana!',
@@ -37,7 +37,7 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
   ],
   'smoothie.milk.done': [
     'Splish, splash! Milk!',
-    'Glug, glug! Great pouring!',
+    'Glug, glug! Great pouring, {name}!',
     'Nice and milky!',
   ],
 
@@ -50,7 +50,7 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
   'smoothie.blend.done': [
     'Wow! Look at that color!',
     'Ooh! What a pretty color!',
-    'All blended up! Great job!',
+    'All blended up! Great job, {name}!',
   ],
 
   'smoothie.pour.intro': "Let's pour it... into the glass!",
@@ -74,7 +74,7 @@ export const SMOOTHIE_VOICE: Record<string, string | string[]> = {
   'smoothie.decorate.done': [
     'So fancy!',
     'So pretty!',
-    'What a fancy smoothie!',
+    'What a fancy smoothie, {name}!',
   ],
 
   'deco.straw': 'Straw!',

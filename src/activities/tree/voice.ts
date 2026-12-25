@@ -11,11 +11,11 @@ export const TREE_VOICE: Record<string, string | string[]> = {
 
   'tree.pick.intro': 'Look at all the trees! Which one do you like? Tap a tree!',
   'tree.pick.hint': ['Tap a tree... pick your favorite!', 'Which tree? Tap one!'],
-  'tree.pick.done': ['This one! What a beautiful tree!', 'Great choice! That is the perfect tree!'],
+  'tree.pick.done': ['This one! What a beautiful tree!', 'Great choice, {name}! That is the perfect tree!'],
 
   'tree.saw.intro': "Let's saw the tree! Rub back and forth, back and forth!",
   'tree.saw.hint': ['Back and forth... saw, saw, saw!', 'Rub your finger back and forth!'],
-  'tree.saw.done': ['Timber! Down it goes, into the soft snow!', 'The tree is down! Great sawing!'],
+  'tree.saw.done': ['Timber! Down it goes, into the soft snow!', 'The tree is down! Great sawing, {name}!'],
 
   'tree.haul.intro': "Let's take the tree home on the sled! Slide it along!",
   'tree.haul.hint': ['Push the sled... all the way home!', 'Slide your finger... push, push, push!'],
@@ -41,5 +41,5 @@ export const TREE_VOICE: Record<string, string | string[]> = {
 
   'tree.star.intro': 'One more thing... the star! Put the star on top of the tree!',
   'tree.star.hint': ['Take the star... all the way to the top!', 'Tap the star!'],
-  'tree.star.done': ['Ooh, look! The tree is shining! And presents!', 'Wow! Our Christmas tree is all lit up!'],
+  'tree.star.done': ['Ooh, look! The tree is shining! And presents!', 'Wow, {name}! Our Christmas tree is all lit up!'],
 };

@@ -16,17 +16,17 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1337.
+Recorded by you so far: **0** of 1348.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
 
 | Voice | File name | Words |
 |---|---|---|
-| 🤖 | `common.breakTime.m4a` | Time for a little rest now. You did so much cooking today, {name}! |
+| 🤖 | `common.breakTime.m4a` | Time for a little rest now, {name}! You played so much today! |
 | 🤖 | `common.sleepy.m4a` | Shhh... Chef is sleeping. |
 | 🤖 | `common.sticker.m4a` | You got a sticker! |
-| 🤖 | `common.sticker~2.m4a` | A sticker for you! |
+| 🤖 | `common.sticker~2.m4a` | A sticker for you, {name}! |
 | 🤖 | `common.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `common.doneHint.m4a` | All done? Tap the green check! |
 | 🤖 | `common.count.1.m4a` | One! |
@@ -51,10 +51,10 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `bear.surprise.balloon~2.m4a` | Look, a balloon! Bye-bye, balloon! |
 | 🤖 | `stickers.pageDone.m4a` | You found all the stickers on this page! |
 | 🤖 | `stickers.pageDone~2.m4a` | A whole page of stickers! Super job, {name}! |
-| 🤖 | `home.hello.m4a` | Hi, friend! Where should we play today, {name}? |
+| 🤖 | `home.hello.m4a` | Hi, {name}! Where should we play today? |
 | 🤖 | `home.hello~2.m4a` | Hello, {name}! Where should we go today? |
 | 🤖 | `home.pick.m4a` | Tap a picture... to pick a place to play! |
-| 🤖 | `home.pick~2.m4a` | Where should we go? Tap a picture! |
+| 🤖 | `home.pick~2.m4a` | Where should we go, {name}? Tap a picture! |
 | 🤖 | `world.kitchen.m4a` | The kitchen! |
 | 🤖 | `world.garage.m4a` | The garage! |
 | 🤖 | `world.construction.m4a` | The construction site! |
@@ -62,29 +62,29 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `garage.hello~2.m4a` | Beep, beep! Welcome to the garage, {name}! |
 | 🤖 | `construction.hello.m4a` | Beep, beep! Welcome to the construction site! |
 | 🤖 | `construction.hello~2.m4a` | Hard hats on! Welcome to the construction site, {name}! |
-| 🤖 | `construction.pick.m4a` | What should we build? Tap a picture! |
+| 🤖 | `construction.pick.m4a` | What should we build, {name}? Tap a picture! |
 | 🤖 | `construction.pick~2.m4a` | Let's build something! Tap a picture! |
 | 🤖 | `world.farm.m4a` | The farm! |
 | 🤖 | `farm.hello.m4a` | Welcome to the farm! Moo! |
 | 🤖 | `farm.hello~2.m4a` | Hello, {name}! Welcome to the farm! |
-| 🤖 | `farm.pick.m4a` | What should we do on the farm? Tap a picture! |
+| 🤖 | `farm.pick.m4a` | What should we do on the farm, {name}? Tap a picture! |
 | 🤖 | `farm.pick~2.m4a` | Tap a picture... to play on the farm! |
 | 🤖 | `world.studio.m4a` | The art studio! |
 | 🤖 | `studio.hello.m4a` | Welcome to the art studio! Let's make something beautiful! |
 | 🤖 | `studio.hello~2.m4a` | Hello, {name}! Welcome to the art studio! |
-| 🤖 | `studio.pick.m4a` | What should we make? Tap a picture! |
+| 🤖 | `studio.pick.m4a` | What should we make, {name}? Tap a picture! |
 | 🤖 | `studio.pick~2.m4a` | Tap a picture... to make some art! |
-|  | `world.city.m4a` | The city! |
-|  | `city.hello.m4a` | Beep, beep! Welcome to Bear City! |
-|  | `city.hello~2.m4a` | Hello, {name}! Welcome to Bear City! |
-|  | `city.pick.m4a` | Who needs our help today? Tap a picture! |
-|  | `city.pick~2.m4a` | Tap a picture... and help the city! |
-|  | `city.soon.m4a` | Bear is still building this one! It's coming soon! |
-|  | `city.soon~2.m4a` | Not ready yet... but soon! Try another picture! |
+| 🤖 | `world.city.m4a` | The city! |
+| 🤖 | `city.hello.m4a` | Beep, beep! Welcome to Bear City! |
+| 🤖 | `city.hello~2.m4a` | Hello, {name}! Welcome to Bear City! |
+| 🤖 | `city.pick.m4a` | Who needs our help today, {name}? Tap a picture! |
+| 🤖 | `city.pick~2.m4a` | Tap a picture... and help the city! |
+| 🤖 | `city.soon.m4a` | Bear is still building this one! It's coming soon! |
+| 🤖 | `city.soon~2.m4a` | Not ready yet... but soon! Try another picture! |
 | 🤖 | `world.winter.m4a` | Winter! |
 | 🤖 | `winter.hello.m4a` | Brrr! Welcome to winter! Look at all the snow! |
 | 🤖 | `winter.hello~2.m4a` | Hello, {name}! Welcome to winter! |
-| 🤖 | `winter.pick.m4a` | What should we do in the snow? Tap a picture! |
+| 🤖 | `winter.pick.m4a` | What should we do in the snow, {name}? Tap a picture! |
 | 🤖 | `winter.pick~2.m4a` | Tap a picture... to play in the snow! |
 | 🤖 | `studio.color.brown.m4a` | Brown! |
 | 🤖 | `studio.tool.crayon.m4a` | Crayon! |
@@ -102,7 +102,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `farm.say.chicken~2.m4a` | Cluck, cluck, cluck! |
 | 🤖 | `farm.say.bunny.m4a` | Hop, hop! Sniff, sniff! |
 | 🤖 | `farm.say.bunny~2.m4a` | Hop, hop, hop! |
-| 🤖 | `garage.pick.m4a` | Which one should we build? Tap a picture! |
+| 🤖 | `garage.pick.m4a` | Which one should we build, {name}? Tap a picture! |
 | 🤖 | `garage.pick~2.m4a` | Tap a truck... or a car! |
 | 🤖 | `garage.paint.red.m4a` | Red! |
 | 🤖 | `garage.paint.orange.m4a` | Orange! |
@@ -120,11 +120,12 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `garage.acc.flag.m4a` | Flag! |
 | 🤖 | `garage.acc.horn.m4a` | Horn! |
 | 🤖 | `garage.acc.light.m4a` | Light! |
-| 🤖 | `hub.hello.m4a` | Hi, friend! What should we make today, {name}? |
+| 🤖 | `hub.hello.m4a` | Hi, {name}! What should we make today? |
+| 🤖 | `hub.hello~2.m4a` | Welcome to the kitchen! What should we make today? |
 | 🤖 | `hub.pick.m4a` | Tap a picture... to start cooking! |
-| 🤖 | `hub.pick~2.m4a` | Which one should we make? Tap a picture! |
-| 🤖 | `hub.stickers.m4a` | Ooh, look at all your stickers! |
-| 🤖 | `chef.hello.m4a` | Hi, friend! I'm Chef! Let's cook! |
+| 🤖 | `hub.pick~2.m4a` | Which one should we make, {name}? Tap a picture! |
+| 🤖 | `hub.stickers.m4a` | Ooh, look at all your stickers, {name}! |
+| 🤖 | `chef.hello.m4a` | Hi, {name}! I'm Chef! Let's cook! |
 | 🤖 | `chef.giggle.m4a` | Hee hee hee! That tickles! |
 | 🤖 | `number.1.m4a` | One! |
 | 🤖 | `number.2.m4a` | Two! |
@@ -141,63 +142,63 @@ Recorded by you so far: **0** of 1337.
 
 | Voice | File name | Words |
 |---|---|---|
-|  | `airport.name.m4a` | The airport! |
-|  | `airport.intro.m4a` | Welcome to the airport! |
-|  | `airport.intro~2.m4a` | Hello, {name}! Let's fly in a plane! |
-|  | `airport.again.m4a` | Let's fly again! Up, up, up! |
-|  | `airport.again~2.m4a` | Ready for another plane ride? |
-|  | `airport.bags.intro.m4a` | The bags go on the cart! Little, middle, and big! |
-|  | `airport.bags.hint.m4a` | Drag the bag... to the spot that fits! |
-|  | `airport.bags.hint~2.m4a` | Which spot is just the right size? |
-|  | `airport.bags.big.m4a` | Find the big bag! |
-|  | `airport.bags.big~2.m4a` | Where is the big, big bag? |
-|  | `airport.bags.middle.m4a` | Now the middle bag! |
-|  | `airport.bags.middle~2.m4a` | Not too big, not too small... the middle bag! |
-|  | `airport.bags.small.m4a` | Now the little bag! |
-|  | `airport.bags.small~2.m4a` | Where is the teeny tiny bag? |
-|  | `airport.bags.fits.m4a` | It fits! |
-|  | `airport.bags.fits~2.m4a` | Just right! |
-|  | `airport.bags.other.m4a` | Hmm, a different spot fits better! |
-|  | `airport.bags.other~2.m4a` | Good try! Try another spot! |
-|  | `airport.bags.quack.m4a` | Quack? Did that bag just quack? |
-|  | `airport.bags.quack~2.m4a` | Quack, quack! Is there a duck in there? |
-|  | `airport.bags.done.m4a` | All the bags are on! Great job! |
-|  | `airport.bags.done~2.m4a` | Little, middle, big! You did it! |
-|  | `airport.board.intro.m4a` | Time to get on the plane! Who goes first? |
-|  | `airport.board.hint.m4a` | Tap a friend... and up the stairs they go! |
-|  | `airport.board.hint~2.m4a` | Who is next? Tap to help them hop on! |
-|  | `airport.board.up.m4a` | Hop, hop, hop! Up the stairs! |
-|  | `airport.board.up~2.m4a` | Welcome aboard! |
-|  | `airport.board.up~3.m4a` | Find your seat! |
-|  | `airport.board.done.m4a` | Everyone is on! Seat belts... click! |
-|  | `airport.board.done~2.m4a` | All aboard the plane! Buckle up! |
-|  | `airport.takeoff.intro.m4a` | Ready for takeoff? Here we go! |
-|  | `airport.takeoff.hint.m4a` | Slide your finger... down the runway! |
-|  | `airport.takeoff.hint~2.m4a` | Faster, faster! Slide your finger! |
-|  | `airport.takeoff.done.m4a` | Up, up, and away! |
-|  | `airport.takeoff.done~2.m4a` | Wheee! We are flying! |
-|  | `airport.fly.intro.m4a` | Up and down... through the clouds! |
-|  | `airport.fly.hint.m4a` | Slide up... slide down! Fly the plane! |
-|  | `airport.fly.hint~2.m4a` | Can you catch the stars? Slide up and down! |
-|  | `airport.fly.star.m4a` | A star! |
-|  | `airport.fly.star~2.m4a` | Ooh, twinkle! |
-|  | `airport.fly.star~3.m4a` | You caught it! |
-|  | `airport.fly.cloud.m4a` | Poof! Right through a cloud! |
-|  | `airport.fly.cloud~2.m4a` | So soft and fluffy! |
-|  | `airport.fly.done.m4a` | So many stars! What a good pilot! |
-|  | `airport.fly.done~2.m4a` | Wonderful flying, {name}! |
-|  | `airport.land.intro.m4a` | Time to land! Down, down, down we go! |
-|  | `airport.land.hint.m4a` | Slide down... nice and slow! |
-|  | `airport.land.hint~2.m4a` | Down to the runway! Slide your finger down! |
-|  | `airport.land.done.m4a` | Bump, bump... we landed! So soft! |
-|  | `airport.land.done~2.m4a` | We are here! Thank you, pilot {name}! |
+| 🤖 | `airport.name.m4a` | The airport! |
+| 🤖 | `airport.intro.m4a` | Welcome to the airport! |
+| 🤖 | `airport.intro~2.m4a` | Hello, {name}! Let's fly in a plane! |
+| 🤖 | `airport.again.m4a` | Let's fly again! Up, up, up! |
+| 🤖 | `airport.again~2.m4a` | Ready for another plane ride? |
+| 🤖 | `airport.bags.intro.m4a` | The bags go on the cart! Little, middle, and big! |
+| 🤖 | `airport.bags.hint.m4a` | Drag the bag... to the spot that fits! |
+| 🤖 | `airport.bags.hint~2.m4a` | Which spot is just the right size? |
+| 🤖 | `airport.bags.big.m4a` | Find the big bag! |
+| 🤖 | `airport.bags.big~2.m4a` | Where is the big, big bag? |
+| 🤖 | `airport.bags.middle.m4a` | Now the middle bag! |
+| 🤖 | `airport.bags.middle~2.m4a` | Not too big, not too small... the middle bag! |
+| 🤖 | `airport.bags.small.m4a` | Now the little bag! |
+| 🤖 | `airport.bags.small~2.m4a` | Where is the teeny tiny bag? |
+| 🤖 | `airport.bags.fits.m4a` | It fits! |
+| 🤖 | `airport.bags.fits~2.m4a` | Just right! |
+| 🤖 | `airport.bags.other.m4a` | Hmm, a different spot fits better! |
+| 🤖 | `airport.bags.other~2.m4a` | Good try! Try another spot! |
+| 🤖 | `airport.bags.quack.m4a` | Quack? Did that bag just quack? |
+| 🤖 | `airport.bags.quack~2.m4a` | Quack, quack! Is there a duck in there? |
+| 🤖 | `airport.bags.done.m4a` | All the bags are on! Great job, {name}! |
+| 🤖 | `airport.bags.done~2.m4a` | Little, middle, big! You did it! |
+| 🤖 | `airport.board.intro.m4a` | Time to get on the plane! Who goes first? |
+| 🤖 | `airport.board.hint.m4a` | Tap a friend... and up the stairs they go! |
+| 🤖 | `airport.board.hint~2.m4a` | Who is next? Tap to help them hop on! |
+| 🤖 | `airport.board.up.m4a` | Hop, hop, hop! Up the stairs! |
+| 🤖 | `airport.board.up~2.m4a` | Welcome aboard! |
+| 🤖 | `airport.board.up~3.m4a` | Find your seat! |
+| 🤖 | `airport.board.done.m4a` | Everyone is on! Seat belts... click! |
+| 🤖 | `airport.board.done~2.m4a` | All aboard the plane! Buckle up! |
+| 🤖 | `airport.takeoff.intro.m4a` | Ready for takeoff, {name}? Here we go! |
+| 🤖 | `airport.takeoff.hint.m4a` | Slide your finger... down the runway! |
+| 🤖 | `airport.takeoff.hint~2.m4a` | Faster, faster! Slide your finger! |
+| 🤖 | `airport.takeoff.done.m4a` | Up, up, and away! |
+| 🤖 | `airport.takeoff.done~2.m4a` | Wheee! We are flying! |
+| 🤖 | `airport.fly.intro.m4a` | Up and down... through the clouds! |
+| 🤖 | `airport.fly.hint.m4a` | Slide up... slide down! Fly the plane! |
+| 🤖 | `airport.fly.hint~2.m4a` | Can you catch the stars, {name}? Slide up and down! |
+| 🤖 | `airport.fly.star.m4a` | A star! |
+| 🤖 | `airport.fly.star~2.m4a` | Ooh, twinkle! |
+| 🤖 | `airport.fly.star~3.m4a` | You caught it! |
+| 🤖 | `airport.fly.cloud.m4a` | Poof! Right through a cloud! |
+| 🤖 | `airport.fly.cloud~2.m4a` | So soft and fluffy! |
+| 🤖 | `airport.fly.done.m4a` | So many stars! What a good pilot! |
+| 🤖 | `airport.fly.done~2.m4a` | Wonderful flying, {name}! |
+| 🤖 | `airport.land.intro.m4a` | Time to land! Down, down, down we go! |
+| 🤖 | `airport.land.hint.m4a` | Slide down... nice and slow! |
+| 🤖 | `airport.land.hint~2.m4a` | Down to the runway! Slide your finger down! |
+| 🤖 | `airport.land.done.m4a` | Bump, bump... we landed! So soft! |
+| 🤖 | `airport.land.done~2.m4a` | We are here! Thank you, pilot {name}! |
 
 ## Bear house
 
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `house.name.m4a` | Bear's house! |
-| 🤖 | `house.intro.m4a` | Bear needs a new house! Let's build it together! |
+| 🤖 | `house.intro.m4a` | Bear needs a new house! Let's build it together, {name}! |
 | 🤖 | `house.intro~2.m4a` | Hard hats on! Let's build a house for Bear! |
 | 🤖 | `house.dig.intro.m4a` | First, we dig! Move the bucket... over the dirt! |
 | 🤖 | `house.dig.hint.m4a` | Scoop, scoop, scoop! Slide the bucket over the dirt! |
@@ -208,7 +209,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `house.load.arrive.m4a` | Let's fill the truck with dirt! Tap the dirt pile! |
 | 🤖 | `house.load.hint.m4a` | Scoop the dirt... into the truck! |
 | 🤖 | `house.load.hint~2.m4a` | Tap the dirt pile... and fill the truck! |
-| 🤖 | `house.load.done.m4a` | The truck is full! Great scooping! |
+| 🤖 | `house.load.done.m4a` | The truck is full! Great scooping, {name}! |
 | 🤖 | `house.load.done~2.m4a` | All full! What a strong digger! |
 | 🤖 | `house.dump.intro.m4a` | Bye bye, digger! Bear hops in the dump truck... |
 | 🤖 | `house.dump.hint.m4a` | Push the big green button... and hold it! |
@@ -219,7 +220,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `house.mix.arrive.m4a` | Spin the drum! Swirl your finger round and round! |
 | 🤖 | `house.mix.hint.m4a` | Round and round and round... spin the drum! |
 | 🤖 | `house.mix.hint~2.m4a` | Swirl, swirl, swirl the cement! |
-| 🤖 | `house.mix.done.m4a` | The cement is all mixed! Super spinning! |
+| 🤖 | `house.mix.done.m4a` | The cement is all mixed! Super spinning, {name}! |
 | 🤖 | `house.mix.done~2.m4a` | Mixed and ready! Great job! |
 | 🤖 | `house.pour.intro.m4a` | Now let's pour the cement... into the hole! |
 | 🤖 | `house.pour.hint.m4a` | Touch the hole... and pour the cement! |
@@ -238,7 +239,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `house.crane.done~2.m4a` | What a super house, {name}! |
 | 🤖 | `house.paint.intro.m4a` | Let's paint Bear's house! Pick a color! |
 | 🤖 | `house.paint.hint.m4a` | Drag a paint can... onto the house! |
-| 🤖 | `house.paint.hint~2.m4a` | Which color do you like? Paint the house! |
+| 🤖 | `house.paint.hint~2.m4a` | Which color do you like, {name}? Paint the house! |
 | 🤖 | `house.paint.done.m4a` | What a beautiful color! |
 | 🤖 | `house.paint.done~2.m4a` | So pretty! Bear loves it! |
 | 🤖 | `house.deco.intro.m4a` | Now let's make it cozy! A door, flowers, and more! |
@@ -252,11 +253,11 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `house.deco.mailbox.m4a` | A mailbox! |
 | 🤖 | `house.deco.heart.m4a` | A heart! |
 | 🤖 | `house.deco.star.m4a` | A star! |
-| 🤖 | `house.deco.done.m4a` | What a cozy house! |
+| 🤖 | `house.deco.done.m4a` | What a cozy house, {name}! |
 | 🤖 | `house.deco.done~2.m4a` | It looks wonderful! |
 | 🤖 | `house.movein.intro.m4a` | Bear, come and see your new house! |
 | 🤖 | `house.movein.welcome.m4a` | Welcome home, Bear! |
-| 🤖 | `house.movein.welcome~2.m4a` | Bear loves his new house! Hello, Bear! |
+| 🤖 | `house.movein.welcome~2.m4a` | Bear loves his new house! Thank you, {name}! |
 | 🤖 | `house.again.m4a` | Should we build another house? |
 | 🤖 | `house.again~2.m4a` | Want to build one more? |
 
@@ -271,19 +272,19 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `coloring.again~2.m4a` | Let's color some more! |
 | 🤖 | `coloring.hint.m4a` | Pick a color... then tap the picture! |
 | 🤖 | `coloring.hint~2.m4a` | Tap a part of the picture... to color it! |
-| 🤖 | `coloring.hint~3.m4a` | Which color? Tap one... then tap the picture! |
-| 🤖 | `coloring.bear.intro.m4a` | It's Bear! Let's color him! |
+| 🤖 | `coloring.hint~3.m4a` | Which color, {name}? Tap one... then tap the picture! |
+| 🤖 | `coloring.bear.intro.m4a` | It's Bear! Let's color him, {name}! |
 | 🤖 | `coloring.bear.intro~2.m4a` | Look, it's Bear in his beret! What colors should he be? |
 | 🤖 | `coloring.bear.done.m4a` | Bear looks wonderful! |
 | 🤖 | `coloring.bear.done~2.m4a` | What a colorful Bear! He loves it! |
 | 🤖 | `coloring.truck.intro.m4a` | A fire truck! Nee-naw! Color it in! |
 | 🤖 | `coloring.truck.intro~2.m4a` | It's a fire truck! Let's color it! |
-| 🤖 | `coloring.truck.done.m4a` | What a great fire truck! |
+| 🤖 | `coloring.truck.done.m4a` | What a great fire truck, {name}! |
 | 🤖 | `coloring.truck.done~2.m4a` | Nee-naw! What a beautiful fire truck! |
 | 🤖 | `coloring.cupcake.intro.m4a` | A yummy cupcake! What colors will it be? |
 | 🤖 | `coloring.cupcake.intro~2.m4a` | Now a cupcake! Let's color it! |
 | 🤖 | `coloring.cupcake.done.m4a` | That looks so yummy! |
-| 🤖 | `coloring.cupcake.done~2.m4a` | The most beautiful cupcake ever! |
+| 🤖 | `coloring.cupcake.done~2.m4a` | The most beautiful cupcake ever, {name}! |
 
 ## Cupcake
 
@@ -291,18 +292,19 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `cupcake.name.m4a` | Cupcake! |
 | 🤖 | `cupcake.intro.m4a` | Let's bake some cupcakes! |
+| 🤖 | `cupcake.intro~2.m4a` | Hello, {name}! Let's bake some yummy cupcakes! |
 | 🤖 | `cupcake.ingredients.intro.m4a` | Let's make cupcake batter! Put everything... in the bowl! |
 | 🤖 | `cupcake.ingredients.hint.m4a` | Drag it... into the bowl! |
 | 🤖 | `cupcake.ingredients.hint~2.m4a` | Put it in the bowl... plop! |
 | 🤖 | `cupcake.ingredients.hint~3.m4a` | What goes in next? Tap it! |
 | 🤖 | `cupcake.ingredients.done.m4a` | Everything is in the bowl! |
-| 🤖 | `cupcake.ingredients.done~2.m4a` | All in! Great job! |
+| 🤖 | `cupcake.ingredients.done~2.m4a` | All in! Great job, {name}! |
 | 🤖 | `cupcake.mix.intro.m4a` | Let's stir the batter... round and round! |
 | 🤖 | `cupcake.mix.hint.m4a` | Stir, stir, stir with the spoon! |
 | 🤖 | `cupcake.mix.hint~2.m4a` | Round and round... stir the batter! |
 | 🤖 | `cupcake.mix.hint~3.m4a` | Use your finger... to stir with the spoon! |
 | 🤖 | `cupcake.mix.done.m4a` | Ooh, nice and smooth! |
-| 🤖 | `cupcake.mix.done~2.m4a` | Great stirring! |
+| 🤖 | `cupcake.mix.done~2.m4a` | Great stirring, {name}! |
 | 🤖 | `cupcake.mix.done~3.m4a` | All mixed up! Nice job! |
 | 🤖 | `cupcake.pour.intro.m4a` | Now let's pour the batter... into the cups! |
 | 🤖 | `cupcake.pour.hint.m4a` | Pour the batter... into a cup! |
@@ -338,13 +340,13 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `cupcake.sprinkles.hint~3.m4a` | Sprinkle, sprinkle... all over! |
 | 🤖 | `cupcake.sprinkles.done.m4a` | Wow! Rainbow sprinkles! |
 | 🤖 | `cupcake.sprinkles.done~2.m4a` | So many sprinkles! |
-| 🤖 | `cupcake.sprinkles.done~3.m4a` | Sparkly sprinkles! Great job! |
+| 🤖 | `cupcake.sprinkles.done~3.m4a` | Sparkly sprinkles! Great job, {name}! |
 | 🤖 | `cupcake.treats.intro.m4a` | Let's add some treats on top! |
 | 🤖 | `cupcake.treats.hint.m4a` | Put a treat... on a cupcake! |
 | 🤖 | `cupcake.treats.hint~2.m4a` | Pick a treat... and put it on top! |
 | 🤖 | `cupcake.treats.hint~3.m4a` | Drag a treat... onto a cupcake! |
 | 🤖 | `cupcake.treats.done.m4a` | Wow! What yummy cupcakes! |
-| 🤖 | `cupcake.treats.done~2.m4a` | What fancy cupcakes! |
+| 🤖 | `cupcake.treats.done~2.m4a` | What fancy cupcakes, {name}! |
 | 🤖 | `cupcake.treats.done~3.m4a` | Ooh, so many treats! |
 | 🤖 | `treat.cherry.m4a` | Cherry! |
 | 🤖 | `treat.strawberry.m4a` | Strawberry! |
@@ -378,19 +380,19 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `doodle.crayon.hint.m4a` | Draw with your finger... swirl, swirl, swirl! |
 | 🤖 | `doodle.crayon.hint~2.m4a` | Pick a color, then draw on the paper! |
 | 🤖 | `doodle.crayon.done.m4a` | What lovely lines! |
-| 🤖 | `doodle.crayon.done~2.m4a` | Beautiful drawing! |
+| 🤖 | `doodle.crayon.done~2.m4a` | Beautiful drawing, {name}! |
 | 🤖 | `doodle.magic.intro.m4a` | Now... magic brushes! Rainbow... and sparkles! |
 | 🤖 | `doodle.magic.intro~2.m4a` | Ooh, magic brushes! Try the rainbow! |
 | 🤖 | `doodle.magic.hint.m4a` | Draw a rainbow line... all around! |
 | 🤖 | `doodle.magic.hint~2.m4a` | Tap the sparkle wand... and draw! |
 | 🤖 | `doodle.magic.done.m4a` | So sparkly! So colorful! |
-| 🤖 | `doodle.magic.done~2.m4a` | Magic! What a rainbow! |
+| 🤖 | `doodle.magic.done~2.m4a` | Magic! What a rainbow, {name}! |
 | 🤖 | `doodle.stamp.intro.m4a` | Stamps! Tap the paper... stamp, stamp, stamp! |
 | 🤖 | `doodle.stamp.intro~2.m4a` | Let's add stamps! Stars, hearts, flowers! |
 | 🤖 | `doodle.stamp.hint.m4a` | Tap the paper to stamp! |
 | 🤖 | `doodle.stamp.hint~2.m4a` | Stamp, stamp! Tap anywhere on the paper! |
 | 🤖 | `doodle.stamp.done.m4a` | Stamp-tastic! |
-| 🤖 | `doodle.stamp.done~2.m4a` | What pretty stamps! |
+| 🤖 | `doodle.stamp.done~2.m4a` | What pretty stamps, {name}! |
 | 🤖 | `doodle.show.m4a` | A golden frame for your picture! You are a real artist, {name}! |
 | 🤖 | `doodle.show~2.m4a` | Look at your picture! It belongs in a museum! |
 
@@ -405,12 +407,12 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `eggs.again~2.m4a` | Let's find more eggs! |
 | 🤖 | `eggs.hunt.intro.m4a` | Where are the eggs? Tap where they hide! |
 | 🤖 | `eggs.hunt.hint.m4a` | Look! An egg is peeking out! Tap it! |
-| 🤖 | `eggs.hunt.hint~2.m4a` | Where is the egg hiding? Tap! |
-| 🤖 | `eggs.hunt.done.m4a` | Five eggs! You found them all! |
+| 🤖 | `eggs.hunt.hint~2.m4a` | Where is the egg hiding, {name}? Tap! |
+| 🤖 | `eggs.hunt.done.m4a` | Five eggs! You found them all, {name}! |
 | 🤖 | `eggs.hunt.done~2.m4a` | All the eggs are in the basket! |
 | 🤖 | `eggs.hunt2.intro.m4a` | Oh! More eggs are hiding! Can you find them? |
 | 🤖 | `eggs.hunt2.intro~2.m4a` | There are more eggs! Let's look! |
-| 🤖 | `eggs.hunt2.done.m4a` | You found every egg! Great hunting! |
+| 🤖 | `eggs.hunt2.done.m4a` | You found every egg! Great hunting, {name}! |
 | 🤖 | `eggs.hunt2.done~2.m4a` | What a full basket! Great job! |
 | 🤖 | `eggs.hatch.intro.m4a` | The hen is sitting on her nest. Let's see what's under her! |
 | 🤖 | `eggs.hatch.hint.m4a` | Tap an egg... knock, knock! |
@@ -421,7 +423,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `eggs.peep~2.m4a` | Peep! |
 | 🤖 | `eggs.peep~3.m4a` | Peep, peep, peep! |
 | 🤖 | `eggs.hatch.done.m4a` | Baby chicks! Hello, little chicks! |
-| 🤖 | `eggs.hatch.done~2.m4a` | Three little chicks! The hen is so happy! |
+| 🤖 | `eggs.hatch.done~2.m4a` | Three little chicks, {name}! The hen is so happy! |
 
 ## Feed
 
@@ -441,7 +443,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `feed.cow.favorite~2.m4a` | Munch, munch! Yummy hay! |
 | 🤖 | `feed.cow.other.m4a` | Crunch, crunch! The cow likes that too! |
 | 🤖 | `feed.cow.other~2.m4a` | Munch, munch! Thank you! |
-| 🤖 | `feed.cow.done.m4a` | The cow is all full! Thank you! |
+| 🤖 | `feed.cow.done.m4a` | The cow is all full! Thank you, {name}! |
 | 🤖 | `feed.cow.done~2.m4a` | What a happy cow! Bye-bye, cow! |
 | 🤖 | `feed.pig.intro.m4a` | Here comes the pig! What does the pig like to eat? |
 | 🤖 | `feed.pig.hint.m4a` | Pick a food... and give it to the pig! |
@@ -468,13 +470,13 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `feed.bunny.favorite~2.m4a` | Nibble, nibble! Yummy carrot! |
 | 🤖 | `feed.bunny.other.m4a` | Nibble, nibble! The bunny likes that too! |
 | 🤖 | `feed.bunny.other~2.m4a` | Nibble, nibble! Thank you! |
-| 🤖 | `feed.bunny.done.m4a` | The bunny is all full! Thank you! |
+| 🤖 | `feed.bunny.done.m4a` | The bunny is all full! Thank you, {name}! |
 | 🤖 | `feed.bunny.done~2.m4a` | What a happy bunny! Bye-bye, bunny! |
 | 🤖 | `feed.parade.intro.m4a` | Everybody, come out and say hello! |
 | 🤖 | `feed.parade.hint.m4a` | Tap an animal... and hear what it says! |
 | 🤖 | `feed.parade.hint~2.m4a` | Who says moo? Tap the animals! |
 | 🤖 | `feed.parade.done.m4a` | All the animals are happy! Great job, {name}! |
-| 🤖 | `feed.parade.done~2.m4a` | You fed all the animals! Thank you, farmer! |
+| 🤖 | `feed.parade.done~2.m4a` | You fed all the animals! Thank you, farmer {name}! |
 | 🤖 | `feed.again.m4a` | Should we feed them again? |
 | 🤖 | `feed.again~2.m4a` | Want to feed the animals again? |
 
@@ -482,48 +484,48 @@ Recorded by you so far: **0** of 1337.
 
 | Voice | File name | Words |
 |---|---|---|
-|  | `rescue.name.m4a` | Fire rescue! |
-|  | `rescue.intro.m4a` | Ding, ding, ding! Someone needs help! |
-|  | `rescue.intro~2.m4a` | Ding, ding! Bear needs a helper! Is that you, {name}? |
-|  | `rescue.again.m4a` | Let's go help again! |
-|  | `rescue.again~2.m4a` | Ding, ding! Ready for another rescue? |
-|  | `rescue.ready.intro.m4a` | Let's get Bear ready! Put his helmet on! |
-|  | `rescue.ready.hint.m4a` | Drag the helmet... onto Bear! |
-|  | `rescue.ready.hint~2.m4a` | Where does the helmet go? On Bear's head! |
-|  | `rescue.ready.helmet.m4a` | Helmet on, Bear! |
-|  | `rescue.ready.helmet~2.m4a` | Ooh, what a shiny helmet! |
-|  | `rescue.ready.pack.m4a` | Now pack the fire truck! |
-|  | `rescue.ready.packHint.m4a` | Drag it... onto the fire truck! |
-|  | `rescue.ready.packHint~2.m4a` | Put it on the truck! |
-|  | `rescue.ready.hose.m4a` | The hose! |
-|  | `rescue.ready.ladder.m4a` | The ladder! |
-|  | `rescue.ready.done.m4a` | All ready! Let's go, go, go! |
-|  | `rescue.ready.done~2.m4a` | Great packing! Hop in, Bear! |
-|  | `rescue.drive.intro.m4a` | Here we go! Tap for the siren! |
-|  | `rescue.drive.hint.m4a` | Tap the truck... wee-woo, wee-woo! |
-|  | `rescue.drive.hint~2.m4a` | Can you make the siren sing? Tap the truck! |
-|  | `rescue.drive.done.m4a` | We made it! Good driving, Bear! |
-|  | `rescue.drive.done~2.m4a` | Here we are! Let's help! |
-|  | `rescue.ladder.intro.m4a` | Meow! A kitty is up in the tree! |
-|  | `rescue.ladder.hint.m4a` | Slide your finger... up, up, up goes the ladder! |
-|  | `rescue.ladder.hint~2.m4a` | Slide up! Make the ladder tall! |
-|  | `rescue.ladder.kitty.m4a` | You saved the kitty! |
-|  | `rescue.ladder.kitty~2.m4a` | Hello, little kitty! Purr, purr! |
-|  | `rescue.ladder.kite.m4a` | Look! A kite, way up high! |
-|  | `rescue.ladder.kiteHint.m4a` | Higher... higher... all the way up! |
-|  | `rescue.ladder.kiteHint~2.m4a` | Slide up, up, up! Reach the kite! |
-|  | `rescue.ladder.done.m4a` | You got the kite! So high! |
-|  | `rescue.ladder.done~2.m4a` | Hooray! Down comes the kite! |
-|  | `rescue.spray.intro.m4a` | Three little campfires! Let's splash them out! |
-|  | `rescue.spray.hint.m4a` | Point the water... at the campfire! |
-|  | `rescue.spray.hint~2.m4a` | Slide your finger... and spray! Pshhh! |
-|  | `rescue.spray.out.m4a` | Poof! All out! |
-|  | `rescue.spray.out~2.m4a` | Psssh! Bye-bye, fire! |
-|  | `rescue.spray.out~3.m4a` | Splash! You did it! |
-|  | `rescue.spray.bear.m4a` | Splash! Bear is all wet! |
-|  | `rescue.spray.bear~2.m4a` | Oh! Bear got a shower! Shake, shake, shake! |
-|  | `rescue.spray.done.m4a` | All the fires are out! Thank you, {name}! |
-|  | `rescue.spray.done~2.m4a` | Everyone is safe! What a great helper! |
+| 🤖 | `rescue.name.m4a` | Fire rescue! |
+| 🤖 | `rescue.intro.m4a` | Ding, ding, ding! Someone needs help! |
+| 🤖 | `rescue.intro~2.m4a` | Ding, ding! Bear needs a helper! Is that you, {name}? |
+| 🤖 | `rescue.again.m4a` | Let's go help again! |
+| 🤖 | `rescue.again~2.m4a` | Ding, ding! Ready for another rescue? |
+| 🤖 | `rescue.ready.intro.m4a` | Let's get Bear ready! Put his helmet on! |
+| 🤖 | `rescue.ready.hint.m4a` | Drag the helmet... onto Bear! |
+| 🤖 | `rescue.ready.hint~2.m4a` | Where does the helmet go? On Bear's head! |
+| 🤖 | `rescue.ready.helmet.m4a` | Helmet on, Bear! |
+| 🤖 | `rescue.ready.helmet~2.m4a` | Ooh, what a shiny helmet! |
+| 🤖 | `rescue.ready.pack.m4a` | Now pack the fire truck! |
+| 🤖 | `rescue.ready.packHint.m4a` | Drag it... onto the fire truck! |
+| 🤖 | `rescue.ready.packHint~2.m4a` | Put it on the truck! |
+| 🤖 | `rescue.ready.hose.m4a` | The hose! |
+| 🤖 | `rescue.ready.ladder.m4a` | The ladder! |
+| 🤖 | `rescue.ready.done.m4a` | All ready! Let's go, go, go! |
+| 🤖 | `rescue.ready.done~2.m4a` | Great packing, {name}! Hop in, Bear! |
+| 🤖 | `rescue.drive.intro.m4a` | Here we go! Tap for the siren! |
+| 🤖 | `rescue.drive.hint.m4a` | Tap the truck... wee-woo, wee-woo! |
+| 🤖 | `rescue.drive.hint~2.m4a` | Can you make the siren sing, {name}? Tap the truck! |
+| 🤖 | `rescue.drive.done.m4a` | We made it! Good driving, Bear! |
+| 🤖 | `rescue.drive.done~2.m4a` | Here we are! Let's help! |
+| 🤖 | `rescue.ladder.intro.m4a` | Meow! A kitty is up in the tree! |
+| 🤖 | `rescue.ladder.hint.m4a` | Slide your finger... up, up, up goes the ladder! |
+| 🤖 | `rescue.ladder.hint~2.m4a` | Slide up! Make the ladder tall! |
+| 🤖 | `rescue.ladder.kitty.m4a` | You saved the kitty, {name}! |
+| 🤖 | `rescue.ladder.kitty~2.m4a` | Hello, little kitty! Purr, purr! |
+| 🤖 | `rescue.ladder.kite.m4a` | Look! A kite, way up high! |
+| 🤖 | `rescue.ladder.kiteHint.m4a` | Higher... higher... all the way up! |
+| 🤖 | `rescue.ladder.kiteHint~2.m4a` | Slide up, up, up! Reach the kite! |
+| 🤖 | `rescue.ladder.done.m4a` | You got the kite, {name}! So high! |
+| 🤖 | `rescue.ladder.done~2.m4a` | Hooray! Down comes the kite! |
+| 🤖 | `rescue.spray.intro.m4a` | Three little campfires! Let's splash them out! |
+| 🤖 | `rescue.spray.hint.m4a` | Point the water... at the campfire! |
+| 🤖 | `rescue.spray.hint~2.m4a` | Slide your finger... and spray! Pshhh! |
+| 🤖 | `rescue.spray.out.m4a` | Poof! All out! |
+| 🤖 | `rescue.spray.out~2.m4a` | Psssh! Bye-bye, fire! |
+| 🤖 | `rescue.spray.out~3.m4a` | Splash! You did it! |
+| 🤖 | `rescue.spray.bear.m4a` | Splash! Bear is all wet! |
+| 🤖 | `rescue.spray.bear~2.m4a` | Oh! Bear got a shower! Shake, shake, shake! |
+| 🤖 | `rescue.spray.done.m4a` | All the fires are out! Thank you, {name}! |
+| 🤖 | `rescue.spray.done~2.m4a` | Everyone is safe! What a great helper! |
 
 ## Fire truck
 
@@ -531,10 +533,11 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `firetruck.name.m4a` | Fire truck! |
 | 🤖 | `firetruck.intro.m4a` | Let's build a fire truck! |
+| 🤖 | `firetruck.intro~2.m4a` | Wee-woo! Hello, {name}! Let's build a fire truck! |
 | 🤖 | `firetruck.build.intro.m4a` | Put the parts... on the fire truck! |
 | 🤖 | `firetruck.build.hint.m4a` | Drag the part... onto the truck! |
 | 🤖 | `firetruck.build.hint~2.m4a` | Where does it go? Put it on the truck! |
-| 🤖 | `firetruck.build.done.m4a` | Ta-da! We built a fire truck! |
+| 🤖 | `firetruck.build.done.m4a` | Ta-da! We built a fire truck, {name}! |
 | 🤖 | `firetruck.build.done~2.m4a` | Look! A fire truck! |
 | 🤖 | `firetruck.part.body.m4a` | The truck! |
 | 🤖 | `firetruck.part.wheel.m4a` | A wheel! |
@@ -542,13 +545,13 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `firetruck.part.ladder.m4a` | The ladder! |
 | 🤖 | `firetruck.paint.intro.m4a` | Let's paint the fire truck! Pick a color! |
 | 🤖 | `firetruck.paint.hint.m4a` | Drag a paint can... onto the truck! |
-| 🤖 | `firetruck.paint.hint~2.m4a` | Which color? Drag it onto the truck! |
+| 🤖 | `firetruck.paint.hint~2.m4a` | Which color, {name}? Drag it onto the truck! |
 | 🤖 | `firetruck.paint.done.m4a` | What a beautiful truck! |
 | 🤖 | `firetruck.paint.done~2.m4a` | Ooh, so shiny! |
 | 🤖 | `firetruck.acc.intro.m4a` | Now let's add some fun things! |
 | 🤖 | `firetruck.acc.hint.m4a` | Put a sticker... on the truck! |
 | 🤖 | `firetruck.acc.hint~2.m4a` | Drag something fun... onto the truck! |
-| 🤖 | `firetruck.acc.done.m4a` | What a cool fire truck! |
+| 🤖 | `firetruck.acc.done.m4a` | What a cool fire truck, {name}! |
 | 🤖 | `firetruck.acc.done~2.m4a` | So fancy! |
 | 🤖 | `firetruck.drive.intro.m4a` | Bear wants to drive! Hop in, Bear! |
 | 🤖 | `firetruck.drive.intro~2.m4a` | Here comes Bear! Let's go! |
@@ -565,48 +568,48 @@ Recorded by you so far: **0** of 1337.
 
 | Voice | File name | Words |
 |---|---|---|
-|  | `garbage.name.m4a` | Garbage truck! |
-|  | `garbage.intro.m4a` | Trash day! Here comes the garbage truck! |
-|  | `garbage.intro~2.m4a` | Hello, {name}! Beep, beep! Here comes the garbage truck! |
-|  | `garbage.again.m4a` | Drive the garbage truck again! |
-|  | `garbage.again~2.m4a` | Let's go again! Beep, beep! |
-|  | `garbage.collect.intro.m4a` | Let's pick up the bins! Slide your finger... and drive! |
-|  | `garbage.collect.hint.m4a` | Slide your finger... and drive the truck! |
-|  | `garbage.collect.hint~2.m4a` | Down the street we go! Keep driving! |
-|  | `garbage.collect.lift.m4a` | Hold the button... up goes the bin! |
-|  | `garbage.collect.lift~2.m4a` | Here is a bin! Hold the button! |
-|  | `garbage.collect.lift~3.m4a` | Up, up, up! Hold the button! |
-|  | `garbage.collect.liftHint.m4a` | Hold the big green button! |
-|  | `garbage.collect.liftHint~2.m4a` | Press the button... and hold it! |
-|  | `garbage.collect.done.m4a` | All the bins are empty! Great driving! |
-|  | `garbage.collect.done~2.m4a` | The truck is full! Good job, {name}! |
-|  | `garbage.crush.intro.m4a` | The truck is so full! Let's squish it! Pull the lever! |
-|  | `garbage.crush.hint.m4a` | Pull the lever... squish! |
-|  | `garbage.crush.hint~2.m4a` | Pull the big red lever! |
-|  | `garbage.crush.done.m4a` | Squish, squash! Now it is teeny tiny! |
-|  | `garbage.crush.done~2.m4a` | Squished flat! Great pulling! |
-|  | `garbage.tip.intro.m4a` | Here is the recycling center! Let's tip it all out! |
-|  | `garbage.tip.hint.m4a` | Hold the button... and tip it out! |
-|  | `garbage.tip.hint~2.m4a` | Press the orange button... and hold it! |
-|  | `garbage.tip.done.m4a` | Whoosh! Out it all comes! |
-|  | `garbage.tip.done~2.m4a` | What a big pile! Good job! |
-|  | `garbage.sort.intro.m4a` | These bins are hungry! Blue eats paper. Yellow eats bottles and cans! |
-|  | `garbage.sort.hint.m4a` | Where does this one go? |
-|  | `garbage.sort.hint~2.m4a` | Drag it to a hungry bin! |
-|  | `garbage.sort.yum.m4a` | Yum! |
-|  | `garbage.sort.yum~2.m4a` | Yum, yum! Thank you! |
-|  | `garbage.sort.yum~3.m4a` | Chomp! Delicious! |
-|  | `garbage.sort.yum~4.m4a` | Yes! That goes there! |
-|  | `garbage.sort.burp.m4a` | Burp! Oh, excuse me! Try the other one! |
-|  | `garbage.sort.burp~2.m4a` | Burp! Not for me! Try the other bin! |
-|  | `garbage.sort.done.m4a` | Everything is sorted! The city is so clean! |
-|  | `garbage.sort.done~2.m4a` | Hooray, {name}! You helped the whole city! |
-|  | `garbage.item.newspaper.m4a` | A newspaper! |
-|  | `garbage.item.box.m4a` | A box! |
-|  | `garbage.item.letter.m4a` | A letter! |
-|  | `garbage.item.bottle.m4a` | A bottle! |
-|  | `garbage.item.can.m4a` | A can! |
-|  | `garbage.item.jar.m4a` | A jar! |
+| 🤖 | `garbage.name.m4a` | Garbage truck! |
+| 🤖 | `garbage.intro.m4a` | Trash day! Here comes the garbage truck! |
+| 🤖 | `garbage.intro~2.m4a` | Hello, {name}! Beep, beep! Here comes the garbage truck! |
+| 🤖 | `garbage.again.m4a` | Drive the garbage truck again! |
+| 🤖 | `garbage.again~2.m4a` | Let's go again! Beep, beep! |
+| 🤖 | `garbage.collect.intro.m4a` | Let's pick up the bins! Slide your finger... and drive! |
+| 🤖 | `garbage.collect.hint.m4a` | Slide your finger... and drive the truck! |
+| 🤖 | `garbage.collect.hint~2.m4a` | Down the street we go! Keep driving! |
+| 🤖 | `garbage.collect.lift.m4a` | Hold the button... up goes the bin! |
+| 🤖 | `garbage.collect.lift~2.m4a` | Here is a bin! Hold the button! |
+| 🤖 | `garbage.collect.lift~3.m4a` | Up, up, up! Hold the button! |
+| 🤖 | `garbage.collect.liftHint.m4a` | Hold the big green button! |
+| 🤖 | `garbage.collect.liftHint~2.m4a` | Press the button... and hold it! |
+| 🤖 | `garbage.collect.done.m4a` | All the bins are empty! Great driving! |
+| 🤖 | `garbage.collect.done~2.m4a` | The truck is full! Good job, {name}! |
+| 🤖 | `garbage.crush.intro.m4a` | The truck is so full! Let's squish it! Pull the lever! |
+| 🤖 | `garbage.crush.hint.m4a` | Pull the lever... squish! |
+| 🤖 | `garbage.crush.hint~2.m4a` | Pull the big red lever! |
+| 🤖 | `garbage.crush.done.m4a` | Squish, squash! Now it is teeny tiny! |
+| 🤖 | `garbage.crush.done~2.m4a` | Squished flat! Great pulling, {name}! |
+| 🤖 | `garbage.tip.intro.m4a` | Here is the recycling center! Let's tip it all out! |
+| 🤖 | `garbage.tip.hint.m4a` | Hold the button... and tip it out! |
+| 🤖 | `garbage.tip.hint~2.m4a` | Press the orange button... and hold it! |
+| 🤖 | `garbage.tip.done.m4a` | Whoosh! Out it all comes! |
+| 🤖 | `garbage.tip.done~2.m4a` | What a big pile! Good job, {name}! |
+| 🤖 | `garbage.sort.intro.m4a` | These bins are hungry! Blue eats paper. Yellow eats bottles and cans! |
+| 🤖 | `garbage.sort.hint.m4a` | Where does this one go, {name}? |
+| 🤖 | `garbage.sort.hint~2.m4a` | Drag it to a hungry bin! |
+| 🤖 | `garbage.sort.yum.m4a` | Yum! |
+| 🤖 | `garbage.sort.yum~2.m4a` | Yum, yum! Thank you! |
+| 🤖 | `garbage.sort.yum~3.m4a` | Chomp! Delicious! |
+| 🤖 | `garbage.sort.yum~4.m4a` | Yes! That goes there! |
+| 🤖 | `garbage.sort.burp.m4a` | Burp! Oh, excuse me! Try the other one! |
+| 🤖 | `garbage.sort.burp~2.m4a` | Burp! Not for me! Try the other bin! |
+| 🤖 | `garbage.sort.done.m4a` | Everything is sorted! The city is so clean! |
+| 🤖 | `garbage.sort.done~2.m4a` | Hooray, {name}! You helped the whole city! |
+| 🤖 | `garbage.item.newspaper.m4a` | A newspaper! |
+| 🤖 | `garbage.item.box.m4a` | A box! |
+| 🤖 | `garbage.item.letter.m4a` | A letter! |
+| 🤖 | `garbage.item.bottle.m4a` | A bottle! |
+| 🤖 | `garbage.item.can.m4a` | A can! |
+| 🤖 | `garbage.item.jar.m4a` | A jar! |
 
 ## Garden
 
@@ -624,13 +627,13 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `garden.dig.intro.m4a` | Tap the dirt to dig a hole! |
 | 🤖 | `garden.dig.hint.m4a` | Tap the dirt... dig, dig, dig! |
 | 🤖 | `garden.dig.hint~2.m4a` | Dig a hole right here! |
-| 🤖 | `garden.dig.done.m4a` | Four little holes! Great digging! |
+| 🤖 | `garden.dig.done.m4a` | Four little holes! Great digging, {name}! |
 | 🤖 | `garden.dig.done~2.m4a` | Dig, dig, dig! All done! |
 | 🤖 | `garden.plant.intro.m4a` | Now pick some seeds... and put them in a hole! |
 | 🤖 | `garden.plant.hint.m4a` | Bring the seeds to a hole! |
 | 🤖 | `garden.plant.hint~2.m4a` | Pick a seed packet... and plant it! |
 | 🤖 | `garden.plant.done.m4a` | All the seeds are planted! Night-night, little seeds! |
-| 🤖 | `garden.plant.done~2.m4a` | Great planting! |
+| 🤖 | `garden.plant.done~2.m4a` | Great planting, {name}! |
 | 🤖 | `garden.water.intro.m4a` | Seeds are thirsty! Give them some water! |
 | 🤖 | `garden.water.hint.m4a` | Pick up the watering can... and water the seeds! |
 | 🤖 | `garden.water.hint~2.m4a` | Sprinkle, sprinkle, sprinkle! |
@@ -645,7 +648,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `garden.grow.more.m4a` | Grow, grow, grow! |
 | 🤖 | `garden.grow.more~2.m4a` | Bigger and bigger! |
 | 🤖 | `garden.grow.more~3.m4a` | Shine, sun, shine! |
-| 🤖 | `garden.grow.done.m4a` | Look! The vegetables are ready! |
+| 🤖 | `garden.grow.done.m4a` | Look, {name}! The vegetables are ready! |
 | 🤖 | `garden.grow.done~2.m4a` | Wow! Everything grew! |
 | 🤖 | `garden.pick.intro.m4a` | Let's pick the vegetables! Tap a plant and pull it out! |
 | 🤖 | `garden.pick.hint.m4a` | Tap a plant... and pull it up! |
@@ -666,11 +669,11 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `lights.houses.hint.m4a` | Tap a dark house! |
 | 🤖 | `lights.houses.hint~2.m4a` | Which house is still dark? Tap it! |
 | 🤖 | `lights.houses.done.m4a` | Every house is shining! |
-| 🤖 | `lights.houses.done~2.m4a` | Look at all the twinkly houses! |
+| 🤖 | `lights.houses.done~2.m4a` | Look at all the twinkly houses, {name}! |
 | 🤖 | `lights.tree.intro.m4a` | Now the big tree! Tap the tree to add the lights! |
 | 🤖 | `lights.tree.hint.m4a` | Tap the tree... more lights! |
 | 🤖 | `lights.tree.hint~2.m4a` | Tap, tap, tap the tree! |
-| 🤖 | `lights.tree.done.m4a` | And the star on top! What a beautiful tree! |
+| 🤖 | `lights.tree.done.m4a` | And the star on top! What a beautiful tree, {name}! |
 | 🤖 | `lights.tree.done~2.m4a` | The big tree is shining! |
 | 🤖 | `lights.show.intro.m4a` | Let's have a light show! Tap anywhere and the colors change! |
 | 🤖 | `lights.show.hint.m4a` | Tap anywhere! |
@@ -703,14 +706,14 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `magic.rain.again.m4a` | Pitter-patter! Draw another cloud! |
 | 🤖 | `magic.rain.again~2.m4a` | More flowers need rain! |
 | 🤖 | `magic.rain.done.m4a` | All the flowers are blooming! |
-| 🤖 | `magic.rain.done~2.m4a` | What a beautiful garden! |
+| 🤖 | `magic.rain.done~2.m4a` | What a beautiful garden, {name}! |
 | 🤖 | `magic.fireworks.intro.m4a` | It's night time! Draw in the sky... for fireworks! |
 | 🤖 | `magic.fireworks.intro~2.m4a` | Ooh, the night sky! Draw a line... and watch! |
 | 🤖 | `magic.fireworks.hint.m4a` | Draw in the sky... boom, boom! |
 | 🤖 | `magic.fireworks.hint~2.m4a` | Slide your finger in the sky! |
 | 🤖 | `magic.fireworks.again.m4a` | Ooh! Ahh! Draw some more! |
 | 🤖 | `magic.fireworks.again~2.m4a` | Again! More fireworks! |
-| 🤖 | `magic.fireworks.done.m4a` | What a fireworks show! |
+| 🤖 | `magic.fireworks.done.m4a` | What a fireworks show, {name}! |
 | 🤖 | `magic.fireworks.done~2.m4a` | Ooh, ahh! Beautiful fireworks! |
 
 ## Monster truck
@@ -719,24 +722,25 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `monstertruck.name.m4a` | Monster truck! |
 | 🤖 | `monstertruck.intro.m4a` | Let's build a big monster truck! |
+| 🤖 | `monstertruck.intro~2.m4a` | Ready for something big, {name}? Let's build a monster truck! |
 | 🤖 | `monstertruck.build.intro.m4a` | Put the parts... on the monster truck! |
 | 🤖 | `monstertruck.build.hint.m4a` | Drag the part... onto the truck! |
 | 🤖 | `monstertruck.build.hint~2.m4a` | Where does it go? Put it on the truck! |
 | 🤖 | `monstertruck.build.done.m4a` | Ta-da! A monster truck! |
-| 🤖 | `monstertruck.build.done~2.m4a` | Wow! Look at those big wheels! |
+| 🤖 | `monstertruck.build.done~2.m4a` | Wow! Look at those big wheels, {name}! |
 | 🤖 | `monstertruck.part.body.m4a` | The truck! |
 | 🤖 | `monstertruck.part.wheel.m4a` | A giant wheel! |
 | 🤖 | `monstertruck.part.wheel~2.m4a` | Big, bouncy wheel! |
 | 🤖 | `monstertruck.part.lights.m4a` | The lights! |
 | 🤖 | `monstertruck.paint.intro.m4a` | Let's paint the monster truck! Pick a color! |
 | 🤖 | `monstertruck.paint.hint.m4a` | Drag a paint can... onto the truck! |
-| 🤖 | `monstertruck.paint.hint~2.m4a` | Which color? Drag it onto the truck! |
+| 🤖 | `monstertruck.paint.hint~2.m4a` | Which color, {name}? Drag it onto the truck! |
 | 🤖 | `monstertruck.paint.done.m4a` | What a cool color! |
 | 🤖 | `monstertruck.paint.done~2.m4a` | Ooh, so shiny! |
 | 🤖 | `monstertruck.acc.intro.m4a` | Now let's add some fun things! |
 | 🤖 | `monstertruck.acc.hint.m4a` | Put a sticker... on the truck! |
 | 🤖 | `monstertruck.acc.hint~2.m4a` | Drag something fun... onto the truck! |
-| 🤖 | `monstertruck.acc.done.m4a` | What a wild monster truck! |
+| 🤖 | `monstertruck.acc.done.m4a` | What a wild monster truck, {name}! |
 | 🤖 | `monstertruck.acc.done~2.m4a` | So cool! |
 | 🤖 | `monstertruck.drive.intro.m4a` | Bear wants to drive! Hop in, Bear! |
 | 🤖 | `monstertruck.drive.intro~2.m4a` | Here comes Bear! Vroom, vroom! |
@@ -755,18 +759,19 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `pancake.name.m4a` | Pancakes! |
 | 🤖 | `pancake.intro.m4a` | Let's make pancakes! |
+| 🤖 | `pancake.intro~2.m4a` | Pancake time, {name}! Let's get cooking! |
 | 🤖 | `pancake.ingredients.intro.m4a` | First, let's make the batter! Put everything... in the bowl! |
 | 🤖 | `pancake.ingredients.hint.m4a` | Drag it... into the bowl! |
 | 🤖 | `pancake.ingredients.hint~2.m4a` | Put it in the bowl... plop! |
 | 🤖 | `pancake.ingredients.hint~3.m4a` | What goes in next? Tap it! |
 | 🤖 | `pancake.ingredients.done.m4a` | Everything is in the bowl! |
-| 🤖 | `pancake.ingredients.done~2.m4a` | All in! Great job! |
+| 🤖 | `pancake.ingredients.done~2.m4a` | All in! Great job, {name}! |
 | 🤖 | `pancake.stir.intro.m4a` | Now let's stir... round and round! |
 | 🤖 | `pancake.stir.hint.m4a` | Stir, stir, stir the batter! |
 | 🤖 | `pancake.stir.hint~2.m4a` | Round and round... with the spoon! |
 | 🤖 | `pancake.stir.hint~3.m4a` | Use your finger... to stir! |
 | 🤖 | `pancake.stir.done.m4a` | Nice and smooth! |
-| 🤖 | `pancake.stir.done~2.m4a` | Super stirring! The batter is ready! |
+| 🤖 | `pancake.stir.done~2.m4a` | Super stirring, {name}! The batter is ready! |
 | 🤖 | `pancake.batter.intro.m4a` | Pour the batter on the hot pan... and swirl it round and round! |
 | 🤖 | `pancake.batter.hint.m4a` | Swirl, swirl, swirl the batter! |
 | 🤖 | `pancake.batter.hint~2.m4a` | Round and round... make it big! |
@@ -780,7 +785,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `pancake.flip.hint~2.m4a` | Flip it over! Tap the pancake! |
 | 🤖 | `pancake.flip.hint~3.m4a` | Ready, set... flip! |
 | 🤖 | `pancake.flip.done.m4a` | Flip! Up, up... and down! Golden and yummy! |
-| 🤖 | `pancake.flip.done~2.m4a` | Wow, what a flip! Look, it is golden! |
+| 🤖 | `pancake.flip.done~2.m4a` | Wow, what a flip, {name}! Look, it is golden! |
 | 🤖 | `pancake.flip.done~3.m4a` | Whee! Flip! Nice and golden! |
 | 🤖 | `pancake.syrup.intro.m4a` | Now... the sweet syrup! |
 | 🤖 | `pancake.syrup.hint.m4a` | Drizzle, drizzle... the syrup goes all around! |
@@ -792,10 +797,10 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `pancake.toppings.intro.m4a` | Let's put yummy things on top! |
 | 🤖 | `pancake.toppings.hint.m4a` | Pick a topping... and put it on the pancake! |
 | 🤖 | `pancake.toppings.hint~2.m4a` | Drag a topping... onto the pancake! |
-| 🤖 | `pancake.toppings.hint~3.m4a` | What should go on top? You pick! |
+| 🤖 | `pancake.toppings.hint~3.m4a` | What should go on top, {name}? You pick! |
 | 🤖 | `pancake.toppings.done.m4a` | Wow! What a pancake! |
 | 🤖 | `pancake.toppings.done~2.m4a` | So many yummy toppings! |
-| 🤖 | `pancake.toppings.done~3.m4a` | What a beautiful pancake! |
+| 🤖 | `pancake.toppings.done~3.m4a` | What a beautiful pancake, {name}! |
 | 🤖 | `pancake.topping.strawberry.m4a` | Strawberry! |
 | 🤖 | `pancake.topping.blueberry.m4a` | Blueberry! |
 | 🤖 | `pancake.topping.banana.m4a` | Banana! |
@@ -821,20 +826,21 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `pizza.name.m4a` | Pizza! |
 | 🤖 | `pizza.intro.m4a` | Let's make a pizza! |
+| 🤖 | `pizza.intro~2.m4a` | Pizza time, {name}! Let's make a big one! |
 | 🤖 | `pizza.dough.intro.m4a` | Let's rub the dough... to make it big! |
 | 🤖 | `pizza.dough.hint.m4a` | Rub, rub, rub the dough! |
 | 🤖 | `pizza.dough.hint~2.m4a` | Use your finger... rub the dough! |
 | 🤖 | `pizza.dough.hint~3.m4a` | Rub it all around... to make it bigger! |
 | 🤖 | `pizza.dough.done.m4a` | Wow! Look how big! |
 | 🤖 | `pizza.dough.done~2.m4a` | Ooh, a big flat pizza! |
-| 🤖 | `pizza.dough.done~3.m4a` | Nice and big! Great rubbing! |
+| 🤖 | `pizza.dough.done~3.m4a` | Nice and big! Great rubbing, {name}! |
 | 🤖 | `pizza.sauce.intro.m4a` | Now... the red sauce! |
 | 🤖 | `pizza.sauce.hint.m4a` | Swirl, swirl, swirl the sauce... all around! |
 | 🤖 | `pizza.sauce.hint~2.m4a` | Paint the sauce... with your finger! |
 | 🤖 | `pizza.sauce.hint~3.m4a` | Round and round... with the red sauce! |
 | 🤖 | `pizza.sauce.done.m4a` | Ooh, yummy red sauce! |
 | 🤖 | `pizza.sauce.done~2.m4a` | Look at all that sauce! |
-| 🤖 | `pizza.sauce.done~3.m4a` | Saucy, saucy! Great job! |
+| 🤖 | `pizza.sauce.done~3.m4a` | Saucy, saucy! Great job, {name}! |
 | 🤖 | `pizza.cheese.intro.m4a` | Now let's sprinkle the cheese! |
 | 🤖 | `pizza.cheese.hint.m4a` | Shake, shake, shake the cheese! |
 | 🤖 | `pizza.cheese.hint~2.m4a` | Sprinkle the cheese... all over! |
@@ -846,7 +852,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `pizza.toppings.hint.m4a` | Put the toppings... on the pizza! |
 | 🤖 | `pizza.toppings.hint~2.m4a` | Pick a topping... and put it on! |
 | 🤖 | `pizza.toppings.hint~3.m4a` | Drag a topping... onto the pizza! |
-| 🤖 | `pizza.toppings.done.m4a` | Wow! What a pizza! |
+| 🤖 | `pizza.toppings.done.m4a` | Wow! What a pizza, {name}! |
 | 🤖 | `pizza.toppings.done~2.m4a` | What a yummy pizza! |
 | 🤖 | `pizza.toppings.done~3.m4a` | Ooh, so many toppings! |
 | 🤖 | `topping.pepperoni.m4a` | Pepperoni! |
@@ -885,7 +891,7 @@ Recorded by you so far: **0** of 1337.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `park.name.m4a` | The playground! |
-| 🤖 | `park.intro.m4a` | Let's build a playground for Bear! |
+| 🤖 | `park.intro.m4a` | Let's build a playground for Bear, {name}! |
 | 🤖 | `park.intro~2.m4a` | Hard hats on! We are building a playground! |
 | 🤖 | `park.dig.intro.m4a` | First, we dig! Move the bucket... over the dirt! |
 | 🤖 | `park.dig.done.m4a` | All flat and ready! Super digging! |
@@ -906,7 +912,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `park.crane.done~2.m4a` | What a super playground, {name}! |
 | 🤖 | `park.paint.intro.m4a` | Let's paint the playground! Pick a color! |
 | 🤖 | `park.paint.hint.m4a` | Drag a paint can... onto the slide! |
-| 🤖 | `park.paint.hint~2.m4a` | Which color do you like? Paint the swings! |
+| 🤖 | `park.paint.hint~2.m4a` | Which color do you like, {name}? Paint the swings! |
 | 🤖 | `park.paint.done.m4a` | What a bright playground! |
 | 🤖 | `park.paint.done~2.m4a` | So colorful! Bear loves it! |
 | 🤖 | `park.deco.intro.m4a` | Let's make it fun! Balloons, flags, and more! |
@@ -916,11 +922,11 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `park.deco.flag.m4a` | A flag! |
 | 🤖 | `park.deco.ball.m4a` | A ball! |
 | 🤖 | `park.deco.bucket.m4a` | A bucket! |
-| 🤖 | `park.deco.done.m4a` | What a fun playground! |
+| 🤖 | `park.deco.done.m4a` | What a fun playground, {name}! |
 | 🤖 | `park.deco.done~2.m4a` | It looks wonderful! |
 | 🤖 | `park.play.intro.m4a` | Bear, come and play! |
 | 🤖 | `park.play.hint.m4a` | Tap the slide... or the swing! |
-| 🤖 | `park.play.hint~2.m4a` | Where should Bear play? Tap it! |
+| 🤖 | `park.play.hint~2.m4a` | Where should Bear play, {name}? Tap it! |
 | 🤖 | `park.play.slide.m4a` | Up, up, up... and wheee! |
 | 🤖 | `park.play.slide~2.m4a` | Down the slide, Bear! |
 | 🤖 | `park.play.swing.m4a` | Swing high, Bear! |
@@ -938,24 +944,25 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `policecar.name.m4a` | Police car! |
 | 🤖 | `policecar.intro.m4a` | Let's build a police car! |
+| 🤖 | `policecar.intro~2.m4a` | Wee-woo! Let's build a police car, {name}! |
 | 🤖 | `policecar.build.intro.m4a` | Put the parts... on the police car! |
 | 🤖 | `policecar.build.hint.m4a` | Drag the part... onto the car! |
 | 🤖 | `policecar.build.hint~2.m4a` | Where does it go? Put it on the car! |
 | 🤖 | `policecar.build.done.m4a` | Ta-da! A police car! |
-| 🤖 | `policecar.build.done~2.m4a` | Look! We built a police car! |
+| 🤖 | `policecar.build.done~2.m4a` | Look! We built a police car, {name}! |
 | 🤖 | `policecar.part.body.m4a` | The car! |
 | 🤖 | `policecar.part.wheel.m4a` | A wheel! |
 | 🤖 | `policecar.part.wheel~2.m4a` | Round and round! |
 | 🤖 | `policecar.part.lights.m4a` | The lights! |
 | 🤖 | `policecar.paint.intro.m4a` | Let's paint the police car! Pick a color! |
 | 🤖 | `policecar.paint.hint.m4a` | Drag a paint can... onto the car! |
-| 🤖 | `policecar.paint.hint~2.m4a` | Which color? Drag it onto the car! |
+| 🤖 | `policecar.paint.hint~2.m4a` | Which color, {name}? Drag it onto the car! |
 | 🤖 | `policecar.paint.done.m4a` | What a great color! |
 | 🤖 | `policecar.paint.done~2.m4a` | Ooh, so shiny! |
 | 🤖 | `policecar.acc.intro.m4a` | Now let's add some fun things! |
 | 🤖 | `policecar.acc.hint.m4a` | Put a sticker... on the car! |
 | 🤖 | `policecar.acc.hint~2.m4a` | Drag something fun... onto the car! |
-| 🤖 | `policecar.acc.done.m4a` | What a super police car! |
+| 🤖 | `policecar.acc.done.m4a` | What a super police car, {name}! |
 | 🤖 | `policecar.acc.done~2.m4a` | So cool! |
 | 🤖 | `policecar.drive.intro.m4a` | Bear is on patrol! Hop in, Bear! |
 | 🤖 | `policecar.drive.intro~2.m4a` | Here comes Officer Bear! |
@@ -973,7 +980,7 @@ Recorded by you so far: **0** of 1337.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `pool.name.m4a` | The swimming pool! |
-| 🤖 | `pool.intro.m4a` | Let's build a swimming pool for Bear! |
+| 🤖 | `pool.intro.m4a` | Let's build a swimming pool for Bear, {name}! |
 | 🤖 | `pool.intro~2.m4a` | Hard hats on! We are building a pool! Splash, splash! |
 | 🤖 | `pool.dig.intro.m4a` | First, we dig a big hole! Move the bucket... over the dirt! |
 | 🤖 | `pool.dig.done.m4a` | What a big hole! Just right for a pool! |
@@ -995,11 +1002,11 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `pool.crane.ladder~2.m4a` | A ladder, to climb out! |
 | 🤖 | `pool.crane.umbrella.m4a` | A big umbrella! |
 | 🤖 | `pool.crane.umbrella~2.m4a` | An umbrella, for the shade! |
-| 🤖 | `pool.crane.done.m4a` | What a super swimming pool! |
+| 🤖 | `pool.crane.done.m4a` | What a super swimming pool, {name}! |
 | 🤖 | `pool.crane.done~2.m4a` | We built a pool! Wow! |
 | 🤖 | `pool.paint.intro.m4a` | Let's paint the pool! Pick a color! |
 | 🤖 | `pool.paint.hint.m4a` | Drag a paint can... onto the diving board! |
-| 🤖 | `pool.paint.hint~2.m4a` | Which color do you like? Paint the umbrella! |
+| 🤖 | `pool.paint.hint~2.m4a` | Which color do you like, {name}? Paint the umbrella! |
 | 🤖 | `pool.paint.done.m4a` | So bright and pretty! |
 | 🤖 | `pool.paint.done~2.m4a` | What lovely colors! Bear loves it! |
 | 🤖 | `pool.deco.intro.m4a` | Let's make it fun! A duck, a beach ball, and more! |
@@ -1016,7 +1023,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `pool.deco.shell.m4a` | A seashell! |
 | 🤖 | `pool.play.intro.m4a` | Bear wants to swim! Where should he go? |
 | 🤖 | `pool.play.hint.m4a` | Tap the diving board... or the water! |
-| 🤖 | `pool.play.hint~2.m4a` | Where should Bear swim? Tap it! |
+| 🤖 | `pool.play.hint~2.m4a` | Where should Bear swim, {name}? Tap it! |
 | 🤖 | `pool.play.dive.m4a` | Boing, boing... SPLASH! |
 | 🤖 | `pool.play.dive~2.m4a` | Up on the diving board! |
 | 🤖 | `pool.play.float.m4a` | Floating in the water! Splish, splash! |
@@ -1034,24 +1041,25 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `racecar.name.m4a` | Race car! |
 | 🤖 | `racecar.intro.m4a` | Let's build a race car! |
+| 🤖 | `racecar.intro~2.m4a` | Hello, {name}! Let's build a super fast race car! |
 | 🤖 | `racecar.build.intro.m4a` | Put the parts... on the race car! |
 | 🤖 | `racecar.build.hint.m4a` | Drag the part... onto the car! |
 | 🤖 | `racecar.build.hint~2.m4a` | Where does it go? Put it on the car! |
 | 🤖 | `racecar.build.done.m4a` | Ta-da! A race car! |
-| 🤖 | `racecar.build.done~2.m4a` | Zoom! We built a race car! |
+| 🤖 | `racecar.build.done~2.m4a` | Zoom! We built a race car, {name}! |
 | 🤖 | `racecar.part.body.m4a` | The car! |
 | 🤖 | `racecar.part.wheel.m4a` | A wheel! |
 | 🤖 | `racecar.part.wheel~2.m4a` | Round and round! |
 | 🤖 | `racecar.part.wing.m4a` | The wing! |
 | 🤖 | `racecar.paint.intro.m4a` | Let's paint the race car! Pick a color! |
 | 🤖 | `racecar.paint.hint.m4a` | Drag a paint can... onto the car! |
-| 🤖 | `racecar.paint.hint~2.m4a` | Which color? Drag it onto the car! |
+| 🤖 | `racecar.paint.hint~2.m4a` | Which color, {name}? Drag it onto the car! |
 | 🤖 | `racecar.paint.done.m4a` | What a speedy color! |
 | 🤖 | `racecar.paint.done~2.m4a` | Ooh, so shiny! |
 | 🤖 | `racecar.acc.intro.m4a` | Now let's add some fun things! |
 | 🤖 | `racecar.acc.hint.m4a` | Put a sticker... on the car! |
 | 🤖 | `racecar.acc.hint~2.m4a` | Drag something fun... onto the car! |
-| 🤖 | `racecar.acc.done.m4a` | What a fast-looking car! |
+| 🤖 | `racecar.acc.done.m4a` | What a fast-looking car, {name}! |
 | 🤖 | `racecar.acc.done~2.m4a` | So cool! |
 | 🤖 | `racecar.drive.intro.m4a` | Bear wants to race! Hop in, Bear! |
 | 🤖 | `racecar.drive.intro~2.m4a` | Here comes Bear! Ready, set... |
@@ -1070,19 +1078,20 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `rainbow.name.m4a` | Rainbow pizza! |
 | 🤖 | `rainbow.intro.m4a` | Let's make a rainbow sparkle pizza! |
+| 🤖 | `rainbow.intro~2.m4a` | Ready for some magic, {name}? Let's make a rainbow sparkle pizza! |
 | 🤖 | `rainbow.dough.intro.m4a` | Let's rub the rainbow dough... to make it big! |
 | 🤖 | `rainbow.dough.hint.m4a` | Rub, rub, rub the rainbow dough! |
 | 🤖 | `rainbow.dough.hint~2.m4a` | Use your finger... rub the rainbow dough! |
 | 🤖 | `rainbow.dough.hint~3.m4a` | Rub it all around... to make it bigger! |
 | 🤖 | `rainbow.dough.done.m4a` | Ooh! A big rainbow pizza! |
 | 🤖 | `rainbow.dough.done~2.m4a` | So big and so colorful! |
-| 🤖 | `rainbow.dough.done~3.m4a` | Nice and big! Great rubbing! |
+| 🤖 | `rainbow.dough.done~3.m4a` | Nice and big! Great rubbing, {name}! |
 | 🤖 | `rainbow.sauce.intro.m4a` | Now... the pink unicorn sauce! |
 | 🤖 | `rainbow.sauce.hint.m4a` | Swirl, swirl, swirl the unicorn sauce... all around! |
 | 🤖 | `rainbow.sauce.hint~2.m4a` | Paint the unicorn sauce... with your finger! |
 | 🤖 | `rainbow.sauce.hint~3.m4a` | Round and round... with the pink sauce! |
 | 🤖 | `rainbow.sauce.done.m4a` | Ooh, sparkly unicorn sauce! |
-| 🤖 | `rainbow.sauce.done~2.m4a` | Look at all that sparkle sauce! |
+| 🤖 | `rainbow.sauce.done~2.m4a` | Look at all that sparkle sauce, {name}! |
 | 🤖 | `rainbow.sauce.done~3.m4a` | So pink and so sparkly! |
 | 🤖 | `rainbow.cheese.intro.m4a` | Now let's sprinkle the stardust cheese! |
 | 🤖 | `rainbow.cheese.hint.m4a` | Shake, shake, shake the stardust! |
@@ -1095,7 +1104,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `rainbow.toppings.hint.m4a` | Put the magic toppings... on the pizza! |
 | 🤖 | `rainbow.toppings.hint~2.m4a` | Pick a magic topping... and put it on! |
 | 🤖 | `rainbow.toppings.hint~3.m4a` | Drag a magic topping... onto the pizza! |
-| 🤖 | `rainbow.toppings.done.m4a` | Wow! What a magical pizza! |
+| 🤖 | `rainbow.toppings.done.m4a` | Wow! What a magical pizza, {name}! |
 | 🤖 | `rainbow.toppings.done~2.m4a` | What a sparkly pizza! |
 | 🤖 | `rainbow.toppings.done~3.m4a` | Ooh, so much magic! |
 | 🤖 | `magic.star.m4a` | Twinkle star! |
@@ -1126,7 +1135,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `rainbow.serve.yum~2.m4a` | Sparkly and yummy! Thank you, {name}! |
 | 🤖 | `rainbow.serve.yum~3.m4a` | Delicious magic! Thank you, {name}! |
 | 🤖 | `rainbow.sticker.m4a` | You got a sparkly sticker! |
-| 🤖 | `rainbow.sticker~2.m4a` | A sparkly sticker for you! |
+| 🤖 | `rainbow.sticker~2.m4a` | A sparkly sticker for you, {name}! |
 | 🤖 | `rainbow.sticker~3.m4a` | Look! A brand new sticker! |
 | 🤖 | `rainbow.again.m4a` | Should we make another rainbow pizza? |
 | 🤖 | `rainbow.again~2.m4a` | Want to make another rainbow pizza? |
@@ -1137,13 +1146,13 @@ Recorded by you so far: **0** of 1337.
 | Voice | File name | Words |
 |---|---|---|
 | 🤖 | `road.name.m4a` | The road! |
-| 🤖 | `road.intro.m4a` | Let's build a road! Vroom, vroom! |
+| 🤖 | `road.intro.m4a` | Let's build a road, {name}! Vroom, vroom! |
 | 🤖 | `road.intro~2.m4a` | Hard hats on! We are building a brand new road! |
 | 🤖 | `road.dump.intro.m4a` | Here comes the dump truck... full of gravel! |
 | 🤖 | `road.dump.hint.m4a` | Push the big green button... and hold it! |
 | 🤖 | `road.dump.hint~2.m4a` | Hold the button... out comes the gravel! |
 | 🤖 | `road.dump.done.m4a` | Crunch, crunch! A big pile of gravel! |
-| 🤖 | `road.dump.done~2.m4a` | All the gravel is out! Great job! |
+| 🤖 | `road.dump.done~2.m4a` | All the gravel is out! Great job, {name}! |
 | 🤖 | `road.roll.intro.m4a` | Here comes the steamroller! Squish the gravel... nice and flat! |
 | 🤖 | `road.roll.hint.m4a` | Slide your finger... and roll, roll, roll! |
 | 🤖 | `road.roll.hint~2.m4a` | Roll the steamroller... all the way along! |
@@ -1153,7 +1162,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `road.lines.hint.m4a` | Slide your finger... paint the lines! |
 | 🤖 | `road.lines.hint~2.m4a` | Drive along... and paint, paint, paint! |
 | 🤖 | `road.lines.done.m4a` | Look at those yellow lines! |
-| 🤖 | `road.lines.done~2.m4a` | The lines are painted! Great job! |
+| 🤖 | `road.lines.done~2.m4a` | The lines are painted! Great job, {name}! |
 | 🤖 | `road.deco.intro.m4a` | Let's make the road pretty! Signs, trees, lamps, and more! |
 | 🤖 | `road.deco.hint.m4a` | Drag a tree... next to the road! |
 | 🤖 | `road.deco.hint~2.m4a` | Put a sign by the road! |
@@ -1180,12 +1189,13 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `sandwich.name.m4a` | Sandwich! |
 | 🤖 | `sandwich.intro.m4a` | Let's make a sandwich! |
+| 🤖 | `sandwich.intro~2.m4a` | Lunch time, {name}! Let's make a sandwich! |
 | 🤖 | `sandwich.spread.intro.m4a` | First, let's spread the butter... on the bread! |
 | 🤖 | `sandwich.spread.hint.m4a` | Spread, spread, spread the butter! |
 | 🤖 | `sandwich.spread.hint~2.m4a` | Use the knife... spread it all around! |
 | 🤖 | `sandwich.spread.hint~3.m4a` | Swish, swish... spread the butter! |
 | 🤖 | `sandwich.spread.done.m4a` | Ooh, nice and buttery! |
-| 🤖 | `sandwich.spread.done~2.m4a` | Great spreading! |
+| 🤖 | `sandwich.spread.done~2.m4a` | Great spreading, {name}! |
 | 🤖 | `sandwich.spread.done~3.m4a` | Look at all that butter! |
 | 🤖 | `sandwich.fillings.intro.m4a` | What goes in our sandwich? You pick! |
 | 🤖 | `sandwich.fillings.hint.m4a` | Put something yummy... on the bread! |
@@ -1193,7 +1203,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `sandwich.fillings.hint~3.m4a` | Drag it... onto the bread! |
 | 🤖 | `sandwich.fillings.done.m4a` | Wow! What a big sandwich! |
 | 🤖 | `sandwich.fillings.done~2.m4a` | So many yummy things! |
-| 🤖 | `sandwich.fillings.done~3.m4a` | What a super sandwich! |
+| 🤖 | `sandwich.fillings.done~3.m4a` | What a super sandwich, {name}! |
 | 🤖 | `sandwich.fill.cheese.m4a` | Cheese! |
 | 🤖 | `sandwich.fill.ham.m4a` | Ham! |
 | 🤖 | `sandwich.fill.lettuce.m4a` | Lettuce! |
@@ -1208,7 +1218,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `sandwich.lid.hint~3.m4a` | Drag the bread... onto the sandwich! |
 | 🤖 | `sandwich.lid.done.m4a` | Squish! A sandwich! |
 | 🤖 | `sandwich.lid.done~2.m4a` | Squish, squish! All closed up! |
-| 🤖 | `sandwich.lid.done~3.m4a` | Squish! What a sandwich! |
+| 🤖 | `sandwich.lid.done~3.m4a` | Squish! What a sandwich, {name}! |
 | 🤖 | `sandwich.cut.intro.m4a` | Now let's cut the sandwich! |
 | 🤖 | `sandwich.cut.hint.m4a` | Swipe across the sandwich... to cut it! |
 | 🤖 | `sandwich.cut.hint~2.m4a` | Swipe your finger... across the sandwich! |
@@ -1236,16 +1246,16 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `scratch.again.m4a` | Find more hidden pictures! |
 | 🤖 | `scratch.again~2.m4a` | Let's find more pictures! |
 | 🤖 | `scratch.hint.m4a` | Rub the paper with your finger... rub, rub, rub! |
-| 🤖 | `scratch.hint~2.m4a` | Slide your finger back and forth... what is under there? |
+| 🤖 | `scratch.hint~2.m4a` | Slide your finger back and forth... what is under there, {name}? |
 | 🤖 | `scratch.space.intro.m4a` | Something is hiding in the stars... rub, rub, rub! |
 | 🤖 | `scratch.space.done.m4a` | A rocket! Three, two, one... blast off! |
 | 🤖 | `scratch.space.done~2.m4a` | Whoosh! The rocket flies to the stars! |
 | 🤖 | `scratch.sea.intro.m4a` | What is hiding under the water? Rub, rub! |
 | 🤖 | `scratch.sea.done.m4a` | Fishies! Swim, swim, swim! |
-| 🤖 | `scratch.sea.done~2.m4a` | Look! Fish... and a crab! Hello! |
+| 🤖 | `scratch.sea.done~2.m4a` | Look, {name}! Fish... and a crab! Hello! |
 | 🤖 | `scratch.sky.intro.m4a` | Something is up in the sky... rub to find it! |
 | 🤖 | `scratch.sky.done.m4a` | A hot air balloon! Up, up, up! |
-| 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Bye-bye, balloon! |
+| 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Wave bye-bye, {name}! |
 
 ## Sledding
 
@@ -1260,9 +1270,9 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `sledding.hill.hint.m4a` | Draw a hill with your finger! |
 | 🤖 | `sledding.hill.hint~2.m4a` | Slide your finger... make a hill! |
 | 🤖 | `sledding.hill.again.m4a` | Whee! Draw another hill! |
-| 🤖 | `sledding.hill.again~2.m4a` | Again! Make a new hill! |
+| 🤖 | `sledding.hill.again~2.m4a` | Again, {name}! Make a new hill! |
 | 🤖 | `sledding.hill.again~3.m4a` | That was fun! One more hill! |
-| 🤖 | `sledding.hill.done.m4a` | What a great ride! |
+| 🤖 | `sledding.hill.done.m4a` | What a great ride, {name}! |
 | 🤖 | `sledding.hill.done~2.m4a` | Bear loves sledding! |
 | 🤖 | `sledding.jump.intro.m4a` | Now let's make a big jump! Bear will land in the soft snow! |
 | 🤖 | `sledding.jump.hint.m4a` | Draw a hill... for a big jump! |
@@ -1279,13 +1289,14 @@ Recorded by you so far: **0** of 1337.
 |---|---|---|
 | 🤖 | `smoothie.name.m4a` | Smoothie! |
 | 🤖 | `smoothie.intro.m4a` | Let's make a smoothie! |
+| 🤖 | `smoothie.intro~2.m4a` | Hello, {name}! Let's blend a yummy smoothie! |
 | 🤖 | `smoothie.fruits.intro.m4a` | Put some fruit... in the blender! |
 | 🤖 | `smoothie.fruits.hint.m4a` | Drag a fruit... into the blender! |
 | 🤖 | `smoothie.fruits.hint~2.m4a` | Pick a fruit... and put it in the blender! |
 | 🤖 | `smoothie.fruits.hint~3.m4a` | Which fruit? Drag it... into the blender! |
 | 🤖 | `smoothie.fruits.done.m4a` | Ooh, yummy fruit! |
 | 🤖 | `smoothie.fruits.done~2.m4a` | So much fruit! |
-| 🤖 | `smoothie.fruits.done~3.m4a` | Fruity, fruity! Great job! |
+| 🤖 | `smoothie.fruits.done~3.m4a` | Fruity, fruity! Great job, {name}! |
 | 🤖 | `fruit.banana.m4a` | Banana! |
 | 🤖 | `fruit.strawberry.m4a` | Strawberry! |
 | 🤖 | `fruit.blueberry.m4a` | Blueberry! |
@@ -1299,7 +1310,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `smoothie.milk.hint~2.m4a` | Tip the milk... over the blender! |
 | 🤖 | `smoothie.milk.hint~3.m4a` | Drag the milk... to the blender! |
 | 🤖 | `smoothie.milk.done.m4a` | Splish, splash! Milk! |
-| 🤖 | `smoothie.milk.done~2.m4a` | Glug, glug! Great pouring! |
+| 🤖 | `smoothie.milk.done~2.m4a` | Glug, glug! Great pouring, {name}! |
 | 🤖 | `smoothie.milk.done~3.m4a` | Nice and milky! |
 | 🤖 | `smoothie.blend.intro.m4a` | Press the green button... to blend! |
 | 🤖 | `smoothie.blend.hint.m4a` | Hold the button... whirr, whirr, whirr! |
@@ -1307,7 +1318,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `smoothie.blend.hint~3.m4a` | Press and hold... the green button! |
 | 🤖 | `smoothie.blend.done.m4a` | Wow! Look at that color! |
 | 🤖 | `smoothie.blend.done~2.m4a` | Ooh! What a pretty color! |
-| 🤖 | `smoothie.blend.done~3.m4a` | All blended up! Great job! |
+| 🤖 | `smoothie.blend.done~3.m4a` | All blended up! Great job, {name}! |
 | 🤖 | `smoothie.pour.intro.m4a` | Let's pour it... into the glass! |
 | 🤖 | `smoothie.pour.hint.m4a` | Tip the blender... over the glass! |
 | 🤖 | `smoothie.pour.hint~2.m4a` | Drag the blender... to the glass! |
@@ -1321,7 +1332,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `smoothie.decorate.hint~3.m4a` | Drag a treat... onto the smoothie! |
 | 🤖 | `smoothie.decorate.done.m4a` | So fancy! |
 | 🤖 | `smoothie.decorate.done~2.m4a` | So pretty! |
-| 🤖 | `smoothie.decorate.done~3.m4a` | What a fancy smoothie! |
+| 🤖 | `smoothie.decorate.done~3.m4a` | What a fancy smoothie, {name}! |
 | 🤖 | `deco.straw.m4a` | Straw! |
 | 🤖 | `deco.umbrella.m4a` | Umbrella! |
 | 🤖 | `deco.cream.m4a` | Whipped cream! |
@@ -1354,11 +1365,11 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `snowman.roll.hint.m4a` | Push the snowball... roll, roll, roll! |
 | 🤖 | `snowman.roll.hint~2.m4a` | Roll it around... bigger and bigger! |
 | 🤖 | `snowman.roll.done.m4a` | Three big snowballs! Look, a snowman! |
-| 🤖 | `snowman.roll.done~2.m4a` | We made a snowman! |
+| 🤖 | `snowman.roll.done~2.m4a` | We made a snowman, {name}! |
 | 🤖 | `snowman.dress.intro.m4a` | Now let's give our snowman a face, and some warm clothes! |
 | 🤖 | `snowman.dress.hint.m4a` | Take something... and put it on the snowman! |
-| 🤖 | `snowman.dress.hint~2.m4a` | What should he wear? |
-| 🤖 | `snowman.dress.done.m4a` | What a handsome snowman! |
+| 🤖 | `snowman.dress.hint~2.m4a` | What should he wear, {name}? |
+| 🤖 | `snowman.dress.done.m4a` | What a handsome snowman, {name}! |
 | 🤖 | `snowman.dress.done~2.m4a` | He looks so happy! |
 | 🤖 | `snowman.thing.coal.m4a` | Coal! |
 | 🤖 | `snowman.thing.carrot.m4a` | A carrot nose! |
@@ -1384,20 +1395,20 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `tractor.plow.intro.m4a` | First, let's plow the field! Drive the tractor all the way across! |
 | 🤖 | `tractor.plow.hint.m4a` | Slide your finger... and drive the tractor! |
 | 🤖 | `tractor.plow.hint~2.m4a` | Vroom, vroom! Plow the field! |
-| 🤖 | `tractor.plow.done.m4a` | The whole field is plowed! Great driving! |
+| 🤖 | `tractor.plow.done.m4a` | The whole field is plowed! Great driving, {name}! |
 | 🤖 | `tractor.plow.done~2.m4a` | Look at all that dirt! All done! |
 | 🤖 | `tractor.sow.intro.m4a` | Now let's plant the seeds! Drive across the field again! |
 | 🤖 | `tractor.sow.hint.m4a` | Drive the tractor... and plant the seeds! |
 | 🤖 | `tractor.sow.hint~2.m4a` | Seeds, seeds, seeds! Keep going! |
 | 🤖 | `tractor.sow.done.m4a` | All the seeds are planted! |
-| 🤖 | `tractor.sow.done~2.m4a` | Great planting! |
+| 🤖 | `tractor.sow.done~2.m4a` | Great planting, {name}! |
 | 🤖 | `tractor.sow.grow.m4a` | Look! The wheat is growing! Taller and taller! |
 | 🤖 | `tractor.sow.grow~2.m4a` | Grow, grow, grow! Look at the wheat! |
 | 🤖 | `tractor.bale.intro.m4a` | The wheat is ready! Let's make hay bales! |
 | 🤖 | `tractor.bale.hint.m4a` | Drive the tractor... and cut the wheat! |
 | 🤖 | `tractor.bale.hint~2.m4a` | Make some hay! Keep driving! |
 | 🤖 | `tractor.bale.done.m4a` | Look at all the hay bales! |
-| 🤖 | `tractor.bale.done~2.m4a` | Hay, hay, hay! Great job! |
+| 🤖 | `tractor.bale.done~2.m4a` | Hay, hay, hay! Great job, {name}! |
 | 🤖 | `tractor.load.intro.m4a` | Let's put the hay on the trailer! Tap a hay bale! |
 | 🤖 | `tractor.load.hint.m4a` | Tap a hay bale... up it goes! |
 | 🤖 | `tractor.load.hint~2.m4a` | Put the hay on the trailer! |
@@ -1413,49 +1424,49 @@ Recorded by you so far: **0** of 1337.
 
 | Voice | File name | Words |
 |---|---|---|
-|  | `train.name.m4a` | The train! |
-|  | `train.intro.m4a` | All aboard! Let's build a train! |
-|  | `train.intro~2.m4a` | Choo, choo! Hello, {name}! Let's build a train! |
-|  | `train.again.m4a` | Choo, choo! Let's ride again! |
-|  | `train.again~2.m4a` | All aboard! Another train ride? |
-|  | `train.hitch.intro.m4a` | The engine needs some cars! Hook them on! |
-|  | `train.hitch.hint.m4a` | Drag a car... behind the train! |
-|  | `train.hitch.hint~2.m4a` | Which car is next? Drag it to the train! |
-|  | `train.hitch.first.m4a` | This car goes first! |
-|  | `train.hitch.next.m4a` | Click! One more car! |
-|  | `train.hitch.last.m4a` | And this one is last! |
-|  | `train.car.red.m4a` | The red car! |
-|  | `train.car.yellow.m4a` | The yellow car! |
-|  | `train.car.blue.m4a` | The blue car! |
-|  | `train.hitch.done.m4a` | What a long train! |
-|  | `train.hitch.done~2.m4a` | Clickety-clack! The train is ready! |
-|  | `train.load.intro.m4a` | Who wants a ride? Let's count them! |
-|  | `train.load.hint.m4a` | Drag a friend... onto the train! |
-|  | `train.load.hint~2.m4a` | Who is next? Tap to help them hop on! |
-|  | `train.load.cow.m4a` | The cow! |
-|  | `train.load.pig.m4a` | The pig! |
-|  | `train.load.hen.m4a` | The chicken! |
-|  | `train.load.bunny.m4a` | The bunny! |
-|  | `train.load.apples.m4a` | A box of apples! |
-|  | `train.load.done.m4a` | Everyone is on! All aboard! |
-|  | `train.load.done~2.m4a` | Five on the train! Great counting! |
-|  | `train.ride.intro.m4a` | Slide your finger... and let's go! Chugga, chugga! |
-|  | `train.ride.hint.m4a` | Slide your finger... to drive the train! |
-|  | `train.ride.hint~2.m4a` | Choo, choo! Tap for the whistle! |
-|  | `train.ride.bridge.m4a` | Over the bridge we go! |
-|  | `train.ride.tunnel.m4a` | Into the tunnel! Ooh, so dark! |
-|  | `train.ride.chicken.m4a` | Is that... a chicken on the roof? |
-|  | `train.ride.chicken~2.m4a` | Wait... how did the chicken get up there? |
-|  | `train.ride.done.m4a` | We are here! Good driving, {name}! |
-|  | `train.ride.done~2.m4a` | Chugga, chugga... stop! What a fun ride! |
-|  | `train.arrive.intro.m4a` | Here is the station! Time to hop off! |
-|  | `train.arrive.hint.m4a` | Tap a train car... and hop, off they go! |
-|  | `train.arrive.hint~2.m4a` | Who is still on the train? Tap the car! |
-|  | `train.arrive.off.m4a` | Bye-bye! See you soon! |
-|  | `train.arrive.off~2.m4a` | Hop! Watch your step! |
-|  | `train.arrive.off~3.m4a` | Thank you for the ride! |
-|  | `train.arrive.done.m4a` | Everyone is here! Choo, choo, hooray! |
-|  | `train.arrive.done~2.m4a` | What a great train ride! Good job, {name}! |
+| 🤖 | `train.name.m4a` | The train! |
+| 🤖 | `train.intro.m4a` | All aboard! Let's build a train! |
+| 🤖 | `train.intro~2.m4a` | Choo, choo! Hello, {name}! Let's build a train! |
+| 🤖 | `train.again.m4a` | Choo, choo! Let's ride again! |
+| 🤖 | `train.again~2.m4a` | All aboard! Another train ride? |
+| 🤖 | `train.hitch.intro.m4a` | The engine needs some cars! Hook them on! |
+| 🤖 | `train.hitch.hint.m4a` | Drag a car... behind the train! |
+| 🤖 | `train.hitch.hint~2.m4a` | Which car is next? Drag it to the train! |
+| 🤖 | `train.hitch.first.m4a` | This car goes first! |
+| 🤖 | `train.hitch.next.m4a` | Click! One more car! |
+| 🤖 | `train.hitch.last.m4a` | And this one is last! |
+| 🤖 | `train.car.red.m4a` | The red car! |
+| 🤖 | `train.car.yellow.m4a` | The yellow car! |
+| 🤖 | `train.car.blue.m4a` | The blue car! |
+| 🤖 | `train.hitch.done.m4a` | What a long train, {name}! |
+| 🤖 | `train.hitch.done~2.m4a` | Clickety-clack! The train is ready! |
+| 🤖 | `train.load.intro.m4a` | Who wants a ride? Let's count them! |
+| 🤖 | `train.load.hint.m4a` | Drag a friend... onto the train! |
+| 🤖 | `train.load.hint~2.m4a` | Who is next? Tap to help them hop on! |
+| 🤖 | `train.load.cow.m4a` | The cow! |
+| 🤖 | `train.load.pig.m4a` | The pig! |
+| 🤖 | `train.load.hen.m4a` | The chicken! |
+| 🤖 | `train.load.bunny.m4a` | The bunny! |
+| 🤖 | `train.load.apples.m4a` | A box of apples! |
+| 🤖 | `train.load.done.m4a` | Everyone is on! All aboard! |
+| 🤖 | `train.load.done~2.m4a` | Five on the train! Great counting, {name}! |
+| 🤖 | `train.ride.intro.m4a` | Slide your finger... and let's go! Chugga, chugga! |
+| 🤖 | `train.ride.hint.m4a` | Slide your finger... to drive the train! |
+| 🤖 | `train.ride.hint~2.m4a` | Choo, choo! Tap for the whistle! |
+| 🤖 | `train.ride.bridge.m4a` | Over the bridge we go! |
+| 🤖 | `train.ride.tunnel.m4a` | Into the tunnel! Ooh, so dark! |
+| 🤖 | `train.ride.chicken.m4a` | Is that... a chicken on the roof? |
+| 🤖 | `train.ride.chicken~2.m4a` | Wait... how did the chicken get up there, {name}? |
+| 🤖 | `train.ride.done.m4a` | We are here! Good driving, {name}! |
+| 🤖 | `train.ride.done~2.m4a` | Chugga, chugga... stop! What a fun ride! |
+| 🤖 | `train.arrive.intro.m4a` | Here is the station! Time to hop off! |
+| 🤖 | `train.arrive.hint.m4a` | Tap a train car... and hop, off they go! |
+| 🤖 | `train.arrive.hint~2.m4a` | Who is still on the train? Tap the car! |
+| 🤖 | `train.arrive.off.m4a` | Bye-bye! See you soon! |
+| 🤖 | `train.arrive.off~2.m4a` | Hop! Watch your step! |
+| 🤖 | `train.arrive.off~3.m4a` | Thank you for the ride! |
+| 🤖 | `train.arrive.done.m4a` | Everyone is here! Choo, choo, hooray! |
+| 🤖 | `train.arrive.done~2.m4a` | What a great train ride! Good job, {name}! |
 
 ## Tree
 
@@ -1470,12 +1481,12 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `tree.pick.hint.m4a` | Tap a tree... pick your favorite! |
 | 🤖 | `tree.pick.hint~2.m4a` | Which tree? Tap one! |
 | 🤖 | `tree.pick.done.m4a` | This one! What a beautiful tree! |
-| 🤖 | `tree.pick.done~2.m4a` | Great choice! That is the perfect tree! |
+| 🤖 | `tree.pick.done~2.m4a` | Great choice, {name}! That is the perfect tree! |
 | 🤖 | `tree.saw.intro.m4a` | Let's saw the tree! Rub back and forth, back and forth! |
 | 🤖 | `tree.saw.hint.m4a` | Back and forth... saw, saw, saw! |
 | 🤖 | `tree.saw.hint~2.m4a` | Rub your finger back and forth! |
 | 🤖 | `tree.saw.done.m4a` | Timber! Down it goes, into the soft snow! |
-| 🤖 | `tree.saw.done~2.m4a` | The tree is down! Great sawing! |
+| 🤖 | `tree.saw.done~2.m4a` | The tree is down! Great sawing, {name}! |
 | 🤖 | `tree.haul.intro.m4a` | Let's take the tree home on the sled! Slide it along! |
 | 🤖 | `tree.haul.hint.m4a` | Push the sled... all the way home! |
 | 🤖 | `tree.haul.hint~2.m4a` | Slide your finger... push, push, push! |
@@ -1506,7 +1517,7 @@ Recorded by you so far: **0** of 1337.
 | 🤖 | `tree.star.hint.m4a` | Take the star... all the way to the top! |
 | 🤖 | `tree.star.hint~2.m4a` | Tap the star! |
 | 🤖 | `tree.star.done.m4a` | Ooh, look! The tree is shining! And presents! |
-| 🤖 | `tree.star.done~2.m4a` | Wow! Our Christmas tree is all lit up! |
+| 🤖 | `tree.star.done~2.m4a` | Wow, {name}! Our Christmas tree is all lit up! |
 
 ## Test kitchen
 

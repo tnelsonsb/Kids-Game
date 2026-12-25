@@ -8,12 +8,12 @@ export const SCRATCH_VOICE: Record<string, string | string[]> = {
   'scratch.name': 'Magic scratch!',
   'scratch.intro': ['A picture is hiding! Rub, rub, rub to find it!', 'Hello, {name}! What is hiding under there?'],
   'scratch.again': ['Find more hidden pictures!', "Let's find more pictures!"],
-  'scratch.hint': ['Rub the paper with your finger... rub, rub, rub!', 'Slide your finger back and forth... what is under there?'],
+  'scratch.hint': ['Rub the paper with your finger... rub, rub, rub!', 'Slide your finger back and forth... what is under there, {name}?'],
 
   'scratch.space.intro': 'Something is hiding in the stars... rub, rub, rub!',
   'scratch.space.done': ['A rocket! Three, two, one... blast off!', 'Whoosh! The rocket flies to the stars!'],
   'scratch.sea.intro': 'What is hiding under the water? Rub, rub!',
-  'scratch.sea.done': ['Fishies! Swim, swim, swim!', 'Look! Fish... and a crab! Hello!'],
+  'scratch.sea.done': ['Fishies! Swim, swim, swim!', 'Look, {name}! Fish... and a crab! Hello!'],
   'scratch.sky.intro': 'Something is up in the sky... rub to find it!',
-  'scratch.sky.done': ['A hot air balloon! Up, up, up!', 'Up it floats! Bye-bye, balloon!'],
+  'scratch.sky.done': ['A hot air balloon! Up, up, up!', 'Up it floats! Wave bye-bye, {name}!'],
 };

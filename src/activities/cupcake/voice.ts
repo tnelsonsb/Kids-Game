@@ -6,11 +6,11 @@
  */
 export const CUPCAKE_VOICE: Record<string, string | string[]> = {
   'cupcake.name': 'Cupcake!',
-  'cupcake.intro': "Let's bake some cupcakes!",
+  'cupcake.intro': ["Let's bake some cupcakes!", "Hello, {name}! Let's bake some yummy cupcakes!"],
 
   'cupcake.ingredients.intro': "Let's make cupcake batter! Put everything... in the bowl!",
   'cupcake.ingredients.hint': ['Drag it... into the bowl!', 'Put it in the bowl... plop!', 'What goes in next? Tap it!'],
-  'cupcake.ingredients.done': ['Everything is in the bowl!', 'All in! Great job!'],
+  'cupcake.ingredients.done': ['Everything is in the bowl!', 'All in! Great job, {name}!'],
 
   'cupcake.mix.intro': "Let's stir the batter... round and round!",
   'cupcake.mix.hint': [
@@ -20,7 +20,7 @@ export const CUPCAKE_VOICE: Record<string, string | string[]> = {
   ],
   'cupcake.mix.done': [
     'Ooh, nice and smooth!',
-    'Great stirring!',
+    'Great stirring, {name}!',
     'All mixed up! Nice job!',
   ],
 
@@ -77,7 +77,7 @@ export const CUPCAKE_VOICE: Record<string, string | string[]> = {
   'cupcake.sprinkles.done': [
     'Wow! Rainbow sprinkles!',
     'So many sprinkles!',
-    'Sparkly sprinkles! Great job!',
+    'Sparkly sprinkles! Great job, {name}!',
   ],
 
   'cupcake.treats.intro': "Let's add some treats on top!",
@@ -88,7 +88,7 @@ export const CUPCAKE_VOICE: Record<string, string | string[]> = {
   ],
   'cupcake.treats.done': [
     'Wow! What yummy cupcakes!',
-    'What fancy cupcakes!',
+    'What fancy cupcakes, {name}!',
     'Ooh, so many treats!',
   ],
 

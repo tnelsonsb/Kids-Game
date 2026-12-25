@@ -5,7 +5,7 @@
  */
 export const PIZZA_VOICE: Record<string, string | string[]> = {
   'pizza.name': 'Pizza!',
-  'pizza.intro': "Let's make a pizza!",
+  'pizza.intro': ["Let's make a pizza!", "Pizza time, {name}! Let's make a big one!"],
 
   'pizza.dough.intro': "Let's rub the dough... to make it big!",
   'pizza.dough.hint': [
@@ -16,7 +16,7 @@ export const PIZZA_VOICE: Record<string, string | string[]> = {
   'pizza.dough.done': [
     'Wow! Look how big!',
     'Ooh, a big flat pizza!',
-    'Nice and big! Great rubbing!',
+    'Nice and big! Great rubbing, {name}!',
   ],
 
   'pizza.sauce.intro': 'Now... the red sauce!',
@@ -28,7 +28,7 @@ export const PIZZA_VOICE: Record<string, string | string[]> = {
   'pizza.sauce.done': [
     'Ooh, yummy red sauce!',
     'Look at all that sauce!',
-    'Saucy, saucy! Great job!',
+    'Saucy, saucy! Great job, {name}!',
   ],
 
   'pizza.cheese.intro': "Now let's sprinkle the cheese!",
@@ -50,7 +50,7 @@ export const PIZZA_VOICE: Record<string, string | string[]> = {
     'Drag a topping... onto the pizza!',
   ],
   'pizza.toppings.done': [
-    'Wow! What a pizza!',
+    'Wow! What a pizza, {name}!',
     'What a yummy pizza!',
     'Ooh, so many toppings!',
   ],

@@ -6,22 +6,22 @@
  */
 export const FIRE_TRUCK_VOICE: Record<string, string | string[]> = {
   'firetruck.name': 'Fire truck!',
-  'firetruck.intro': "Let's build a fire truck!",
+  'firetruck.intro': ["Let's build a fire truck!", "Wee-woo! Hello, {name}! Let's build a fire truck!"],
 
   'firetruck.build.intro': 'Put the parts... on the fire truck!',
   'firetruck.build.hint': ['Drag the part... onto the truck!', 'Where does it go? Put it on the truck!'],
-  'firetruck.build.done': ['Ta-da! We built a fire truck!', 'Look! A fire truck!'],
+  'firetruck.build.done': ['Ta-da! We built a fire truck, {name}!', 'Look! A fire truck!'],
   'firetruck.part.body': 'The truck!',
   'firetruck.part.wheel': ['A wheel!', 'Round and round!'],
   'firetruck.part.ladder': 'The ladder!',
 
   'firetruck.paint.intro': "Let's paint the fire truck! Pick a color!",
-  'firetruck.paint.hint': ['Drag a paint can... onto the truck!', 'Which color? Drag it onto the truck!'],
+  'firetruck.paint.hint': ['Drag a paint can... onto the truck!', 'Which color, {name}? Drag it onto the truck!'],
   'firetruck.paint.done': ['What a beautiful truck!', 'Ooh, so shiny!'],
 
   'firetruck.acc.intro': "Now let's add some fun things!",
   'firetruck.acc.hint': ['Put a sticker... on the truck!', 'Drag something fun... onto the truck!'],
-  'firetruck.acc.done': ['What a cool fire truck!', 'So fancy!'],
+  'firetruck.acc.done': ['What a cool fire truck, {name}!', 'So fancy!'],
 
   'firetruck.drive.intro': ['Bear wants to drive! Hop in, Bear!', "Here comes Bear! Let's go!"],
   'firetruck.drive.hint': ['Tap the truck... for the siren!', 'Wee-woo! Tap the truck!'],

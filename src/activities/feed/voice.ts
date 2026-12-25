@@ -19,7 +19,7 @@ export const FEED_VOICE: Record<string, string | string[]> = {
   'feed.cow.hint': ['Pick a food... and give it to the cow!', 'The cow is hungry! Give her some hay!'],
   'feed.cow.favorite': ['Hay! The cow loves hay!', 'Munch, munch! Yummy hay!'],
   'feed.cow.other': ['Crunch, crunch! The cow likes that too!', 'Munch, munch! Thank you!'],
-  'feed.cow.done': ['The cow is all full! Thank you!', 'What a happy cow! Bye-bye, cow!'],
+  'feed.cow.done': ['The cow is all full! Thank you, {name}!', 'What a happy cow! Bye-bye, cow!'],
 
   'feed.pig.intro': 'Here comes the pig! What does the pig like to eat?',
   'feed.pig.hint': ['Pick a food... and give it to the pig!', 'The pig is hungry! Give him an apple!'],
@@ -37,11 +37,11 @@ export const FEED_VOICE: Record<string, string | string[]> = {
   'feed.bunny.hint': ['Pick a food... and give it to the bunny!', 'The bunny is hungry! Give her a carrot!'],
   'feed.bunny.favorite': ['A carrot! The bunny loves carrots!', 'Nibble, nibble! Yummy carrot!'],
   'feed.bunny.other': ['Nibble, nibble! The bunny likes that too!', 'Nibble, nibble! Thank you!'],
-  'feed.bunny.done': ['The bunny is all full! Thank you!', 'What a happy bunny! Bye-bye, bunny!'],
+  'feed.bunny.done': ['The bunny is all full! Thank you, {name}!', 'What a happy bunny! Bye-bye, bunny!'],
 
   'feed.parade.intro': 'Everybody, come out and say hello!',
   'feed.parade.hint': ['Tap an animal... and hear what it says!', 'Who says moo? Tap the animals!'],
-  'feed.parade.done': ['All the animals are happy! Great job, {name}!', 'You fed all the animals! Thank you, farmer!'],
+  'feed.parade.done': ['All the animals are happy! Great job, {name}!', 'You fed all the animals! Thank you, farmer {name}!'],
 
   'feed.again': ['Should we feed them again?', 'Want to feed the animals again?'],
 };

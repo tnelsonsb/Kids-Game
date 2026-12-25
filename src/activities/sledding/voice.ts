@@ -11,8 +11,8 @@ export const SLEDDING_VOICE: Record<string, string | string[]> = {
 
   'sledding.hill.intro': 'Draw a snowy hill... and Bear will slide down it!',
   'sledding.hill.hint': ['Draw a hill with your finger!', 'Slide your finger... make a hill!'],
-  'sledding.hill.again': ['Whee! Draw another hill!', 'Again! Make a new hill!', 'That was fun! One more hill!'],
-  'sledding.hill.done': ['What a great ride!', 'Bear loves sledding!'],
+  'sledding.hill.again': ['Whee! Draw another hill!', 'Again, {name}! Make a new hill!', 'That was fun! One more hill!'],
+  'sledding.hill.done': ['What a great ride, {name}!', 'Bear loves sledding!'],
 
   'sledding.jump.intro': "Now let's make a big jump! Bear will land in the soft snow!",
   'sledding.jump.hint': ['Draw a hill... for a big jump!', 'Make a hill with your finger!'],

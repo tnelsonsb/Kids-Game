@@ -16,18 +16,18 @@ export const FIRE_RESCUE_VOICE: Record<string, string | string[]> = {
   'rescue.ready.packHint': ['Drag it... onto the fire truck!', 'Put it on the truck!'],
   'rescue.ready.hose': 'The hose!',
   'rescue.ready.ladder': 'The ladder!',
-  'rescue.ready.done': ["All ready! Let's go, go, go!", 'Great packing! Hop in, Bear!'],
+  'rescue.ready.done': ["All ready! Let's go, go, go!", 'Great packing, {name}! Hop in, Bear!'],
 
   'rescue.drive.intro': 'Here we go! Tap for the siren!',
-  'rescue.drive.hint': ['Tap the truck... wee-woo, wee-woo!', 'Can you make the siren sing? Tap the truck!'],
+  'rescue.drive.hint': ['Tap the truck... wee-woo, wee-woo!', 'Can you make the siren sing, {name}? Tap the truck!'],
   'rescue.drive.done': ['We made it! Good driving, Bear!', "Here we are! Let's help!"],
 
   'rescue.ladder.intro': 'Meow! A kitty is up in the tree!',
   'rescue.ladder.hint': ['Slide your finger... up, up, up goes the ladder!', 'Slide up! Make the ladder tall!'],
-  'rescue.ladder.kitty': ['You saved the kitty!', 'Hello, little kitty! Purr, purr!'],
+  'rescue.ladder.kitty': ['You saved the kitty, {name}!', 'Hello, little kitty! Purr, purr!'],
   'rescue.ladder.kite': 'Look! A kite, way up high!',
   'rescue.ladder.kiteHint': ['Higher... higher... all the way up!', 'Slide up, up, up! Reach the kite!'],
-  'rescue.ladder.done': ['You got the kite! So high!', 'Hooray! Down comes the kite!'],
+  'rescue.ladder.done': ['You got the kite, {name}! So high!', 'Hooray! Down comes the kite!'],
 
   'rescue.spray.intro': "Three little campfires! Let's splash them out!",
   'rescue.spray.hint': ['Point the water... at the campfire!', 'Slide your finger... and spray! Pshhh!'],

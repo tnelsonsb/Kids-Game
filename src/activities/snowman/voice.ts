@@ -11,11 +11,11 @@ export const SNOWMAN_VOICE: Record<string, string | string[]> = {
 
   'snowman.roll.intro': 'Roll the snowball around in the snow... and watch it grow!',
   'snowman.roll.hint': ['Push the snowball... roll, roll, roll!', 'Roll it around... bigger and bigger!'],
-  'snowman.roll.done': ['Three big snowballs! Look, a snowman!', 'We made a snowman!'],
+  'snowman.roll.done': ['Three big snowballs! Look, a snowman!', 'We made a snowman, {name}!'],
 
   'snowman.dress.intro': "Now let's give our snowman a face, and some warm clothes!",
-  'snowman.dress.hint': ['Take something... and put it on the snowman!', 'What should he wear?'],
-  'snowman.dress.done': ['What a handsome snowman!', 'He looks so happy!'],
+  'snowman.dress.hint': ['Take something... and put it on the snowman!', 'What should he wear, {name}?'],
+  'snowman.dress.done': ['What a handsome snowman, {name}!', 'He looks so happy!'],
   'snowman.thing.coal': 'Coal!',
   'snowman.thing.carrot': 'A carrot nose!',
   'snowman.thing.button': 'A button!',

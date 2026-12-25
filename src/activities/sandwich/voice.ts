@@ -5,7 +5,7 @@
  */
 export const SANDWICH_VOICE: Record<string, string | string[]> = {
   'sandwich.name': 'Sandwich!',
-  'sandwich.intro': "Let's make a sandwich!",
+  'sandwich.intro': ["Let's make a sandwich!", "Lunch time, {name}! Let's make a sandwich!"],
 
   'sandwich.spread.intro': "First, let's spread the butter... on the bread!",
   'sandwich.spread.hint': [
@@ -13,7 +13,7 @@ export const SANDWICH_VOICE: Record<string, string | string[]> = {
     'Use the knife... spread it all around!',
     'Swish, swish... spread the butter!',
   ],
-  'sandwich.spread.done': ['Ooh, nice and buttery!', 'Great spreading!', 'Look at all that butter!'],
+  'sandwich.spread.done': ['Ooh, nice and buttery!', 'Great spreading, {name}!', 'Look at all that butter!'],
 
   'sandwich.fillings.intro': 'What goes in our sandwich? You pick!',
   'sandwich.fillings.hint': [
@@ -21,7 +21,7 @@ export const SANDWICH_VOICE: Record<string, string | string[]> = {
     'Pick a filling... and put it on!',
     'Drag it... onto the bread!',
   ],
-  'sandwich.fillings.done': ['Wow! What a big sandwich!', 'So many yummy things!', 'What a super sandwich!'],
+  'sandwich.fillings.done': ['Wow! What a big sandwich!', 'So many yummy things!', 'What a super sandwich, {name}!'],
 
   'sandwich.fill.cheese': 'Cheese!',
   'sandwich.fill.ham': 'Ham!',
@@ -34,7 +34,7 @@ export const SANDWICH_VOICE: Record<string, string | string[]> = {
 
   'sandwich.lid.intro': 'Now the top bread... to close it up!',
   'sandwich.lid.hint': ['Put the bread... on top!', 'Tap the bread... to put it on top!', 'Drag the bread... onto the sandwich!'],
-  'sandwich.lid.done': ['Squish! A sandwich!', 'Squish, squish! All closed up!', 'Squish! What a sandwich!'],
+  'sandwich.lid.done': ['Squish! A sandwich!', 'Squish, squish! All closed up!', 'Squish! What a sandwich, {name}!'],
 
   'sandwich.cut.intro': "Now let's cut the sandwich!",
   'sandwich.cut.hint': ['Swipe across the sandwich... to cut it!', 'Swipe your finger... across the sandwich!', 'Cut, cut! Swipe across!'],

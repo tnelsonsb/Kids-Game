@@ -16,9 +16,9 @@ export const MAGIC_VOICE: Record<string, string | string[]> = {
   'magic.rain.intro': ['The flowers are thirsty! Draw a cloud in the sky!', "Let's make it rain! Scribble a cloud!"],
   'magic.rain.hint': ['Scribble in the sky... to make a rain cloud!', 'Draw a cloud... swirl, swirl!'],
   'magic.rain.again': ['Pitter-patter! Draw another cloud!', 'More flowers need rain!'],
-  'magic.rain.done': ['All the flowers are blooming!', 'What a beautiful garden!'],
+  'magic.rain.done': ['All the flowers are blooming!', 'What a beautiful garden, {name}!'],
   'magic.fireworks.intro': ["It's night time! Draw in the sky... for fireworks!", 'Ooh, the night sky! Draw a line... and watch!'],
   'magic.fireworks.hint': ['Draw in the sky... boom, boom!', 'Slide your finger in the sky!'],
   'magic.fireworks.again': ['Ooh! Ahh! Draw some more!', 'Again! More fireworks!'],
-  'magic.fireworks.done': ['What a fireworks show!', 'Ooh, ahh! Beautiful fireworks!'],
+  'magic.fireworks.done': ['What a fireworks show, {name}!', 'Ooh, ahh! Beautiful fireworks!'],
 };

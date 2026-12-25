@@ -739,6 +739,12 @@ src/
 
   `{name}` is the child's name (settings.childName; removed neatly when empty).
 
+  It is "Theo" from the start (DEFAULT_SETTINGS); every {name} line has a recording with Theo (`<id>@theo`) and one without.
+
+  Write the name before ! ? or . ("Great job, {name}!") or a line reads badly without it. `--name Theo` is remembered in
+
+  tools/voicegen/names.json, so a plain make-voice run keeps both. About a third of the "done" lines say it, not all.
+
   `src/assets/voice/<id>.m4a` overrides TTS automatically.
 
 - **Cooking activities** are a `Recipe` (core/cooking/types.ts) played by `CookingScene`.

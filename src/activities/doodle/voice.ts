@@ -12,12 +12,12 @@ export const DOODLE_VOICE: Record<string, string | string[]> = {
 
   'doodle.crayon.intro': 'Pick a color... and draw with your finger!',
   'doodle.crayon.hint': ['Draw with your finger... swirl, swirl, swirl!', 'Pick a color, then draw on the paper!'],
-  'doodle.crayon.done': ['What lovely lines!', 'Beautiful drawing!'],
+  'doodle.crayon.done': ['What lovely lines!', 'Beautiful drawing, {name}!'],
   'doodle.magic.intro': ['Now... magic brushes! Rainbow... and sparkles!', 'Ooh, magic brushes! Try the rainbow!'],
   'doodle.magic.hint': ['Draw a rainbow line... all around!', 'Tap the sparkle wand... and draw!'],
-  'doodle.magic.done': ['So sparkly! So colorful!', 'Magic! What a rainbow!'],
+  'doodle.magic.done': ['So sparkly! So colorful!', 'Magic! What a rainbow, {name}!'],
   'doodle.stamp.intro': ['Stamps! Tap the paper... stamp, stamp, stamp!', "Let's add stamps! Stars, hearts, flowers!"],
   'doodle.stamp.hint': ['Tap the paper to stamp!', 'Stamp, stamp! Tap anywhere on the paper!'],
-  'doodle.stamp.done': ['Stamp-tastic!', 'What pretty stamps!'],
+  'doodle.stamp.done': ['Stamp-tastic!', 'What pretty stamps, {name}!'],
   'doodle.show': ['A golden frame for your picture! You are a real artist, {name}!', 'Look at your picture! It belongs in a museum!'],
 };

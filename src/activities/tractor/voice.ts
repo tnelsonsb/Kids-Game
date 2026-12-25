@@ -12,16 +12,16 @@ export const TRACTOR_VOICE: Record<string, string | string[]> = {
 
   'tractor.plow.intro': "First, let's plow the field! Drive the tractor all the way across!",
   'tractor.plow.hint': ['Slide your finger... and drive the tractor!', 'Vroom, vroom! Plow the field!'],
-  'tractor.plow.done': ['The whole field is plowed! Great driving!', 'Look at all that dirt! All done!'],
+  'tractor.plow.done': ['The whole field is plowed! Great driving, {name}!', 'Look at all that dirt! All done!'],
 
   'tractor.sow.intro': "Now let's plant the seeds! Drive across the field again!",
   'tractor.sow.hint': ['Drive the tractor... and plant the seeds!', 'Seeds, seeds, seeds! Keep going!'],
-  'tractor.sow.done': ['All the seeds are planted!', 'Great planting!'],
+  'tractor.sow.done': ['All the seeds are planted!', 'Great planting, {name}!'],
   'tractor.sow.grow': ['Look! The wheat is growing! Taller and taller!', 'Grow, grow, grow! Look at the wheat!'],
 
   'tractor.bale.intro': "The wheat is ready! Let's make hay bales!",
   'tractor.bale.hint': ['Drive the tractor... and cut the wheat!', 'Make some hay! Keep driving!'],
-  'tractor.bale.done': ['Look at all the hay bales!', 'Hay, hay, hay! Great job!'],
+  'tractor.bale.done': ['Look at all the hay bales!', 'Hay, hay, hay! Great job, {name}!'],
 
   'tractor.load.intro': "Let's put the hay on the trailer! Tap a hay bale!",
   'tractor.load.hint': ['Tap a hay bale... up it goes!', 'Put the hay on the trailer!'],

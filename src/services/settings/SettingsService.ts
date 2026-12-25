@@ -12,6 +12,12 @@ export interface Settings {
   /** Used in voice lines like "Great job, {name}!". Empty = lines skip the name. */
   childName: string;
   /**
+   * True once the name is the family's own choice or "Theo" from the start. Saves from before the
+   * game started out with a name don't have it: those get "Theo" once (see load()). After that an
+   * emptied name stays empty.
+   */
+  nameSettled: boolean;
+  /**
    * Which iPad voice reads the lines, by name (e.g. "Tom"). Empty = pick the best
    * one automatically. Download better voices on the iPad in Settings → Accessibility
    * → Spoken Content → Voices; the game uses the highest-quality version installed.
@@ -24,7 +30,8 @@ export const DEFAULT_SETTINGS: Settings = {
   sfxVolume: 0.9,
   voiceEnabled: true,
   playTimeLimitMinutes: 0,
-  childName: '',
+  childName: 'Theo', // it's Theo's Game; other families can change or empty it in the parent settings
+  nameSettled: true,
   voiceName: 'Tom', // our family's pick; changeable in the parent settings (Milestone 4)
 };
 
@@ -46,6 +53,7 @@ export class SettingsService {
   async load(): Promise<Settings> {
     const saved = await this.storage.get<Partial<Settings>>(KEY);
     this.current = { ...DEFAULT_SETTINGS, ...(saved ?? {}) };
+    if (!saved?.nameSettled && !this.current.childName.trim()) this.current.childName = DEFAULT_SETTINGS.childName;
     this.emit();
     return this.current;
   }

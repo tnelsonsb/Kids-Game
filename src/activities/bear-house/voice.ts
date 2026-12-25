@@ -7,7 +7,7 @@
  */
 export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.name': "Bear's house!",
-  'house.intro': ["Bear needs a new house! Let's build it together!", "Hard hats on! Let's build a house for Bear!"],
+  'house.intro': ["Bear needs a new house! Let's build it together, {name}!", "Hard hats on! Let's build a house for Bear!"],
 
   'house.dig.intro': 'First, we dig! Move the bucket... over the dirt!',
   'house.dig.hint': ['Scoop, scoop, scoop! Slide the bucket over the dirt!', 'Dig, dig, dig! Move your finger on the dirt!'],
@@ -16,7 +16,7 @@ export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.load.intro': 'Here comes the dump truck! Beep, beep, beep!',
   'house.load.arrive': "Let's fill the truck with dirt! Tap the dirt pile!",
   'house.load.hint': ['Scoop the dirt... into the truck!', 'Tap the dirt pile... and fill the truck!'],
-  'house.load.done': ['The truck is full! Great scooping!', 'All full! What a strong digger!'],
+  'house.load.done': ['The truck is full! Great scooping, {name}!', 'All full! What a strong digger!'],
 
   'house.dump.intro': 'Bye bye, digger! Bear hops in the dump truck...',
   'house.dump.hint': ['Push the big green button... and hold it!', 'Hold the button... up goes the dirt!'],
@@ -25,7 +25,7 @@ export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.mix.intro': 'Here comes the cement mixer! Beep, beep, beep!',
   'house.mix.arrive': 'Spin the drum! Swirl your finger round and round!',
   'house.mix.hint': ['Round and round and round... spin the drum!', 'Swirl, swirl, swirl the cement!'],
-  'house.mix.done': ['The cement is all mixed! Super spinning!', 'Mixed and ready! Great job!'],
+  'house.mix.done': ['The cement is all mixed! Super spinning, {name}!', 'Mixed and ready! Great job!'],
 
   'house.pour.intro': "Now let's pour the cement... into the hole!",
   'house.pour.hint': ['Touch the hole... and pour the cement!', 'Slide your finger... to fill the hole!'],
@@ -39,7 +39,7 @@ export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.crane.done': ['We built a house! Wow!', 'What a super house, {name}!'],
 
   'house.paint.intro': "Let's paint Bear's house! Pick a color!",
-  'house.paint.hint': ['Drag a paint can... onto the house!', 'Which color do you like? Paint the house!'],
+  'house.paint.hint': ['Drag a paint can... onto the house!', 'Which color do you like, {name}? Paint the house!'],
   'house.paint.done': ['What a beautiful color!', 'So pretty! Bear loves it!'],
 
   'house.deco.intro': "Now let's make it cozy! A door, flowers, and more!",
@@ -52,10 +52,10 @@ export const BEAR_HOUSE_VOICE: Record<string, string | string[]> = {
   'house.deco.mailbox': 'A mailbox!',
   'house.deco.heart': 'A heart!',
   'house.deco.star': 'A star!',
-  'house.deco.done': ['What a cozy house!', 'It looks wonderful!'],
+  'house.deco.done': ['What a cozy house, {name}!', 'It looks wonderful!'],
 
   'house.movein.intro': 'Bear, come and see your new house!',
-  'house.movein.welcome': ['Welcome home, Bear!', 'Bear loves his new house! Hello, Bear!'],
+  'house.movein.welcome': ['Welcome home, Bear!', 'Bear loves his new house! Thank you, {name}!'],
 
   'house.again': ['Should we build another house?', 'Want to build one more?'],
 };

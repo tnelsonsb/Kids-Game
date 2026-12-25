@@ -6,7 +6,7 @@
  */
 export const RAINBOW_VOICE: Record<string, string | string[]> = {
   'rainbow.name': 'Rainbow pizza!',
-  'rainbow.intro': "Let's make a rainbow sparkle pizza!",
+  'rainbow.intro': ["Let's make a rainbow sparkle pizza!", "Ready for some magic, {name}? Let's make a rainbow sparkle pizza!"],
 
   'rainbow.dough.intro': "Let's rub the rainbow dough... to make it big!",
   'rainbow.dough.hint': [
@@ -17,7 +17,7 @@ export const RAINBOW_VOICE: Record<string, string | string[]> = {
   'rainbow.dough.done': [
     'Ooh! A big rainbow pizza!',
     'So big and so colorful!',
-    'Nice and big! Great rubbing!',
+    'Nice and big! Great rubbing, {name}!',
   ],
 
   'rainbow.sauce.intro': 'Now... the pink unicorn sauce!',
@@ -28,7 +28,7 @@ export const RAINBOW_VOICE: Record<string, string | string[]> = {
   ],
   'rainbow.sauce.done': [
     'Ooh, sparkly unicorn sauce!',
-    'Look at all that sparkle sauce!',
+    'Look at all that sparkle sauce, {name}!',
     'So pink and so sparkly!',
   ],
 
@@ -51,7 +51,7 @@ export const RAINBOW_VOICE: Record<string, string | string[]> = {
     'Drag a magic topping... onto the pizza!',
   ],
   'rainbow.toppings.done': [
-    'Wow! What a magical pizza!',
+    'Wow! What a magical pizza, {name}!',
     'What a sparkly pizza!',
     'Ooh, so much magic!',
   ],
@@ -97,7 +97,7 @@ export const RAINBOW_VOICE: Record<string, string | string[]> = {
 
   'rainbow.sticker': [
     'You got a sparkly sticker!',
-    'A sparkly sticker for you!',
+    'A sparkly sticker for you, {name}!',
     'Look! A brand new sticker!',
   ],
   'rainbow.again': [

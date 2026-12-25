@@ -18,14 +18,14 @@ export const GARBAGE_VOICE: Record<string, string | string[]> = {
 
   'garbage.crush.intro': "The truck is so full! Let's squish it! Pull the lever!",
   'garbage.crush.hint': ['Pull the lever... squish!', 'Pull the big red lever!'],
-  'garbage.crush.done': ['Squish, squash! Now it is teeny tiny!', 'Squished flat! Great pulling!'],
+  'garbage.crush.done': ['Squish, squash! Now it is teeny tiny!', 'Squished flat! Great pulling, {name}!'],
 
   'garbage.tip.intro': "Here is the recycling center! Let's tip it all out!",
   'garbage.tip.hint': ['Hold the button... and tip it out!', 'Press the orange button... and hold it!'],
-  'garbage.tip.done': ['Whoosh! Out it all comes!', 'What a big pile! Good job!'],
+  'garbage.tip.done': ['Whoosh! Out it all comes!', 'What a big pile! Good job, {name}!'],
 
   'garbage.sort.intro': "These bins are hungry! Blue eats paper. Yellow eats bottles and cans!",
-  'garbage.sort.hint': ['Where does this one go?', 'Drag it to a hungry bin!'],
+  'garbage.sort.hint': ['Where does this one go, {name}?', 'Drag it to a hungry bin!'],
   'garbage.sort.yum': ['Yum!', 'Yum, yum! Thank you!', 'Chomp! Delicious!', 'Yes! That goes there!'],
   'garbage.sort.burp': ['Burp! Oh, excuse me! Try the other one!', 'Burp! Not for me! Try the other bin!'],
   'garbage.sort.done': ['Everything is sorted! The city is so clean!', 'Hooray, {name}! You helped the whole city!'],

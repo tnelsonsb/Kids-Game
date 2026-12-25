@@ -158,6 +158,7 @@ export function fillName(text: string, name: string): string {
   if (name) return text.replaceAll('{name}', name);
   let out = text.replaceAll('{name}', '');
   out = out.replace(/\s*,\s*([!?.])/g, '$1'); // "job, !" -> "job!"
+  out = out.replace(/\s+([!?.])/g, '$1'); // "farmer !" -> "farmer!"
   out = out.replace(/^\s*,\s*/, ''); // ", let's" -> "let's"
   out = out.replace(/\s{2,}/g, ' ').trim();
   return out.charAt(0).toUpperCase() + out.slice(1);
