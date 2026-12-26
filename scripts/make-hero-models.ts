@@ -2,7 +2,7 @@
  * MAKES scripts/pictures/hero.glb: the Whoosh Squad (Zip, Scoot, Kite, Tug) and a Giggle Gang mole. Drawings
  * to look at (Docs/HERO_PLAN.md), so that file stays out of src/. squad.glb there = the hub's rooftops (only its
  * finished picture is in the game). And for the game: src/assets/models/hero-<name>.glb (each hero whose game is built), swing.glb (Zip's rooftop swing)
- * zipline.glb (Zip's zip line)
+ * zipline.glb (Zip's zip line), delivery.glb (his special delivery), wash.glb (his window wash)
  * gang.glb (Scoot and the Giggle Gang)
  * sky.glb (Kite's sky rescue) and strong.glb (Tug's super strong day).
  * `node scripts/make-hero-models.ts sky` = only sky.glb (quicker while trying things out).
@@ -15,6 +15,8 @@ import { gang } from './models/gang.ts';
 import { sky } from './models/skyrescue.ts';
 import { strong } from './models/strong.ts';
 import { zipline } from './models/zipline.ts';
+import { delivery } from './models/delivery.ts';
+import { wash } from './models/wash.ts';
 import { squad, swing } from './models/swing.ts';
 import { save } from './models/tools.ts';
 
@@ -32,6 +34,8 @@ for (const name of ['zip', 'scoot', 'kite', 'tug'] as const) await make(`hero-${
 await make('squad', squad, 'scripts/pictures');
 await make('swing', swing);
 await make('zipline', zipline);
+await make('delivery', delivery);
+await make('wash', wash);
 await make('gang', gang);
 await make('sky', sky);
 await make('strong', strong);

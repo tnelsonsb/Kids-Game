@@ -26,6 +26,10 @@ export interface HeroRecipe extends ActivityBasics {
   ground?: Point;
   /** ...or two roofs with the wide sky between them (Gap.ts). */
   gap?: GapSpec;
+  /** ...or a house full of doors, across from the hero's roof (Doors.ts). */
+  doors?: DoorsSpec;
+  /** ...or the wall of the tower, with muddy windows (Wall.ts). */
+  wall?: WallSpec;
   steps: HeroStepConfig[];
 }
 
@@ -118,6 +122,38 @@ export interface MazeSpec {
   teddies?: Point[];
   /** One way is closed. */
   deadEnd?: boolean;
+}
+
+/** A HOUSE FULL OF DOORS, and Zip's roof across from it. */
+export interface DoorsSpec {
+  home: { key: string; x: number; roofY: number };
+  heroX: number;
+  far: { key: string; bottom: number };
+  block: { key: string; x: number; top: number };
+  /** Where a door can be (its middle, and the floor under it), and what is there when no door is. */
+  spots: Point[];
+  shutter: string;
+  door: { frame: string; leaf: string };
+  /** The doors' colors and signs, by name (the voice line of a clue is `voice` + ".red" or ".red-star"). */
+  colors: Record<string, number>;
+  signs: Record<string, string>;
+  voice: string;
+  /** Who lives there, in turn. */
+  friends: Array<{ key: string; scale: number }>;
+}
+/** One door: its color and (in the harder rounds) its sign. */
+export interface DoorLook {
+  color: string;
+  sign?: string;
+}
+
+/** THE TOWER'S WALL from close by: Zip hangs on his rope beside the windows. */
+export interface WallSpec {
+  /** A window: the frame (its opening is `w` x `h`, `up` above the picture's middle), and the room behind it. */
+  window: { frame: string; room: string; w: number; h: number; up: number };
+  mud: string[];
+  sponge: string;
+  suds: string;
 }
 
 /** How close we look: how big, and where the hero stands (her x, the ground under her). */
@@ -349,7 +385,46 @@ export interface ZipLineStepConfig extends HeroStepBase {
   voice: { intro: string; tricky: string; hint: string; bump: string; back: string; glow: string; show: string; auto: string; ride: string; loop: string; teddy: string; done: string };
 }
 
+/** DELIVER: one round of the clue puzzle: a picture of a door, and which one is it? (Its level comes from PuzzleLevels.) */
+export interface DeliverStepConfig extends HeroStepBase {
+  type: 'deliver';
+  parcels: number;
+  parcel: { key: string; x: number };
+  /** The picture with the clue. */
+  card: { key: string; x: number; y: number };
+  /** How long it can be seen in the tricky rounds, after the words (ms). */
+  lookMs: number;
+  star: string;
+  voice: { intro: string; next: string; look: string; hidden: string; hint: string; other: string; glow: string; show: string; auto: string; fly: string; thanks: string; done: string };
+}
+
+/** FROGS: the last parcel hops around by itself. Tap it, and... */
+export interface FrogsStepConfig extends HeroStepBase {
+  type: 'frogs';
+  parcel: { key: string; x: number };
+  frog: string;
+  frogs: number;
+  /** So many times it hops away first. */
+  hops: number;
+  voice: { intro: string; hint: string; hop: string; pop: string; done: string };
+}
+
+/** WASH: rub the mud off the windows and see who lives there. */
+export interface WashStepConfig extends HeroStepBase {
+  type: 'wash';
+  /** The middle of each window, its size, and who is inside (`y` = the feet, from the window's middle). */
+  windows: Array<Point & { scale: number; guest: { key: string; scale: number; y: number }; voice: string }>;
+  /** Where Zip hangs (stage x). */
+  heroX: number;
+  /** The last window: somebody is taking a bath, and splashes Zip. */
+  bath?: { tub: string; laugh: string; bubble: string; drop: string };
+  voice: { intro: string; hint: string; rub: string; done: string };
+}
+
 export type HeroStepConfig =
+  | DeliverStepConfig
+  | FrogsStepConfig
+  | WashStepConfig
   | ZipLineStepConfig
   | LiftStepConfig
   | ClearStepConfig

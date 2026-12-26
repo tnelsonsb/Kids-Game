@@ -1,6 +1,6 @@
 # Whoosh Squad: the words to approve
 
-302 clips, about 8982 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+388 clips, about 11772 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
@@ -137,6 +137,89 @@
 - “One last ride, for everybody! Draw a silly, loopy line!”  `zipline.loop.intro`
 - “Round and round! Draw a great big loop!” · “Any line you like! Up, down, all around!”  `zipline.loop.hint`
 - “What a silly ride! Now everybody is dizzy!” · “Wheee! Your line was the silliest, {name}!”  `zipline.loop.done`
+
+## Special delivery (61 clips)
+
+**Start and end**
+
+- “Special delivery!”  `delivery.name`
+- “Special delivery! Zip has presents for everybody!” · “Look at all these parcels, {name}! Can you help Zip?”  `delivery.intro`
+- “More parcels are here! Deliver again?” · “Knock, knock! Who gets the next one?”  `delivery.again`
+
+**Go**
+
+- “Look at the picture! Which door is it?” · “Where does this one go? Find the door!”  `delivery.go.intro`
+- “Here comes the next one!” · “One more parcel! Where does it go?”  `delivery.go.next`
+- “Look closely... the picture is going to hide!” · “Take a good look! Can you remember it?”  `delivery.go.look`
+- “Now it is hiding! Which door was it?” · “Where did it go? Do you remember the door?”  `delivery.go.hidden`
+- “Take your time! Look at the color!” · “Which door looks just like the picture?”  `delivery.go.hint`
+- “Knock, knock! Hmm, not this one. Try another door!” · “Nobody home! Is there a different door?” · “Ooh, close! Look at the picture again!”  `delivery.go.other`
+- “See that door shining? What is on it?” · “Ooh, one door is all sparkly!”  `delivery.go.glow`
+- “Here it is! Tap this door!” · “Look where the hand goes! That is the one!”  `delivery.go.show`
+- “Zip knows the way! Here he goes!”  `delivery.go.auto`
+- “Yes! Hold on tight, parcel!” · “That is the one! Whoosh!” · “You found it! Here comes Zip!”  `delivery.go.fly`
+- “A present? For me? Thank you!” · “Yay! Just what I wanted!” · “Ooh, what could it be?”  `delivery.go.thanks`
+- “You looked so carefully! Every parcel is home!” · “Great looking, {name}! All delivered!” · “What good remembering! Well done!”  `delivery.go.done`
+
+**The clues**
+
+- “The red door!”  `delivery.door.red`
+- “The blue door!”  `delivery.door.blue`
+- “The yellow door!”  `delivery.door.yellow`
+- “The green door!”  `delivery.door.green`
+- “The red door... with a star!”  `delivery.door.red-star`
+- “The red door... with a heart!”  `delivery.door.red-heart`
+- “The red door... with a moon!”  `delivery.door.red-moon`
+- “The red door... with a flower!”  `delivery.door.red-flower`
+- “The blue door... with a star!”  `delivery.door.blue-star`
+- “The blue door... with a heart!”  `delivery.door.blue-heart`
+- “The blue door... with a moon!”  `delivery.door.blue-moon`
+- “The blue door... with a flower!”  `delivery.door.blue-flower`
+- “The yellow door... with a star!”  `delivery.door.yellow-star`
+- “The yellow door... with a heart!”  `delivery.door.yellow-heart`
+- “The yellow door... with a moon!”  `delivery.door.yellow-moon`
+- “The yellow door... with a flower!”  `delivery.door.yellow-flower`
+- “The green door... with a star!”  `delivery.door.green-star`
+- “The green door... with a heart!”  `delivery.door.green-heart`
+- “The green door... with a moon!”  `delivery.door.green-moon`
+- “The green door... with a flower!”  `delivery.door.green-flower`
+
+**The hopping parcel**
+
+- “Wait... that parcel is hopping! Catch it!”  `delivery.frogs.intro`
+- “Boing, boing! Tap the hopping parcel!” · “It wants to get out! Tap it!”  `delivery.frogs.hint`
+- “Hee hee! It got away!” · “Boing! Come back, parcel!”  `delivery.frogs.hop`
+- “Frogs! It was full of frogs!” · “Ribbit, ribbit! So many frogs!”  `delivery.frogs.pop`
+- “Frogs everywhere! What a silly parcel, {name}!” · “Ribbit! The frogs say thank you!”  `delivery.frogs.done`
+
+## Window wash (25 clips)
+
+**Start and end**
+
+- “Window wash!”  `wash.name`
+- “Oh my, what muddy windows! Zip brought a sponge!” · “Splat! Mud everywhere! Shall we wash it off, {name}?”  `wash.intro`
+- “The windows are muddy again! Wash some more?” · “Splish, splash! More windows?”  `wash.again`
+
+**Go**
+
+- “Rub, rub, rub the mud away! Who is inside?” · “Somebody is in there! Rub the window!”  `wash.go.intro`
+- “Up we go! More muddy windows!” · “Higher and higher! Who lives up here?”  `wash.go.up`
+- “Rub with your finger, back and forth!” · “Scrub-a-dub! There is still some mud!”  `wash.go.hint`
+- “Squeaky, squeaky clean!” · “Scrub-a-dub-dub!” · “Look at those bubbles!”  `wash.go.rub`
+- “So shiny! Everybody can see out!” · “Sparkling clean! Great scrubbing, {name}!”  `wash.go.done`
+
+**Who is inside**
+
+- “Meow! Hello, kitty!”  `wash.guest.cat`
+- “It is Grandma! Hello, Grandma!”  `wash.guest.grandma`
+- “Blub, blub! A little fish in a bowl!”  `wash.guest.fish`
+- “It is Tug! Hi, Tug!”  `wash.guest.tug`
+
+**The last window**
+
+- “The very last window! Do you hear splashing?”  `wash.bath.intro`
+- “Eek! A mole! He is taking a bath!” · “Oops! Hello, mole! Bath time!”  `wash.bath.mole`
+- “Splash! Now Zip is all wet too! Hee hee!” · “What a silly bath, {name}! Every window is shiny!”  `wash.bath.done`
 
 ## Giggle gang (63 clips)
 

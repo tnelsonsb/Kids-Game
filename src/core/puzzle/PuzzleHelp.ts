@@ -4,7 +4,7 @@ export interface HelpSteps {
   /** After every wrong try: a friendly "try another way". Not said when help comes. */
   again(): void;
   /** The right spot (or way) glows. */
-  glow(): void;
+  glow(quiet?: boolean): void;
   /** The pointing hand shows it. */
   show(): void;
   /** Still stuck: the hero does the next bit himself, so nobody can be stuck forever. */
@@ -35,9 +35,13 @@ export class PuzzleHelp {
     if (this.most === 'alone') this.most = 'some';
     this.steps.glow();
   }
+  /** They asked for a bit of help themselves (another look at the picture). */
+  peeked(): void {
+    if (this.most === 'alone') this.most = 'some';
+  }
   show(): void {
     this.most = 'lots';
-    this.steps.glow();
+    this.steps.glow(true);
     this.steps.show();
   }
 

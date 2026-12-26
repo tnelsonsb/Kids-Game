@@ -517,6 +517,12 @@ src/
                      rope around what's in the way (boing = stops there and goes on; touch the line further back = on from there), Zip rides
                      exactly that line (zipRide.ts: loops turn him upside down) and brings the teddies home; `silly` = the last ride.
                      SuitStep takes what to put on and where (`things`) from the recipe; each hero's gear = GEAR in Hero3D.ts.
+                     SPECIAL DELIVERY (recipe.doors; a PUZZLE): Doors.ts = Zip's roof and a house with a spot for six doors; each round hangs up new
+                     ones (white leaf + tint, sign on a dark plate so it shows on every color). DeliverStep = a card shows a door, tap the same
+                     one (puzzle/clues.ts: color / color + sign / the card turns around after a look; tapping it = another look, counts as
+                     some help); two parcels a round. FrogsStep = the parcel that hops away, then frogs everywhere.
+                     WINDOW WASH (recipe.wall; easygoing): Wall.ts = Zip on his rope, watches the finger. WashStep = windows with splats of mud that
+                     shrink under the sponge (RUB = how fast; the last bits fall off), a guest inside waves; `bath` = the mole in his tub.
     puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
                      without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
                      a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
@@ -660,6 +666,8 @@ src/
                      and bows). `node scripts/make-hero-models.ts sky` = only that file
                      zip-line/ = a HeroRecipe with a gap (world: zip; mazes.ts = four mazes per level). Art group zipline (make-hero-art.py);
                      3D: scripts/models/zipline.ts. Borrows from swing and sky
+                     special-delivery/, window-wash/ = HeroRecipes (world: zip). Art groups delivery, wash (make-hero-art.py); 3D:
+                     scripts/models/delivery.ts, wash.ts. Friends, kitten and mole are borrowed
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1155,10 +1163,10 @@ offline packaging, before going native):
 19. HERO SUB-WORLDS (branch `hero-worlds`, plan + phases in Docs/HERO_WORLDS_PLAN.md; stop for the owner's OK after each phase).
    Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026.
    Phase 2 (hero menus: worlds `zip`, `scoot`, `kite`, `tug` inside `hero`; 12 games shown with a cone) built Dec 26 2026, not yet on the iPad.
-   The new lines (hero.<name>.name / .hello, hero.pickGame, hero.soon) are STAND-INS in the free "teacher" voice until the owner approves the
-   words: then a plain `make-voice` buys exactly those with the squad's narrator. `make-voice --only` also redoes other lines with the same
+   `make-voice --only` also redoes other lines with the same
    words, so keep stand-in words different from recorded ones.
    Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026, not yet on the iPad. On the PC: 60 fps, 36 MB of photos.
-   Its words (zipline.*) are stand-ins in the "teacher" voice too, until the owner approves them in Phase 4.
+   Phase 4 (SPECIAL DELIVERY, WINDOW WASH) built Dec 26 2026, not yet on the iPad; 39 and 27 MB of photos. The owner approved the words of all three games
+   and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits), the owner still has to listen.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

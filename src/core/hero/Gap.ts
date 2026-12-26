@@ -1,9 +1,8 @@
 import Phaser from 'phaser';
-import { app } from '../../app/context';
 import { addArt } from '../art';
 import { popIn } from '../fx/juice';
 import { groundShadow } from '../three/groundShadow';
-import { createHero, type Hero, heroFeet } from './Hero';
+import { createHero, type Hero, heroFeet, lastCape } from './Hero';
 import { sized } from './sized';
 import type { GapSpec, HeroRecipe, Point } from './types';
 
@@ -37,9 +36,8 @@ export class Gap {
       return { x, y: g.roofY + 14 - g.post.ring };
     });
     const at = this.stand(g.heroX);
-    // (He arrives dressed, in the cape color picked last time; 0 = never picked.)
-    const cape = r.capes[app.save.count(`hero.${r.hero}.cape`) - 1] ?? r.capes[0];
-    this.hero = createHero(scene, at.x, at.y, r.hero, { scale: r.scale, cape: cape.color });
+    // (He arrives dressed, in the cape color picked last time.)
+    this.hero = createHero(scene, at.x, at.y, r.hero, { scale: r.scale, cape: lastCape(r) });
     this.hero.container.setDepth(100);
     groundShadow(scene, this.hero.container, { width: 190, height: 44, feet: heroFeet(r.hero) }, () => (this.onRoof ? g.roofY + 22 : null));
   }

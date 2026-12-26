@@ -78,9 +78,9 @@ export class ZipLineStep extends HeroStep<ZipLineStepConfig> {
     this.levels = new PuzzleLevels(id, app.save, () => app.settings.get().puzzles);
     this.help = new PuzzleHelp({
       again: () => app.voice.say(this.maze?.deadEnd ? cfg.voice.back : cfg.voice.bump),
-      glow: () => {
+      glow: (quiet) => {
         this.glowWay();
-        app.voice.say(cfg.voice.glow);
+        if (!quiet) app.voice.say(cfg.voice.glow);
       },
       show: () => {
         this.showWay();

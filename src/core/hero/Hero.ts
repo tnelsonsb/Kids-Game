@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { app } from '../../app/context';
 import { addArt, setBaseScale } from '../art';
 import { layerFor } from '../three/mode';
 import { HEROES, joints } from './heroRigs';
@@ -45,6 +46,11 @@ export interface Hero {
   lean(angle: number): void;
   wear(what: HeroGear, on: boolean): void;
   cape(color: number): void;
+}
+
+/** The cape color picked last time (0 = never picked: the first one). */
+export function lastCape(r: { hero: PlayableHero; capes: Array<{ color: number }> }): number {
+  return (r.capes[app.save.count(`hero.${r.hero}.cape`) - 1] ?? r.capes[0]).color;
 }
 
 /** From the hips down to the ground (stage px at size 1). */

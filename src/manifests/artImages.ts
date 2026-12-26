@@ -757,6 +757,82 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 100,
     "height": 100
   },
+  "delivery.block": {
+    "width": 1040,
+    "height": 1080
+  },
+  "delivery.card": {
+    "width": 250,
+    "height": 310
+  },
+  "delivery.door-frame": {
+    "width": 220,
+    "height": 300
+  },
+  "delivery.door-leaf": {
+    "width": 172,
+    "height": 262
+  },
+  "delivery.frog": {
+    "width": 120,
+    "height": 100
+  },
+  "delivery.parcel": {
+    "width": 150,
+    "height": 150
+  },
+  "delivery.shutter": {
+    "width": 180,
+    "height": 210
+  },
+  "delivery.sign-flower": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.sign-heart": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.sign-moon": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.sign-star": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.step-door": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.step-frog": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.step-look": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.step-parcel": {
+    "width": 120,
+    "height": 120
+  },
+  "delivery.sticker-door": {
+    "width": 240,
+    "height": 240
+  },
+  "delivery.sticker-frog": {
+    "width": 240,
+    "height": 240
+  },
+  "delivery.sticker-parcel": {
+    "width": 240,
+    "height": 240
+  },
+  "delivery.sticker-zip": {
+    "width": 240,
+    "height": 240
+  },
   "doodle.step-crayon": {
     "width": 90,
     "height": 90
@@ -4184,6 +4260,74 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "ui.world-zip": {
     "width": 460,
     "height": 460
+  },
+  "wash.bg-wall": {
+    "width": 2000,
+    "height": 1400
+  },
+  "wash.fish": {
+    "width": 280,
+    "height": 240
+  },
+  "wash.grandma": {
+    "width": 330,
+    "height": 390
+  },
+  "wash.mud-1": {
+    "width": 210,
+    "height": 190
+  },
+  "wash.mud-2": {
+    "width": 210,
+    "height": 190
+  },
+  "wash.room": {
+    "width": 480,
+    "height": 520
+  },
+  "wash.sponge": {
+    "width": 180,
+    "height": 130
+  },
+  "wash.step-bath": {
+    "width": 120,
+    "height": 120
+  },
+  "wash.step-fish": {
+    "width": 120,
+    "height": 120
+  },
+  "wash.step-sponge": {
+    "width": 120,
+    "height": 120
+  },
+  "wash.sticker-bath": {
+    "width": 240,
+    "height": 240
+  },
+  "wash.sticker-fish": {
+    "width": 240,
+    "height": 240
+  },
+  "wash.sticker-grandma": {
+    "width": 240,
+    "height": 240
+  },
+  "wash.sticker-sponge": {
+    "width": 240,
+    "height": 240
+  },
+  "wash.suds": {
+    "width": 110,
+    "height": 110
+  },
+  "wash.tub": {
+    "width": 520,
+    "height": 260
+  },
+  "wash.window": {
+    "width": 600,
+    "height": 640
   },
   "winter.bg-snow": {
     "width": 2000,

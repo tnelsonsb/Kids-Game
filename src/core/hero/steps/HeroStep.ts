@@ -1,10 +1,12 @@
 import { GameStep, type GameStepContext } from '../../scenes/GameStep';
 import type { Hero } from '../Hero';
+import type { Doors } from '../Doors';
 import type { Gap } from '../Gap';
 import type { Ground } from '../Ground';
 import type { Lane } from '../Lane';
 import type { Rooftops } from '../Rooftops';
 import type { Sky } from '../Sky';
+import type { Wall } from '../Wall';
 import type { HeroRecipe, Look } from '../types';
 
 /** What every place has: the hero, and a way to look closer. */
@@ -23,6 +25,8 @@ export interface HeroContext extends GameStepContext {
   sky?: Sky;
   ground?: Ground;
   gap?: Gap;
+  doors?: Doors;
+  wall?: Wall;
 }
 
 export abstract class HeroStep<Cfg> extends GameStep<HeroContext> {
@@ -47,7 +51,13 @@ export abstract class HeroStep<Cfg> extends GameStep<HeroContext> {
   protected get gap(): Gap {
     return this.ctx.gap!;
   }
+  protected get doors(): Doors {
+    return this.ctx.doors!;
+  }
+  protected get wall(): Wall {
+    return this.ctx.wall!;
+  }
   protected get place(): Place {
-    return (this.ctx.roofs ?? this.ctx.lane ?? this.ctx.sky ?? this.ctx.ground ?? this.ctx.gap)!;
+    return (this.ctx.roofs ?? this.ctx.lane ?? this.ctx.sky ?? this.ctx.ground ?? this.ctx.gap ?? this.ctx.doors ?? this.ctx.wall)!;
   }
 }

@@ -13,6 +13,8 @@ G = writer('art/flat/gang')  # Scoot's CATCH THE GIGGLE GANG
 K = writer('art/flat/sky')  # Kite's SKY RESCUE
 B = writer('art/flat/strong')  # Tug's SUPER STRONG
 Z = writer('art/flat/zipline')  # Zip's ZIP LINE
+D = writer('art/flat/delivery')  # Zip's SPECIAL DELIVERY
+M = writer('art/flat/wash')  # Zip's WINDOW WASH
 UI = writer('art/flat/ui')
 
 TEAL, TEAL_DARK, CORAL, GOLD, CREAM, LEATHER = '#25a7a5', '#14807f', '#ff7f6b', '#ffc23c', '#fff3df', '#a8602f'
@@ -474,4 +476,119 @@ zsticker('loop', small(rope(LOOP, 7), 24, 22, 1.6) + small(teddy(0, 0, 0.62), 12
 zsticker('pals', rope('M36 66 Q120 88 204 66', 8) + teddy(82, 132, 0.66, '#4db7ea') + teddy(158, 132, 0.66), '#e6dcff')
 zsticker('cloud', zcloud(42, 66, 0.36) + rope('M52 186 Q120 210 188 186', 8), '#a9d8ff')
 
-print('hero art written to art/flat/squad, swing, gang, sky, strong, ui')
+
+# ---- Zip's SPECIAL DELIVERY ------------------------------------------------------------------------------------------
+LILAC, LILAC_DARK = '#cbb8f0', '#b39ce0'
+D('block', svg(1040, 1080, (f'<rect x="30" y="50" width="980" height="1040" fill="{LILAC}" {S8}/>'
+                            + ''.join(f'<rect x="8" y="{y}" width="1024" height="30" rx="10" fill="{CREAM}" {S8}/>' for y in (480, 960)) + f'<rect x="6" y="8" width="1028" height="56" rx="20" fill="{TEAL}" {S8}/>')))
+
+
+def arch(w, h, x=0, y=0):
+    """A door's shape: straight sides, round on top."""
+    r = w * 0.42
+    return f'M{x} {y + h} L{x} {y + r} Q{x} {y} {x + r} {y} L{x + w - r} {y} Q{x + w} {y} {x + w} {y + r} L{x + w} {y + h} Z'
+
+
+def heart(x, y, r, color='#ff5c7a'):
+    return f'<path d="M{x} {y + r} C{x - r * 1.9} {y - r * 0.2} {x - r * 0.9} {y - r * 1.4} {x} {y - r * 0.45} C{x + r * 0.9} {y - r * 1.4} {x + r * 1.9} {y - r * 0.2} {x} {y + r} Z" fill="{color}" {S6}/>'
+
+
+def moon(x, y, r):
+    return f'<path d="M{x + r * 0.35} {y - r} A{r} {r} 0 1 0 {x + r * 0.95} {y + r * 0.45} A{r * 0.85} {r * 0.85} 0 0 1 {x + r * 0.35} {y - r} Z" fill="#fff1a8" {S6}/>'
+
+
+def flower(x, y, r):
+    petals = ''.join(f'<circle cx="{x + r * 0.62 * a:.1f}" cy="{y + r * 0.62 * b:.1f}" r="{r * 0.42}" fill="#ffffff" {S6}/>' for a, b in ((0, -1), (0.95, -0.31), (0.59, 0.81), (-0.59, 0.81), (-0.95, -0.31)))
+    return petals + f'<circle cx="{x}" cy="{y}" r="{r * 0.36}" fill="{GOLD}" {S6}/>'
+
+
+D('door-frame', svg(220, 300, f'<path d="{arch(212, 292, 4, 4)}" fill="{CREAM}" {S8}/><path d="{arch(172, 268, 24, 28)}" fill="#8a5a4a"/>'))
+D('door-leaf', svg(172, 262, f'<path d="{arch(164, 254, 4, 4)}" fill="#ffffff" {S8}/><rect x="30" y="160" width="112" height="76" rx="12" fill="#e6e6ee"/><circle cx="142" cy="142" r="10" fill="{GOLD}" {S5}/>'))
+# (On a dark plate, so every sign can be seen on every color.)
+for sign, body in (('star', star(60, 63, 38)), ('heart', heart(60, 63, 32)), ('moon', moon(57, 60, 33)), ('flower', flower(60, 61, 33))):
+    D(f'sign-{sign}', svg(120, 120, f'<circle cx="60" cy="60" r="54" fill="#35406e" {S8}/>' + body))
+D('shutter', svg(180, 210, f'<rect x="6" y="6" width="168" height="180" rx="14" fill="{CREAM}" {S8}/><rect x="24" y="24" width="132" height="144" rx="8" fill="{PANE}"/><path d="M90 24 L90 168 M24 92 L156 92" stroke="{CREAM}" stroke-width="10"/><rect x="2" y="180" width="176" height="24" rx="8" fill="{CREAM}" {S6}/>'))
+D('card', svg(250, 310, f'<rect x="8" y="8" width="234" height="294" rx="34" fill="#ffffff" {S8}/>'))
+
+
+def parcel(x, y, k, ribbon=CORAL):
+    return (f'<g transform="translate({x} {y}) scale({k})"><rect x="-60" y="-34" width="120" height="100" rx="12" fill="#e0a56c" {S8}/><rect x="-12" y="-34" width="24" height="100" fill="{ribbon}"/><rect x="-60" y="4" width="120" height="22" fill="{ribbon}"/>'
+            f'<path d="M0 -34 Q-52 -74 -40 -30 Z M0 -34 Q52 -74 40 -30 Z" fill="{ribbon}" {S6}/></g>')
+
+
+def frog(x, y, k):
+    g = '#6fcf5a'
+    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="-38" cy="26" rx="20" ry="14" fill="{g}" {S6}/><ellipse cx="38" cy="26" rx="20" ry="14" fill="{g}" {S6}/><ellipse cx="0" cy="8" rx="46" ry="32" fill="{g}" {S6}/><ellipse cx="0" cy="20" rx="26" ry="16" fill="#e4f7b8"/>'
+            f'<circle cx="-22" cy="-24" r="17" fill="{g}" {S6}/><circle cx="22" cy="-24" r="17" fill="{g}" {S6}/><circle cx="-22" cy="-25" r="8" fill="{INK}"/><circle cx="22" cy="-25" r="8" fill="{INK}"/><path d="M-22 2 Q0 18 22 2" fill="none" {S5}/></g>')
+
+
+D('parcel', svg(150, 150, parcel(75, 74, 1)))
+D('frog', svg(120, 100, frog(60, 54, 0.98)))
+
+
+def mini_door(x, y, k, color):
+    return f'<g transform="translate({x} {y}) scale({k})"><path d="{arch(84, 124, -42, -62)}" fill="{color}" stroke="{INK}" stroke-width="{6 / k:.1f}"/></g>'
+
+
+D('step-parcel', svg(120, 120, parcel(60, 54, 0.82)))
+D('step-door', svg(120, 120, mini_door(60, 60, 0.82, '#5b9cf0') + star(60, 50, 20)))
+D('step-look', svg(120, 120, f'<path d="M8 62 Q60 10 112 62 Q60 112 8 62 Z" fill="#ffffff" {S6}/><circle cx="60" cy="61" r="24" fill="{TEAL}" {S6}/><circle cx="60" cy="61" r="10" fill="{INK}"/>'))
+D('step-frog', svg(120, 120, frog(60, 62, 1.05)))
+_sticker(D, 'sticker-parcel', parcel(120, 122, 1.15), '#d8f3ff')
+_sticker(D, 'sticker-door', mini_door(120, 122, 1.15, '#ff6b5e') + heart(120, 106, 26, '#ffd1dc'), '#ffe9b8')
+_sticker(D, 'sticker-frog', frog(120, 124, 1.4), '#ffd9ec')
+_sticker(D, 'sticker-zip', hero(100, 204, 0.8) + parcel(172, 168, 0.52), '#e6dcff')
+
+# ---- Zip's WINDOW WASH -------------------------------------------------------------------------------------------------
+MUD, MUD_DARK = '#8f6040', '#74492e'
+M('bg-wall', svg(2000, 1400, f'<rect width="2000" height="1400" fill="#bd9bf0"/>' + ''.join(f'<rect x="{x * 250 - (125 if y % 2 else 0) + 6}" y="{y * 140 + 6}" width="238" height="128" rx="14" fill="{"#c6a7f4" if (x + y) % 3 else "#b490ea"}"/>' for y in range(10) for x in range(9))))
+M('window', svg(600, 640, f'<path d="M14 14 L586 14 L586 580 L14 580 Z M70 40 L70 540 L530 540 L530 40 Z" fill="{CREAM}" {S8}/><rect x="4" y="560" width="592" height="56" rx="16" fill="{GOLD}" {S8}/>'))
+M('room', svg(480, 520, f'<rect width="480" height="520" fill="#ffe2b0"/><path d="M0 0 L110 0 Q90 170 0 250 Z" fill="{CORAL}"/><path d="M480 0 L370 0 Q390 170 480 250 Z" fill="{CORAL}"/><rect y="440" width="480" height="80" fill="#e0a56c"/>'))
+for i, d in enumerate(('M30 96 Q14 40 70 34 Q96 -2 140 26 Q196 22 188 80 Q206 130 158 146 Q130 184 92 160 Q36 172 30 96 Z', 'M22 84 Q26 30 84 40 Q124 6 158 44 Q204 60 184 108 Q188 158 136 152 Q98 186 66 152 Q16 146 22 84 Z')):
+    M(f'mud-{i + 1}', svg(210, 190, f'<path d="{d}" fill="{MUD if i == 0 else MUD_DARK}"/>'))
+
+
+def sponge(x, y, k):
+    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-78" y="-46" width="156" height="92" rx="26" fill="#ffd64a" {S8}/><rect x="-78" y="20" width="156" height="28" rx="14" fill="#6fd0a0" {S6}/>' + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="{r}" ry="{r * 0.7}" fill="#e6b02e"/>' for a, b, r in ((-46, -18, 11), (-10, 0, 8), (24, -22, 12), (52, 2, 7))) + '</g>'
+
+
+def grandma(x, y, k):
+    hair = '#e9e6f2'
+    return (f'<g transform="translate({x} {y}) scale({k})"><circle cx="0" cy="-150" r="44" fill="{hair}" {S8}/><path d="M-110 180 Q-120 40 0 40 Q120 40 110 180 Z" fill="#8f6cc8" {S8}/><circle cx="0" cy="-46" r="100" fill="{hair}" {S8}/><ellipse cx="0" cy="-26" rx="80" ry="76" fill="#ffd3ae"/>'
+            f'<circle cx="-32" cy="-34" r="25" fill="#ffffff" stroke="{GOLD}" stroke-width="9"/><circle cx="32" cy="-34" r="25" fill="#ffffff" stroke="{GOLD}" stroke-width="9"/><circle cx="-32" cy="-32" r="9" fill="{INK}"/><circle cx="32" cy="-32" r="9" fill="{INK}"/><path d="M-28 12 Q0 40 28 12" fill="none" {S8}/><circle cx="-56" cy="2" r="13" fill="#ffab9a"/><circle cx="56" cy="2" r="13" fill="#ffab9a"/></g>')
+
+
+def bowl(x, y, k):
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-74 -96 Q-126 -40 -116 24 Q-100 104 0 104 Q100 104 116 24 Q126 -40 74 -96 Z" fill="#e2f7ff" {S8}/><path d="M-112 -28 L112 -28 Q124 98 0 98 Q-124 98 -112 -28 Z" fill="#7fd3f7"/>'
+            f'<path d="M34 28 L74 -2 L74 58 Z" fill="{ORANGE}" {S6}/><ellipse cx="-4" cy="28" rx="50" ry="34" fill="{ORANGE}" {S6}/><circle cx="-26" cy="20" r="8" fill="{INK}"/><path d="M-44 38 Q-32 46 -24 38" fill="none" {S5}/></g>')
+
+
+def tub(x, y, k):
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-230 -60 L230 -60 Q220 100 130 100 L-130 100 Q-220 100 -230 -60 Z" fill="#ffffff" {S8}/><rect x="-246" y="-84" width="492" height="38" rx="19" fill="{TEAL}" {S8}/>'
+            + ''.join(f'<circle cx="{a}" cy="{-92 - (i % 2) * 14}" r="{30 + (i * 7) % 12}" fill="#ffffff" stroke="#bfe4f5" stroke-width="5"/>' for i, a in enumerate(range(-190, 200, 62))) + '</g>')
+
+
+M('sponge', svg(180, 130, sponge(90, 64, 1)))
+M('suds', svg(110, 110, ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#ffffff" stroke="#bfe4f5" stroke-width="4"/>' for a, b, r in ((36, 62, 26), (72, 66, 28), (54, 36, 24)))))
+M('grandma', svg(330, 390, grandma(165, 206, 1)))
+M('fish', svg(280, 240, bowl(140, 122, 1)))
+M('tub', svg(520, 260, tub(260, 140, 1)))
+
+
+def wstep(name, body):
+    M(f'step-{name}', svg(120, 120, body))
+
+
+def pane(x, y, k, inside):
+    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-50" y="-52" width="100" height="98" rx="10" fill="{PANE}" stroke="{CREAM}" stroke-width="12"/><rect x="-50" y="-52" width="100" height="98" rx="10" fill="none" {S5}/>{inside}</g>'
+
+
+wstep('sponge', sponge(60, 60, 0.66))
+wstep('fish', bowl(60, 60, 0.46))
+wstep('bath', tub(60, 70, 0.22) + f'<circle cx="60" cy="34" r="13" fill="#fff" {S5}/><circle cx="88" cy="20" r="8" fill="#fff" {S5}/>')
+_sticker(M, 'sticker-sponge', sponge(120, 128, 0.95) + ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#ffffff" {S5}/>' for a, b, r in ((74, 66, 14), (164, 58, 18), (122, 46, 10))), '#d8f3ff')
+_sticker(M, 'sticker-grandma', grandma(120, 128, 0.46), '#ffd9ec')
+_sticker(M, 'sticker-fish', bowl(120, 122, 0.78), '#ffe9b8')
+_sticker(M, 'sticker-bath', hero(120, 176, 0.62) + tub(120, 164, 0.36), '#e6dcff')
+
+print('hero art written to art/flat/squad, swing, gang, sky, strong, zipline, delivery, wash, ui')

@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1650.
+Recorded by you so far: **0** of 1736.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -1608,6 +1608,72 @@ Recorded by you so far: **0** of 1650.
 | 🤖 | `snowman.play.done.m4a` | The snowman is so happy! Thank you, {name}! |
 | 🤖 | `snowman.play.done~2.m4a` | Hello, snowman! What a great friend! |
 
+## Special delivery
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `delivery.name.m4a` | Special delivery! |
+| 🤖 | `delivery.intro.m4a` | Special delivery! Zip has presents for everybody! |
+| 🤖 | `delivery.intro~2.m4a` | Look at all these parcels, {name}! Can you help Zip? |
+| 🤖 | `delivery.again.m4a` | More parcels are here! Deliver again? |
+| 🤖 | `delivery.again~2.m4a` | Knock, knock! Who gets the next one? |
+| 🤖 | `delivery.go.intro.m4a` | Look at the picture! Which door is it? |
+| 🤖 | `delivery.go.intro~2.m4a` | Where does this one go? Find the door! |
+| 🤖 | `delivery.go.next.m4a` | Here comes the next one! |
+| 🤖 | `delivery.go.next~2.m4a` | One more parcel! Where does it go? |
+| 🤖 | `delivery.go.look.m4a` | Look closely... the picture is going to hide! |
+| 🤖 | `delivery.go.look~2.m4a` | Take a good look! Can you remember it? |
+| 🤖 | `delivery.go.hidden.m4a` | Now it is hiding! Which door was it? |
+| 🤖 | `delivery.go.hidden~2.m4a` | Where did it go? Do you remember the door? |
+| 🤖 | `delivery.go.hint.m4a` | Take your time! Look at the color! |
+| 🤖 | `delivery.go.hint~2.m4a` | Which door looks just like the picture? |
+| 🤖 | `delivery.go.other.m4a` | Knock, knock! Hmm, not this one. Try another door! |
+| 🤖 | `delivery.go.other~2.m4a` | Nobody home! Is there a different door? |
+| 🤖 | `delivery.go.other~3.m4a` | Ooh, close! Look at the picture again! |
+| 🤖 | `delivery.go.glow.m4a` | See that door shining? What is on it? |
+| 🤖 | `delivery.go.glow~2.m4a` | Ooh, one door is all sparkly! |
+| 🤖 | `delivery.go.show.m4a` | Here it is! Tap this door! |
+| 🤖 | `delivery.go.show~2.m4a` | Look where the hand goes! That is the one! |
+| 🤖 | `delivery.go.auto.m4a` | Zip knows the way! Here he goes! |
+| 🤖 | `delivery.go.fly.m4a` | Yes! Hold on tight, parcel! |
+| 🤖 | `delivery.go.fly~2.m4a` | That is the one! Whoosh! |
+| 🤖 | `delivery.go.fly~3.m4a` | You found it! Here comes Zip! |
+| 🤖 | `delivery.go.thanks.m4a` | A present? For me? Thank you! |
+| 🤖 | `delivery.go.thanks~2.m4a` | Yay! Just what I wanted! |
+| 🤖 | `delivery.go.thanks~3.m4a` | Ooh, what could it be? |
+| 🤖 | `delivery.go.done.m4a` | You looked so carefully! Every parcel is home! |
+| 🤖 | `delivery.go.done~2.m4a` | Great looking, {name}! All delivered! |
+| 🤖 | `delivery.go.done~3.m4a` | What good remembering! Well done! |
+| 🤖 | `delivery.door.red.m4a` | The red door! |
+| 🤖 | `delivery.door.blue.m4a` | The blue door! |
+| 🤖 | `delivery.door.yellow.m4a` | The yellow door! |
+| 🤖 | `delivery.door.green.m4a` | The green door! |
+| 🤖 | `delivery.door.red-star.m4a` | The red door... with a star! |
+| 🤖 | `delivery.door.red-heart.m4a` | The red door... with a heart! |
+| 🤖 | `delivery.door.red-moon.m4a` | The red door... with a moon! |
+| 🤖 | `delivery.door.red-flower.m4a` | The red door... with a flower! |
+| 🤖 | `delivery.door.blue-star.m4a` | The blue door... with a star! |
+| 🤖 | `delivery.door.blue-heart.m4a` | The blue door... with a heart! |
+| 🤖 | `delivery.door.blue-moon.m4a` | The blue door... with a moon! |
+| 🤖 | `delivery.door.blue-flower.m4a` | The blue door... with a flower! |
+| 🤖 | `delivery.door.yellow-star.m4a` | The yellow door... with a star! |
+| 🤖 | `delivery.door.yellow-heart.m4a` | The yellow door... with a heart! |
+| 🤖 | `delivery.door.yellow-moon.m4a` | The yellow door... with a moon! |
+| 🤖 | `delivery.door.yellow-flower.m4a` | The yellow door... with a flower! |
+| 🤖 | `delivery.door.green-star.m4a` | The green door... with a star! |
+| 🤖 | `delivery.door.green-heart.m4a` | The green door... with a heart! |
+| 🤖 | `delivery.door.green-moon.m4a` | The green door... with a moon! |
+| 🤖 | `delivery.door.green-flower.m4a` | The green door... with a flower! |
+| 🤖 | `delivery.frogs.intro.m4a` | Wait... that parcel is hopping! Catch it! |
+| 🤖 | `delivery.frogs.hint.m4a` | Boing, boing! Tap the hopping parcel! |
+| 🤖 | `delivery.frogs.hint~2.m4a` | It wants to get out! Tap it! |
+| 🤖 | `delivery.frogs.hop.m4a` | Hee hee! It got away! |
+| 🤖 | `delivery.frogs.hop~2.m4a` | Boing! Come back, parcel! |
+| 🤖 | `delivery.frogs.pop.m4a` | Frogs! It was full of frogs! |
+| 🤖 | `delivery.frogs.pop~2.m4a` | Ribbit, ribbit! So many frogs! |
+| 🤖 | `delivery.frogs.done.m4a` | Frogs everywhere! What a silly parcel, {name}! |
+| 🤖 | `delivery.frogs.done~2.m4a` | Ribbit! The frogs say thank you! |
+
 ## Super strong
 
 | Voice | File name | Words |
@@ -1800,6 +1866,36 @@ Recorded by you so far: **0** of 1650.
 | 🤖 | `tree.star.hint~2.m4a` | Tap the star! |
 | 🤖 | `tree.star.done.m4a` | Ooh, look! The tree is shining! And presents! |
 | 🤖 | `tree.star.done~2.m4a` | Wow, {name}! Our Christmas tree is all lit up! |
+
+## Window wash
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `wash.name.m4a` | Window wash! |
+| 🤖 | `wash.intro.m4a` | Oh my, what muddy windows! Zip brought a sponge! |
+| 🤖 | `wash.intro~2.m4a` | Splat! Mud everywhere! Shall we wash it off, {name}? |
+| 🤖 | `wash.again.m4a` | The windows are muddy again! Wash some more? |
+| 🤖 | `wash.again~2.m4a` | Splish, splash! More windows? |
+| 🤖 | `wash.go.intro.m4a` | Rub, rub, rub the mud away! Who is inside? |
+| 🤖 | `wash.go.intro~2.m4a` | Somebody is in there! Rub the window! |
+| 🤖 | `wash.go.up.m4a` | Up we go! More muddy windows! |
+| 🤖 | `wash.go.up~2.m4a` | Higher and higher! Who lives up here? |
+| 🤖 | `wash.go.hint.m4a` | Rub with your finger, back and forth! |
+| 🤖 | `wash.go.hint~2.m4a` | Scrub-a-dub! There is still some mud! |
+| 🤖 | `wash.go.rub.m4a` | Squeaky, squeaky clean! |
+| 🤖 | `wash.go.rub~2.m4a` | Scrub-a-dub-dub! |
+| 🤖 | `wash.go.rub~3.m4a` | Look at those bubbles! |
+| 🤖 | `wash.go.done.m4a` | So shiny! Everybody can see out! |
+| 🤖 | `wash.go.done~2.m4a` | Sparkling clean! Great scrubbing, {name}! |
+| 🤖 | `wash.guest.cat.m4a` | Meow! Hello, kitty! |
+| 🤖 | `wash.guest.grandma.m4a` | It is Grandma! Hello, Grandma! |
+| 🤖 | `wash.guest.fish.m4a` | Blub, blub! A little fish in a bowl! |
+| 🤖 | `wash.guest.tug.m4a` | It is Tug! Hi, Tug! |
+| 🤖 | `wash.bath.intro.m4a` | The very last window! Do you hear splashing? |
+| 🤖 | `wash.bath.mole.m4a` | Eek! A mole! He is taking a bath! |
+| 🤖 | `wash.bath.mole~2.m4a` | Oops! Hello, mole! Bath time! |
+| 🤖 | `wash.bath.done.m4a` | Splash! Now Zip is all wet too! Hee hee! |
+| 🤖 | `wash.bath.done~2.m4a` | What a silly bath, {name}! Every window is shiny! |
 
 ## Zip line
 

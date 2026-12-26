@@ -36,6 +36,8 @@ import './sledding';
 import './lights';
 import './rooftop-swing';
 import './zip-line';
+import './special-delivery';
+import './window-wash';
 import './giggle-gang';
 import './sky-rescue';
 import './super-strong';
