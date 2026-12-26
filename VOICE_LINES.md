@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1596.
+Recorded by you so far: **0** of 1610.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -86,8 +86,22 @@ Recorded by you so far: **0** of 1596.
 | 🤖 | `hero.hello~2.m4a` | Whoosh! Welcome to the Whoosh Squad! |
 | 🤖 | `hero.pick.m4a` | Which hero should we help, {name}? Tap a picture! |
 | 🤖 | `hero.pick~2.m4a` | Tap a picture... and help a hero! |
-| 🤖 | `hero.soon.m4a` | This hero is still getting dressed! Coming soon! |
-| 🤖 | `hero.soon~2.m4a` | Not ready yet... but soon! Try another hero! |
+| 🤖 | `hero.zip.name.m4a` | Zip! |
+| 🤖 | `hero.zip.hello.m4a` | Swish, swoosh! Zip wants to play! |
+| 🤖 | `hero.zip.hello~2.m4a` | Zip is so happy to see you, {name}! |
+| 🤖 | `hero.scoot.name.m4a` | Scoot! |
+| 🤖 | `hero.scoot.hello.m4a` | Zoom, zoom! Scoot wants to play! |
+| 🤖 | `hero.scoot.hello~2.m4a` | Scoot rolled right over to see you, {name}! |
+| 🤖 | `hero.kite.name.m4a` | Kite! |
+| 🤖 | `hero.kite.hello.m4a` | Flap, flap! Kite wants to play! |
+| 🤖 | `hero.kite.hello~2.m4a` | Kite flew all the way here to see you, {name}! |
+| 🤖 | `hero.tug.name.m4a` | Tug! |
+| 🤖 | `hero.tug.hello.m4a` | Big muscles! Tug wants to play! |
+| 🤖 | `hero.tug.hello~2.m4a` | Tug saved you a great big hug, {name}! |
+| 🤖 | `hero.pickGame.m4a` | What should we play? Tap a picture! |
+| 🤖 | `hero.pickGame~2.m4a` | You pick the game, {name}! |
+| 🤖 | `hero.soon.m4a` | We are still building this game! Coming soon! |
+| 🤖 | `hero.soon~2.m4a` | Not ready yet... but soon! Pick another one! |
 | 🤖 | `hero.color.m4a` | Which color cape today? |
 | 🤖 | `hero.color~2.m4a` | Pick a color... for the cape! |
 | 🤖 | `hero.cape.red.m4a` | Red! |

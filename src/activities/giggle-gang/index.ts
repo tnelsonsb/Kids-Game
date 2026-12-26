@@ -12,7 +12,7 @@ class GiggleGangScene extends HeroScene {
 
 registerActivity({
   id: 'giggle-gang',
-  world: 'hero',
+  world: 'scoot',
   title: 'Giggle Gang',
   icon: 'ui.tile-giggle-gang',
   color: 0xf0407f,

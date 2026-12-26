@@ -416,4 +416,11 @@ tile('tile-rooftop-swing', 340, SKY, f'<path d="M218 118 L262 34" stroke="{ORANG
 tile('tile-giggle-gang', 340, '#ffc4dd', hero(170, 296, 1.15, 'scoot'))
 tile('tile-sky-rescue', 340, '#ffe9a8', hero(170, 296, 1.15, 'kite'))
 tile('tile-super-strong', 340, '#cbb2ff', hero(170, 296, 1.15, 'tug'))
+# The four heroes' own tiles, and their games that are still to come (the 3D ones: scripts/pictures/list.ts).
+for who, bg in (('zip', SKY), ('scoot', '#ffc4dd'), ('kite', '#ffe9a8'), ('tug', '#cbb2ff')):
+    tile(f'world-{who}', 460, bg, hero(230, 410, 1.75, who))
+for who, bg, games in (('zip', SKY, ('zip-line', 'special-delivery', 'window-wash')), ('scoot', '#ffc4dd', ('skate-park', 'hide-seek', 'bubble-pop')),
+                       ('kite', '#ffe9a8', ('starry-night', 'rainbow-painter', 'baby-birds')), ('tug', '#cbb2ff', ('stack-smash', 'moving-day', 'tug-of-war'))):
+    for g in games:
+        tile(f'tile-{g}', 340, bg, hero(170, 296, 1.15, who))
 print('hero art written to art/flat/squad, swing, gang, sky, strong, ui')

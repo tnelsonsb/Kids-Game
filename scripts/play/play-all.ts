@@ -12,9 +12,10 @@ import { readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { Browser } from './browser.ts';
 
-const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter', 'hero'];
+// (hero/zip = the menu of Zip, inside the Whoosh Squad's.)
+const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter', 'hero/zip', 'hero/scoot', 'hero/kite', 'hero/tug'];
 const only = process.argv.slice(2);
-const worlds = WORLDS.filter((w) => !only.length || only.includes(w));
+const worlds = WORLDS.filter((w) => !only.length || only.some((o) => w.split('/').includes(o)));
 /** How long one game may take (real seconds). */
 const LONGEST = 100;
 const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
@@ -69,9 +70,12 @@ const PLAY = (s: number) => `
 
 const todo = [...worlds];
 await Promise.all(players.map(async (b) => {
-  for (let world = todo.shift(); world; world = todo.shift()) {
+  for (let path = todo.shift(); path; path = todo.shift()) {
+    const [outer, inner] = path.split('/');
+    const world = inner ?? outer;
     await b.game(url);
-    if (!(await b.run(`return open('Home', 'ui.world-${world}', 'Hub')`))) throw new Error(`${world}: its menu never opened`);
+    if (!(await b.run(`return open('Home', 'ui.world-${outer}', 'Hub')`))) throw new Error(`${outer}: its menu never opened`);
+    if (inner && !(await b.run(`return openInner('${inner}')`))) throw new Error(`${path}: its menu never opened`);
     const tiles = await b.run<string[]>(`await until(() => S('Hub').children.list.some((o) => o.texture?.key.startsWith('ui.tile-'))); return S('Hub').children.list.map((o) => o.texture?.key).filter((k) => k?.startsWith('ui.tile-')).slice(0, -S('Hub').children.list.filter((o) => o.texture?.key === 'ui.cone').length || undefined)`); // (the ones with a cone aren't built yet)
     for (const tile of tiles) {
       const from = Date.now();

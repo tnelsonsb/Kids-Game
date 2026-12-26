@@ -795,6 +795,9 @@ src/
 
   Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
 
+- **Worlds inside worlds**: `parent: '<id>'` puts a world's tile in that world's mini-hub instead of on Home (the four heroes in the
+  Whoosh Squad); the house button goes up one level. `companion: { picture }` = a friend who waves there, `pictures` = single
+  pictures it borrows (its backdrop). The sticker book keeps one tab per HOME world, pages hero by hero.
 - **Worlds**: `registerWorld` in src/worlds/index.ts. Tile art `ui.world-<id>` (460x460), words
 
   in manifests/voiceLines.ts, art groups loaded when its mini-hub opens. Activities pick a world
@@ -1141,6 +1144,10 @@ offline packaging, before going native):
    in airplane mode, Dec 26. The owner confirmed that the second narrator's voice allows commercial use. Merged into main Dec 26 2026.
    Next, the owner's step: submit in App Store Connect. Ask before every TestFlight build.
 19. HERO SUB-WORLDS (branch `hero-worlds`, plan + phases in Docs/HERO_WORLDS_PLAN.md; stop for the owner's OK after each phase).
-   Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026, not yet on the iPad.
+   Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026.
+   Phase 2 (hero menus: worlds `zip`, `scoot`, `kite`, `tug` inside `hero`; 12 games shown with a cone) built Dec 26 2026, not yet on the iPad.
+   The new lines (hero.<name>.name / .hello, hero.pickGame, hero.soon) are STAND-INS in the free "teacher" voice until the owner approves the
+   words: then a plain `make-voice` buys exactly those with the squad's narrator. `make-voice --only` also redoes other lines with the same
+   words, so keep stand-in words different from recorded ones.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

@@ -283,6 +283,16 @@ function frame(t: Tile): T.Object3D {
     add(g, new T.ExtrudeGeometry(p, { depth: 0.02, bevelThickness: 0.02, bevelSize: 0.015, bevelSegments: 2 }), gold, x, y, -0.72);
   }
   if (t.snow) for (const [x, y, r] of [[-1.1, 1.1, 0.05], [-0.7, 0.55, 0.04], [-0.35, 1.2, 0.045], [0.3, 0.95, 0.04], [0.72, 1.2, 0.05], [1.15, 0.85, 0.045], [1.05, 0.25, 0.04], [-1.18, 0.2, 0.045], [0.55, 0.4, 0.035]]) add(g, new T.SphereGeometry(r, 14, 10), puff, x, y, -0.4);
+  const film = clay('#d8f4ff', { transparent: true, opacity: 0.28, roughness: 0.05, depthWrite: false });
+  const edge = clay('#ffffff', { transparent: true, opacity: 0.8, emissive: '#bfe8ff', emissiveIntensity: 0.4 });
+  for (const [x, y, r] of t.bubbles ?? []) {
+    add(g, new T.SphereGeometry(r, 40, 30), film, x, y, 0.6).castShadow = false;
+    add(g, new T.TorusGeometry(r, 0.022, 12, 60), edge, x, y, 0.6).castShadow = false;
+    const shine = add(g, new T.SphereGeometry(r * 0.17, 16, 12), edge, x - r * 0.42, y + r * 0.45, 0.6 + r * 0.8);
+    shine.scale.set(1.3, 0.8, 0.4);
+    shine.rotation.z = 0.7;
+    shine.castShadow = false;
+  }
   return g;
 }
 

@@ -8,7 +8,7 @@ import { addBackdrop } from '../core/ui/Backdrop';
 import { imagesWithKeys } from '../manifests/images';
 import { queueImages, releaseImages } from './artLoader';
 import { app } from './context';
-import { allWorlds, worldActivities, worldTiles, type ActivityDefinition } from './registry';
+import { allWorldActivities, homeWorlds, worldTiles, type ActivityDefinition } from './registry';
 
 /** Sticker spots per page: two pages of 2 x 2. */
 const PER_PAGE = 8;
@@ -31,12 +31,12 @@ interface Chapter {
   count: number;
 }
 
-/** The whole book, world by world, in the order of the home screen. */
+/** The whole book, world by world, in the order of the home screen (the Whoosh Squad's pages go hero by hero). */
 function readBook(): { pages: Page[]; chapters: Chapter[] } {
   const pages: Page[] = [];
   const chapters: Chapter[] = [];
-  for (const w of allWorlds()) {
-    const games = worldActivities(w.id).filter((a) => a.stickers?.length);
+  for (const w of homeWorlds()) {
+    const games = allWorldActivities(w.id).filter((a) => a.stickers?.length);
     if (!games.length) continue;
     chapters.push({ tile: w.tile, from: pages.length, count: games.length });
     for (const a of games) pages.push({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) });

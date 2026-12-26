@@ -7,7 +7,7 @@ import { createChef } from '../core/ui/Chef';
 import { app } from './context';
 import { imagesWithKeys } from '../manifests/images';
 import { queueImages, releaseGameImages } from './artLoader';
-import { allWorlds, worldTiles } from './registry';
+import { homeWorlds, worldTiles } from './registry';
 import { stickerBookPictures } from './StickerBookScene';
 import { addStickerBook, TileGrid } from './tiles';
 
@@ -31,7 +31,7 @@ export class HomeScene extends BaseScene {
     this.setupScene({ music: 'title', chef: true });
     addBackdrop(this, 'bg.home');
 
-    const worlds = allWorlds();
+    const worlds = homeWorlds();
     // From eight worlds on, the two full rows need the whole width: Chef and the sticker book stand below them.
     const full = worlds.length > 7;
     const chef = (full ? createChef(this, 215, 1035, 0.45) : createChef(this, 200, 870, 0.6)).setDepth(20);

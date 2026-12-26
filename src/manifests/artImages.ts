@@ -3957,7 +3957,15 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-baby-birds": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-bear-house": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-bubble-pop": {
     "width": 340,
     "height": 340
   },
@@ -4001,6 +4009,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-hide-seek": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-lights": {
     "width": 340,
     "height": 340
@@ -4010,6 +4022,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 340
   },
   "ui.tile-monster-truck": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-moving-day": {
     "width": 340,
     "height": 340
   },
@@ -4037,6 +4053,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-rainbow-painter": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-rainbow-pizza": {
     "width": 340,
     "height": 340
@@ -4057,6 +4077,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-skate-park": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-sky-rescue": {
     "width": 340,
     "height": 340
@@ -4073,6 +4097,18 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-special-delivery": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-stack-smash": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-starry-night": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-super-strong": {
     "width": 340,
     "height": 340
@@ -4086,6 +4122,18 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 340
   },
   "ui.tile-tree": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-tug-of-war": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-window-wash": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-zip-line": {
     "width": 340,
     "height": 340
   },
@@ -4113,11 +4161,27 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 460,
     "height": 460
   },
+  "ui.world-kite": {
+    "width": 460,
+    "height": 460
+  },
+  "ui.world-scoot": {
+    "width": 460,
+    "height": 460
+  },
   "ui.world-studio": {
     "width": 460,
     "height": 460
   },
+  "ui.world-tug": {
+    "width": 460,
+    "height": 460
+  },
   "ui.world-winter": {
+    "width": 460,
+    "height": 460
+  },
+  "ui.world-zip": {
     "width": 460,
     "height": 460
   },

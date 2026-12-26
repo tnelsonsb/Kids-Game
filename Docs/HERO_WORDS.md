@@ -1,17 +1,41 @@
 # Whoosh Squad: the words to approve
 
-248 clips, about 7167 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+262 clips, about 7533 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
-## Whoosh Squad (world and hub) (26 clips)
+## Whoosh Squad (world and hub) (40 clips)
 
 **Start and end**
 
 - “Superheroes!”  `world.hero`
 - “The Whoosh Squad needs a helper! Is that you, {name}?” · “Whoosh! Welcome to the Whoosh Squad!”  `hero.hello`
 - “Which hero should we help, {name}? Tap a picture!” · “Tap a picture... and help a hero!”  `hero.pick`
-- “This hero is still getting dressed! Coming soon!” · “Not ready yet... but soon! Try another hero!”  `hero.soon`
+
+**zip**
+
+- “Zip!”  `hero.zip.name`
+- “Swish, swoosh! Zip wants to play!” · “Zip is so happy to see you, {name}!”  `hero.zip.hello`
+
+**scoot**
+
+- “Scoot!”  `hero.scoot.name`
+- “Zoom, zoom! Scoot wants to play!” · “Scoot rolled right over to see you, {name}!”  `hero.scoot.hello`
+
+**kite**
+
+- “Kite!”  `hero.kite.name`
+- “Flap, flap! Kite wants to play!” · “Kite flew all the way here to see you, {name}!”  `hero.kite.hello`
+
+**tug**
+
+- “Tug!”  `hero.tug.name`
+- “Big muscles! Tug wants to play!” · “Tug saved you a great big hug, {name}!”  `hero.tug.hello`
+
+**Start and end**
+
+- “What should we play? Tap a picture!” · “You pick the game, {name}!”  `hero.pickGame`
+- “We are still building this game! Coming soon!” · “Not ready yet... but soon! Pick another one!”  `hero.soon`
 - “Which color cape today?” · “Pick a color... for the cape!”  `hero.color`
 
 **cape**
