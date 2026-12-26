@@ -1133,7 +1133,7 @@ offline packaging, before going native):
    photos, 55 draw calls at most.
    Phase 8 (release materials) made Dec 2026: store text, screenshots 1, 2, 5 and 8 (home, swing, train, Tug), KIDS_CATEGORY.md, Apple's
    privacy manifest (ios/App/App/PrivacyInfo.xcprivacy, not yet built on the cloud Mac), sticker book tabs per world, all 34 games
-   played offline on the PC. Open: iPad test in airplane mode, the second narrator's commercial use (owner checks the voice page),
+   played offline on the PC. The owner played it on the iPad 8 over Wi-Fi, Dec 26: "It runs great". Open: airplane mode on the iPad (needs TestFlight), the second narrator's commercial use (owner checks the voice page),
    then the owner's decision to merge into main and start a TestFlight build.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
