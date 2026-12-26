@@ -34,12 +34,12 @@ rules, all met) and PRIVACY.md.
 **Age rating questionnaire**: answer "None" to everything → 4+.
 
 **Promotional text** (170 max):
-New: Bear City! Drive the train, fly the plane, rescue a kitten and sort the trash. A gentle
+New: superheroes! Swing over the rooftops, chase giggling moles, fly after ducklings and lift a bus. A gentle
 play-and-make game for little hands: no reading, no ads.
 
 **Description**:
 Little chefs and builders, welcome! Theo's Game is a calm, cheerful play-and-make game for
-children aged 2 to 5, with 30 little games in seven worlds.
+children aged 2 to 5, with 34 little games in eight worlds.
 
 THE KITCHEN: stretch pizza dough, swirl the sauce and add toppings. Bake cupcakes, flip
 pancakes, build a sandwich, blend a fruit smoothie. Then serve it all to a very hungry Bear.
@@ -59,6 +59,10 @@ watch your drawings come to life.
 BEAR CITY: drive the garbage truck and sort what's inside. Rescue a kitten with the fire truck.
 Hook up a train and take the animals for a ride. Pack the bags and fly a plane to catch stars.
 
+THE WHOOSH SQUAD: four superhero kids need a helper! Swing over the rooftops with Zip. Roll after
+the Giggle Gang with Scoot. Fly with Kite to catch floating ducklings. Lift a bus with Tug, who is
+super strong. Nobody fights: the heroes help, and even the cheeky moles get cake.
+
 WINTER: decorate a Christmas tree, build a snowman, go sledding and light up the houses.
 
 MADE FOR LITTLE ONES
@@ -74,11 +78,12 @@ MADE FOR PARENTS
   play-time limit with a sleepy goodnight screen
 
 **What's New** (only asked for an update of an app that's already in the store; also handy as the TestFlight note):
-Welcome to Bear City! Four new games: Garbage Truck, Fire Rescue, Train Yard and Airport. Plus a
-new look for the app icon, and the music and voice now start by themselves when the app opens.
+Meet the Whoosh Squad! Four new superhero games: Rooftop Swing, Catch the Giggle Gang, Fly to the
+Rescue and Super Strong, with a storyteller of their own. Each hero has stickers to collect, and the
+sticker book has bigger tabs for little fingers.
 
 **Keywords** (100 max, commas, no spaces needed):
-toddler,preschool,cooking,trucks,train,airplane,farm,construction,coloring,garbage truck,snowman
+toddler,preschool,superhero,cooking,trucks,train,airplane,farm,coloring,garbage truck,snowman
 
 **Support URL**: https://github.com/tnelsonsb/Kids-Game/issues
 **Privacy Policy URL**: https://tnelsonsb.github.io/Kids-Game/privacy.html
@@ -96,7 +101,7 @@ Data collection: **No, we do not collect data from this app.** Result: "Data Not
   painting the fire truck, the crane lifting the roof, the sticker book.
 - **Ready to upload:** `art/store/ipad/` (2752 x 2064) and `art/store/iphone/` (2868 x 1320), real
   gameplay of the 3D version, in the order they are numbered (10 each, the most Apple allows).
-  `npm run store-shots` makes 1, 5 and 8 again.
+  `npm run store-shots` makes 1, 2, 5 and 8 again.
 
 ## Notes for Apple's reviewer (App Review Information)
 > Theo's Game is a no-text play-and-make game for ages 2 to 5. There is no login, no network

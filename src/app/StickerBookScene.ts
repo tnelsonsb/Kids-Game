@@ -6,7 +6,7 @@ import { DESIGN } from '../core/layout';
 import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
 import { app } from './context';
-import { allActivities, type ActivityDefinition } from './registry';
+import { allWorlds, worldActivities, type ActivityDefinition } from './registry';
 
 /** Sticker spots per page: two pages of 2 x 2. */
 const PER_PAGE = 8;
@@ -23,12 +23,13 @@ interface Page {
 }
 
 /**
- * THE STICKER BOOK: one page per game (pizza, cupcakes... fire truck...), with the
- * game's picture as a tab along the bottom to jump straight to it. Earned stickers
- * are stuck in; faint dashed circles show the ones still to collect.
+ * THE STICKER BOOK: one page per game (pizza, cupcakes... fire truck...). Along the bottom,
+ * one big tab per WORLD (a tab per game became too small to tap): it jumps to that world's
+ * first page, and another tap on it goes to its next page. The arrows turn every page. Earned
+ * stickers are stuck in; faint dashed circles show the ones still to collect.
  *
  * - It opens on the page of the NEWEST sticker, which flies in and lands on its spot.
- * - A page with every sticker gets a gold star (and its tab a little one).
+ * - A page with every sticker gets a gold star (and a world's tab a little one, once all its pages are full).
  * - Tapping a sticker wiggles it and says the game's name ("Pizza!").
  * No text anywhere.
  */
@@ -37,6 +38,8 @@ export class StickerBookScene extends BaseScene {
   private pages: Page[] = [];
   private layer?: Phaser.GameObjects.Container;
   private arrows: Phaser.GameObjects.Image[] = [];
+  /** One tab per world: `from` = its first page, `count` = how many pages it has. */
+  private chapters: Array<{ tile: string; from: number; count: number }> = [];
   private tabs: Phaser.GameObjects.Image[] = [];
   private tabStars: Phaser.GameObjects.Image[] = [];
   /** Stickers earned since the book was last opened (they fly in). */
@@ -49,9 +52,15 @@ export class StickerBookScene extends BaseScene {
   create(): void {
     this.setupScene({ music: 'title' });
     addBackdrop(this);
-    this.pages = allActivities()
-      .filter((a) => !a.hidden && a.stickers?.length)
-      .map((a) => ({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) }));
+    // World by world, in the order of the home screen.
+    this.pages = [];
+    this.chapters = [];
+    for (const w of allWorlds()) {
+      const games = worldActivities(w.id).filter((a) => a.stickers?.length);
+      if (!games.length) continue;
+      this.chapters.push({ tile: w.tile, from: this.pages.length, count: games.length });
+      for (const a of games) this.pages.push({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) });
+    }
 
     // What's new since last time? Open on the page of the newest one.
     const earned = app.save.progress.stickers;
@@ -84,7 +93,7 @@ export class StickerBookScene extends BaseScene {
       firstDelayMs: 6000,
       repeatMs: 9000,
       onHint: (n) => {
-        const nextTab = this.tabs[(this.page + 1) % this.tabs.length];
+        const nextTab = this.tabs[(this.chapterNow() + 1) % this.tabs.length];
         if (n % 2 === 0 && nextTab) this.hand.showTap(nextTab.x, nextTab.y);
         else if (this.arrows[1].visible) this.hand.showTap(this.arrows[1].x, this.arrows[1].y);
         else this.hand.showTap(home.x + 30, home.y + 30);
@@ -92,21 +101,29 @@ export class StickerBookScene extends BaseScene {
     });
   }
 
-  // --- the tabs along the bottom: one small game picture per page ---------------------------
+  // --- the tabs along the bottom: one picture per world -------------------------------------
+
+  /** The tab the open page belongs to. */
+  private chapterNow(): number {
+    return this.chapters.findIndex((c) => this.page < c.from + c.count);
+  }
 
   private makeTabs(): void {
-    const gap = Math.min(140, (DESIGN.width - 260) / Math.max(1, this.pages.length));
-    this.pages.forEach((p, i) => {
-      const x = DESIGN.cx + (i - (this.pages.length - 1) / 2) * gap;
-      const size = gap * 0.82;
-      const tab = addArt(this, x, TAB_Y, p.activity.icon).setDepth(40);
+    this.tabs = [];
+    this.tabStars = [];
+    const gap = Math.min(165, (DESIGN.width - 260) / Math.max(1, this.chapters.length));
+    this.chapters.forEach((c, i) => {
+      const x = DESIGN.cx + (i - (this.chapters.length - 1) / 2) * gap;
+      const size = gap * 0.8;
+      const tab = addArt(this, x, TAB_Y, c.tile).setDepth(40);
       setBaseScale(tab, tab.scaleX * (size / tab.displayWidth));
       popIn(this, tab, 400 + i * 50, 400);
-      this.tap(tab, () => this.turnTo(i), 1.05);
+      // (Already in this world? Then on to its next page, and round again.)
+      this.tap(tab, () => this.turnTo(this.chapterNow() === i ? c.from + ((this.page - c.from + 1) % c.count) : c.from), 1.05);
       this.tabs.push(tab);
-      // A little gold star on the tab's corner once that game's page is full.
+      // A little gold star on the tab's corner once every page of that world is full.
       const star = addArt(this, x + size * 0.42, TAB_Y - size * 0.42, 'chars.gold-star').setDepth(41);
-      star.setScale(star.scaleX * 0.4);
+      star.setScale(star.scaleX * 0.5);
       star.setVisible(false);
       this.tabStars.push(star);
     });
@@ -115,13 +132,15 @@ export class StickerBookScene extends BaseScene {
 
   private updateTabs(): void {
     const earned = new Set(app.save.progress.stickers);
+    const now = this.chapterNow();
     this.tabs.forEach((tab, i) => {
-      const on = i === this.page;
+      const on = i === now;
       const b = baseScale(tab);
+      const { from, count } = this.chapters[i];
       this.tweens.killTweensOf(tab);
-      this.tweens.add({ targets: tab, y: on ? TAB_Y - 18 : TAB_Y, scaleX: b.x * (on ? 1.25 : 1), scaleY: b.y * (on ? 1.25 : 1), duration: 220, ease: 'Back.easeOut' });
+      this.tweens.add({ targets: tab, y: on ? TAB_Y - 18 : TAB_Y, scaleX: b.x * (on ? 1.2 : 1), scaleY: b.y * (on ? 1.2 : 1), duration: 220, ease: 'Back.easeOut' });
       tab.setAlpha(on ? 1 : 0.8);
-      this.tabStars[i].setVisible(this.pages[i].stickers.every((k) => earned.has(k)));
+      this.tabStars[i].setVisible(this.pages.slice(from, from + count).every((p) => p.stickers.every((k) => earned.has(k))));
     });
   }
 

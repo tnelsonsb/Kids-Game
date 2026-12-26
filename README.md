@@ -1,8 +1,9 @@
 # Theo's Game 🐻
 
 A play-and-make game for little ones (ages 2–5), made for iPad. The home screen has
-seven "worlds" with 30 games: the **Kitchen**, the **Garage** (build a vehicle), the **Building Site**, the **Farm**,
-the **Art Studio**, **Bear City** (garbage truck, fire rescue, train yard, airport) and **Winter**. It works offline and has no ads, tracking or internet use
+eight "worlds" with 34 games: the **Kitchen**, the **Garage** (build a vehicle), the **Building Site**, the **Farm**,
+the **Art Studio**, **Bear City** (garbage truck, fire rescue, train yard, airport), **Winter** and
+the **Whoosh Squad** (four superhero kids). It works offline and has no ads, tracking or internet use
 during play.
 
 ## Run it on your PC and play on the iPad (same Wi-Fi)

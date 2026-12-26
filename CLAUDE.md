@@ -145,7 +145,7 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
   plain data so this Node script can read them.
 
 - `npm run play-all [-- worlds]`: plays every game to its sticker with random taps, from the offline copy with the server switched
-  off (after `npm run build`). `npm run store-shots`: App Store pictures of home, train and plane into art/store/. Both drive an
+  off (after `npm run build`). `npm run store-shots`: App Store pictures of home, Zip, train and Tug into art/store/. Both drive an
   invisible Edge through scripts/play/browser.ts; run one at a time, they are heavy.
 - `npm run typecheck`
 
@@ -175,7 +175,7 @@ src/
 
                      tiles.ts (TileGrid: bouncy tiles + grid layout for both), LoadingScene (loads a food's picture groups, then
 
-                     starts it), StickerBookScene (one page per game with picture tabs along the
+                     starts it), StickerBookScene (one page per game, one tab per WORLD along the
 
                      bottom; opens on the newest sticker, which flies in; a full page gets a gold
 
@@ -1131,6 +1131,9 @@ offline packaging, before going native):
    Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
    Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 46 MB of
    photos, 55 draw calls at most.
-   Next after the owner's OK: phase 8 (release).
+   Phase 8 (release materials) made Dec 2026: store text, screenshots 1, 2, 5 and 8 (home, swing, train, Tug), KIDS_CATEGORY.md, Apple's
+   privacy manifest (ios/App/App/PrivacyInfo.xcprivacy, not yet built on the cloud Mac), sticker book tabs per world, all 34 games
+   played offline on the PC. Open: iPad test in airplane mode, the second narrator's commercial use (owner checks the voice page),
+   then the owner's decision to merge into main and start a TestFlight build.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
