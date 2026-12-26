@@ -5,8 +5,10 @@ import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
 import { createChef } from '../core/ui/Chef';
 import { app } from './context';
-import { releaseGameImages } from './artLoader';
-import { allStickers, allWorlds } from './registry';
+import { imagesWithKeys } from '../manifests/images';
+import { queueImages, releaseGameImages } from './artLoader';
+import { allWorlds, worldTiles } from './registry';
+import { stickerBookPictures } from './StickerBookScene';
 import { addStickerBook, TileGrid } from './tiles';
 
 /**
@@ -19,10 +21,14 @@ export class HomeScene extends BaseScene {
     super('Home');
   }
 
+  /** Nothing from any world or game is needed here: free it all, then load the worlds' tiles. */
+  preload(): void {
+    releaseGameImages(this, [], worldTiles());
+    queueImages(this, imagesWithKeys(worldTiles()));
+  }
+
   create(): void {
     this.setupScene({ music: 'title', chef: true });
-    // Nothing from any world or game is needed here: free it all.
-    releaseGameImages(this);
     addBackdrop(this, 'bg.home');
 
     const worlds = allWorlds();
@@ -74,7 +80,7 @@ export class HomeScene extends BaseScene {
 
     addStickerBook(this, grid, () => {
       // The sticker book's pictures load first (stickers aren't kept in memory all the time).
-      this.goTo('Loading', { target: 'Stickers', groups: [], keys: allStickers() });
+      this.goTo('Loading', { target: 'Stickers', groups: [], keys: stickerBookPictures() });
       app.voice.say('hub.stickers');
     });
 

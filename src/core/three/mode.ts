@@ -103,7 +103,8 @@ export interface ThreeLayer {
   snapshot(key: string, of: Phaser.GameObjects.Container, size: number): void;
   /** For the speed test: leave parts out to see what they cost. undefined = back to normal. */
   tryOut(parts?: SpeedParts): void;
-  stats(): { triangles: number; sharpness: number; textures: number };
+  /** (`bytes` = the memory of its own pictures: copies of the flat ones that show now, and the photos of models) */
+  stats(): { triangles: number; sharpness: number; textures: number; bytes: number };
 }
 
 let layer: ThreeLayer | undefined;
@@ -129,6 +130,11 @@ export function release3D(): void {
 /** Turn 3D on for a scene, if the layer is ready. Call before making any pictures. */
 export function attach3D(scene: Phaser.Scene): void {
   layer?.attach(scene);
+}
+
+/** For the ?debug box: the memory the 3D layer's own pictures take. */
+export function pictureBytes3D(): number {
+  return layer?.stats().bytes ?? 0;
 }
 
 /** The 3D layer, if this scene is being played in 3D. */

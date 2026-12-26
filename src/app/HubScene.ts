@@ -7,7 +7,7 @@ import { addBackdrop } from '../core/ui/Backdrop';
 import { createChef, type Chef } from '../core/ui/Chef';
 import { app } from './context';
 import { releaseGameImages } from './artLoader';
-import { CURRENT_WORLD, getWorld, worldActivities } from './registry';
+import { CURRENT_WORLD, gameTiles, getWorld, worldActivities } from './registry';
 import { TileGrid } from './tiles';
 
 /**
@@ -24,8 +24,8 @@ export class HubScene extends BaseScene {
   create(): void {
     const world = getWorld((this.registry.get(CURRENT_WORLD) as string | undefined) ?? '');
     this.setupScene({ music: world.music, chef: world.companion === 'chef' });
-    // Free the last game's pictures (they reload when it's picked again); keep this world's.
-    releaseGameImages(this, world.art);
+    // Free the last game's pictures (they reload when it's picked again); keep this world's, and the tiles.
+    releaseGameImages(this, world.art, gameTiles(world.id));
     addBackdrop(this, world.backdrop);
 
     let chef: Chef | undefined;

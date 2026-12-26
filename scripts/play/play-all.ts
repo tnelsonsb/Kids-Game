@@ -81,7 +81,7 @@ await Promise.all(players.map(async (b) => {
         if (!(await b.run(`window.HAD = app.save.progress.stickers.length; return open('Hub', '${tile}')`))) note = 'never opened';
         while (!note && Date.now() - from < LONGEST * 1000) note = await b.run<string>(PLAY(8));
         // The sticker's screen has a house: back to the menu, like a child would.
-        const back = note === 'done' ? `adv(1500); await until(() => { const h = pictures(now(), 'ui.home-button').sort((a, b) => b.displayWidth - a.displayWidth)[0]; if (h && now().scene.key !== 'Hub') { const m = h.getWorldTransformMatrix(); tap(m.tx, m.ty); } adv(300); return act('Hub'); }, 9000);` : '';
+        const back = note === 'done' ? `adv(1500); await until(() => { if (!now()) return false; /* (the menu's tiles are loading) */ const h = pictures(now(), 'ui.home-button').sort((a, b) => b.displayWidth - a.displayWidth)[0]; if (h && now().scene.key !== 'Hub') { const m = h.getWorldTransformMatrix(); tap(m.tx, m.ty); } adv(300); return act('Hub'); }, 9000);` : '';
         await b.run(`${back} if (!act('Hub')) { now().goToWorld('${world}'); await until(() => act('Hub')); }`);
       } catch (e) {
         note = `broke: ${(e as Error).message.split('\n')[0]}`;

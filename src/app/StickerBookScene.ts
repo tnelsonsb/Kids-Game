@@ -5,8 +5,10 @@ import { confettiBurst, sparkleBurst } from '../core/fx/particles';
 import { DESIGN } from '../core/layout';
 import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
+import { imagesWithKeys } from '../manifests/images';
+import { queueImages, releaseImages } from './artLoader';
 import { app } from './context';
-import { allWorlds, worldActivities, type ActivityDefinition } from './registry';
+import { allWorlds, worldActivities, worldTiles, type ActivityDefinition } from './registry';
 
 /** Sticker spots per page: two pages of 2 x 2. */
 const PER_PAGE = 8;
@@ -22,6 +24,43 @@ interface Page {
   stickers: string[];
 }
 
+/** One tab per world: `from` = its first page, `count` = how many pages it has. */
+interface Chapter {
+  tile: string;
+  from: number;
+  count: number;
+}
+
+/** The whole book, world by world, in the order of the home screen. */
+function readBook(): { pages: Page[]; chapters: Chapter[] } {
+  const pages: Page[] = [];
+  const chapters: Chapter[] = [];
+  for (const w of allWorlds()) {
+    const games = worldActivities(w.id).filter((a) => a.stickers?.length);
+    if (!games.length) continue;
+    chapters.push({ tile: w.tile, from: pages.length, count: games.length });
+    for (const a of games) pages.push({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) });
+  }
+  return { pages, chapters };
+}
+
+/** What's new since the book was last open, and the page to open on: the newest one's. */
+function whatsNew(pages: Page[]): { fresh: Set<string>; page: number } {
+  const earned = app.save.progress.stickers;
+  const fresh = new Set(earned.slice(Math.min(app.save.count(SEEN), earned.length)));
+  const newest = earned[earned.length - 1];
+  return { fresh, page: fresh.size ? Math.max(0, pages.findIndex((p) => p.stickers.includes(newest))) : 0 };
+}
+
+const stickersOf = (pages: Page[], c: Chapter | undefined): string[] => (c ? pages.slice(c.from, c.from + c.count).flatMap((p) => p.stickers) : []);
+
+/** What has to be loaded before the book opens: the tabs, and the stickers of the world it opens on. */
+export function stickerBookPictures(): string[] {
+  const { pages, chapters } = readBook();
+  const { page } = whatsNew(pages);
+  return [...worldTiles(), ...stickersOf(pages, chapters.find((c) => page < c.from + c.count))];
+}
+
 /**
  * THE STICKER BOOK: one page per game (pizza, cupcakes... fire truck...). Along the bottom,
  * one big tab per WORLD (a tab per game became too small to tap): it jumps to that world's
@@ -30,6 +69,8 @@ interface Page {
  *
  * - It opens on the page of the NEWEST sticker, which flies in and lands on its spot.
  * - A page with every sticker gets a gold star (and a world's tab a little one, once all its pages are full).
+ * - Only one world's stickers are in memory: another world's load when one of its pages opens
+ *   (they pop in as soon as they're there), and the last ones are freed.
  * - Tapping a sticker wiggles it and says the game's name ("Pizza!").
  * No text anywhere.
  */
@@ -38,8 +79,9 @@ export class StickerBookScene extends BaseScene {
   private pages: Page[] = [];
   private layer?: Phaser.GameObjects.Container;
   private arrows: Phaser.GameObjects.Image[] = [];
-  /** One tab per world: `from` = its first page, `count` = how many pages it has. */
-  private chapters: Array<{ tile: string; from: number; count: number }> = [];
+  private chapters: Chapter[] = [];
+  /** The pages on screen (the open one, and any still sliding away), and which tab each belongs to. */
+  private showing = new Map<Phaser.GameObjects.Container, number>();
   private tabs: Phaser.GameObjects.Image[] = [];
   private tabStars: Phaser.GameObjects.Image[] = [];
   /** Stickers earned since the book was last opened (they fly in). */
@@ -52,24 +94,11 @@ export class StickerBookScene extends BaseScene {
   create(): void {
     this.setupScene({ music: 'title' });
     addBackdrop(this);
-    // World by world, in the order of the home screen.
-    this.pages = [];
-    this.chapters = [];
-    for (const w of allWorlds()) {
-      const games = worldActivities(w.id).filter((a) => a.stickers?.length);
-      if (!games.length) continue;
-      this.chapters.push({ tile: w.tile, from: this.pages.length, count: games.length });
-      for (const a of games) this.pages.push({ activity: a, stickers: [...new Set(a.stickers)].slice(0, PER_PAGE) });
-    }
-
+    ({ pages: this.pages, chapters: this.chapters } = readBook());
     // What's new since last time? Open on the page of the newest one.
-    const earned = app.save.progress.stickers;
-    const seen = Math.min(app.save.count(SEEN), earned.length);
-    this.fresh = new Set(earned.slice(seen));
-    const newest = earned[earned.length - 1];
-    const newestPage = this.fresh.size ? this.pages.findIndex((p) => p.stickers.includes(newest)) : -1;
-    this.page = Math.max(0, newestPage);
-    void app.save.setCount(SEEN, earned.length);
+    ({ fresh: this.fresh, page: this.page } = whatsNew(this.pages));
+    this.showing.clear();
+    void app.save.setCount(SEEN, app.save.progress.stickers.length);
 
     const book = addArt(this, DESIGN.cx, BOOK_Y, 'ui.book');
     setBaseScale(book, book.scaleX * BOOK_SCALE);
@@ -153,8 +182,30 @@ export class StickerBookScene extends BaseScene {
     this.page = to;
     app.audio.playSfx('whoosh');
     const old = this.layer;
-    if (old) this.tweens.add({ targets: old, x: -dir * 300, alpha: 0, duration: 250, onComplete: () => old.destroy() });
+    if (old) this.tweens.add({ targets: old, x: -dir * 300, alpha: 0, duration: 250, onComplete: () => {
+      old.destroy();
+      this.showing.delete(old);
+      this.freeStickers();
+    } });
     this.showPage(false, dir);
+  }
+
+  /** Runs `then` once the open world's stickers are loaded (at once if they are there already). */
+  private withStickers(then: () => void): void {
+    const keys = stickersOf(this.pages, this.chapters[this.chapterNow()]);
+    if (keys.every((k) => this.textures.exists(k))) return then();
+    queueImages(this, imagesWithKeys(keys));
+    this.load.once(Phaser.Loader.Events.COMPLETE, () => {
+      then();
+      this.freeStickers(); // (the child may have gone on to another world meanwhile)
+    });
+    this.load.start(); // (does nothing if it's still busy: then these simply join in)
+  }
+
+  /** Frees the stickers of every world that isn't on screen any more. */
+  private freeStickers(): void {
+    const keep = new Set([...this.showing.values()].flatMap((c) => stickersOf(this.pages, this.chapters[c])));
+    releaseImages(this, this.pages.flatMap((p) => p.stickers).filter((k) => !keep.has(k)));
   }
 
   private showPage(first: boolean, dir = 1): void {
@@ -163,51 +214,32 @@ export class StickerBookScene extends BaseScene {
     const layer = this.add.container(first ? 0 : dir * 300, 0).setDepth(10);
     if (!first) layer.setAlpha(0);
     this.layer = layer;
+    this.showing.set(layer, this.chapterNow());
     if (!page) return;
 
-    let arriving = 0;
-    page.stickers.forEach((key, i) => {
-      // Left page: spots 0-3, right page: 4-7, each page a 2 x 2 grid.
-      const side = Math.floor(i / 4);
-      const j = i % 4;
-      const x = DESIGN.cx + (side ? 1 : -1) * 320 + ((j % 2) - 0.5) * (SLOT + 30);
-      const y = BOOK_Y + (Math.floor(j / 2) - 0.5) * (SLOT + 70);
-      // The spot: a faint dashed circle.
+    // The spots: faint dashed circles.
+    page.stickers.forEach((_, i) => {
+      const { x, y } = this.spot(i);
       const spot = this.add.graphics();
       spot.lineStyle(6, 0xd9c7a8, 1);
       for (let a = 0; a < 24; a += 2) spot.beginPath().arc(x, y, SLOT * 0.46, (a / 24) * Math.PI * 2, ((a + 1) / 24) * Math.PI * 2).strokePath();
       layer.add(spot);
-      if (!earned.has(key)) return;
-
-      const s = addArt(this, x, y, key).setAngle(Phaser.Math.Between(-8, 8));
-      setBaseScale(s, s.scaleX * 0.88);
-      layer.add(s);
-      if (first && this.fresh.has(key)) this.arrive(s, 900 + arriving++ * 700);
-      else popIn(this, s, (first ? 500 : 150) + i * 90, 450);
-
-      s.setInteractive();
-      s.on('pointerup', () => {
-        stretch(this, s, 0.2);
-        wobble(this, s, 12);
-        app.audio.playSfx('sparkle');
-        sparkleBurst(this, s.x, s.y, 14);
-        if (page.activity.nameVoice) app.voice.say(page.activity.nameVoice);
-      });
-      // Now and then a sticker wiggles to say hello.
-      this.time.addEvent({
-        delay: Phaser.Math.Between(2500, 5000),
-        loop: true,
-        callback: () => s.active && Math.random() < 0.3 && wobble(this, s, 6),
-      });
+    });
+    // The stickers earned so far, stuck in (new ones fly in, but only when the book opens).
+    const mine = page.stickers.filter((k) => earned.has(k));
+    const arriving = first ? mine.filter((k) => this.fresh.has(k)) : [];
+    this.withStickers(() => {
+      if (!layer.active) return; // (this page was turned already)
+      for (const key of mine) if (this.textures.exists(key)) this.stickIn(page, layer, key, first, arriving.indexOf(key));
     });
 
     // A whole page collected: a gold star at the top of the book.
     if (page.stickers.every((k) => earned.has(k))) {
-      const justFinished = first && arriving > 0;
+      const justFinished = arriving.length > 0;
       const star = addArt(this, DESIGN.cx, BOOK_Y - 405, 'chars.gold-star');
       setBaseScale(star, star.scaleX * 1.5);
       layer.add(star);
-      const delay = justFinished ? 900 + arriving * 700 + 300 : first ? 700 : 200;
+      const delay = justFinished ? 900 + arriving.length * 700 + 300 : first ? 700 : 200;
       popIn(this, star, delay, 600);
       this.time.delayedCall(delay + 600, () => star.active && bob(this, star, 8, 1100));
       if (justFinished) {
@@ -223,6 +255,38 @@ export class StickerBookScene extends BaseScene {
     this.arrows[0].setVisible(this.page > 0);
     this.arrows[1].setVisible(this.page < this.pages.length - 1);
     this.updateTabs();
+  }
+
+  /** Where spot `i` is. Left page: spots 0-3, right page: 4-7, each page a 2 x 2 grid. */
+  private spot(i: number): { x: number; y: number } {
+    const j = i % 4;
+    return { x: DESIGN.cx + (i < 4 ? -1 : 1) * 320 + ((j % 2) - 0.5) * (SLOT + 30), y: BOOK_Y + (Math.floor(j / 2) - 0.5) * (SLOT + 70) };
+  }
+
+  /** Puts one sticker on its spot. `turn` = its turn to fly in (-1 = it doesn't, it just pops up). */
+  private stickIn(page: Page, layer: Phaser.GameObjects.Container, key: string, first: boolean, turn: number): void {
+    const i = page.stickers.indexOf(key);
+    const { x, y } = this.spot(i);
+    const s = addArt(this, x, y, key).setAngle(Phaser.Math.Between(-8, 8));
+    setBaseScale(s, s.scaleX * 0.88);
+    layer.add(s);
+    if (turn >= 0) this.arrive(s, 900 + turn * 700);
+    else popIn(this, s, (first ? 500 : 150) + i * 90, 450);
+
+    s.setInteractive();
+    s.on('pointerup', () => {
+      stretch(this, s, 0.2);
+      wobble(this, s, 12);
+      app.audio.playSfx('sparkle');
+      sparkleBurst(this, s.x, s.y, 14);
+      if (page.activity.nameVoice) app.voice.say(page.activity.nameVoice);
+    });
+    // Now and then a sticker wiggles to say hello.
+    this.time.addEvent({
+      delay: Phaser.Math.Between(2500, 5000),
+      loop: true,
+      callback: () => s.active && Math.random() < 0.3 && wobble(this, s, 6),
+    });
   }
 
   /** A new sticker flies in big from the top, spinning, and lands on its spot. */

@@ -121,7 +121,12 @@ export function worldActivities(worldId: string): ActivityDefinition[] {
   return activities.filter((a) => !a.hidden && a.world === worldId);
 }
 
-/** Every sticker any activity can award, in order, without repeats (for the sticker book). */
-export function allStickers(): string[] {
-  return [...new Set(activities.flatMap((a) => a.stickers ?? []))];
+/** The tiles on the home screen: one per world. */
+export function worldTiles(): string[] {
+  return worlds.map((w) => w.tile);
+}
+
+/** The tiles in one world's mini-hub: its games, and the ones still to come. */
+export function gameTiles(worldId: string): string[] {
+  return [...new Set([...worldActivities(worldId).map((a) => a.icon), ...(getWorld(worldId).comingSoon ?? [])])];
 }

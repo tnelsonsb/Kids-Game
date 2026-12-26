@@ -713,7 +713,11 @@ src/
 
   startup. STICKERS are not shared: a game's stickers must live in one of its `art` groups (pizza
 
-  lists "stickers"), and the sticker book loads every sticker (LoadingScene `keys`) when opened. Each activity lists its picture groups in `art` (registry);
+  lists "stickers"), and the sticker book loads them one WORLD at a time (the last world's are freed). MENU TILES
+
+  (`ui.world-*`, `ui.tile-*`) aren't shared either: only the open menu's are loaded (images.ts isMenuTile). VOICE CLIPS: only
+
+  the last 20 stay in memory (WebAudioService KEEP_CLIPS). `?debug` shows what pictures and clips take. Each activity lists its picture groups in `art` (registry);
 
   LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
 
@@ -1136,5 +1140,7 @@ offline packaging, before going native):
    played offline on the PC. The owner played it on the iPad 8 over Wi-Fi, Dec 26: "It runs great". TestFlight build 32 (from `hero`) works on it
    in airplane mode, Dec 26. The owner confirmed that the second narrator's voice allows commercial use. Merged into main Dec 26 2026.
    Next, the owner's step: submit in App Store Connect. Ask before every TestFlight build.
+19. HERO SUB-WORLDS (branch `hero-worlds`, plan + phases in Docs/HERO_WORLDS_PLAN.md; stop for the owner's OK after each phase).
+   Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026, not yet on the iPad.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

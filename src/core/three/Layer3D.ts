@@ -264,8 +264,13 @@ export class Layer3D implements ThreeLayer {
     for (const s of this.game.scene.getScenes(true)) s.cameras.main.setVisible(front);
   }
 
-  stats(): { triangles: number; sharpness: number; textures: number } {
-    return { triangles: this.renderer.info.render.triangles, sharpness: this.sharpness, textures: this.cards.textureCount };
+  stats(): { triangles: number; sharpness: number; textures: number; bytes: number } {
+    let bytes = this.cards.bytes;
+    for (const { texture } of this.props.photos.values()) {
+      const { width, height } = texture.image as { width: number; height: number };
+      bytes += width * height * 4;
+    }
+    return { triangles: this.renderer.info.render.triangles, sharpness: this.sharpness, textures: this.cards.textureCount, bytes };
   }
 
   private detach(): void {
