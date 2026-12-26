@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import type { Hero, HeroOptions, PlayableHero } from '../hero/Hero';
 import type { Bear, BearOptions } from '../ui/Bear';
 
 /**
@@ -85,9 +86,13 @@ export interface ThreeLayer {
   prewarm(scene: Phaser.Scene, keys: string[]): void;
   /** Load the 3D models of these picture groups, and take the pictures of the ones that never turn. */
   prepareGame(groups: string[]): Promise<void>;
-  /** Free them again. */
+  /** Load one of the Whoosh Squad (their games ask for it: `hero` in the registry). */
+  prepareHero(name: PlayableHero): Promise<void>;
+  /** Free the game's models again. */
   releaseGame(): void;
   makeBear(scene: Phaser.Scene, x: number, y: number, options: BearOptions): Bear;
+  /** undefined = their model isn't there. */
+  makeHero(scene: Phaser.Scene, x: number, y: number, name: PlayableHero, options: HeroOptions): Hero | undefined;
   makeTrail(scene: Phaser.Scene, look: TrailLook, color?: number): Trail;
   /** A square of food to paint on, `size` stage px wide. */
   makePaint(scene: Phaser.Scene, size: number): FoodPaint;

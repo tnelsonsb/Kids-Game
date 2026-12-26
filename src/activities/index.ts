@@ -34,3 +34,7 @@ import './tree';
 import './snowman';
 import './sledding';
 import './lights';
+import './rooftop-swing';
+import './giggle-gang';
+import './sky-rescue';
+import './super-strong';

@@ -108,3 +108,19 @@ registerWorld({
   companion: 'none',
   art: ['winter'],
 });
+
+registerWorld({
+  id: 'hero',
+  title: 'Whoosh Squad',
+  tile: 'ui.world-hero',
+  color: 0x25a7a5,
+  nameVoice: 'world.hero',
+  hello: 'hero.hello',
+  pick: 'hero.pick',
+  backdrop: 'squad.bg-city',
+  music: 'hero',
+  companion: 'none',
+  art: ['squad'],
+  comingSoon: ['ui.tile-giggle-gang', 'ui.tile-sky-rescue', 'ui.tile-super-strong'],
+  comingSoonVoice: 'hero.soon',
+});

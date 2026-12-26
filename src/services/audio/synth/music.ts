@@ -46,6 +46,8 @@ const Gm = [55, 58, 62];
 const Dm = [53, 57, 62];
 const Em = [52, 55, 59];
 const D = [54, 57, 62];
+const Bm = [54, 59, 62];
+const A = [52, 57, 61];
 
 export const SONGS: Record<string, Song> = {
   title: {
@@ -209,6 +211,27 @@ export const SONGS: Record<string, Song> = {
     ],
     wood: [0.3, 0, 0.5, 0, 0.3, 0, 0.5, 0.25],
     kick: [0.7, 0, 0, 0, 0.6, 0, 0, 0],
+    clap: [0, 0, 0.45, 0, 0, 0, 0.45, 0],
+  },
+  // The Whoosh Squad: bouncy and brave, always climbing up a little (an original melody).
+  hero: {
+    bpm: 126,
+    chords: [D, G, D, A, Bm, G, A, D],
+    bassRoots: [38, 43, 38, 45, 47, 43, 45, 38],
+    bassPattern: [1, 0, 0, 1, 1, 0, 1, 0],
+    chordPattern: [0, 0, 1, 0, 0, 0, 1, 1],
+    melody: [
+      74, _, 74, 76, 78, _, 74, _,
+      79, _, 78, _, 76, 74, _, _,
+      78, _, 78, 79, 81, _, 78, _,
+      76, _, 73, _, 76, _, _, _,
+      74, 76, 78, _, 83, _, 81, _,
+      79, _, 78, 76, 74, _, 71, _,
+      73, _, 76, _, 79, _, 78, 76,
+      74, _, 78, _, 74, _, _, _,
+    ],
+    wood: [0.3, 0, 0.3, 0.2, 0.3, 0, 0.3, 0.2],
+    kick: [0.8, 0, 0, 0.3, 0.7, 0, 0, 0],
     clap: [0, 0, 0.45, 0, 0, 0, 0.45, 0],
   },
   // Farm music: a skippy, sunny barnyard tune (an original melody), flute on top.

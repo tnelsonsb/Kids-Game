@@ -1,0 +1,317 @@
+import type { ActivityBasics } from '../scenes/ActivityScene';
+import type { HeroGear, PlayableHero } from './Hero';
+
+/**
+ * THE WHOOSH SQUAD ENGINE's data. A hero GAME is a HeroRecipe: who it's about, the place, and a list of steps
+ * picked from the step library (HeroScene's STEP_TYPES), like the city's and the farm's games.
+ */
+export interface Point {
+  x: number;
+  y: number;
+}
+
+export interface HeroRecipe extends ActivityBasics {
+  hero: PlayableHero;
+  /** How big the hero is (while swinging). */
+  scale: number;
+  /** The cape colors to pick from; the first one is what a new hero wears. */
+  capes: Array<{ color: number; voice: string }>;
+  /** The place: the roofs of the town (Rooftops.ts)... */
+  roofs?: RoofsSpec;
+  /** ...or a street that rolls past (Lane.ts). */
+  lane?: LaneSpec;
+  /** ...or the open sky (Sky.ts). */
+  sky?: SkySpec;
+  /** ...or he stands and walks on the ground, and the background changes (Ground.ts). */
+  ground?: Point;
+  steps: HeroStepConfig[];
+}
+
+/** The row of roofs. Six houses are enough: the ones left behind come in again in front. */
+export interface RoofsSpec {
+  houses: string[];
+  /** How high the roofs are, in turn (stage px, down), and how far apart. */
+  tops: number[];
+  apart: number;
+  /** Where the hero stands on the screen. */
+  heroX: number;
+  /** The next hook, from the roof he stands on. */
+  hook: { key: string; dx: number; y: number };
+  /** Every third house has a bouncy awning: he lands on that first, and boings up onto the roof. */
+  awning: { key: string; dx: number; dy: number; high: number; ms: number };
+  star: string;
+  balloon: string;
+  teddy: string;
+  /** The city far away; it slides by slowly. */
+  far: { key: string; bottom: number };
+  /** The tallest house, right after the last swing. */
+  tower: { key: string; lit: string; top: number };
+  /** How long a swing takes (ms), and how much longer and higher when the child holds. */
+  swingMs: number;
+  highMs: number;
+  higher: number;
+}
+
+/** THE STREET: houses, trees and lamps that slide past while the hero stays on the screen. */
+export interface LaneSpec {
+  /** What stands along it, over and over: how far apart, and where their feet are (stage y). */
+  along: string[];
+  gap: number;
+  houseY: number;
+  /** Where the hero skates: her place on the screen, and the ground under her. */
+  hero: Point;
+  /** The Giggle Gang: how big, and what each of them took. */
+  mole: { scale: number; colors: number };
+  took: Array<{ key: string; scale: number }>;
+}
+
+/** THE SKY: clouds that drift past while Kite flies wherever the finger goes; pieces of ground slide in under her. */
+export interface SkySpec {
+  /** Where she stands at the start: her place, and the ground under her. */
+  hero: Point;
+  hill: GroundSpec;
+  /** Clouds far away: their pictures, in turn, and how many. */
+  far: { keys: string[]; count: number };
+  /** The ducklings: how big. */
+  duck: { scale: number };
+}
+/** A piece of ground: its picture, and where its lower edge is when it's in view (stage y). */
+export interface GroundSpec {
+  key: string;
+  bottom: number;
+}
+
+/** How close we look: how big, and where the hero stands (her x, the ground under her). */
+export interface Look {
+  zoom: number;
+  x: number;
+  roofY: number;
+}
+
+interface HeroStepBase {
+  icon: string;
+  backdrop?: string;
+  music?: string;
+}
+
+/** SUIT UP: put the hero's things on, one at a time, then pick a cape color. */
+export interface SuitStepConfig extends HeroStepBase {
+  type: 'suit';
+  /** How close we look: the hero's roof, and where it is on the screen. */
+  view: Look;
+  /** `on` = where it goes, from the hero's hips (stage px at size 1). */
+  things: Array<{ gear: HeroGear; key: string; at: Point; on: Point; scale: number; voice: string; sfx: string }>;
+  /** The six little capes to choose from: their columns and rows. */
+  colors: { key: string; xs: number[]; ys: number[]; scale: number; voice: string };
+  doneHint: string;
+  voice: { intro: string; hint: string; done: string };
+}
+
+/** SWING: tap = over to the next roof. */
+export interface SwingStepConfig extends HeroStepBase {
+  type: 'swing';
+  swings: number;
+  /** What hangs along the way: stars (some only when the child holds), or teddies on balloons. */
+  along?: 'stars' | 'teddies';
+  voice: { intro: string; hint: string; done: string; wheee?: string; land?: string; boing?: string; high?: string; got?: string };
+}
+
+/** LIGHTS: one last swing to the tower at sunset, then tap the houses and their windows light up. */
+export interface LightsStepConfig extends HeroStepBase {
+  type: 'lights';
+  /** The whole town: how far away, and where the tower's roof is on the screen. */
+  view: Look;
+  /** The houses around the tower: the middle of their ground, and their size. */
+  houses: Array<{ key: string; x: number; y: number; scale: number }>;
+  lit: string;
+  /** Who pops up on each roof when its lights go on, in turn. */
+  guests: Array<{ key: string; scale: number }>;
+  swingHint: string;
+  voice: { intro: string; hint: string; on: string; done: string; friends: string };
+}
+
+/** PHONE: the hero phone rings and hops. Tap it: the news! Then the moles run by with what they took. */
+export interface PhoneStepConfig extends HeroStepBase {
+  type: 'phone';
+  phone: { base: string; ear: string; post: string; x: number; y: number };
+  voice: { intro: string; hint: string; news: string; moles: string };
+}
+
+/** CHASE: she skates by herself after the moles; tap = hop. Splashing through is fun too. */
+export interface ChaseStepConfig extends HeroStepBase {
+  type: 'chase';
+  /** What lies in the way, in this order; `soft` = it splashes, otherwise it tumbles. */
+  things: Array<{ key: string; soft: boolean }>;
+  speed: number;
+  /** How far apart (stage px). */
+  gap: number;
+  voice: { intro: string; hint: string; hop: string; splash: string; moles: string; done: string };
+}
+
+/** PEEKABOO: moles pop up out of the holes; tap one and she blows a bubble around it. */
+export interface PeekStepConfig extends HeroStepBase {
+  type: 'peek';
+  hole: { back: string; front: string };
+  holes: Point[];
+  bubble: string;
+  /** How long a mole stays up (ms). One that got away stays longer every time. */
+  stayMs: number;
+  sock: { key: string; scale: number };
+  voice: { intro: string; hint: string; catch: string; away: string; sock: string; done: string };
+}
+
+/** GIVE BACK: every friend thinks of what is missing; drag it over. */
+export interface GiveStepConfig extends HeroStepBase {
+  type: 'give';
+  thought: string;
+  /** Who is missing what (in the order of `lane.took`), and where they stand. */
+  friends: Array<{ key: string; x: number; scale: number }>;
+  things: Array<{ x: number; voice: string }>;
+  y: number;
+  voice: { intro: string; hint: string; thanks: string; other: string; done: string };
+}
+
+/** PARTY: the moles are sorry, and there's cake for everybody: tap whoever is hungry. */
+export interface PartyStepConfig extends HeroStepBase {
+  type: 'party';
+  table: { key: string; x: number; y: number };
+  slice: string;
+  /** Where the friends (behind the table), the moles and the hero stand. */
+  friends: Point[];
+  moles: Point[];
+  hero: Look;
+  voice: { intro: string; hint: string; yum: string; done: string };
+}
+
+/** LIFT OFF: hold the button and she goes down, let go and whoosh. A tap is enough. */
+export interface LiftOffStepConfig extends HeroStepBase {
+  type: 'liftoff';
+  button: { key: string; x: number; y: number };
+  /** Where she waits in the sky. */
+  up: Point;
+  voice: { intro: string; hint: string; hold: string; done: string };
+}
+
+/** FLY: she follows the finger; stars come in little rows, and clouds with faces. */
+export interface SkyFlyStepConfig extends HeroStepBase {
+  type: 'fly';
+  star: string;
+  stars: number;
+  clouds: string[];
+  voice: { intro: string; hint: string; star: string; cloud: string; done: string };
+}
+
+/** DUCKS: ducklings float down under umbrellas; fly close and they hop onto her. */
+export interface DucksStepConfig extends HeroStepBase {
+  type: 'ducks';
+  duck: string;
+  /** The last one, with her mask on. */
+  masked: string;
+  umbrellas: string[];
+  /** Where each one floats down (stage x). */
+  xs: number[];
+  /** How fast they sink (stage px a second). */
+  sink: number;
+  voice: { intro: string; hint: string; got: string; mask: string; done: string };
+}
+
+/** RAIN: push the cloud over the thirsty flowers, then tap: every tap rains, and a flower wakes up. */
+export interface RainStepConfig extends HeroStepBase {
+  type: 'rain';
+  garden: GroundSpec;
+  cloud: { key: string; from: Point; to: number };
+  drop: string;
+  sad: string;
+  flowers: Array<{ key: string; x: number; y: number }>;
+  rainbow: { key: string; x: number; y: number };
+  voice: { intro: string; hint: string; tap: string; tapHint: string; drops: string; done: string };
+}
+
+/** HOME: down to the pond, softly; the ducklings hop off to their mama. */
+export interface HomeStepConfig extends HeroStepBase {
+  type: 'home';
+  pond: GroundSpec;
+  land: Point;
+  mama: { key: string; x: number; y: number };
+  /** Where each duckling swims. */
+  spots: Point[];
+  friends: Array<{ key: string; x: number; y: number; scale: number }>;
+  voice: { intro: string; hint: string; hop: string; done: string };
+}
+
+/** LIFT: hold the button, and he lifts something very heavy over his head and carries it out of the puddle. */
+export interface LiftStepConfig extends HeroStepBase {
+  type: 'lift';
+  button: { key: string; x: number; y: number };
+  heavy: { key: string; y: number };
+  puddle: { key: string; scale: number };
+  /** How long it must be held, all in all (ms), and where he carries it. */
+  holdMs: number;
+  carryTo: number;
+  voice: { intro: string; hint: string; lift: string; done: string };
+}
+
+/** CLEAR THE ROAD: drag a thing and he carries it under the finger: the heavier, the slower. Let go, and he throws it aside. */
+export interface ClearStepConfig extends HeroStepBase {
+  type: 'clear';
+  /** `quick` = how fast it follows the finger (small = heavy); `to` = where it ends up beside the road. */
+  things: Array<{ key: string; x: number; y: number; scale: number; quick: number; to: Point; voice: string }>;
+  /** The last one, light as nothing. */
+  light: { key: string; x: number; y: number; scale: number; quick: number; to: Point; voice: string };
+  bus: { key: string; x: number; y: number; scale: number };
+  voice: { intro: string; hint: string; done: string };
+}
+
+/** THE DONUT: it rolls down the hill; every tap pushes it back up a bit. */
+export interface DonutStepConfig extends HeroStepBase {
+  type: 'donut';
+  donut: { key: string; scale: number; radius: number };
+  bakery: { key: string; x: number; y: number; scale: number; roof: number };
+  /** The hill's line, from left to right. */
+  hill: Point[];
+  from: number;
+  to: number;
+  pushes: number;
+  voice: { intro: string; hint: string; push: string; done: string };
+}
+
+/** THE BRIDGE: while the button is held he holds the bridge up, and the ducks waddle over. Let go, and they wait. */
+export interface BridgeStepConfig extends HeroStepBase {
+  type: 'bridge';
+  button: { key: string; x: number; y: number };
+  half: string;
+  /** Where each half starts, and how high the banks are (stage px). */
+  banks: { left: number; right: number; y: number };
+  /** Where he stands in the river. */
+  stand: Point;
+  duck: { key: string; scale: number };
+  ducks: number;
+  speed: number;
+  voice: { intro: string; hint: string; wait: string; done: string; count: string };
+}
+
+/** THE JAM JAR: he can't open it. A tiny duck can. Then there's toast for everybody. */
+export interface JamStepConfig extends HeroStepBase {
+  type: 'jam';
+  stump: { key: string; x: number; y: number };
+  jar: string;
+  lid: string;
+  toast: string;
+  duck: { key: string; scale: number };
+  hero: Point;
+  friends: Array<{ key: string; x: number; y: number; scale: number }>;
+  voice: { intro: string; hint: string; stuck: string; duck: string; pop: string; done: string };
+}
+
+export type HeroStepConfig =
+  | LiftStepConfig
+  | ClearStepConfig
+  | DonutStepConfig
+  | BridgeStepConfig
+  | JamStepConfig
+  | LiftOffStepConfig
+  | SkyFlyStepConfig
+  | DucksStepConfig
+  | RainStepConfig
+  | HomeStepConfig
+  | SuitStepConfig | SwingStepConfig | LightsStepConfig | PhoneStepConfig | ChaseStepConfig | PeekStepConfig | GiveStepConfig | PartyStepConfig;

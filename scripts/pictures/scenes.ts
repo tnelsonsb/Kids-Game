@@ -15,7 +15,8 @@ import { Bear3D, loadBearModels } from '../../src/core/three/Bear3D';
 import { lightUp, setTone, studioLight } from '../../src/core/three/light';
 import { type Pose, strikePose } from '../../src/core/three/Props';
 import { imageSize } from '../../src/manifests/images';
-import { ICONS, type Thing, type Tile, TILES } from './list';
+import { ACTS, CAPE, hero } from './heroes';
+import { FIGURES, ICONS, type Thing, type Tile, TILES } from './list';
 
 /** Takes the pictures of the menu tiles (list.ts): little 3D scenes in a thick frame, in the game's own light. */
 
@@ -181,6 +182,12 @@ async function thing(t: Thing): Promise<T.Object3D> {
   else if (t.animal) o = await animal(t.animal);
   else if (t.bear) o = await bear(t.bear, t.hat, t.joy);
   else if (t.snowman) o = await snowman();
+  else if (t.hero) {
+    const f = await hero(t.hero, { ...ACTS[t.act ?? 'cheer'], color: t.color ?? CAPE[t.hero] });
+    f.root.updateMatrixWorld(true);
+    if (t.act === 'hang') hangOn(f);
+    o = f.root;
+  }
   else {
     o = await model(t.key!);
     dress(o, t.color);
@@ -201,6 +208,14 @@ async function thing(t: Thing): Promise<T.Object3D> {
   turn.position.set((-(b.min.x + b.max.x) / 2) * k, (t.hang ? -(b.min.y + b.max.y) / 2 : -b.min.y) * k, 0);
   out.position.set(t.x, t.y, t.z ?? 0);
   return out;
+}
+/** Zip's rope: from his hand up to the ring, and down to the reel. */
+function hangOn(f: Awaited<ReturnType<typeof hero>>): void {
+  const hand = f.hips.localToWorld(f.hands[1].clone());
+  const look = new T.MeshPhysicalMaterial({ color: '#ff8a4c', roughness: 0.6 });
+  const line = (a: T.Vector3, b: T.Vector3, sag: number, r: number) => f.root.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([a, a.clone().lerp(b, 0.5).add(new T.Vector3(0, -sag, sag * 0.6)), b]), 30, r, 10), look));
+  line(hand, hand.clone().add(new T.Vector3(0.62, 0.95, 0)), 0, 0.075);
+  line(hand, f.hips.localToWorld(new T.Vector3(0.58, 0.28, 0.62)), 0.25, 0.05);
 }
 function sizeOf(o: T.Object3D): T.Box3 {
   const b = new T.Box3();
@@ -347,7 +362,31 @@ async function makeIcon(key: string): Promise<HTMLCanvasElement> {
   return out;
 }
 
+/** One figure on nothing, at the size of its picture. */
+async function makeFigure(key: string, scale: number): Promise<HTMLCanvasElement> {
+  const { renderer, light } = studio();
+  const scene = new T.Scene();
+  scene.environment = light;
+  const sun = lightUp(scene, 2048);
+  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2.6, near: 1, far: 24 });
+  scene.add(await thing(FIGURES[key]));
+  const { width, height } = imageSize(key);
+  const camera = new T.PerspectiveCamera(T.MathUtils.radToDeg(2 * Math.atan(height / 200 / 26)), width / height, 1, 60);
+  camera.position.z = 26;
+  const [w, h] = [Math.round(width * scale), Math.round(height * scale)];
+  renderer.setSize(w * 2, h * 2, false);
+  renderer.render(scene, camera);
+  const out = document.createElement('canvas');
+  [out.width, out.height] = [w, h];
+  const c = out.getContext('2d')!;
+  c.imageSmoothingQuality = 'high';
+  c.drawImage(renderer.domElement, 0, 0, w, h);
+  sun.dispose();
+  return out;
+}
+
 export async function makeScene(key: string, scale: number): Promise<HTMLCanvasElement> {
+  if (FIGURES[key]) return makeFigure(key, scale);
   if (ICONS[key]) return makeIcon(key);
   if (!TILES[key]) return makePlace(key, scale);
   const tile = TILES[key];

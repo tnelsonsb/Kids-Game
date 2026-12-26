@@ -30,11 +30,12 @@ def longest_gap(level: np.ndarray) -> float:
     return best / 50
 
 
-def check(lines: list[dict], made: dict, out_dir: str, engine, tidy, user_exts, page: str) -> int:
+def check(lines: list[dict], made: dict, out_dir: str, engines, tidy, user_exts, page: str) -> int:
     missing, facts = [], {}
     own = 0
     for l in lines:
         lid = l['id']
+        engine = engines[l['say'][0]]
         mp3 = os.path.join(out_dir, f'{lid}.mp3')
         if any(os.path.exists(os.path.join(out_dir, lid + e)) for e in user_exts) or (lid not in made and os.path.exists(mp3)):
             own += 1
@@ -42,29 +43,33 @@ def check(lines: list[dict], made: dict, out_dir: str, engine, tidy, user_exts, 
         if made.get(lid) != l['key'] or not os.path.exists(mp3) or not os.path.exists(engine.cached(l['spoken'])):
             missing.append(lid)
             continue
-        if l['spoken'] in facts:
-            facts[l['spoken']]['ids'].append(lid)
+        if l['say'] in facts:
+            facts[l['say']]['ids'].append(lid)
             continue
         raw, rate = engine.record(l['spoken'], False)
         sound = tidy(raw, rate)
         level = loudness(raw, rate)
         text = l['text']
-        facts[l['spoken']] = {
-            'ids': [lid], 'text': text, 'tags': l.get('tags'), 'peak': float(np.abs(raw).max()),
+        facts[l['say']] = {
+            'ids': [lid], 'voice': l['say'][0], 'text': text, 'tags': l.get('tags'), 'peak': float(np.abs(raw).max()),
             'seconds': len(sound) / rate, 'gap': longest_gap(loudness(sound, rate)[4:-4]) if level.max() > 0 else 0,
             'cut': bool(level[-1] > level.max() * 0.35), 'mp3': os.path.getsize(mp3) / 8000,
             'letters': len(re.findall(r'\w', text)), 'stops': len(re.findall(r'\.\.\.|[.!?,]+', text)),
         }
 
-    # What is a normal length? Learned from the clips themselves (twice: the second time without the odd ones).
+    # What is a normal length? Each narrator has their own pace. Learned from the clips themselves (twice: the second time without the odd ones).
     rows = list(facts.values())
     x = np.array([[1, f['letters'], f['stops']] for f in rows], dtype=float)
     y = np.array([f['seconds'] for f in rows])
-    keep = np.ones(len(rows), dtype=bool)
-    for _ in range(2):
-        fit = np.linalg.lstsq(x[keep], y[keep], rcond=None)[0]
-        ratio = y / np.maximum(0.4, x @ fit)
-        keep = (ratio < SLOW) & (ratio > FAST)
+    voices = np.array([f['voice'] for f in rows])
+    ratio = np.ones(len(rows))
+    for v in set(voices):
+        mine = voices == v
+        keep = mine
+        for _ in range(2):
+            fit = np.linalg.lstsq(x[keep], y[keep], rcond=None)[0]
+            ratio[mine] = y[mine] / np.maximum(0.4, x[mine] @ fit)
+            keep = mine & (ratio < SLOW) & (ratio > FAST)
 
     flagged = []
     for f, r in zip(rows, ratio):

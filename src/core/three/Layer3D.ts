@@ -2,6 +2,8 @@ import Phaser from 'phaser';
 import * as T from 'three';
 import { imageSize } from '../../manifests/images';
 import { DESIGN, RENDER_SCALE } from '../layout';
+import type { Hero, HeroOptions, PlayableHero } from '../hero/Hero';
+import { Hero3D, heroReady, loadHero, rehearsalHero } from '../hero/Hero3D';
 import type { Bear, BearOptions } from '../ui/Bear';
 import { Bear3D, loadBearModels, rehearsalBears } from './Bear3D';
 import { Cards } from './cards';
@@ -150,18 +152,32 @@ export class Layer3D implements ThreeLayer {
     const practice = [rehearsalTrails(), rehearsalLiquid()];
     root.add(...practice);
     this.painter.rehearse();
+    await this.practise(root);
+    // (These were made just for this: throw them away, or every game would leave some behind.)
+    for (const p of practice) p.traverse((o) => o instanceof T.Mesh && o.geometry.dispose());
+  }
+
+  async prepareHero(name: PlayableHero): Promise<void> {
+    if (!(await loadHero(name))) return;
+    await this.practise(rehearsalHero(name));
+  }
+
+  makeHero(scene: Phaser.Scene, x: number, y: number, name: PlayableHero, options: HeroOptions): Hero | undefined {
+    return heroReady(name) ? new Hero3D(scene, x, y, name, options) : undefined;
+  }
+
+  releaseGame(): void {
+    this.props.keep([]);
+  }
+
+  /** Draw these once, unseen. */
+  private async practise(root: T.Object3D): Promise<void> {
     root.position.set(0, 0, -FOCUS);
     this.scene3.add(root);
     await this.renderer.compileAsync(this.scene3, this.camera);
     this.renderer.shadowMap.needsUpdate = true;
     this.renderer.render(this.scene3, this.camera);
     root.removeFromParent();
-    // (These were made just for this: throw them away, or every game would leave some behind.)
-    for (const p of practice) p.traverse((o) => o instanceof T.Mesh && o.geometry.dispose());
-  }
-
-  releaseGame(): void {
-    this.props.keep([]);
   }
 
   /** Take the pictures of the models that only ever show one side. */

@@ -1,0 +1,34 @@
+/**
+ * MAKES scripts/pictures/hero.glb: the Whoosh Squad (Zip, Scoot, Kite, Tug) and a Giggle Gang mole. Drawings
+ * to look at (Docs/HERO_PLAN.md), so that file stays out of src/. squad.glb there = the hub's rooftops (only its
+ * finished picture is in the game). And for the game: src/assets/models/hero-<name>.glb (each hero whose game is built), swing.glb (Zip's rooftop swing)
+ * gang.glb (Scoot and the Giggle Gang)
+ * sky.glb (Kite's sky rescue) and strong.glb (Tug's super strong day).
+ * `node scripts/make-hero-models.ts sky` = only sky.glb (quicker while trying things out).
+ *   node scripts/make-hero-models.ts && npm run make-pictures -- hero.      -> art/hero/*.png
+ */
+import type { Group } from 'three';
+import { giggle } from './models/giggle.ts';
+import { forGame, heroes } from './models/heroes.ts';
+import { gang } from './models/gang.ts';
+import { sky } from './models/skyrescue.ts';
+import { strong } from './models/strong.ts';
+import { squad, swing } from './models/swing.ts';
+import { save } from './models/tools.ts';
+
+const only = process.argv.slice(2);
+const make = async (name: string, models: () => Group[], folder?: string) => { if (!only.length || only.includes(name)) await save(name, models(), folder); };
+const all = !only.length || only.includes('hero') ? [...heroes(), ...giggle()] : [];
+const heavy = (g: Group) => { let n = 0; g.traverse((o) => { const m = o as unknown as { geometry?: { index: { count: number } } }; if (m.geometry) n += m.geometry.index.count / 3; }); return n; };
+if (all.length) for (const who of ['zip', 'scoot', 'kite', 'tug', 'mole']) {
+  const mine = all.filter((g) => g.name.startsWith(`hero.${who}-`) && !g.name.endsWith('-fly') && !g.name.startsWith('hero.zip-a'));
+  // (Arms, legs and wings are there twice.)
+  console.log(who, Math.round(mine.reduce((n, g) => n + heavy(g) * (/arm|thigh|shin|wing|eye/.test(g.name) ? 2 : 1), 0)), 'triangles');
+}
+if (all.length) await save('hero', all, 'scripts/pictures');
+for (const name of ['zip', 'scoot', 'kite', 'tug'] as const) await make(`hero-${name}`, () => forGame(name));
+await make('squad', squad, 'scripts/pictures');
+await make('swing', swing);
+await make('gang', gang);
+await make('sky', sky);
+await make('strong', strong);

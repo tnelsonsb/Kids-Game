@@ -1,0 +1,92 @@
+import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
+import type { GameStep, GameStepContext } from '../scenes/GameStep';
+import { Ground } from './Ground';
+import { Lane } from './Lane';
+import { Rooftops } from './Rooftops';
+import { Sky } from './Sky';
+import { BridgeStep } from './steps/BridgeStep';
+import { ChaseStep } from './steps/ChaseStep';
+import { ClearStep } from './steps/ClearStep';
+import { DonutStep } from './steps/DonutStep';
+import { DucksStep } from './steps/DucksStep';
+import { FlyStep } from './steps/FlyStep';
+import { GiveStep } from './steps/GiveStep';
+import { HomeStep } from './steps/HomeStep';
+import { JamStep } from './steps/JamStep';
+import { LiftOffStep } from './steps/LiftOffStep';
+import { LiftStep } from './steps/LiftStep';
+import { RainStep } from './steps/RainStep';
+import type { HeroContext, Place } from './steps/HeroStep';
+import { LightsStep } from './steps/LightsStep';
+import { PartyStep } from './steps/PartyStep';
+import { PeekStep } from './steps/PeekStep';
+import { PhoneStep } from './steps/PhoneStep';
+import { SuitStep } from './steps/SuitStep';
+import { SwingStep } from './steps/SwingStep';
+import type { HeroRecipe, HeroStepConfig } from './types';
+
+/** The hero step library: a game's steps name one of these by `type`. */
+const STEP_TYPES: { [T in HeroStepConfig['type']]: (ctx: HeroContext, cfg: Extract<HeroStepConfig, { type: T }>) => GameStep<HeroContext> } = {
+  suit: (ctx, cfg) => new SuitStep(ctx, cfg),
+  swing: (ctx, cfg) => new SwingStep(ctx, cfg),
+  lights: (ctx, cfg) => new LightsStep(ctx, cfg),
+  phone: (ctx, cfg) => new PhoneStep(ctx, cfg),
+  chase: (ctx, cfg) => new ChaseStep(ctx, cfg),
+  peek: (ctx, cfg) => new PeekStep(ctx, cfg),
+  give: (ctx, cfg) => new GiveStep(ctx, cfg),
+  party: (ctx, cfg) => new PartyStep(ctx, cfg),
+  liftoff: (ctx, cfg) => new LiftOffStep(ctx, cfg),
+  fly: (ctx, cfg) => new FlyStep(ctx, cfg),
+  ducks: (ctx, cfg) => new DucksStep(ctx, cfg),
+  rain: (ctx, cfg) => new RainStep(ctx, cfg),
+  home: (ctx, cfg) => new HomeStep(ctx, cfg),
+  lift: (ctx, cfg) => new LiftStep(ctx, cfg),
+  clear: (ctx, cfg) => new ClearStep(ctx, cfg),
+  donut: (ctx, cfg) => new DonutStep(ctx, cfg),
+  bridge: (ctx, cfg) => new BridgeStep(ctx, cfg),
+  jam: (ctx, cfg) => new JamStep(ctx, cfg),
+};
+
+/**
+ * THE WHOOSH SQUAD ENGINE: plays any HeroRecipe. The shared ActivityScene does the tracker, hints, hold-to-quit
+ * and the sticker; this adds the hero and the place, and runs the recipe's steps. (No Bear in this world.)
+ *
+ * A game is just: `class RooftopSwingScene extends HeroScene { constructor() { super(ROOFTOP_SWING) } }`
+ */
+export abstract class HeroScene extends ActivityScene<HeroContext> {
+  private roofs?: Rooftops;
+  private lane?: Lane;
+  private sky?: Sky;
+  private ground?: Ground;
+
+  constructor(protected recipe: HeroRecipe) {
+    super(recipe);
+  }
+
+  protected buildWorld(): void {
+    this.roofs = this.recipe.roofs && new Rooftops(this, this.recipe);
+    this.lane = this.recipe.lane && new Lane(this, this.recipe);
+    this.sky = this.recipe.sky && new Sky(this, this.recipe);
+    this.ground = this.recipe.ground && new Ground(this, this.recipe);
+    const place: Place = (this.roofs ?? this.lane ?? this.sky ?? this.ground)!;
+    // (Close by from the first moment, if the game starts with dressing up.)
+    const first = this.recipe.steps[0];
+    if (first.type !== 'suit') return;
+    place.look(first.view, 0);
+    for (const t of first.things) place.hero.wear(t.gear, false);
+  }
+
+  protected steps(): StepInfo[] {
+    let backdrop: string | undefined;
+    return this.recipe.steps.map((s) => {
+      backdrop = s.backdrop ?? backdrop;
+      return { icon: s.icon, backdrop, music: s.music };
+    });
+  }
+
+  protected makeStep(i: number, base: GameStepContext): GameStep<HeroContext> {
+    const cfg = this.recipe.steps[i];
+    const make = STEP_TYPES[cfg.type] as (ctx: HeroContext, cfg: HeroStepConfig) => GameStep<HeroContext>;
+    return make({ ...base, recipe: this.recipe, roofs: this.roofs, lane: this.lane, sky: this.sky, ground: this.ground }, cfg);
+  }
+}

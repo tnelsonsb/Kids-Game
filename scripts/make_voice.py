@@ -29,6 +29,10 @@ import numpy as np
 # ElevenLabs settings. (Eleven v4 has only these two dials: no speed, no style.)
 ELEVEN_API = 'https://api.elevenlabs.io/v1'
 ELEVEN_VOICE = 'r1KmysJdVYZjJCm4mL3b'
+# Worlds with a narrator of their own: every line whose id starts like this is said by that voice.
+ELEVEN_WORLD_VOICES = {
+    'lE5ZJB6jGeeuvSNxOvs2': ('world.hero', 'hero.', 'swing.', 'giggle.', 'sky.', 'strong.'),  # the Whoosh Squad
+}
 ELEVEN_MODEL = 'eleven_v4'
 ELEVEN_SETTINGS = {'stability': 0.5, 'similarity_boost': 0.75}
 ELEVEN_RATE = 24000        # sound quality asked for (same as Kokoro's)
@@ -64,6 +68,7 @@ SAMPLE_IDS = [
     'chef.giggle',                                                    # giggle
     'bear.surprise.hiccups',                                          # hiccups
     'pizza.serve.yum', 'farm.say.cow', 'tree.star.done',              # thanks, animal, wonder
+    'hero.hello', 'swing.go.hint', 'giggle.again', 'hero.count.3',    # the Whoosh Squad's own narrator
 ]
 
 USER_EXTS = ('.m4a', '.wav', '.aac')  # files a parent recorded: never touched
@@ -84,11 +89,17 @@ def read_key() -> str:
     raise StopRun('There is no key in .env (the line ELEVENLABS_API_KEY=...).')
 
 
+def eleven_voice(lid: str) -> str:
+    """Who says this line: its world's own narrator, or else the game's voice."""
+    return next((v for v, starts in ELEVEN_WORLD_VOICES.items() if lid.startswith(starts)), ELEVEN_VOICE)
+
+
 class ElevenLabsEngine:
-    def __init__(self, toolbox: str):
+    def __init__(self, toolbox: str, voice: str = ELEVEN_VOICE):
+        self.voice = voice
         self.cache = os.path.join(toolbox, 'elevenlabs-cache')
         dials = ','.join(f'{k}={v}' for k, v in sorted(ELEVEN_SETTINGS.items()))
-        self.settings = f'elevenlabs|{ELEVEN_VOICE}|{ELEVEN_MODEL}|{dials}|{ELEVEN_RATE}'
+        self.settings = f'elevenlabs|{voice}|{ELEVEN_MODEL}|{dials}|{ELEVEN_RATE}'
         self.credits = 0.0  # what this run really cost, as reported by ElevenLabs
 
     def cached(self, spoken: str) -> str:
@@ -112,7 +123,7 @@ class ElevenLabsEngine:
         return np.frombuffer(data, dtype=np.int16).astype(np.float32) / 32768, ELEVEN_RATE
 
     def ask(self, spoken: str) -> bytes:
-        url = f'{ELEVEN_API}/text-to-speech/{ELEVEN_VOICE}?output_format=pcm_{ELEVEN_RATE}'
+        url = f'{ELEVEN_API}/text-to-speech/{self.voice}?output_format=pcm_{ELEVEN_RATE}'
         body = json.dumps({'text': spoken, 'model_id': ELEVEN_MODEL, 'language_code': 'en', 'voice_settings': ELEVEN_SETTINGS}).encode()
         for attempt in range(ELEVEN_TRIES):
             wait = min(60, 2 ** (attempt + 1))
@@ -130,7 +141,7 @@ class ElevenLabsEngine:
                     raise StopRun('Your ElevenLabs credits have run out. Add more, then run the same command again.') from None
                 if e.code == 401:
                     raise StopRun(f'ElevenLabs did not accept the key in .env ({why}).') from None
-                if e.code != 429 and e.code < 500:
+                if e.code not in (409, 429) and e.code < 500:  # 409 = a voice used for the first time is still being set up
                     raise StopRun(f'ElevenLabs said no to "{spoken}": {e.code} {why}') from None
                 try:
                     wait = max(wait, min(120, int(e.headers.get('retry-after') or 0)))
@@ -222,14 +233,14 @@ def save_json(data: dict, path: str) -> None:
     os.replace(path + '.part', path)
 
 
-def recordings(engine, words: list[str], again: bool):
-    """Records each different text once. Yields (words, sound, rate) as they get ready."""
-    if not isinstance(engine, ElevenLabsEngine):
-        for spoken in words:
-            yield spoken, *engine.say(spoken)
+def recordings(engines: dict, words: list[tuple[str, str]], again: bool):
+    """Records each different (voice, text) once. Yields it with its sound and rate as they get ready."""
+    if not isinstance(next(iter(engines.values())), ElevenLabsEngine):
+        for say in words:
+            yield say, *engines[say[0]].say(say[1])
         return
     with ThreadPoolExecutor(ELEVEN_AT_ONCE) as pool:
-        jobs = {pool.submit(engine.record, spoken, again): spoken for spoken in words}
+        jobs = {pool.submit(engines[say[0]].record, say[1], again): say for say in words}
         stop = None
         try:
             for job in as_completed(jobs):
@@ -272,23 +283,23 @@ def main() -> None:
         raise StopRun(f'No voice line is called: {", ".join(unknown)}')
 
     if a.engine == 'elevenlabs':
-        engine = ElevenLabsEngine(a.toolbox)
+        engines = {v: ElevenLabsEngine(a.toolbox, v) for v in (ELEVEN_VOICE, *ELEVEN_WORLD_VOICES)}
     else:
-        engine = (KokoroEngine if a.engine == 'kokoro' else PiperEngine)(a.voice, os.path.join(a.toolbox, 'voices'))
-    settings = f'{engine.settings}|{TARGET_RMS_DB}|{MP3_KBPS}'
+        engines = {a.voice: (KokoroEngine if a.engine == 'kokoro' else PiperEngine)(a.voice, os.path.join(a.toolbox, 'voices'))}
     # Only ElevenLabs understands delivery tags; the other voices would read them aloud.
     for l in lines:
         l['spoken'] = f"{l['tags']} {l['text']}" if l.get('tags') and a.engine == 'elevenlabs' else l['text']
+        l['say'] = (eleven_voice(l['id']) if a.engine == 'elevenlabs' else a.voice, l['spoken'])
+        settings = f"{engines[l['say'][0]].settings}|{TARGET_RMS_DB}|{MP3_KBPS}"
+        l['key'] = hashlib.sha1(f"{l['spoken']}|{settings}".encode()).hexdigest()[:12]
 
     if a.check:
         if a.engine != 'elevenlabs':
             raise StopRun('--check only knows the ElevenLabs clips.')
         from check_voice import check
-        for l in lines:
-            l['key'] = hashlib.sha1(f"{l['spoken']}|{settings}".encode()).hexdigest()[:12]
         with open(os.path.join(a.out, MANIFEST), encoding='utf8') as f:
             made = json.load(f)
-        sys.exit(check(lines, made, a.out, engine, tidy, USER_EXTS, os.path.join(a.toolbox, 'samples', 'relisten.html')))
+        sys.exit(check(lines, made, a.out, engines, tidy, USER_EXTS, os.path.join(a.toolbox, 'samples', 'relisten.html')))
 
     out_dir = a.out
     if a.sample:
@@ -296,17 +307,17 @@ def main() -> None:
         lines = [l for l in lines if l['id'] in SAMPLE_IDS]
     if a.only:
         # Lines with exactly the same words share one recording, so they are redone together.
-        words = {l['spoken'] for l in lines if l['id'] in a.only}
-        lines = [l for l in lines if l['spoken'] in words]
+        words = {l['say'] for l in lines if l['id'] in a.only}
+        lines = [l for l in lines if l['say'] in words]
     again = a.force or bool(a.only)
 
     manifest_path = os.path.join(out_dir, MANIFEST)
     made = {} if a.sample or not os.path.exists(manifest_path) else json.load(open(manifest_path, encoding='utf8'))
 
-    todo: dict[str, list[dict]] = {}  # words -> the lines that say them
+    todo: dict[tuple[str, str], list[dict]] = {}  # (voice, words) -> the lines that say them
     skipped = kept_user = 0
     for line in lines:
-        lid, spoken = line['id'], line['spoken']
+        lid = line['id']
         mp3_path = os.path.join(out_dir, f'{lid}.mp3')
         if any(os.path.exists(os.path.join(out_dir, lid + ext)) for ext in USER_EXTS):
             # The parent recorded this one. Remove our generated copy so theirs is used.
@@ -319,19 +330,18 @@ def main() -> None:
         if not a.sample and lid not in made and os.path.exists(mp3_path):
             kept_user += 1  # an MP3 this script didn't make: also the parent's own
             continue
-        line['key'] = hashlib.sha1(f'{spoken}|{settings}'.encode()).hexdigest()[:12]
         if not again and made.get(lid) == line['key'] and os.path.exists(mp3_path):
             skipped += 1
             continue
-        todo.setdefault(spoken, []).append(line)
+        todo.setdefault(line['say'], []).append(line)
 
     if a.dry_run:
         clips = sum(len(v) for v in todo.values())
         print(f'Dry run, nothing made. Voice "{a.voice}": {clips} clips to make, {skipped} unchanged, {kept_user} your own recordings.')
         print(f'  Different recordings needed: {len(todo)} (lines with the same words share one)')
         if a.engine == 'elevenlabs':
-            pay = [w for w in todo if again or not os.path.exists(engine.cached(w))]
-            letters = sum(len(w) for w in pay)
+            pay = [w for w in todo if again or not os.path.exists(engines[w[0]].cached(w[1]))]
+            letters = sum(len(w[1]) for w in pay)
             print(f'  Already paid for and kept: {len(todo) - len(pay)}')
             print(f'  To buy: {len(pay)} recordings, {letters} letters = about {letters} credits')
             print(f'  (counting 1 credit per letter; the 15 samples really cost less than half that; about ${letters / 1000 * ELEVEN_USD_PER_1000:.2f} at the list price)')
@@ -340,9 +350,9 @@ def main() -> None:
     os.makedirs(out_dir, exist_ok=True)
     created = 0
     try:
-        for spoken, audio, rate in recordings(engine, list(todo), again):
+        for say, audio, rate in recordings(engines, list(todo), again):
             sound = tidy(audio, rate)
-            for line in todo[spoken]:
+            for line in todo[say]:
                 lid = line['id']
                 if not a.sample and lid not in made:
                     made[lid] = ''  # ours from the start, even if we're stopped right here
@@ -352,7 +362,7 @@ def main() -> None:
                 if not a.sample:
                     save_json(made, manifest_path)
                 created += 1
-                print(f'  made {lid}.mp3  "{spoken}"', flush=True)
+                print(f'  made {lid}.mp3  "{say[1]}"', flush=True)
 
         # Forget lines that no longer exist.
         if not a.sample:
@@ -365,7 +375,7 @@ def main() -> None:
     finally:
         print(f'Done: {created} made, {skipped} unchanged, {kept_user} kept as your own recordings.')
         if a.engine == 'elevenlabs':
-            print(f'ElevenLabs credits used: {engine.credits:.0f}')
+            print(f'ElevenLabs credits used: {sum(e.credits for e in engines.values()):.0f}')
 
 
 if __name__ == '__main__':

@@ -1033,6 +1033,174 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 101,
     "height": 67
   },
+  "gang.ball": {
+    "width": 150,
+    "height": 150
+  },
+  "gang.bg-street": {
+    "width": 2000,
+    "height": 1400
+  },
+  "gang.bubble": {
+    "width": 400,
+    "height": 400
+  },
+  "gang.cake": {
+    "width": 260,
+    "height": 240
+  },
+  "gang.cape": {
+    "width": 220,
+    "height": 250
+  },
+  "gang.cone": {
+    "width": 130,
+    "height": 150
+  },
+  "gang.helmet": {
+    "width": 270,
+    "height": 200
+  },
+  "gang.hole-front": {
+    "width": 330,
+    "height": 130
+  },
+  "gang.hole": {
+    "width": 330,
+    "height": 130
+  },
+  "gang.lamp": {
+    "width": 130,
+    "height": 480
+  },
+  "gang.mole-arm": {
+    "width": 80,
+    "height": 140
+  },
+  "gang.mole-body": {
+    "width": 240,
+    "height": 220
+  },
+  "gang.mole-head-1": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.mole-head-2": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.mole-head-3": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.mole-laugh-1": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.mole-laugh-2": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.mole-laugh-3": {
+    "width": 340,
+    "height": 300
+  },
+  "gang.phone-ear": {
+    "width": 240,
+    "height": 90
+  },
+  "gang.phone": {
+    "width": 240,
+    "height": 200
+  },
+  "gang.post": {
+    "width": 220,
+    "height": 260
+  },
+  "gang.puddle": {
+    "width": 260,
+    "height": 80
+  },
+  "gang.scoot": {
+    "width": 300,
+    "height": 520
+  },
+  "gang.shop-1": {
+    "width": 520,
+    "height": 620
+  },
+  "gang.shop-2": {
+    "width": 520,
+    "height": 620
+  },
+  "gang.shop-3": {
+    "width": 520,
+    "height": 620
+  },
+  "gang.slice": {
+    "width": 110,
+    "height": 140
+  },
+  "gang.sock": {
+    "width": 120,
+    "height": 150
+  },
+  "gang.step-chase": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.step-give": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.step-party": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.step-peek": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.step-phone": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.step-suit": {
+    "width": 120,
+    "height": 120
+  },
+  "gang.sticker-cake": {
+    "width": 240,
+    "height": 240
+  },
+  "gang.sticker-mole": {
+    "width": 240,
+    "height": 240
+  },
+  "gang.sticker-scoot": {
+    "width": 240,
+    "height": 240
+  },
+  "gang.sticker-sock": {
+    "width": 240,
+    "height": 240
+  },
+  "gang.table": {
+    "width": 760,
+    "height": 260
+  },
+  "gang.thought": {
+    "width": 250,
+    "height": 240
+  },
+  "gang.tree": {
+    "width": 280,
+    "height": 460
+  },
+  "gang.wand": {
+    "width": 110,
+    "height": 200
+  },
   "garage.acc-bolt": {
     "width": 120,
     "height": 120
@@ -2677,6 +2845,154 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 200,
     "height": 200
   },
+  "sky.bg-sky": {
+    "width": 2000,
+    "height": 1400
+  },
+  "sky.button": {
+    "width": 300,
+    "height": 300
+  },
+  "sky.cloud-1": {
+    "width": 440,
+    "height": 260
+  },
+  "sky.cloud-2": {
+    "width": 340,
+    "height": 200
+  },
+  "sky.cloud-3": {
+    "width": 300,
+    "height": 150
+  },
+  "sky.cloud-rain": {
+    "width": 560,
+    "height": 340
+  },
+  "sky.drop": {
+    "width": 40,
+    "height": 58
+  },
+  "sky.duck-mask": {
+    "width": 130,
+    "height": 150
+  },
+  "sky.duck": {
+    "width": 130,
+    "height": 150
+  },
+  "sky.flower-1": {
+    "width": 150,
+    "height": 260
+  },
+  "sky.flower-2": {
+    "width": 150,
+    "height": 260
+  },
+  "sky.flower-3": {
+    "width": 150,
+    "height": 260
+  },
+  "sky.flower-sad": {
+    "width": 150,
+    "height": 260
+  },
+  "sky.garden": {
+    "width": 2720,
+    "height": 420
+  },
+  "sky.hill": {
+    "width": 2720,
+    "height": 560
+  },
+  "sky.kite": {
+    "width": 300,
+    "height": 520
+  },
+  "sky.mama": {
+    "width": 260,
+    "height": 240
+  },
+  "sky.mask": {
+    "width": 230,
+    "height": 130
+  },
+  "sky.pond": {
+    "width": 2720,
+    "height": 520
+  },
+  "sky.rainbow": {
+    "width": 1200,
+    "height": 620
+  },
+  "sky.ribbon": {
+    "width": 150,
+    "height": 230
+  },
+  "sky.star": {
+    "width": 110,
+    "height": 110
+  },
+  "sky.step-ducks": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.step-fly": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.step-home": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.step-rain": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.step-suit": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.step-takeoff": {
+    "width": 120,
+    "height": 120
+  },
+  "sky.sticker-cloud": {
+    "width": 240,
+    "height": 240
+  },
+  "sky.sticker-duck": {
+    "width": 240,
+    "height": 240
+  },
+  "sky.sticker-kite": {
+    "width": 240,
+    "height": 240
+  },
+  "sky.sticker-rainbow": {
+    "width": 240,
+    "height": 240
+  },
+  "sky.umbrella-1": {
+    "width": 190,
+    "height": 230
+  },
+  "sky.umbrella-2": {
+    "width": 190,
+    "height": 230
+  },
+  "sky.umbrella-3": {
+    "width": 190,
+    "height": 230
+  },
+  "sky.umbrella-4": {
+    "width": 190,
+    "height": 230
+  },
+  "sky.wings": {
+    "width": 300,
+    "height": 200
+  },
   "sledding.bg-hill": {
     "width": 2000,
     "height": 1400
@@ -2937,6 +3253,26 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 150,
     "height": 128
   },
+  "squad.bg-city": {
+    "width": 2000,
+    "height": 1400
+  },
+  "squad.friend-kite": {
+    "width": 300,
+    "height": 340
+  },
+  "squad.friend-scoot": {
+    "width": 300,
+    "height": 340
+  },
+  "squad.friend-tug": {
+    "width": 300,
+    "height": 340
+  },
+  "squad.friend-zip": {
+    "width": 300,
+    "height": 340
+  },
   "stickers.sticker-bear": {
     "width": 240,
     "height": 240
@@ -2960,6 +3296,118 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "stickers.sticker-pizza": {
     "width": 240,
     "height": 240
+  },
+  "strong.bakery": {
+    "width": 480,
+    "height": 440
+  },
+  "strong.bg-hill": {
+    "width": 2000,
+    "height": 1400
+  },
+  "strong.bg-river": {
+    "width": 2000,
+    "height": 1400
+  },
+  "strong.boots": {
+    "width": 280,
+    "height": 160
+  },
+  "strong.bridge": {
+    "width": 540,
+    "height": 150
+  },
+  "strong.bus": {
+    "width": 640,
+    "height": 330
+  },
+  "strong.cape": {
+    "width": 220,
+    "height": 250
+  },
+  "strong.donut": {
+    "width": 320,
+    "height": 320
+  },
+  "strong.feather": {
+    "width": 170,
+    "height": 110
+  },
+  "strong.jar": {
+    "width": 200,
+    "height": 230
+  },
+  "strong.lid": {
+    "width": 180,
+    "height": 70
+  },
+  "strong.log": {
+    "width": 480,
+    "height": 220
+  },
+  "strong.mitts": {
+    "width": 280,
+    "height": 160
+  },
+  "strong.pumpkin": {
+    "width": 300,
+    "height": 260
+  },
+  "strong.rock": {
+    "width": 250,
+    "height": 210
+  },
+  "strong.step-bridge": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.step-bus": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.step-donut": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.step-jam": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.step-road": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.step-suit": {
+    "width": 120,
+    "height": 120
+  },
+  "strong.sticker-bus": {
+    "width": 240,
+    "height": 240
+  },
+  "strong.sticker-donut": {
+    "width": 240,
+    "height": 240
+  },
+  "strong.sticker-jam": {
+    "width": 240,
+    "height": 240
+  },
+  "strong.sticker-tug": {
+    "width": 240,
+    "height": 240
+  },
+  "strong.stump": {
+    "width": 360,
+    "height": 170
+  },
+  "strong.toast": {
+    "width": 150,
+    "height": 140
+  },
+  "strong.tug": {
+    "width": 340,
+    "height": 680
   },
   "studio.beret": {
     "width": 220,
@@ -3016,6 +3464,118 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "studio.tool-stamp-star": {
     "width": 140,
     "height": 140
+  },
+  "swing.awning": {
+    "width": 230,
+    "height": 120
+  },
+  "swing.balloon": {
+    "width": 120,
+    "height": 230
+  },
+  "swing.bg-day": {
+    "width": 2000,
+    "height": 1400
+  },
+  "swing.bg-sunset": {
+    "width": 2000,
+    "height": 1400
+  },
+  "swing.cape": {
+    "width": 220,
+    "height": 250
+  },
+  "swing.far": {
+    "width": 1400,
+    "height": 560
+  },
+  "swing.goggles": {
+    "width": 220,
+    "height": 140
+  },
+  "swing.hook": {
+    "width": 130,
+    "height": 480
+  },
+  "swing.house-1": {
+    "width": 420,
+    "height": 760
+  },
+  "swing.house-2": {
+    "width": 420,
+    "height": 760
+  },
+  "swing.house-3": {
+    "width": 420,
+    "height": 760
+  },
+  "swing.house-4": {
+    "width": 420,
+    "height": 760
+  },
+  "swing.house-lit": {
+    "width": 420,
+    "height": 760
+  },
+  "swing.reel": {
+    "width": 170,
+    "height": 180
+  },
+  "swing.star": {
+    "width": 110,
+    "height": 110
+  },
+  "swing.step-lights": {
+    "width": 120,
+    "height": 120
+  },
+  "swing.step-star": {
+    "width": 120,
+    "height": 120
+  },
+  "swing.step-suit": {
+    "width": 120,
+    "height": 120
+  },
+  "swing.step-swing": {
+    "width": 120,
+    "height": 120
+  },
+  "swing.step-teddy": {
+    "width": 120,
+    "height": 120
+  },
+  "swing.sticker-star": {
+    "width": 240,
+    "height": 240
+  },
+  "swing.sticker-teddy": {
+    "width": 240,
+    "height": 240
+  },
+  "swing.sticker-tower": {
+    "width": 240,
+    "height": 240
+  },
+  "swing.sticker-zip": {
+    "width": 240,
+    "height": 240
+  },
+  "swing.teddy": {
+    "width": 150,
+    "height": 170
+  },
+  "swing.tower-lit": {
+    "width": 480,
+    "height": 1060
+  },
+  "swing.tower": {
+    "width": 480,
+    "height": 1060
+  },
+  "swing.zip": {
+    "width": 300,
+    "height": 520
   },
   "test.bowl": {
     "width": 420,
@@ -3437,6 +3997,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-giggle-gang": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-lights": {
     "width": 340,
     "height": 340
@@ -3481,11 +4045,19 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 340,
     "height": 340
   },
+  "ui.tile-rooftop-swing": {
+    "width": 340,
+    "height": 340
+  },
   "ui.tile-sandwich": {
     "width": 340,
     "height": 340
   },
   "ui.tile-scratch": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-sky-rescue": {
     "width": 340,
     "height": 340
   },
@@ -3498,6 +4070,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 340
   },
   "ui.tile-snowman": {
+    "width": 340,
+    "height": 340
+  },
+  "ui.tile-super-strong": {
     "width": 340,
     "height": 340
   },
@@ -3526,6 +4102,10 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "height": 460
   },
   "ui.world-garage": {
+    "width": 460,
+    "height": 460
+  },
+  "ui.world-hero": {
     "width": 460,
     "height": 460
   },

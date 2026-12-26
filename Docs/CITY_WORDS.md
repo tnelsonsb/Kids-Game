@@ -2,7 +2,7 @@
 
 184 clips, about 5408 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
-(Made by scripts/city-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
+(Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
 ## Bear City (world and hub) (7 clips)
 

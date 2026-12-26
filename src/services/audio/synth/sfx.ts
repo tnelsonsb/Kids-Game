@@ -330,6 +330,35 @@ export const SFX_RECIPES: Record<string, SfxRecipe> = {
     for (let i = 0; i < 5; i++) tone(s, t + i * 0.13, { type: 'triangle', f0: (400 - i * 14) * p, f1: (500 - i * 14) * p, dur: 0.09, peak: 0.2, attack: 0.012 });
   },
 
+  /** Zip's rope shooting out of its reel: a quick "zzzip!" and a little click at the end. */
+  rope(s, t, p) {
+    tone(s, t, { type: 'triangle', f0: 340 * p, f1: 1500 * p, dur: 0.17, peak: 0.14, attack: 0.01, vibrato: { rate: 60, depth: 60 } });
+    noiseBurst(s, t, { dur: 0.17, peak: 0.12, filter: 'bandpass', freq: 1200 * p, freqEnd: 4200 * p, q: 2, attack: 0.02 });
+    tone(s, t + 0.17, { f0: 1250 * p, f1: 900 * p, dur: 0.06, peak: 0.16, attack: 0.002 });
+  },
+
+  /** The hero phone: two quick trills of a little bell. */
+  ring(s, t, p) {
+    for (const at of [0, 0.34]) for (let i = 0; i < 6; i++) tone(s, t + at + i * 0.042, { type: 'triangle', f0: (i % 2 ? 1180 : 1480) * p, dur: 0.07, peak: 0.2, attack: 0.002 });
+  },
+
+  /** Roller skates: a soft rolling push. */
+  skate(s, t, p) {
+    noiseBurst(s, t, { dur: 0.34, peak: 0.16, filter: 'bandpass', freq: 520 * p, freqEnd: 900 * p, q: 1.4, attack: 0.1 });
+    for (let i = 0; i < 4; i++) tone(s, t + 0.04 + i * 0.07, { f0: 190 * p, f1: 150 * p, dur: 0.03, peak: 0.07, attack: 0.002 });
+  },
+
+  /** Blowing a bubble: a breath, and a wobbly tone going up. */
+  bubble(s, t, p) {
+    noiseBurst(s, t, { dur: 0.3, peak: 0.1, filter: 'highpass', freq: 2400, q: 0.7, attack: 0.08 });
+    tone(s, t + 0.05, { f0: 260 * p, f1: 820 * p, dur: 0.42, peak: 0.26, attack: 0.06, vibrato: { rate: 13, depth: 30 } });
+  },
+
+  /** A cape in the wind: three soft flaps, each lighter. */
+  flap(s, t, p) {
+    for (const [at, k] of [[0, 1], [0.11, 0.7], [0.21, 0.45]]) noiseBurst(s, t + at, { dur: 0.1, peak: 0.26 * k, filter: 'lowpass', freq: 900 * p, freqEnd: 260 * p, q: 0.8, attack: 0.012 });
+  },
+
   /** A footstep (or a snowball) in fresh snow: a soft crunch. */
   crunch(s, t, p) {
     noiseBurst(s, t, { dur: 0.12, peak: 0.16, filter: 'bandpass', freq: 1600 * p, freqEnd: 900 * p, q: 1.2, attack: 0.01 });

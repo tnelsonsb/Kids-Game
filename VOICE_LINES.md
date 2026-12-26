@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1348.
+Recorded by you so far: **0** of 1596.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -81,6 +81,32 @@ Recorded by you so far: **0** of 1348.
 | 🤖 | `city.pick~2.m4a` | Tap a picture... and help the city! |
 | 🤖 | `city.soon.m4a` | Bear is still building this one! It's coming soon! |
 | 🤖 | `city.soon~2.m4a` | Not ready yet... but soon! Try another picture! |
+| 🤖 | `world.hero.m4a` | Superheroes! |
+| 🤖 | `hero.hello.m4a` | The Whoosh Squad needs a helper! Is that you, {name}? |
+| 🤖 | `hero.hello~2.m4a` | Whoosh! Welcome to the Whoosh Squad! |
+| 🤖 | `hero.pick.m4a` | Which hero should we help, {name}? Tap a picture! |
+| 🤖 | `hero.pick~2.m4a` | Tap a picture... and help a hero! |
+| 🤖 | `hero.soon.m4a` | This hero is still getting dressed! Coming soon! |
+| 🤖 | `hero.soon~2.m4a` | Not ready yet... but soon! Try another hero! |
+| 🤖 | `hero.color.m4a` | Which color cape today? |
+| 🤖 | `hero.color~2.m4a` | Pick a color... for the cape! |
+| 🤖 | `hero.cape.red.m4a` | Red! |
+| 🤖 | `hero.cape.yellow.m4a` | Yellow! |
+| 🤖 | `hero.cape.green.m4a` | Green! |
+| 🤖 | `hero.cape.blue.m4a` | Blue! |
+| 🤖 | `hero.cape.purple.m4a` | Purple! |
+| 🤖 | `hero.cape.pink.m4a` | Pink! |
+| 🤖 | `hero.count.1.m4a` | One! |
+| 🤖 | `hero.count.2.m4a` | Two! |
+| 🤖 | `hero.count.3.m4a` | Three! |
+| 🤖 | `hero.count.4.m4a` | Four! |
+| 🤖 | `hero.count.5.m4a` | Five! |
+| 🤖 | `hero.doneHint.m4a` | All done? Tap the green check! |
+| 🤖 | `hero.sticker.m4a` | You got a sticker! |
+| 🤖 | `hero.sticker~2.m4a` | A sticker for you, {name}! |
+| 🤖 | `hero.sticker~3.m4a` | Look! A brand new sticker! |
+| 🤖 | `hero.friends.m4a` | Look! All the heroes came to cheer! |
+| 🤖 | `hero.friends~2.m4a` | Hooray! The whole Whoosh Squad is cheering for you, {name}! |
 | 🤖 | `world.winter.m4a` | Winter! |
 | 🤖 | `winter.hello.m4a` | Brrr! Welcome to winter! Look at all the snow! |
 | 🤖 | `winter.hello~2.m4a` | Hello, {name}! Welcome to winter! |
@@ -656,6 +682,74 @@ Recorded by you so far: **0** of 1348.
 | 🤖 | `garden.pick.done.m4a` | A whole basket of vegetables! Thank you, {name}! |
 | 🤖 | `garden.pick.done~2.m4a` | What a big harvest! Great job! |
 
+## Giggle gang
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `giggle.name.m4a` | Catch the Giggle Gang! |
+| 🤖 | `giggle.intro.m4a` | This is Scoot! She is so fast! |
+| 🤖 | `giggle.intro~2.m4a` | Zoom, zoom! Hello, {name}! Scoot is ready to roll! |
+| 🤖 | `giggle.again.m4a` | Uh oh... I hear giggling! Play again? |
+| 🤖 | `giggle.again~2.m4a` | Zoom, zoom! Let's catch them again! |
+| 🤖 | `giggle.suit.intro.m4a` | Let's get Scoot ready! |
+| 🤖 | `giggle.suit.hint.m4a` | Drag it... onto Scoot! |
+| 🤖 | `giggle.suit.hint~2.m4a` | What does Scoot need? Put it on her! |
+| 🤖 | `giggle.suit.helmet.m4a` | Helmet on! |
+| 🤖 | `giggle.suit.cape.m4a` | Swish! What a pretty cape! |
+| 🤖 | `giggle.suit.bubbles.m4a` | And her bubble blower! |
+| 🤖 | `giggle.suit.done.m4a` | Scoot is ready to roll! |
+| 🤖 | `giggle.suit.done~2.m4a` | Roll, roll, roll! Great job, {name}! |
+| 🤖 | `giggle.phone.intro.m4a` | Ring, ring! The hero phone! Tap it! |
+| 🤖 | `giggle.phone.hint.m4a` | Ring, ring! Who could it be? Tap the phone! |
+| 🤖 | `giggle.phone.hint~2.m4a` | The phone is hopping! Tap it! |
+| 🤖 | `giggle.phone.news.m4a` | Someone took the birthday cake! And a ball! And... one sock? |
+| 🤖 | `giggle.phone.moles.m4a` | Hee hee! It was the Giggle Gang! Those silly moles! |
+| 🤖 | `giggle.chase.intro.m4a` | After those moles! Tap... to hop! |
+| 🤖 | `giggle.chase.hint.m4a` | Here comes a puddle! Tap to hop! |
+| 🤖 | `giggle.chase.hint~2.m4a` | Tap... and hop right over! |
+| 🤖 | `giggle.chase.hop.m4a` | Hop! |
+| 🤖 | `giggle.chase.hop~2.m4a` | Boing! Right over! |
+| 🤖 | `giggle.chase.hop~3.m4a` | Wheee! Good hop! |
+| 🤖 | `giggle.chase.splash.m4a` | Splish, splash! That was fun! |
+| 🤖 | `giggle.chase.splash~2.m4a` | Bonk! Silly cone! |
+| 🤖 | `giggle.chase.moles.m4a` | Hee hee hee! Can't catch us! |
+| 🤖 | `giggle.chase.moles~2.m4a` | Look at them go! Wiggle, wiggle! |
+| 🤖 | `giggle.chase.done.m4a` | Whoa! Scoot forgot how to stop! |
+| 🤖 | `giggle.chase.done~2.m4a` | So fast! Where did the moles go, {name}? |
+| 🤖 | `giggle.peek.intro.m4a` | Peekaboo! The moles are hiding! Tap one when it pops up! |
+| 🤖 | `giggle.peek.hint.m4a` | Where is that mole? Tap it! |
+| 🤖 | `giggle.peek.hint~2.m4a` | Pop! There it is! Tap the mole! |
+| 🤖 | `giggle.peek.catch.m4a` | Pop! A mole in a bubble! |
+| 🤖 | `giggle.peek.catch~2.m4a` | Got you, giggly mole! |
+| 🤖 | `giggle.peek.catch~3.m4a` | Up it floats! Hee hee! |
+| 🤖 | `giggle.peek.away.m4a` | Oops! It popped back down! |
+| 🤖 | `giggle.peek.away~2.m4a` | Peekaboo! Try again! |
+| 🤖 | `giggle.peek.sock.m4a` | Is that... a sock on your head? |
+| 🤖 | `giggle.peek.sock~2.m4a` | Wait... that is not a hat! That is a sock! |
+| 🤖 | `giggle.peek.done.m4a` | Three moles in three bubbles! |
+| 🤖 | `giggle.peek.done~2.m4a` | You found them all, {name}! |
+| 🤖 | `giggle.give.intro.m4a` | Let's give everything back! |
+| 🤖 | `giggle.give.hint.m4a` | Whose is this? Drag it back! |
+| 🤖 | `giggle.give.hint~2.m4a` | Who is missing something? Take it over! |
+| 🤖 | `giggle.give.cake.m4a` | The birthday cake! |
+| 🤖 | `giggle.give.ball.m4a` | The ball! |
+| 🤖 | `giggle.give.sock.m4a` | The sock! Ooh, a bit stinky! |
+| 🤖 | `giggle.give.thanks.m4a` | Thank you! Thank you! |
+| 🤖 | `giggle.give.thanks~2.m4a` | Hooray! I missed that! |
+| 🤖 | `giggle.give.thanks~3.m4a` | You found it! Thank you! |
+| 🤖 | `giggle.give.other.m4a` | Hmm, not mine! Who else could it be? |
+| 🤖 | `giggle.give.other~2.m4a` | That is not mine! Try a friend! |
+| 🤖 | `giggle.give.done.m4a` | Everything is back! That was so kind! |
+| 🤖 | `giggle.give.done~2.m4a` | You gave it all back, {name}! Good job! |
+| 🤖 | `giggle.party.intro.m4a` | The moles are sorry! Who wants cake? |
+| 🤖 | `giggle.party.hint.m4a` | Tap a friend... and give them some cake! |
+| 🤖 | `giggle.party.hint~2.m4a` | Who is still hungry? Tap them! |
+| 🤖 | `giggle.party.yum.m4a` | Yum! Birthday cake! |
+| 🤖 | `giggle.party.yum~2.m4a` | Nom, nom, nom! |
+| 🤖 | `giggle.party.yum~3.m4a` | Mmm! So good! |
+| 🤖 | `giggle.party.done.m4a` | Cake for everyone! Best party ever! |
+| 🤖 | `giggle.party.done~2.m4a` | Friends again! What a party, {name}! |
+
 ## Lights
 
 | Voice | File name | Words |
@@ -1183,6 +1277,60 @@ Recorded by you so far: **0** of 1348.
 | 🤖 | `road.again.m4a` | Build another road? |
 | 🤖 | `road.again~2.m4a` | Let's build it again! |
 
+## Rooftop swing
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `swing.name.m4a` | Rooftop swing! |
+| 🤖 | `swing.intro.m4a` | This is Zip! Let's go swinging! |
+| 🤖 | `swing.intro~2.m4a` | Hello, {name}! Zip wants to swing across the city! |
+| 🤖 | `swing.again.m4a` | Let's swing again! |
+| 🤖 | `swing.again~2.m4a` | Zip is ready! One more time? |
+| 🤖 | `swing.suit.intro.m4a` | Let's get Zip ready! |
+| 🤖 | `swing.suit.hint.m4a` | Drag it... onto Zip! |
+| 🤖 | `swing.suit.hint~2.m4a` | What does Zip need? Put it on him! |
+| 🤖 | `swing.suit.goggles.m4a` | Goggles on! |
+| 🤖 | `swing.suit.cape.m4a` | Cape on! Whoosh! |
+| 🤖 | `swing.suit.reel.m4a` | And his stretchy rope! |
+| 🤖 | `swing.suit.done.m4a` | Zip is ready! Hooray! |
+| 🤖 | `swing.suit.done~2.m4a` | Looking good, Zip! Thank you, {name}! |
+| 🤖 | `swing.go.intro.m4a` | Tap... and swing! |
+| 🤖 | `swing.go.hint.m4a` | Tap anywhere... and Zip will swing! |
+| 🤖 | `swing.go.hint~2.m4a` | Zip is ready when you are! Tap! |
+| 🤖 | `swing.go.wheee.m4a` | Wheee! All the way over! |
+| 🤖 | `swing.go.wheee~2.m4a` | Whoosh! What a swing! |
+| 🤖 | `swing.go.wheee~3.m4a` | Wheee! Look at him go! |
+| 🤖 | `swing.go.land.m4a` | Ta-da! He made it! |
+| 🤖 | `swing.go.land~2.m4a` | Whoa... whoa... Zip is a little bit dizzy! |
+| 🤖 | `swing.go.land~3.m4a` | What a good landing! |
+| 🤖 | `swing.go.boing.m4a` | Boing! What a bouncy landing! |
+| 🤖 | `swing.go.boing~2.m4a` | Boing, boing! That tickles his tummy! |
+| 🤖 | `swing.go.done.m4a` | You swung so far, {name}! |
+| 🤖 | `swing.go.done~2.m4a` | Swish, swoosh! Great swinging! |
+| 🤖 | `swing.stars.intro.m4a` | Ooh, stars! Hold your finger down... to swing up high! |
+| 🤖 | `swing.stars.hint.m4a` | Hold your finger down... hold... wheee! |
+| 🤖 | `swing.stars.hint~2.m4a` | Want to go higher? Press... and hold! |
+| 🤖 | `swing.stars.high.m4a` | So high! |
+| 🤖 | `swing.stars.high~2.m4a` | Higher and higher! |
+| 🤖 | `swing.stars.done.m4a` | Look at all those shiny stars! |
+| 🤖 | `swing.stars.done~2.m4a` | You caught the stars, {name}! |
+| 🤖 | `swing.teddy.intro.m4a` | Oh no! The teddies are floating away! Can Zip catch them? |
+| 🤖 | `swing.teddy.hint.m4a` | Tap... and swing to the teddy! |
+| 🤖 | `swing.teddy.hint~2.m4a` | Who is holding that balloon? Swing over and see! |
+| 🤖 | `swing.teddy.got.m4a` | Got you, little teddy! |
+| 🤖 | `swing.teddy.got~2.m4a` | A big hug for teddy! |
+| 🤖 | `swing.teddy.got~3.m4a` | Hello, teddy! You are safe now! |
+| 🤖 | `swing.teddy.done.m4a` | All the teddies are safe! |
+| 🤖 | `swing.teddy.done~2.m4a` | You saved the teddies, {name}! Hooray! |
+| 🤖 | `swing.lights.intro.m4a` | The sun is going to bed! Tap the houses... and turn on the lights! |
+| 🤖 | `swing.lights.hint.m4a` | Tap a dark house... and make it glow! |
+| 🤖 | `swing.lights.hint~2.m4a` | Which house is still dark? Tap it! |
+| 🤖 | `swing.lights.on.m4a` | Blink! Lights on! |
+| 🤖 | `swing.lights.on~2.m4a` | Ooh, so cozy! |
+| 🤖 | `swing.lights.on~3.m4a` | Good evening, little house! |
+| 🤖 | `swing.lights.done.m4a` | Look, {name}! You lit up the whole city! |
+| 🤖 | `swing.lights.done~2.m4a` | The whole city is glowing! So pretty! |
+
 ## Sandwich
 
 | Voice | File name | Words |
@@ -1256,6 +1404,69 @@ Recorded by you so far: **0** of 1348.
 | 🤖 | `scratch.sky.intro.m4a` | Something is up in the sky... rub to find it! |
 | 🤖 | `scratch.sky.done.m4a` | A hot air balloon! Up, up, up! |
 | 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Wave bye-bye, {name}! |
+
+## Sky rescue
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `sky.name.m4a` | Fly with Kite! |
+| 🤖 | `sky.intro.m4a` | This is Kite! She can fly! |
+| 🤖 | `sky.intro~2.m4a` | Hello, {name}! Let's fly with Kite! |
+| 🤖 | `sky.again.m4a` | Let's fly again! |
+| 🤖 | `sky.again~2.m4a` | The clouds are waving at us! Fly again? |
+| 🤖 | `sky.suit.intro.m4a` | Let's get Kite ready to fly! |
+| 🤖 | `sky.suit.hint.m4a` | Drag it... onto Kite! |
+| 🤖 | `sky.suit.hint~2.m4a` | What does Kite need? Put it on her! |
+| 🤖 | `sky.suit.mask.m4a` | Her mask! |
+| 🤖 | `sky.suit.wings.m4a` | Wings on! Flap, flap! |
+| 🤖 | `sky.suit.ribbon.m4a` | And her long, long ribbon! |
+| 🤖 | `sky.suit.color.m4a` | Which color wings today? |
+| 🤖 | `sky.suit.done.m4a` | Kite is ready to fly! |
+| 🤖 | `sky.suit.done~2.m4a` | What beautiful wings, {name}! |
+| 🤖 | `sky.takeoff.intro.m4a` | Press the button... and hold! |
+| 🤖 | `sky.takeoff.hint.m4a` | Press... hold... and let go! |
+| 🤖 | `sky.takeoff.hint~2.m4a` | Hold the big button! Then let go! |
+| 🤖 | `sky.takeoff.hold.m4a` | Hold... hold... |
+| 🤖 | `sky.takeoff.hold~2.m4a` | Down she goes... ready... |
+| 🤖 | `sky.takeoff.done.m4a` | And... whoosh! We are flying! |
+| 🤖 | `sky.takeoff.done~2.m4a` | Whoosh! Look at you, {name}! So high! |
+| 🤖 | `sky.fly.intro.m4a` | Move your finger up... and down! Kite will follow you! |
+| 🤖 | `sky.fly.hint.m4a` | Slide your finger up... and down! |
+| 🤖 | `sky.fly.hint~2.m4a` | Where should Kite fly? Show her! |
+| 🤖 | `sky.fly.star.m4a` | A star! |
+| 🤖 | `sky.fly.star~2.m4a` | Twinkle! Got it! |
+| 🤖 | `sky.fly.cloud.m4a` | Hello, cloud! You are so fluffy! |
+| 🤖 | `sky.fly.cloud~2.m4a` | Poof! Right through the cloud! |
+| 🤖 | `sky.fly.done.m4a` | What lovely flying! |
+| 🤖 | `sky.fly.done~2.m4a` | You fly so well, {name}! |
+| 🤖 | `sky.ducks.intro.m4a` | Look! Baby ducks with little umbrellas! Fly over and catch them! |
+| 🤖 | `sky.ducks.hint.m4a` | Fly to the baby duck! |
+| 🤖 | `sky.ducks.hint~2.m4a` | Where is the little duck? Slide your finger over there! |
+| 🤖 | `sky.ducks.got.m4a` | Got you, little duck! |
+| 🤖 | `sky.ducks.got~2.m4a` | Quack! What a soft landing! |
+| 🤖 | `sky.ducks.got~3.m4a` | Hop on, little one! |
+| 🤖 | `sky.ducks.mask.m4a` | Hey! Who is wearing Kite's mask? |
+| 🤖 | `sky.ducks.mask~2.m4a` | Look, a super duck! Quack, quack! |
+| 🤖 | `sky.ducks.done.m4a` | All the baby ducks are on board! |
+| 🤖 | `sky.ducks.done~2.m4a` | You caught them all, {name}! |
+| 🤖 | `sky.rain.intro.m4a` | Oh, those flowers are so thirsty! Push the cloud... over the garden! |
+| 🤖 | `sky.rain.hint.m4a` | Push the cloud... over the thirsty flowers! |
+| 🤖 | `sky.rain.hint~2.m4a` | Drag the fluffy cloud over here! |
+| 🤖 | `sky.rain.tap.m4a` | Now tap the cloud... to make it rain! |
+| 🤖 | `sky.rain.tapHint.m4a` | Tap, tap, tap the cloud! |
+| 🤖 | `sky.rain.tapHint~2.m4a` | Tickle the cloud! Tap it! |
+| 🤖 | `sky.rain.drops.m4a` | Drip, drop! Drip, drop! |
+| 🤖 | `sky.rain.drops~2.m4a` | Pitter, patter! Glug, glug, glug! |
+| 🤖 | `sky.rain.done.m4a` | Look! The flowers are smiling! |
+| 🤖 | `sky.rain.done~2.m4a` | So many flowers! Thank you, {name}! |
+| 🤖 | `sky.home.intro.m4a` | There is the pond! Slide down... nice and slow! |
+| 🤖 | `sky.home.hint.m4a` | Slide your finger down... down... down! |
+| 🤖 | `sky.home.hint~2.m4a` | Mama duck is waiting! Fly down to the pond! |
+| 🤖 | `sky.home.hop.m4a` | Hop! Splash! |
+| 🤖 | `sky.home.hop~2.m4a` | Quack, quack! Hello, Mama! |
+| 🤖 | `sky.home.hop~3.m4a` | Plop! Into the water! |
+| 🤖 | `sky.home.done.m4a` | Everyone is home with Mama! |
+| 🤖 | `sky.home.done~2.m4a` | The ducks are home! You are so kind, {name}! |
 
 ## Sledding
 
@@ -1382,6 +1593,63 @@ Recorded by you so far: **0** of 1348.
 | 🤖 | `snowman.play.hint~2.m4a` | Tickle the snowman! |
 | 🤖 | `snowman.play.done.m4a` | The snowman is so happy! Thank you, {name}! |
 | 🤖 | `snowman.play.done~2.m4a` | Hello, snowman! What a great friend! |
+
+## Super strong
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `strong.name.m4a` | Super strong! |
+| 🤖 | `strong.intro.m4a` | This is Tug! He is super strong! |
+| 🤖 | `strong.intro~2.m4a` | Hello, {name}! Tug needs a strong helper! |
+| 🤖 | `strong.again.m4a` | Let's lift some more! |
+| 🤖 | `strong.again~2.m4a` | Big muscles ready? Play again? |
+| 🤖 | `strong.suit.intro.m4a` | Let's get Tug ready! |
+| 🤖 | `strong.suit.hint.m4a` | Drag it... onto Tug! |
+| 🤖 | `strong.suit.hint~2.m4a` | What does Tug need? Put it on him! |
+| 🤖 | `strong.suit.mitts.m4a` | His big, soft mitts! |
+| 🤖 | `strong.suit.cape.m4a` | A cape for Tug! Swoosh! |
+| 🤖 | `strong.suit.boots.m4a` | Stomp, stomp! Boots on! |
+| 🤖 | `strong.suit.done.m4a` | Tug is ready! Show us your muscles! |
+| 🤖 | `strong.suit.done~2.m4a` | So strong! Great job, {name}! |
+| 🤖 | `strong.bus.intro.m4a` | Uh oh! The bus is stuck in a puddle! Hold the button... to lift it! |
+| 🤖 | `strong.bus.hint.m4a` | Press the button... and hold it! |
+| 🤖 | `strong.bus.hint~2.m4a` | Help Tug lift! Hold the big button! |
+| 🤖 | `strong.bus.lift.m4a` | Heave... ho! |
+| 🤖 | `strong.bus.lift~2.m4a` | Oof! So heavy! Keep holding! |
+| 🤖 | `strong.bus.done.m4a` | Up goes the bus! Tug is so strong! |
+| 🤖 | `strong.bus.done~2.m4a` | You did it, {name}! Beep, beep, says the bus! |
+| 🤖 | `strong.road.intro.m4a` | The road is full! Let's move everything out of the way! |
+| 🤖 | `strong.road.hint.m4a` | Drag it... off the road! |
+| 🤖 | `strong.road.hint~2.m4a` | What should Tug move next? Drag it away! |
+| 🤖 | `strong.road.tree.m4a` | A big, heavy tree! |
+| 🤖 | `strong.road.rock.m4a` | A round, heavy rock! |
+| 🤖 | `strong.road.pumpkin.m4a` | A giant pumpkin! |
+| 🤖 | `strong.road.feather.m4a` | And... a feather! Ooh, so light! |
+| 🤖 | `strong.road.done.m4a` | The road is clear! Beep, beep! |
+| 🤖 | `strong.road.done~2.m4a` | So tidy! You are strong, {name}! |
+| 🤖 | `strong.donut.intro.m4a` | Oh my! A giant donut is rolling down the hill! Tap to push! |
+| 🤖 | `strong.donut.hint.m4a` | Tap, tap! Push the donut! |
+| 🤖 | `strong.donut.hint~2.m4a` | Push it back up! Tap the donut! |
+| 🤖 | `strong.donut.push.m4a` | Push! |
+| 🤖 | `strong.donut.push~2.m4a` | And... push! |
+| 🤖 | `strong.donut.push~3.m4a` | Roll, roll, roll! |
+| 🤖 | `strong.donut.done.m4a` | Back on the roof! What a yummy donut! |
+| 🤖 | `strong.donut.done~2.m4a` | You stopped the donut, {name}! |
+| 🤖 | `strong.bridge.intro.m4a` | Hold the bridge... here come the ducks! |
+| 🤖 | `strong.bridge.hint.m4a` | Press... and hold! The ducks want to cross! |
+| 🤖 | `strong.bridge.hint~2.m4a` | Hold the button... and count the ducks! |
+| 🤖 | `strong.bridge.wait.m4a` | The ducks are waiting! Hold the button! |
+| 🤖 | `strong.bridge.wait~2.m4a` | Quack? Hold it up again! |
+| 🤖 | `strong.bridge.done.m4a` | Five little ducks went over the bridge! |
+| 🤖 | `strong.bridge.done~2.m4a` | All five ducks! Great holding, {name}! |
+| 🤖 | `strong.jam.intro.m4a` | Phew! Time for a snack! Tap the jam jar! |
+| 🤖 | `strong.jam.hint.m4a` | Tap the jar! Can Tug open it? |
+| 🤖 | `strong.jam.stuck.m4a` | Oh no! The jam jar is stuck! |
+| 🤖 | `strong.jam.stuck~2.m4a` | Mmmf! It will not open! |
+| 🤖 | `strong.jam.duck.m4a` | Look! A tiny duck wants to help! |
+| 🤖 | `strong.jam.pop.m4a` | Pop! The little duck did it! |
+| 🤖 | `strong.jam.done.m4a` | Jam for everyone! Little helpers are strong too! |
+| 🤖 | `strong.jam.done~2.m4a` | You are a super helper, {name}! |
 
 ## Tractor
 

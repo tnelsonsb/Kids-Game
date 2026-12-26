@@ -1,0 +1,259 @@
+# Whoosh Squad: the words to approve
+
+248 clips, about 7167 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+`{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
+(Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
+
+## Whoosh Squad (world and hub) (26 clips)
+
+**Start and end**
+
+- “Superheroes!”  `world.hero`
+- “The Whoosh Squad needs a helper! Is that you, {name}?” · “Whoosh! Welcome to the Whoosh Squad!”  `hero.hello`
+- “Which hero should we help, {name}? Tap a picture!” · “Tap a picture... and help a hero!”  `hero.pick`
+- “This hero is still getting dressed! Coming soon!” · “Not ready yet... but soon! Try another hero!”  `hero.soon`
+- “Which color cape today?” · “Pick a color... for the cape!”  `hero.color`
+
+**cape**
+
+- “Red!”  `hero.cape.red`
+- “Yellow!”  `hero.cape.yellow`
+- “Green!”  `hero.cape.green`
+- “Blue!”  `hero.cape.blue`
+- “Purple!”  `hero.cape.purple`
+- “Pink!”  `hero.cape.pink`
+
+**count**
+
+- “One!”  `hero.count.1`
+- “Two!”  `hero.count.2`
+- “Three!”  `hero.count.3`
+- “Four!”  `hero.count.4`
+- “Five!”  `hero.count.5`
+
+**Start and end**
+
+- “All done? Tap the green check!”  `hero.doneHint`
+- “You got a sticker!” · “A sticker for you, {name}!” · “Look! A brand new sticker!”  `hero.sticker`
+- “Look! All the heroes came to cheer!” · “Hooray! The whole Whoosh Squad is cheering for you, {name}!”  `hero.friends`
+
+## Rooftop swing (49 clips)
+
+**Start and end**
+
+- “Rooftop swing!”  `swing.name`
+- “This is Zip! Let's go swinging!” · “Hello, {name}! Zip wants to swing across the city!”  `swing.intro`
+- “Let's swing again!” · “Zip is ready! One more time?”  `swing.again`
+
+**Suit up**
+
+- “Let's get Zip ready!”  `swing.suit.intro`
+- “Drag it... onto Zip!” · “What does Zip need? Put it on him!”  `swing.suit.hint`
+- “Goggles on!”  `swing.suit.goggles`
+- “Cape on! Whoosh!”  `swing.suit.cape`
+- “And his stretchy rope!”  `swing.suit.reel`
+- “Zip is ready! Hooray!” · “Looking good, Zip! Thank you, {name}!”  `swing.suit.done`
+
+**Swing**
+
+- “Tap... and swing!”  `swing.go.intro`
+- “Tap anywhere... and Zip will swing!” · “Zip is ready when you are! Tap!”  `swing.go.hint`
+- “Wheee! All the way over!” · “Whoosh! What a swing!” · “Wheee! Look at him go!”  `swing.go.wheee`
+- “Ta-da! He made it!” · “Whoa... whoa... Zip is a little bit dizzy!” · “What a good landing!”  `swing.go.land`
+- “Boing! What a bouncy landing!” · “Boing, boing! That tickles his tummy!”  `swing.go.boing`
+- “You swung so far, {name}!” · “Swish, swoosh! Great swinging!”  `swing.go.done`
+
+**Catch stars**
+
+- “Ooh, stars! Hold your finger down... to swing up high!”  `swing.stars.intro`
+- “Hold your finger down... hold... wheee!” · “Want to go higher? Press... and hold!”  `swing.stars.hint`
+- “So high!” · “Higher and higher!”  `swing.stars.high`
+- “Look at all those shiny stars!” · “You caught the stars, {name}!”  `swing.stars.done`
+
+**Rescue the teddies**
+
+- “Oh no! The teddies are floating away! Can Zip catch them?”  `swing.teddy.intro`
+- “Tap... and swing to the teddy!” · “Who is holding that balloon? Swing over and see!”  `swing.teddy.hint`
+- “Got you, little teddy!” · “A big hug for teddy!” · “Hello, teddy! You are safe now!”  `swing.teddy.got`
+- “All the teddies are safe!” · “You saved the teddies, {name}! Hooray!”  `swing.teddy.done`
+
+**Light the city**
+
+- “The sun is going to bed! Tap the houses... and turn on the lights!”  `swing.lights.intro`
+- “Tap a dark house... and make it glow!” · “Which house is still dark? Tap it!”  `swing.lights.hint`
+- “Blink! Lights on!” · “Ooh, so cozy!” · “Good evening, little house!”  `swing.lights.on`
+- “Look, {name}! You lit up the whole city!” · “The whole city is glowing! So pretty!”  `swing.lights.done`
+
+## Giggle gang (63 clips)
+
+**Start and end**
+
+- “Catch the Giggle Gang!”  `giggle.name`
+- “This is Scoot! She is so fast!” · “Zoom, zoom! Hello, {name}! Scoot is ready to roll!”  `giggle.intro`
+- “Uh oh... I hear giggling! Play again?” · “Zoom, zoom! Let's catch them again!”  `giggle.again`
+
+**Suit up**
+
+- “Let's get Scoot ready!”  `giggle.suit.intro`
+- “Drag it... onto Scoot!” · “What does Scoot need? Put it on her!”  `giggle.suit.hint`
+- “Helmet on!”  `giggle.suit.helmet`
+- “Swish! What a pretty cape!”  `giggle.suit.cape`
+- “And her bubble blower!”  `giggle.suit.bubbles`
+- “Scoot is ready to roll!” · “Roll, roll, roll! Great job, {name}!”  `giggle.suit.done`
+
+**Ring, ring**
+
+- “Ring, ring! The hero phone! Tap it!”  `giggle.phone.intro`
+- “Ring, ring! Who could it be? Tap the phone!” · “The phone is hopping! Tap it!”  `giggle.phone.hint`
+- “Someone took the birthday cake! And a ball! And... one sock?”  `giggle.phone.news`
+- “Hee hee! It was the Giggle Gang! Those silly moles!”  `giggle.phone.moles`
+
+**Chase**
+
+- “After those moles! Tap... to hop!”  `giggle.chase.intro`
+- “Here comes a puddle! Tap to hop!” · “Tap... and hop right over!”  `giggle.chase.hint`
+- “Hop!” · “Boing! Right over!” · “Wheee! Good hop!”  `giggle.chase.hop`
+- “Splish, splash! That was fun!” · “Bonk! Silly cone!”  `giggle.chase.splash`
+- “Hee hee hee! Can't catch us!” · “Look at them go! Wiggle, wiggle!”  `giggle.chase.moles`
+- “Whoa! Scoot forgot how to stop!” · “So fast! Where did the moles go, {name}?”  `giggle.chase.done`
+
+**Peekaboo**
+
+- “Peekaboo! The moles are hiding! Tap one when it pops up!”  `giggle.peek.intro`
+- “Where is that mole? Tap it!” · “Pop! There it is! Tap the mole!”  `giggle.peek.hint`
+- “Pop! A mole in a bubble!” · “Got you, giggly mole!” · “Up it floats! Hee hee!”  `giggle.peek.catch`
+- “Oops! It popped back down!” · “Peekaboo! Try again!”  `giggle.peek.away`
+- “Is that... a sock on your head?” · “Wait... that is not a hat! That is a sock!”  `giggle.peek.sock`
+- “Three moles in three bubbles!” · “You found them all, {name}!”  `giggle.peek.done`
+
+**Give it back**
+
+- “Let's give everything back!”  `giggle.give.intro`
+- “Whose is this? Drag it back!” · “Who is missing something? Take it over!”  `giggle.give.hint`
+- “The birthday cake!”  `giggle.give.cake`
+- “The ball!”  `giggle.give.ball`
+- “The sock! Ooh, a bit stinky!”  `giggle.give.sock`
+- “Thank you! Thank you!” · “Hooray! I missed that!” · “You found it! Thank you!”  `giggle.give.thanks`
+- “Hmm, not mine! Who else could it be?” · “That is not mine! Try a friend!”  `giggle.give.other`
+- “Everything is back! That was so kind!” · “You gave it all back, {name}! Good job!”  `giggle.give.done`
+
+**Party**
+
+- “The moles are sorry! Who wants cake?”  `giggle.party.intro`
+- “Tap a friend... and give them some cake!” · “Who is still hungry? Tap them!”  `giggle.party.hint`
+- “Yum! Birthday cake!” · “Nom, nom, nom!” · “Mmm! So good!”  `giggle.party.yum`
+- “Cake for everyone! Best party ever!” · “Friends again! What a party, {name}!”  `giggle.party.done`
+
+## Sky rescue (58 clips)
+
+**Start and end**
+
+- “Fly with Kite!”  `sky.name`
+- “This is Kite! She can fly!” · “Hello, {name}! Let's fly with Kite!”  `sky.intro`
+- “Let's fly again!” · “The clouds are waving at us! Fly again?”  `sky.again`
+
+**Suit up**
+
+- “Let's get Kite ready to fly!”  `sky.suit.intro`
+- “Drag it... onto Kite!” · “What does Kite need? Put it on her!”  `sky.suit.hint`
+- “Her mask!”  `sky.suit.mask`
+- “Wings on! Flap, flap!”  `sky.suit.wings`
+- “And her long, long ribbon!”  `sky.suit.ribbon`
+- “Which color wings today?”  `sky.suit.color`
+- “Kite is ready to fly!” · “What beautiful wings, {name}!”  `sky.suit.done`
+
+**Take off**
+
+- “Press the button... and hold!”  `sky.takeoff.intro`
+- “Press... hold... and let go!” · “Hold the big button! Then let go!”  `sky.takeoff.hint`
+- “Hold... hold...” · “Down she goes... ready...”  `sky.takeoff.hold`
+- “And... whoosh! We are flying!” · “Whoosh! Look at you, {name}! So high!”  `sky.takeoff.done`
+
+**Fly**
+
+- “Move your finger up... and down! Kite will follow you!”  `sky.fly.intro`
+- “Slide your finger up... and down!” · “Where should Kite fly? Show her!”  `sky.fly.hint`
+- “A star!” · “Twinkle! Got it!”  `sky.fly.star`
+- “Hello, cloud! You are so fluffy!” · “Poof! Right through the cloud!”  `sky.fly.cloud`
+- “What lovely flying!” · “You fly so well, {name}!”  `sky.fly.done`
+
+**Catch the ducklings**
+
+- “Look! Baby ducks with little umbrellas! Fly over and catch them!”  `sky.ducks.intro`
+- “Fly to the baby duck!” · “Where is the little duck? Slide your finger over there!”  `sky.ducks.hint`
+- “Got you, little duck!” · “Quack! What a soft landing!” · “Hop on, little one!”  `sky.ducks.got`
+- “Hey! Who is wearing Kite's mask?” · “Look, a super duck! Quack, quack!”  `sky.ducks.mask`
+- “All the baby ducks are on board!” · “You caught them all, {name}!”  `sky.ducks.done`
+
+**Rain cloud**
+
+- “Oh, those flowers are so thirsty! Push the cloud... over the garden!”  `sky.rain.intro`
+- “Push the cloud... over the thirsty flowers!” · “Drag the fluffy cloud over here!”  `sky.rain.hint`
+- “Now tap the cloud... to make it rain!”  `sky.rain.tap`
+- “Tap, tap, tap the cloud!” · “Tickle the cloud! Tap it!”  `sky.rain.tapHint`
+- “Drip, drop! Drip, drop!” · “Pitter, patter! Glug, glug, glug!”  `sky.rain.drops`
+- “Look! The flowers are smiling!” · “So many flowers! Thank you, {name}!”  `sky.rain.done`
+
+**Home**
+
+- “There is the pond! Slide down... nice and slow!”  `sky.home.intro`
+- “Slide your finger down... down... down!” · “Mama duck is waiting! Fly down to the pond!”  `sky.home.hint`
+- “Hop! Splash!” · “Quack, quack! Hello, Mama!” · “Plop! Into the water!”  `sky.home.hop`
+- “Everyone is home with Mama!” · “The ducks are home! You are so kind, {name}!”  `sky.home.done`
+
+## Super strong (52 clips)
+
+**Start and end**
+
+- “Super strong!”  `strong.name`
+- “This is Tug! He is super strong!” · “Hello, {name}! Tug needs a strong helper!”  `strong.intro`
+- “Let's lift some more!” · “Big muscles ready? Play again?”  `strong.again`
+
+**Suit up**
+
+- “Let's get Tug ready!”  `strong.suit.intro`
+- “Drag it... onto Tug!” · “What does Tug need? Put it on him!”  `strong.suit.hint`
+- “His big, soft mitts!”  `strong.suit.mitts`
+- “A cape for Tug! Swoosh!”  `strong.suit.cape`
+- “Stomp, stomp! Boots on!”  `strong.suit.boots`
+- “Tug is ready! Show us your muscles!” · “So strong! Great job, {name}!”  `strong.suit.done`
+
+**Lift the bus**
+
+- “Uh oh! The bus is stuck in a puddle! Hold the button... to lift it!”  `strong.bus.intro`
+- “Press the button... and hold it!” · “Help Tug lift! Hold the big button!”  `strong.bus.hint`
+- “Heave... ho!” · “Oof! So heavy! Keep holding!”  `strong.bus.lift`
+- “Up goes the bus! Tug is so strong!” · “You did it, {name}! Beep, beep, says the bus!”  `strong.bus.done`
+
+**Clear the road**
+
+- “The road is full! Let's move everything out of the way!”  `strong.road.intro`
+- “Drag it... off the road!” · “What should Tug move next? Drag it away!”  `strong.road.hint`
+- “A big, heavy tree!”  `strong.road.tree`
+- “A round, heavy rock!”  `strong.road.rock`
+- “A giant pumpkin!”  `strong.road.pumpkin`
+- “And... a feather! Ooh, so light!”  `strong.road.feather`
+- “The road is clear! Beep, beep!” · “So tidy! You are strong, {name}!”  `strong.road.done`
+
+**Stop the donut**
+
+- “Oh my! A giant donut is rolling down the hill! Tap to push!”  `strong.donut.intro`
+- “Tap, tap! Push the donut!” · “Push it back up! Tap the donut!”  `strong.donut.hint`
+- “Push!” · “And... push!” · “Roll, roll, roll!”  `strong.donut.push`
+- “Back on the roof! What a yummy donut!” · “You stopped the donut, {name}!”  `strong.donut.done`
+
+**Hold the bridge**
+
+- “Hold the bridge... here come the ducks!”  `strong.bridge.intro`
+- “Press... and hold! The ducks want to cross!” · “Hold the button... and count the ducks!”  `strong.bridge.hint`
+- “The ducks are waiting! Hold the button!” · “Quack? Hold it up again!”  `strong.bridge.wait`
+- “Five little ducks went over the bridge!” · “All five ducks! Great holding, {name}!”  `strong.bridge.done`
+
+**The jam jar**
+
+- “Phew! Time for a snack! Tap the jam jar!”  `strong.jam.intro`
+- “Tap the jar! Can Tug open it?”  `strong.jam.hint`
+- “Oh no! The jam jar is stuck!” · “Mmmf! It will not open!”  `strong.jam.stuck`
+- “Look! A tiny duck wants to help!”  `strong.jam.duck`
+- “Pop! The little duck did it!”  `strong.jam.pop`
+- “Jam for everyone! Little helpers are strong too!” · “You are a super helper, {name}!”  `strong.jam.done`

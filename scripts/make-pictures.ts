@@ -48,6 +48,8 @@ for (const group of readdirSync(FLAT)) {
   }
 }
 for (const [key, scale] of Object.entries(SCENES)) jobs.push({ key, kind: 'scene', scale: scale ?? SCALE });
+// (Drawings of the coming superhero world, Docs/HERO_PLAN.md: only when asked for by name, saved in art/hero/.)
+if (only.some((o) => o.startsWith('hero.'))) for (const k of ['lineup', 'zip-options', 'zip-swings', 'scoot-skates', 'kite-flies', 'tug-lifts']) jobs.push({ key: `hero.${k}`, kind: 'scene', scale: 1 });
 const todo = jobs.filter((j) => !only.length || only.some((o) => j.key.includes(o)));
 
 const browser = ['C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', 'C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'].find(existsSync);
@@ -91,7 +93,7 @@ const server = await createServer({
           if (url.pathname === '/__save') {
             const [group, name] = url.searchParams.get('key')!.split('.');
             // (The app icon isn't part of the game: npm run icons takes it from art/icon/.)
-            const file = group === 'icon' ? path.join(ROOT, 'art/icon', `${name}.png`) : path.join(OUT, group, `${name}.webp`);
+            const file = group === 'icon' || group === 'hero' ? path.join(ROOT, 'art', group, `${name}.png`) : path.join(OUT, group, `${name}.webp`);
             mkdirSync(path.dirname(file), { recursive: true });
             writeFileSync(file, body);
             saved++;

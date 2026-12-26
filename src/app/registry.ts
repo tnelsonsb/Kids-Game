@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import type { PlayableHero } from '../core/hero/Hero';
 import type { View3D } from '../core/three/mode';
 
 /**
@@ -74,6 +75,8 @@ export interface ActivityDefinition {
   view3d?: View3D;
   /** Which 3D model files it needs (src/assets/models), if not simply its `art` groups ("farm#cow|pig" = only those of the farm). */
   models?: string[];
+  /** The Whoosh Squad hero it's about (their 3D model loads with it). */
+  hero?: PlayableHero;
   /** Hidden from the hub (e.g. test/dev activities). */
   hidden?: boolean;
 }

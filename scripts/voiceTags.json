@@ -20,5 +20,15 @@
   "rescue.spray.bear~2": "[giggles]",
   "train.ride.chicken": "[curious]",
   "airport.bags.quack": "[curious]",
-  "airport.takeoff.done~2": "[excited]"
+  "airport.takeoff.done~2": "[excited]",
+  "swing.lights.intro": "[softly]",
+  "swing.lights.done": "[with wonder]",
+  "giggle.again": "[whispers]",
+  "giggle.phone.moles": "[giggles]",
+  "giggle.chase.moles": "[giggles]",
+  "giggle.peek.sock": "[curious]",
+  "sky.takeoff.hold": "[whispers]",
+  "sky.takeoff.done": "[excited]",
+  "sky.ducks.mask": "[curious]",
+  "strong.jam.pop": "[excited]"
 }

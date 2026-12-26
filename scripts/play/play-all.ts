@@ -12,7 +12,7 @@ import { readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { Browser } from './browser.ts';
 
-const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter'];
+const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter', 'hero'];
 const only = process.argv.slice(2);
 const worlds = WORLDS.filter((w) => !only.length || only.includes(w));
 /** How long one game may take (real seconds). */
@@ -72,7 +72,7 @@ await Promise.all(players.map(async (b) => {
   for (let world = todo.shift(); world; world = todo.shift()) {
     await b.game(url);
     if (!(await b.run(`return open('Home', 'ui.world-${world}', 'Hub')`))) throw new Error(`${world}: its menu never opened`);
-    const tiles = await b.run<string[]>(`await until(() => S('Hub').children.list.some((o) => o.texture?.key.startsWith('ui.tile-'))); return S('Hub').children.list.map((o) => o.texture?.key).filter((k) => k?.startsWith('ui.tile-'))`);
+    const tiles = await b.run<string[]>(`await until(() => S('Hub').children.list.some((o) => o.texture?.key.startsWith('ui.tile-'))); return S('Hub').children.list.map((o) => o.texture?.key).filter((k) => k?.startsWith('ui.tile-')).slice(0, -S('Hub').children.list.filter((o) => o.texture?.key === 'ui.cone').length || undefined)`); // (the ones with a cone aren't built yet)
     for (const tile of tiles) {
       const from = Date.now();
       const errors = b.errors.length;

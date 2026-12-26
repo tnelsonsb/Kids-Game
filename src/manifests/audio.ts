@@ -82,6 +82,12 @@ const SFX: Record<string, AudioEntry> = {
   quack: { synth: 'quack', volume: 0.8 },
   meow: { synth: 'meow', volume: 0.8 },
   giggle: { synth: 'giggle', volume: 0.8 },
+  // The Whoosh Squad.
+  rope: { synth: 'rope', volume: 0.8 },
+  flap: { synth: 'flap', volume: 0.8 },
+  ring: { synth: 'ring', volume: 0.7 },
+  skate: { synth: 'skate', volume: 0.6 },
+  bubble: { synth: 'bubble', volume: 0.8 },
 };
 
 const MUSIC: Record<string, AudioEntry> = {
@@ -97,6 +103,7 @@ const MUSIC: Record<string, AudioEntry> = {
   studio: { synth: 'studio' },
   winter: { synth: 'winter' },
   city: { synth: 'city' },
+  hero: { synth: 'hero' },
 };
 
 // Vite looks in these folders at build time and bundles whatever it finds.

@@ -25,7 +25,10 @@ export class HomeScene extends BaseScene {
     releaseGameImages(this);
     addBackdrop(this, 'bg.home');
 
-    const chef = createChef(this, 200, 870, 0.6).setDepth(20);
+    const worlds = allWorlds();
+    // From eight worlds on, the two full rows need the whole width: Chef and the sticker book stand below them.
+    const full = worlds.length > 7;
+    const chef = (full ? createChef(this, 215, 1035, 0.45) : createChef(this, 200, 870, 0.6)).setDepth(20);
     popIn(this, chef.container, 200, 600);
     this.time.delayedCall(700, () => chef.wave());
     // The game opens straight onto this screen. In the iPad app the sound starts by itself, so
@@ -56,13 +59,12 @@ export class HomeScene extends BaseScene {
     });
 
     const grid = new TileGrid(this);
-    const worlds = allWorlds();
     // Two worlds side by side at full size; three or more get a bit smaller so the row
     // still fits between the chef and the right edge.
-    const k = worlds.length >= 3 ? 0.8 : 1;
+    const k = full ? 0.78 : worlds.length >= 3 ? 0.8 : 1;
     // (Two rows of four and three: the top row fits over the chef's hat, the lower one steps aside for him.)
-    const [cx, cy] = worlds.length > 6 ? [DESIGN.cx, 510] : [DESIGN.cx + 90, 540];
-    const spots = TileGrid.layout(worlds.length, cx, cy, 500 * k).map((s) => ({ ...s, x: s.x + (worlds.length > 6 && s.y > cy ? 70 : 0), scale: s.scale * k }));
+    const [cx, cy] = full ? [DESIGN.cx, 445] : worlds.length > 6 ? [DESIGN.cx, 510] : [DESIGN.cx + 90, 540];
+    const spots = TileGrid.layout(worlds.length, cx, cy, 500 * k).map((s) => ({ ...s, x: s.x + (worlds.length === 7 && s.y > cy ? 70 : 0), scale: s.scale * k }));
     worlds.forEach((w, i) => {
       grid.add(w.tile, spots[i], i, () => {
         this.goToWorld(w.id); // (goTo stops any voice, so speak after it)

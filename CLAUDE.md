@@ -486,6 +486,34 @@ src/
                      spot of its size; one quacks), StairsStep (tap a friend, up the stairs), TakeOffStep (hold, slide or tap;
                      lifts by itself), FlyStep (the plane follows the finger up and down; stars, clouds), LandStep (sinks by
                      itself too, the last bit is always soft).
+    hero/            WHOOSH SQUAD ENGINE (no Bear here): HeroScene plays a HeroRecipe (types.ts: hero, cape colors, roofs + steps from
+                     STEP_TYPES). Hero.ts = a hero for the game (createHero: 3D, or one flat picture in 2D): pose, grab / letGo the rope,
+                     wear (goggles, cape, reel), cape(color). Hero3D.ts = one 3D body and one set of moves for every hero
+                     (heroRigs.ts = proportions + joints, shared with the drawings; cape.ts = the cape as a rule, asked again every
+                     frame). An activity's `hero` (registry) = whose model LoadingScene loads. Rooftops.ts = what persists: endless
+                     houses, the camera (`look` = closer / further), the swinging (swingPath.ts: a drawn curve, not physics, so he always
+                     lands; tap = swing, hold = higher), stars and teddies along the way (`hang`), awnings that boing him. steps/ SuitStep
+                     (drag or tap his things on, then a cape color, saved as counter "hero.<name>.cape", 1 = the first), SwingStep
+                     (`swings`, `along`: stars | teddies), LightsStep (last swing at sunset, then tap houses: windows glow, friends pop up).
+                     SCOOT'S GAME (recipe.lane instead of recipe.roofs; every step sees both as `place`: the hero + look()): Lane.ts = a
+                     street that slides past while she stays on the screen (`target` = speed, `onRoad`, `hop`). Mole.ts = a Giggle Gang
+                     mole: a puppet of photos (body, arms, a grinning and a laughing head per cap color) moved by springs; hold, wear, bubble,
+                     running, waving, sorry. Steps: PhoneStep (tap the ringing phone), ChaseStep (tap = hop; a hop that starts early gets longer;
+                     rolling through a puddle or cone is fun too), PeekStep (tap a mole that peeks out: bubble, counted; after two that
+                     got away it stays up), GiveStep (drag, or tap twice, each thing to who thinks of it), PartyStep (tap: a slice of cake).
+                     KITE'S GAME (recipe.sky): Sky.ts = she stands on her hill, or flies wherever the finger goes (`takeOff`, `steer`,
+                     `touchDown`, `room` = how far she may go); pieces of ground slide in under her (slideIn / slideOut); `riders` = who sits on
+                     her (Hero.seat). Her wings and her ribbon (a chain of points the wind pulls along: class Tail) are in Hero3D.ts. Steps
+                     (SkyStep = the shared steering): LiftOffStep (hold, let go; a tap works too), FlyStep (rows of stars, clouds that giggle; nobody
+                     steers = the stars come where she isn't), DucksStep (fly close or tap; the last one gets her mask), RainStep (push the cloud,
+                     then tap: a flower a tap), HomeStep (sinks by herself too; the ducklings hop off, by themselves after a while).
+                     TUG'S GAME (recipe.ground = where he stands; the place is only each step's `backdrop`): Ground.ts = he stands or stomps
+                     (`walk`, `stand`), `overhead` = where the bottom of a thing is that he holds up. StrongStep = the shared big button.
+                     Poses heave / lift / shove in Hero3D.ts; his mitts and boots are pairs of their own. Steps: LiftStep (hold: the bus
+                     goes up, never down again), ClearStep (he carries a thing under the finger; `quick` = how light it is; a tap works too),
+                     DonutStep (a tap = a push up the hill), BridgeStep (hold: the ducks cross, counted; let go: they wait), JamStep (he
+                     can't open the jar, a tiny duck can; toast for all).
+                     SuitStep takes what to put on and where (`things`) from the recipe; each hero's gear = GEAR in Hero3D.ts.
     winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
 
                      Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
@@ -615,6 +643,14 @@ src/
                      `models: ['farm#cow|pig|...']` (Props.ts drops the rest of the farm file while loading)
                      airport/ = a CityRecipe. Art: scripts/make-airport-art.py (group airport); 3D: scripts/models/airport.ts (the
                      plane's windows and door are real holes cut in its skin). Passengers borrowed like the train's
+                     rooftop-swing/ = a HeroRecipe (world: hero). Art: scripts/make-hero-art.py (groups squad = the world's own, swing, ui
+                     tiles); 3D: scripts/make-hero-models.ts, scripts/models/ heroes.ts, swing.ts, giggle.ts. 
+                     super-strong/ = a HeroRecipe with solid ground (Tug). Art group strong; 3D: scripts/models/strong.ts (heroes.ts = his
+                     mitts and boots). It borrows Scoot's street and Kite's button and duckling (`pictures` + `models` in index.ts)
+                     giggle-gang/ = a HeroRecipe with a street (Scoot). Art group gang; 3D: scripts/models/gang.ts (+ giggle.ts = the mole,
+                     heroes.ts = Scoot's helmet and bubble wand)
+                     sky-rescue/ = a HeroRecipe with the sky (Kite). Art group sky; 3D: scripts/models/skyrescue.ts (heroes.ts = her mask, wing
+                     and bows). `node scripts/make-hero-models.ts sky` = only that file
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1068,7 +1104,7 @@ offline packaging, before going native):
    Phase 2 (Bear City world, city engine, GARBAGE TRUCK) built
    Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
    Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
-   still has to listen (`node scripts/city-words.ts --listen` makes the page). The ElevenLabs key is only in the
+   still has to listen (`node scripts/world-words.ts city --listen` makes the page). The ElevenLabs key is only in the
    Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder.
    Phase 4 (FIRE RESCUE) built Dec 2026, not yet on the iPad. A photo pose with `menu: true` is skipped in games
    (the town picture: saves 11 MB in every city game).
@@ -1078,5 +1114,23 @@ offline packaging, before going native):
    Phase 7 (icon = Bear behind the fire truck in 3D, launch screen, the name "Theo's Game" everywhere, store text, screenshots, all
    30 games played offline on the PC) built Dec 2026, not yet on the iPad. Next, the owner's decision: iPad test, merge into main, TestFlight.
    The owner holds the next TestFlight build until there is more to test.
+18. SUPERHERO world, the Whoosh Squad (branch `hero`, plan + phases in Docs/HERO_PLAN.md; stop for the owner's OK after each phase).
+   Phase 1 (drawings) made Dec 2026, OK'd: the owner chose the Zip with the flying cap and goggles ("zip"; the other one is "zip-a",
+   pictures only). scripts/models/heroes.ts (one body for all four), giggle.ts (mole, bus, hook, wand);
+   `node scripts/make-hero-models.ts` (also makes src/assets/models/hero-zip.glb for the game), then `npm run make-pictures -- hero.`
+   -> art/hero/*.png (poses: scripts/pictures/heroes.ts).
+   Phase 2 (Zip and the swing) built Dec 2026 as a test screen; the real game has replaced it (no `?swing` any more).
+   Phase 3 (words and voice): the words are written (Docs/HERO_WORDS.md, made by `node scripts/world-words.ts hero`; `--listen` = a
+   page that plays them). This world has a NARRATOR OF ITS OWN, chosen by the owner Dec 26 2026: ELEVEN_WORLD_VOICES in
+   scripts/make_voice.py says which line ids (world.hero, hero.*, swing.*, giggle.*, sky.*, strong.*) get which voice, so a plain
+   `make-voice` does the right thing. All 278 clips recorded Dec 26 2026; the owner listened: "All good". Hero games never use common.*
+   or garage.paint.* lines (that's the other narrator): the same words are hero.count.*, hero.cape.*, hero.sticker, hero.doneHint.
+   Phase 4 (the world, eight home tiles, hero engine, ROOFTOP SWING; the other three heroes have a cone) built Dec 2026, not yet on
+   the iPad. On the PC: 60 fps, 56 MB of photos, about 60 draw calls.
+   Phase 5 (Scoot: CATCH THE GIGGLE GANG) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 63 draw calls at most.
+   Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
+   Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 46 MB of
+   photos, 55 draw calls at most.
+   Next after the owner's OK: phase 8 (release).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
