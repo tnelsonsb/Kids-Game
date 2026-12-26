@@ -59,7 +59,7 @@ const PLAY = (s: number) => `
     if (check) { const m = check.getWorldTransformMatrix(); tap(m.tx, m.ty); adv(600); }
     // Hands off for a moment: what does the pointing hand say?
     s.__shown.do = undefined;
-    for (let i = 0; i < 14 && !s.__shown.do; i++) adv(500);
+    for (let i = 0; i < 28 && !s.__shown.do; i++) adv(500); // (puzzles give 12 s to think)
     const d = s.__shown.do;
     if (d) { const [k, a] = d; const x = a[0]?.x ?? a[0], y = a[0]?.y ?? a[1];
       if (k === 'showTap') { ev('mousedown', x, y); adv(1300); ev('mouseup', x, y); adv(300); tap(x, y); }

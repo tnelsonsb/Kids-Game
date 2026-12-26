@@ -12,6 +12,7 @@ S = writer('art/flat/swing')
 G = writer('art/flat/gang')  # Scoot's CATCH THE GIGGLE GANG
 K = writer('art/flat/sky')  # Kite's SKY RESCUE
 B = writer('art/flat/strong')  # Tug's SUPER STRONG
+Z = writer('art/flat/zipline')  # Zip's ZIP LINE
 UI = writer('art/flat/ui')
 
 TEAL, TEAL_DARK, CORAL, GOLD, CREAM, LEATHER = '#25a7a5', '#14807f', '#ff7f6b', '#ffc23c', '#fff3df', '#a8602f'
@@ -423,4 +424,54 @@ for who, bg, games in (('zip', SKY, ('zip-line', 'special-delivery', 'window-was
                        ('kite', '#ffe9a8', ('starry-night', 'rainbow-painter', 'baby-birds')), ('tug', '#cbb2ff', ('stack-smash', 'moving-day', 'tug-of-war'))):
     for g in games:
         tile(f'tile-{g}', 340, bg, hero(170, 296, 1.15, who))
+# ---- Zip's zip line ------------------------------------------------------------------------------------------
+RING = f'<circle cx="65" cy="50" r="36" fill="none" stroke="{INK}" stroke-width="30"/><circle cx="65" cy="50" r="36" fill="none" stroke="{GOLD}" stroke-width="18"/>'
+Z('post', svg(130, 490, f'<rect x="53" y="92" width="24" height="380" fill="{CREAM}" {S6}/>' + ''.join(f'<rect x="56" y="{110 + i * 84}" width="18" height="42" fill="#ff6f61"/>' for i in range(4)) + f'<rect x="32" y="466" width="66" height="20" rx="8" fill="{TEAL}" {S6}/>' + RING))
+
+
+def wheel(x, y, k):
+    return small(f'<circle cx="40" cy="40" r="32" fill="{GOLD}" {S6}/><circle cx="40" cy="40" r="20" fill="{TEAL}" {S5}/><circle cx="40" cy="40" r="7" fill="#ff6f61"/><circle cx="40" cy="28" r="3" fill="#fff"/>', x, y, k)
+
+
+Z('pulley', svg(80, 80, wheel(0, 0, 1)))
+
+
+def rope(d, w=9):
+    return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 9}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="{w}" stroke-linecap="round"/>'
+
+
+BANDS = ('#ff6f61', CREAM, '#4db7ea', CREAM, '#ffc23c')
+Z('balloon', svg(270, 410, (f'<path d="M96 268 L112 336 M174 268 L158 336" stroke="{INK}" stroke-width="7"/><path d="M135 14 C-34 14 -8 200 94 280 L176 280 C278 200 304 14 135 14 Z" fill="#ff6f61" {S8}/>'
+                            f'<path d="M135 14 C60 40 56 200 114 280 L156 280 C214 200 210 40 135 14 Z" fill="{CREAM}" {S6}/><path d="M135 14 C108 60 108 200 126 280 L144 280 C162 200 162 60 135 14 Z" fill="#4db7ea" {S6}/>'
+                            f'<rect x="96" y="332" width="78" height="62" rx="16" fill="#c98455" {S8}/><rect x="90" y="326" width="90" height="18" rx="9" fill="{GOLD}" {S6}/>')))
+Z('lighthouse', svg(230, 900, (''.join(f'<rect x="36" y="{170 + i * 146}" width="158" height="150" fill="{"#ff6f61" if i % 2 == 0 else CREAM}" {S8}/>' for i in range(5))
+                               + f'<rect x="60" y="72" width="110" height="80" rx="10" fill="{LIT}" {S8}/><path d="M44 76 Q115 -30 186 76 Z" fill="{TEAL}" {S8}/><rect x="14" y="146" width="202" height="34" rx="14" fill="{TEAL}" {S8}/>'
+                               + ''.join(f'<rect x="92" y="{y}" width="46" height="62" rx="23" fill="{PANE}" {S6}/>' for y in (362, 654)))))
+
+
+def zstep(name, body):
+    Z(f'step-{name}', svg(120, 120, body))
+
+
+def zcloud(x, y, k):
+    dots = [(84, 170, 66), (165, 122, 88), (275, 116, 84), (358, 172, 64), (220, 172, 78)]
+    return small(''.join(f'<circle cx="{a}" cy="{b}" r="{r + 8}" fill="{INK}"/>' for a, b, r in dots) + ''.join(f'<circle cx="{a}" cy="{b}" r="{r - 8}" fill="#ffffff"/>' for a, b, r in dots) + smile(218, 140, 1.3), x, y, k)
+
+
+LOOP = 'M14 92 Q58 100 82 70 Q98 40 72 26 Q42 18 38 48 Q40 88 106 88'
+zstep('line', rope('M14 34 Q34 104 62 62 Q84 26 106 84') + wheel(38, 40, 0.6))
+zstep('cloud', zcloud(5, 26, 0.25) + rope('M12 100 Q60 116 108 100', 7))
+zstep('teddy', rope('M8 22 L112 22', 7) + teddy(60, 68, 0.5))
+zstep('loop', rope(LOOP))
+
+
+def zsticker(name, body, bg):
+    _sticker(Z, f'sticker-{name}', body, bg)
+
+
+zsticker('ride', rope('M40 74 Q120 46 200 74', 8) + wheel(102, 44, 0.45) + hero(120, 212, 0.76), '#d8f3ff')
+zsticker('loop', small(rope(LOOP, 7), 24, 22, 1.6) + small(teddy(0, 0, 0.62), 122, 122, 1).replace('scale(1)', 'scale(1) rotate(180)'), '#ffe9b8')
+zsticker('pals', rope('M36 66 Q120 88 204 66', 8) + teddy(82, 132, 0.66, '#4db7ea') + teddy(158, 132, 0.66), '#e6dcff')
+zsticker('cloud', zcloud(42, 66, 0.36) + rope('M52 186 Q120 210 188 186', 8), '#a9d8ff')
+
 print('hero art written to art/flat/squad, swing, gang, sky, strong, ui')

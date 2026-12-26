@@ -1,4 +1,7 @@
 import { app } from '../../app/context';
+import { allActivities } from '../../app/registry';
+import type { PuzzleSetting } from '../../services/settings/SettingsService';
+import { levelCounter } from '../puzzle/levels';
 import './parent.css';
 
 /**
@@ -12,6 +15,8 @@ export type PanelResult = 'closed' | 'endBreak';
 
 const WORDS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
 const LIMITS = [0, 10, 15, 20, 30, 45, 60];
+const PUZZLES: Array<[PuzzleSetting, string]> = [['easy', 'Easy'], ['auto', 'Automatic'], ['tricky', 'Tricky']];
+const LEVEL_NAMES = ['', 'easy', 'medium', 'tricky'];
 const IDLE_CLOSE_MS = 45_000;
 
 let openPromise: Promise<PanelResult> | null = null;
@@ -195,6 +200,34 @@ function showSettings(root: HTMLElement, close: (r: PanelResult) => void): void 
   renderLimit();
   limitRow.append(el('div', { className: 'pr-label', textContent: 'Play-time limit' }), seg, limitHint);
   grid.appendChild(limitRow);
+
+  // How hard the puzzles are
+  const puzzleRow = el('div', { className: 'pr-row' });
+  const puzzleSeg = el('div', { className: 'pr-seg' });
+  const puzzleHint = el('div', { className: 'pr-hint' });
+  const renderPuzzles = () => {
+    const current = app.settings.get().puzzles;
+    puzzleSeg.replaceChildren(
+      ...PUZZLES.map(([id, name]) => {
+        const b = el('button', { textContent: name, className: id === current ? 'on' : '' });
+        b.addEventListener('click', async () => {
+          await app.settings.update({ puzzles: id });
+          renderPuzzles();
+        });
+        return b;
+      }),
+    );
+    const now = allActivities()
+      .filter((a) => app.save.count(levelCounter(a.id)))
+      .map((a) => `${a.title}: ${LEVEL_NAMES[app.save.count(levelCounter(a.id))]}`);
+    puzzleHint.textContent =
+      current === 'auto'
+        ? `Puzzles get harder after two rounds without help, and easier when a lot of help was needed.${now.length ? ` Now: ${now.join(' · ')}.` : ''}`
+        : `Every puzzle stays ${current}. The automatic levels are kept for later.`;
+  };
+  renderPuzzles();
+  puzzleRow.append(el('div', { className: 'pr-label', textContent: 'Puzzles' }), puzzleSeg, puzzleHint);
+  grid.appendChild(puzzleRow);
 
   panel.appendChild(grid);
 

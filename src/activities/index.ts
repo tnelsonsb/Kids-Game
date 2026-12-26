@@ -35,6 +35,7 @@ import './snowman';
 import './sledding';
 import './lights';
 import './rooftop-swing';
+import './zip-line';
 import './giggle-gang';
 import './sky-rescue';
 import './super-strong';

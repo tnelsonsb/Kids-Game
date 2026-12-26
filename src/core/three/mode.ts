@@ -38,8 +38,8 @@ export interface SpeedParts {
 }
 
 /** snow = the sledding hill, wire = what Christmas lights hang on, track = a groove pressed into the snow,
- *  pour = milk or batter pouring down (takes a color). */
-export type TrailLook = 'snow' | 'wire' | 'track' | 'pour';
+ *  rope = Zip's zip line, pour = milk or batter pouring down (takes a color). */
+export type TrailLook = 'snow' | 'wire' | 'track' | 'rope' | 'pour';
 /** A line that grows while the child draws, as something solid (see Trail3D.ts). */
 export interface Trail {
   /** Fade or layer it with this (it starts at the stage's (0, 0), so points are stage px). */

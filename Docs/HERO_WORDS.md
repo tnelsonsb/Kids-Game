@@ -1,6 +1,6 @@
 # Whoosh Squad: the words to approve
 
-262 clips, about 7533 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+302 clips, about 8982 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
@@ -78,7 +78,7 @@
 - “And his stretchy rope!”  `swing.suit.reel`
 - “Zip is ready! Hooray!” · “Looking good, Zip! Thank you, {name}!”  `swing.suit.done`
 
-**Swing**
+**Go**
 
 - “Tap... and swing!”  `swing.go.intro`
 - “Tap anywhere... and Zip will swing!” · “Zip is ready when you are! Tap!”  `swing.go.hint`
@@ -107,6 +107,36 @@
 - “Tap a dark house... and make it glow!” · “Which house is still dark? Tap it!”  `swing.lights.hint`
 - “Blink! Lights on!” · “Ooh, so cozy!” · “Good evening, little house!”  `swing.lights.on`
 - “Look, {name}! You lit up the whole city!” · “The whole city is glowing! So pretty!”  `swing.lights.done`
+
+## Zip line (40 clips)
+
+**Start and end**
+
+- “Zip line!”  `zipline.name`
+- “Oh no! The teddies are stuck way over there!” · “Zip needs your help, {name}! The teddies want to come home!”  `zipline.intro`
+- “More teddies are waiting! Ride again?” · “Let's draw another zip line!”  `zipline.again`
+
+**Go**
+
+- “Draw a line from Zip... all the way to the teddy!” · “Can you draw a way around? Start at Zip!”  `zipline.go.intro`
+- “Here is another one! Which way will you go?” · “Hmm! Look first... and then draw!” · “What a tricky sky! Where can the line go?”  `zipline.go.next`
+- “Look carefully! One way is closed. Which way is open?” · “Hmm! Two ways to go... but only one gets there!”  `zipline.go.tricky`
+- “Put your finger on the light... and draw!” · “Take your time! Where can the line go?”  `zipline.go.hint`
+- “Boing! Bouncy! Hmm, try another way!” · “Oops, boing! Can you go around it?”  `zipline.go.bump`
+- “Boing! This way is closed. Go back... and try the other one!” · “Hmm, no way through! Is there another way?”  `zipline.go.back`
+- “See the little stars? Follow them!” · “Ooh, little stars! They know the way!”  `zipline.go.glow`
+- “Look! Zip can go this way!” · “Watch the hand... and then you try!”  `zipline.go.show`
+- “Zip can help! Here comes more rope!” · “A little more rope... there! Now you!”  `zipline.go.auto`
+- “It works! Wheee!” · “Hold on tight! Zzzzip!” · “What a line! Here goes Zip!”  `zipline.go.ride`
+- “Whoa! Upside down!” · “Loop-the-loop! Hee hee!”  `zipline.go.loop`
+- “Hop on, little teddy!” · “Come along, teddy! Hold on!” · “Hello, teddy! Want a ride home?”  `zipline.go.teddy`
+- “You kept looking, and you found the way!” · “You did it, {name}! Teddy is home!” · “What good thinking! Teddy is safe!”  `zipline.go.done`
+
+**The silly ride**
+
+- “One last ride, for everybody! Draw a silly, loopy line!”  `zipline.loop.intro`
+- “Round and round! Draw a great big loop!” · “Any line you like! Up, down, all around!”  `zipline.loop.hint`
+- “What a silly ride! Now everybody is dizzy!” · “Wheee! Your line was the silliest, {name}!”  `zipline.loop.done`
 
 ## Giggle gang (63 clips)
 

@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1610.
+Recorded by you so far: **0** of 1650.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -1800,6 +1800,51 @@ Recorded by you so far: **0** of 1610.
 | 🤖 | `tree.star.hint~2.m4a` | Tap the star! |
 | 🤖 | `tree.star.done.m4a` | Ooh, look! The tree is shining! And presents! |
 | 🤖 | `tree.star.done~2.m4a` | Wow, {name}! Our Christmas tree is all lit up! |
+
+## Zip line
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `zipline.name.m4a` | Zip line! |
+| 🤖 | `zipline.intro.m4a` | Oh no! The teddies are stuck way over there! |
+| 🤖 | `zipline.intro~2.m4a` | Zip needs your help, {name}! The teddies want to come home! |
+| 🤖 | `zipline.again.m4a` | More teddies are waiting! Ride again? |
+| 🤖 | `zipline.again~2.m4a` | Let's draw another zip line! |
+| 🤖 | `zipline.go.intro.m4a` | Draw a line from Zip... all the way to the teddy! |
+| 🤖 | `zipline.go.intro~2.m4a` | Can you draw a way around? Start at Zip! |
+| 🤖 | `zipline.go.next.m4a` | Here is another one! Which way will you go? |
+| 🤖 | `zipline.go.next~2.m4a` | Hmm! Look first... and then draw! |
+| 🤖 | `zipline.go.next~3.m4a` | What a tricky sky! Where can the line go? |
+| 🤖 | `zipline.go.tricky.m4a` | Look carefully! One way is closed. Which way is open? |
+| 🤖 | `zipline.go.tricky~2.m4a` | Hmm! Two ways to go... but only one gets there! |
+| 🤖 | `zipline.go.hint.m4a` | Put your finger on the light... and draw! |
+| 🤖 | `zipline.go.hint~2.m4a` | Take your time! Where can the line go? |
+| 🤖 | `zipline.go.bump.m4a` | Boing! Bouncy! Hmm, try another way! |
+| 🤖 | `zipline.go.bump~2.m4a` | Oops, boing! Can you go around it? |
+| 🤖 | `zipline.go.back.m4a` | Boing! This way is closed. Go back... and try the other one! |
+| 🤖 | `zipline.go.back~2.m4a` | Hmm, no way through! Is there another way? |
+| 🤖 | `zipline.go.glow.m4a` | See the little stars? Follow them! |
+| 🤖 | `zipline.go.glow~2.m4a` | Ooh, little stars! They know the way! |
+| 🤖 | `zipline.go.show.m4a` | Look! Zip can go this way! |
+| 🤖 | `zipline.go.show~2.m4a` | Watch the hand... and then you try! |
+| 🤖 | `zipline.go.auto.m4a` | Zip can help! Here comes more rope! |
+| 🤖 | `zipline.go.auto~2.m4a` | A little more rope... there! Now you! |
+| 🤖 | `zipline.go.ride.m4a` | It works! Wheee! |
+| 🤖 | `zipline.go.ride~2.m4a` | Hold on tight! Zzzzip! |
+| 🤖 | `zipline.go.ride~3.m4a` | What a line! Here goes Zip! |
+| 🤖 | `zipline.go.loop.m4a` | Whoa! Upside down! |
+| 🤖 | `zipline.go.loop~2.m4a` | Loop-the-loop! Hee hee! |
+| 🤖 | `zipline.go.teddy.m4a` | Hop on, little teddy! |
+| 🤖 | `zipline.go.teddy~2.m4a` | Come along, teddy! Hold on! |
+| 🤖 | `zipline.go.teddy~3.m4a` | Hello, teddy! Want a ride home? |
+| 🤖 | `zipline.go.done.m4a` | You kept looking, and you found the way! |
+| 🤖 | `zipline.go.done~2.m4a` | You did it, {name}! Teddy is home! |
+| 🤖 | `zipline.go.done~3.m4a` | What good thinking! Teddy is safe! |
+| 🤖 | `zipline.loop.intro.m4a` | One last ride, for everybody! Draw a silly, loopy line! |
+| 🤖 | `zipline.loop.hint.m4a` | Round and round! Draw a great big loop! |
+| 🤖 | `zipline.loop.hint~2.m4a` | Any line you like! Up, down, all around! |
+| 🤖 | `zipline.loop.done.m4a` | What a silly ride! Now everybody is dizzy! |
+| 🤖 | `zipline.loop.done~2.m4a` | Wheee! Your line was the silliest, {name}! |
 
 ## Test kitchen
 

@@ -1,5 +1,6 @@
 import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
+import { Gap } from './Gap';
 import { Ground } from './Ground';
 import { Lane } from './Lane';
 import { Rooftops } from './Rooftops';
@@ -23,6 +24,7 @@ import { PeekStep } from './steps/PeekStep';
 import { PhoneStep } from './steps/PhoneStep';
 import { SuitStep } from './steps/SuitStep';
 import { SwingStep } from './steps/SwingStep';
+import { ZipLineStep } from './steps/ZipLineStep';
 import type { HeroRecipe, HeroStepConfig } from './types';
 
 /** The hero step library: a game's steps name one of these by `type`. */
@@ -45,6 +47,7 @@ const STEP_TYPES: { [T in HeroStepConfig['type']]: (ctx: HeroContext, cfg: Extra
   donut: (ctx, cfg) => new DonutStep(ctx, cfg),
   bridge: (ctx, cfg) => new BridgeStep(ctx, cfg),
   jam: (ctx, cfg) => new JamStep(ctx, cfg),
+  zipline: (ctx, cfg) => new ZipLineStep(ctx, cfg),
 };
 
 /**
@@ -58,6 +61,7 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
   private lane?: Lane;
   private sky?: Sky;
   private ground?: Ground;
+  private gap?: Gap;
 
   constructor(protected recipe: HeroRecipe) {
     super(recipe);
@@ -68,7 +72,8 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
     this.lane = this.recipe.lane && new Lane(this, this.recipe);
     this.sky = this.recipe.sky && new Sky(this, this.recipe);
     this.ground = this.recipe.ground && new Ground(this, this.recipe);
-    const place: Place = (this.roofs ?? this.lane ?? this.sky ?? this.ground)!;
+    this.gap = this.recipe.gap && new Gap(this, this.recipe);
+    const place: Place = (this.roofs ?? this.lane ?? this.sky ?? this.ground ?? this.gap)!;
     // (Close by from the first moment, if the game starts with dressing up.)
     const first = this.recipe.steps[0];
     if (first.type !== 'suit') return;
@@ -87,6 +92,6 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
   protected makeStep(i: number, base: GameStepContext): GameStep<HeroContext> {
     const cfg = this.recipe.steps[i];
     const make = STEP_TYPES[cfg.type] as (ctx: HeroContext, cfg: HeroStepConfig) => GameStep<HeroContext>;
-    return make({ ...base, recipe: this.recipe, roofs: this.roofs, lane: this.lane, sky: this.sky, ground: this.ground }, cfg);
+    return make({ ...base, recipe: this.recipe, roofs: this.roofs, lane: this.lane, sky: this.sky, ground: this.ground, gap: this.gap }, cfg);
   }
 }

@@ -1,5 +1,6 @@
 import { GameStep, type GameStepContext } from '../../scenes/GameStep';
 import type { Hero } from '../Hero';
+import type { Gap } from '../Gap';
 import type { Ground } from '../Ground';
 import type { Lane } from '../Lane';
 import type { Rooftops } from '../Rooftops';
@@ -16,11 +17,12 @@ export interface Place {
 /** What every hero step gets: the game's recipe and its place. */
 export interface HeroContext extends GameStepContext {
   recipe: HeroRecipe;
-  /** The game's place, one of these four. */
+  /** The game's place, one of these. */
   roofs?: Rooftops;
   lane?: Lane;
   sky?: Sky;
   ground?: Ground;
+  gap?: Gap;
 }
 
 export abstract class HeroStep<Cfg> extends GameStep<HeroContext> {
@@ -42,7 +44,10 @@ export abstract class HeroStep<Cfg> extends GameStep<HeroContext> {
   protected get ground(): Ground {
     return this.ctx.ground!;
   }
+  protected get gap(): Gap {
+    return this.ctx.gap!;
+  }
   protected get place(): Place {
-    return (this.ctx.roofs ?? this.ctx.lane ?? this.ctx.sky ?? this.ctx.ground)!;
+    return (this.ctx.roofs ?? this.ctx.lane ?? this.ctx.sky ?? this.ctx.ground ?? this.ctx.gap)!;
   }
 }

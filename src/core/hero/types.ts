@@ -24,6 +24,8 @@ export interface HeroRecipe extends ActivityBasics {
   sky?: SkySpec;
   /** ...or he stands and walks on the ground, and the background changes (Ground.ts). */
   ground?: Point;
+  /** ...or two roofs with the wide sky between them (Gap.ts). */
+  gap?: GapSpec;
   steps: HeroStepConfig[];
 }
 
@@ -79,6 +81,43 @@ export interface SkySpec {
 export interface GroundSpec {
   key: string;
   bottom: number;
+}
+
+/** TWO ROOFS, and mazes to draw a zip line through. */
+export interface GapSpec {
+  /** Zip's house on the left and the teddies' on the right: their pictures, the middle of each (stage x). */
+  houses: { keys: [string, string]; left: number; right: number };
+  roofY: number;
+  heroX: number;
+  /** The posts the line begins and ends at (stage x); `ring` = how high their ring is. */
+  start: number;
+  goal: number;
+  post: { key: string; ring: number };
+  pulley: string;
+  teddy: string;
+  /** Little ones of these show the way when help is needed. */
+  star: string;
+  far: { key: string; bottom: number };
+  /** Where the line may go. */
+  area: { left: number; right: number; top: number; bottom: number };
+  /** What a line bumps into, by picture. */
+  shapes: Record<string, MazeShape>;
+  /** The mazes: easy, medium, tricky. */
+  mazes: Record<1 | 2 | 3, MazeSpec[]>;
+}
+/** An oval (clouds) around the picture's middle, or a box (buildings) from `h` below the picture's top: half sizes at size 1. */
+export interface MazeShape {
+  kind: 'oval' | 'box';
+  w: number;
+  h: number;
+}
+export interface MazeSpec {
+  /** What is in the way (clouds: their middle; buildings: the middle of their roof). */
+  things: Array<{ key: string; x: number; y: number; scale: number }>;
+  /** Teddies to collect on the way. */
+  teddies?: Point[];
+  /** One way is closed. */
+  deadEnd?: boolean;
 }
 
 /** How close we look: how big, and where the hero stands (her x, the ground under her). */
@@ -303,7 +342,15 @@ export interface JamStepConfig extends HeroStepBase {
   voice: { intro: string; hint: string; stuck: string; duck: string; pop: string; done: string };
 }
 
+/** ZIP LINE: one round of the maze puzzle (its level comes from PuzzleLevels), or the silly last ride. */
+export interface ZipLineStepConfig extends HeroStepBase {
+  type: 'zipline';
+  silly?: boolean;
+  voice: { intro: string; tricky: string; hint: string; bump: string; back: string; glow: string; show: string; auto: string; ride: string; loop: string; teddy: string; done: string };
+}
+
 export type HeroStepConfig =
+  | ZipLineStepConfig
   | LiftStepConfig
   | ClearStepConfig
   | DonutStepConfig

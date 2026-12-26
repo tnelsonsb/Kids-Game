@@ -1,5 +1,8 @@
 import type { StorageService } from '../storage/StorageService';
 
+/** How hard the puzzles are: always easy, by themselves (they follow the child), or always tricky. */
+export type PuzzleSetting = 'easy' | 'auto' | 'tricky';
+
 /** Everything a parent can change behind the parental gate. */
 export interface Settings {
   /** 0..1 */
@@ -9,6 +12,7 @@ export interface Settings {
   voiceEnabled: boolean;
   /** Minutes of play before a gentle "time for a break". 0 = no limit. */
   playTimeLimitMinutes: number;
+  puzzles: PuzzleSetting;
   /** Used in voice lines like "Great job, {name}!". Empty = lines skip the name. */
   childName: string;
   /**
@@ -30,6 +34,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sfxVolume: 0.9,
   voiceEnabled: true,
   playTimeLimitMinutes: 0,
+  puzzles: 'auto',
   childName: 'Theo', // it's Theo's Game; other families can change or empty it in the parent settings
   nameSettled: true,
   voiceName: 'Tom', // our family's pick; changeable in the parent settings (Milestone 4)

@@ -22,6 +22,8 @@ export interface ActivityBasics {
   chef?: { x: number; y: number; scale: number };
   /** Save-data counter, e.g. "pizza.made". */
   counter: string;
+  /** A puzzle: time to think before the first hint (ms); the other games' is 6000. */
+  thinkMs?: number;
   /** Sticker image keys (a new one each time, see Finale.pickSticker). */
   stickers: string[];
   voice: { intro: string; sticker: string; again: string };
@@ -88,7 +90,7 @@ export abstract class ActivityScene<C extends GameStepContext = GameStepContext>
     );
     // Hold the little house (top left) for a second to leave mid-game.
     this.home = new HoldHomeButton(this, () => this.goToWorld());
-    this.useIdleHint({ firstDelayMs: 6000, repeatMs: 9000, onHint: (n) => this.hintFn?.(n) });
+    this.useIdleHint({ firstDelayMs: r.thinkMs ?? 6000, repeatMs: r.thinkMs ?? 9000, onHint: (n) => this.hintFn?.(n) });
 
     // The chef keeps the child company (a tap makes him giggle; steps ignore taps up there).
     if (r.chef) {

@@ -16,6 +16,7 @@
     "draw-art": "node scripts/restyle.ts && node scripts/draw-art.ts",
     "make-models": "node scripts/make-bear-model.ts && node scripts/make-garage-models.ts && node scripts/make-construction-models.ts && node scripts/make-farm-models.ts && node scripts/make-winter-models.ts && node scripts/make-kitchen-models.ts && node scripts/make-city-models.ts && node scripts/make-hero-models.ts && node scripts/make-menu-models.ts",
     "make-pictures": "node scripts/make-pictures.ts",
+    "check-mazes": "node scripts/check-mazes.ts",
     "play-all": "node scripts/play/play-all.ts",
     "store-shots": "node scripts/play/store-shots.ts"
   },

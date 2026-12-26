@@ -4216,5 +4216,53 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "winter.tree": {
     "width": 520,
     "height": 640
+  },
+  "zipline.balloon": {
+    "width": 270,
+    "height": 410
+  },
+  "zipline.lighthouse": {
+    "width": 230,
+    "height": 900
+  },
+  "zipline.post": {
+    "width": 130,
+    "height": 490
+  },
+  "zipline.pulley": {
+    "width": 80,
+    "height": 80
+  },
+  "zipline.step-cloud": {
+    "width": 120,
+    "height": 120
+  },
+  "zipline.step-line": {
+    "width": 120,
+    "height": 120
+  },
+  "zipline.step-loop": {
+    "width": 120,
+    "height": 120
+  },
+  "zipline.step-teddy": {
+    "width": 120,
+    "height": 120
+  },
+  "zipline.sticker-cloud": {
+    "width": 240,
+    "height": 240
+  },
+  "zipline.sticker-loop": {
+    "width": 240,
+    "height": 240
+  },
+  "zipline.sticker-pals": {
+    "width": 240,
+    "height": 240
+  },
+  "zipline.sticker-ride": {
+    "width": 240,
+    "height": 240
   }
 };

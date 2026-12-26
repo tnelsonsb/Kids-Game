@@ -513,7 +513,14 @@ src/
                      goes up, never down again), ClearStep (he carries a thing under the finger; `quick` = how light it is; a tap works too),
                      DonutStep (a tap = a push up the hill), BridgeStep (hold: the ducks cross, counted; let go: they wait), JamStep (he
                      can't open the jar, a tiny duck can; toast for all).
+                     ZIP LINE (recipe.gap; a PUZZLE): Gap.ts = two roofs far apart, the posts, the hero, the teddies at home. ZipLineStep = draw the
+                     rope around what's in the way (boing = stops there and goes on; touch the line further back = on from there), Zip rides
+                     exactly that line (zipRide.ts: loops turn him upside down) and brings the teddies home; `silly` = the last ride.
                      SuitStep takes what to put on and where (`things`) from the recipe; each hero's gear = GEAR in Hero3D.ts.
+    puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
+                     without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
+                     a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
+                     Hints wait `thinkMs` (recipe, 12 s) instead of 5. After changing a maze: `npm run check-mazes` (import-free files, run by Node).
     winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
 
                      Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
@@ -651,6 +658,8 @@ src/
                      heroes.ts = Scoot's helmet and bubble wand)
                      sky-rescue/ = a HeroRecipe with the sky (Kite). Art group sky; 3D: scripts/models/skyrescue.ts (heroes.ts = her mask, wing
                      and bows). `node scripts/make-hero-models.ts sky` = only that file
+                     zip-line/ = a HeroRecipe with a gap (world: zip; mazes.ts = four mazes per level). Art group zipline (make-hero-art.py);
+                     3D: scripts/models/zipline.ts. Borrows from swing and sky
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1149,5 +1158,7 @@ offline packaging, before going native):
    The new lines (hero.<name>.name / .hello, hero.pickGame, hero.soon) are STAND-INS in the free "teacher" voice until the owner approves the
    words: then a plain `make-voice` buys exactly those with the squad's narrator. `make-voice --only` also redoes other lines with the same
    words, so keep stand-in words different from recorded ones.
+   Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026, not yet on the iPad. On the PC: 60 fps, 36 MB of photos.
+   Its words (zipline.*) are stand-ins in the "teacher" voice too, until the owner approves them in Phase 4.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

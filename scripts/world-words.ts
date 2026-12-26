@@ -6,12 +6,12 @@ import { clipLines, voiceGroups } from './voiceSources.ts';
 
 const WORLDS = {
   city: { name: 'Bear City', games: ['Garbage truck', 'Fire rescue', 'Train yard', 'Airport'] },
-  hero: { name: 'Whoosh Squad', games: ['Rooftop swing', 'Giggle gang', 'Sky rescue', 'Super strong'] },
+  hero: { name: 'Whoosh Squad', games: ['Rooftop swing', 'Zip line', 'Giggle gang', 'Sky rescue', 'Super strong'] },
 };
 const key = process.argv[2] as keyof typeof WORLDS;
 if (!WORLDS[key]) throw new Error(`Which world? ${Object.keys(WORLDS).join(' or ')}`);
 const { name, games } = WORLDS[key];
-const STEP: Record<string, string> = { collect: 'Collect the bins', crush: 'Crush', tip: 'Tip it out', sort: 'Sort', item: 'Things to sort', ready: 'Get ready', drive: 'Drive', ladder: 'Rescue with the ladder', spray: 'Spray', hitch: 'Hook on the cars', car: 'The cars', load: 'Load and count', ride: 'Ride', arrive: 'Arrive', bags: 'Bags', board: 'Board', takeoff: 'Take off', fly: 'Fly', land: 'Land', suit: 'Suit up', go: 'Swing', stars: 'Catch stars', teddy: 'Rescue the teddies', lights: 'Light the city', phone: 'Ring, ring', chase: 'Chase', peek: 'Peekaboo', give: 'Give it back', party: 'Party', ducks: 'Catch the ducklings', rain: 'Rain cloud', home: 'Home', bus: 'Lift the bus', road: 'Clear the road', donut: 'Stop the donut', bridge: 'Hold the bridge', jam: 'The jam jar' };
+const STEP: Record<string, string> = { collect: 'Collect the bins', crush: 'Crush', tip: 'Tip it out', sort: 'Sort', item: 'Things to sort', ready: 'Get ready', drive: 'Drive', ladder: 'Rescue with the ladder', spray: 'Spray', hitch: 'Hook on the cars', car: 'The cars', load: 'Load and count', ride: 'Ride', arrive: 'Arrive', bags: 'Bags', board: 'Board', takeoff: 'Take off', fly: 'Fly', land: 'Land', suit: 'Suit up', go: 'Go', stars: 'Catch stars', teddy: 'Rescue the teddies', lights: 'Light the city', phone: 'Ring, ring', chase: 'Chase', peek: 'Peekaboo', give: 'Give it back', party: 'Party', ducks: 'Catch the ducklings', rain: 'Rain cloud', home: 'Home', bus: 'Lift the bus', road: 'Clear the road', donut: 'Stop the donut', bridge: 'Hold the bridge', jam: 'The jam jar', loop: 'The silly ride' };
 const groups = await voiceGroups();
 const shared = Object.fromEntries(Object.entries(groups[0].lines).filter(([id]) => id === `world.${key}` || id.startsWith(`${key}.`)));
 const parts = [{ title: `${name} (world and hub)`, lines: shared }, ...games.map((t) => groups.find((g) => g.title === t)!)];
