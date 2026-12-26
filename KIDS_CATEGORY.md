@@ -21,8 +21,8 @@ change from time to time.
 | No requests for permissions | ✅ | No camera/mic/location/notifications. (Do not add push notifications.) |
 | Sign in / accounts | ✅ | None. |
 | Third-party fonts/art/audio licenses | ✅ | All art is original. Music and sounds are generated in code. Voice: pre-made clips from ElevenLabs (nothing is sent anywhere during play). The owner confirmed (Dec 2026) that the ElevenLabs plan allows commercial use. The voice is a real voice actor's, from the public ElevenLabs Voice Library (confirmed by the owner, Dec 2026). Do not name the actor or suggest they endorse the game. Keep a screenshot of the voice page and the plan. Keep a note of any CC0 assets added later. |
-| Second narrator (the Whoosh Squad) | ☐ owner to check | An ElevenLabs voice chosen by the owner (Dec 2026). Check on its voice page that commercial use is allowed, and keep a screenshot. |
-| Apple's privacy manifest | ✅ in the project, not yet built | `ios/App/App/PrivacyInfo.xcprivacy`: no tracking, no data collected; the one listed reason (UserDefaults, CA92.1) is the game's own saves on the device. Added Dec 2026; the next cloud build is its first test. |
+| Second narrator (the Whoosh Squad) | ✅ | An ElevenLabs voice chosen by the owner, who confirmed (Dec 2026) that it allows commercial use. Keep a screenshot of its voice page. |
+| Apple's privacy manifest | ✅ | `ios/App/App/PrivacyInfo.xcprivacy`: no tracking, no data collected; the one listed reason (UserDefaults, CA92.1) is the game's own saves on the device. Built and uploaded with TestFlight build 32 (Dec 2026). |
 | Native-port items | ✅ | Capacitor app in `ios/`: native saves (Preferences) and haptics chosen in `src/services/index.ts`; Web Audio works inside the app. No permissions requested. Listing draft and build steps: APP_STORE.md. |
 
 ## Before submitting

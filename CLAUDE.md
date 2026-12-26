@@ -1132,8 +1132,9 @@ offline packaging, before going native):
    Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 46 MB of
    photos, 55 draw calls at most.
    Phase 8 (release materials) made Dec 2026: store text, screenshots 1, 2, 5 and 8 (home, swing, train, Tug), KIDS_CATEGORY.md, Apple's
-   privacy manifest (ios/App/App/PrivacyInfo.xcprivacy, not yet built on the cloud Mac), sticker book tabs per world, all 34 games
-   played offline on the PC. The owner played it on the iPad 8 over Wi-Fi, Dec 26: "It runs great". Open: airplane mode on the iPad (needs TestFlight), the second narrator's commercial use (owner checks the voice page),
-   then the owner's decision to merge into main and start a TestFlight build.
+   privacy manifest (ios/App/App/PrivacyInfo.xcprivacy), sticker book tabs per world, all 34 games
+   played offline on the PC. The owner played it on the iPad 8 over Wi-Fi, Dec 26: "It runs great". TestFlight build 32 (from `hero`) works on it
+   in airplane mode, Dec 26. The owner confirmed that the second narrator's voice allows commercial use. Merged into main Dec 26 2026.
+   Next, the owner's step: submit in App Store Connect. Ask before every TestFlight build.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
