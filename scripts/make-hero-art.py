@@ -15,6 +15,9 @@ B = writer('art/flat/strong')  # Tug's SUPER STRONG
 Z = writer('art/flat/zipline')  # Zip's ZIP LINE
 D = writer('art/flat/delivery')  # Zip's SPECIAL DELIVERY
 M = writer('art/flat/wash')  # Zip's WINDOW WASH
+P = writer('art/flat/skatepark')  # Scoot's SKATE PARK
+H = writer('art/flat/hideseek')  # Scoot's HIDE AND SEEK
+O = writer('art/flat/bubblepop')  # Scoot's BUBBLE POP
 UI = writer('art/flat/ui')
 
 TEAL, TEAL_DARK, CORAL, GOLD, CREAM, LEATHER = '#25a7a5', '#14807f', '#ff7f6b', '#ffc23c', '#fff3df', '#a8602f'
@@ -591,4 +594,87 @@ _sticker(M, 'sticker-grandma', grandma(120, 128, 0.46), '#ffd9ec')
 _sticker(M, 'sticker-fish', bowl(120, 122, 0.78), '#ffe9b8')
 _sticker(M, 'sticker-bath', hero(120, 176, 0.62) + tub(120, 164, 0.36), '#e6dcff')
 
-print('hero art written to art/flat/squad, swing, gang, sky, strong, zipline, delivery, wash, ui')
+
+# ---- Scoot's SKATE PARK ---------------------------------------------------------------------------------------------
+import math
+
+PIECES = {'ramp': '#ff7f6b', 'hill': '#6fcf5a', 'dip': '#4da3ff', 'bridge': GOLD, 'tramp': '#b48ff0'}
+
+
+def height(kind, u):
+    """The same as heightAt in src/core/hero/parkShapes.ts."""
+    bump = (1 - math.cos(math.pi * 2 * u)) / 2
+    return {'ramp': 110 * u * u * (3 - 2 * u), 'hill': 105 * bump, 'dip': -98 * bump, 'bridge': 30 * math.sin(math.pi * u), 'tramp': 0}[kind]
+
+
+def piece(kind):
+    """A piece of path in a 290 x 280 picture: 250 wide, its lower edge at the bottom."""
+    if kind == 'tramp':
+        return (f'<path d="M50 150 L40 274 M240 150 L250 274 M145 160 L145 274" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><path d="M50 150 L40 274 M240 150 L250 274 M145 160 L145 274" stroke="#b9c4d8" stroke-width="10" stroke-linecap="round"/>'
+                f'<rect x="20" y="130" width="250" height="36" rx="18" fill="{PIECES[kind]}" {S8}/>')
+    top = ' '.join(f'L{20 + 250 * i / 24:.1f} {130 - height(kind, i / 24):.1f}' for i in range(25))
+    under = 'L222 276 Q222 176 145 176 Q68 176 68 276 L20 276' if kind == 'bridge' else 'L20 276'
+    line = 'M' + top[1:]
+    return f'<path d="M20 276 {top} L270 276 {under} Z" fill="{PIECES[kind]}" {S8}/><path d="{line}" fill="none" stroke="{CREAM}" stroke-width="12"/>'
+
+
+for k in PIECES:
+    P(f'piece-{k}', svg(290, 280, piece(k)))
+P('slab', svg(400, 150, f'<rect x="4" y="4" width="392" height="142" rx="6" fill="#8fa0c4" {S8}/><rect x="6" y="4" width="388" height="22" fill="{CREAM}"/>'))
+
+
+def mini(kind, x, y, k):
+    return f'<g transform="translate({x - 145 * k} {y - 150 * k}) scale({k})">{piece(kind)}</g>'
+
+
+P('step-ramp', svg(120, 120, mini('ramp', 60, 46, 0.42)))
+P('step-hill', svg(120, 120, mini('hill', 60, 46, 0.42)))
+P('step-bridge', svg(120, 120, mini('bridge', 60, 46, 0.42)))
+P('step-tramp', svg(120, 120, mini('tramp', 60, 50, 0.42)))
+_sticker(P, 'sticker-scoot', hero(112, 178, 0.72, 'scoot') + f'<path d="M50 196 L196 196" {S8}/>', '#d8f3ff')
+_sticker(P, 'sticker-ramp', mini('ramp', 120, 100, 0.62), '#ffe9b8')
+_sticker(P, 'sticker-bridge', mini('bridge', 120, 100, 0.62), '#ffd9ec')
+_sticker(P, 'sticker-tramp', hero(120, 126, 0.46, 'scoot') + mini('tramp', 120, 142, 0.5), '#e6dcff')
+
+# ---- Scoot's HIDE AND SEEK --------------------------------------------------------------------------------------------
+BOX = f'<path d="M20 60 L240 60 L232 226 L28 226 Z" fill="#dda566" {S8}/><path d="M20 60 L2 22 L112 34 L130 60 Z M240 60 L258 22 L148 34 L130 60 Z" fill="#eebd84" {S8}/>' + star(130, 146, 40)
+BARREL = f'<path d="M40 20 L200 20 Q236 122 200 226 L40 226 Q4 122 40 20 Z" fill="#b9763f" {S8}/><path d="M26 72 L214 72 M26 176 L214 176" stroke="#8fa0c4" stroke-width="18"/><path d="M92 24 Q78 122 92 222 M148 24 Q162 122 148 222" fill="none" {S5}/>'
+POT = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#58b34c" {S6}/>' for x, y, r in ((60, 76, 40), (180, 76, 40), (120, 60, 52))) + f'<path d="M30 112 L210 112 L188 226 L52 226 Z" fill="{CORAL}" {S8}/><rect x="16" y="94" width="208" height="38" rx="14" fill="#ff9d8a" {S8}/>'
+TENT = f'<path d="M130 14 L250 226 L10 226 Z" fill="#4db7ea" {S8}/><path d="M130 14 L176 226 L84 226 Z" fill="{CREAM}" {S6}/><path d="M130 60 L156 226 L104 226 Z" fill="#35406e"/>'
+H('box', svg(260, 232, BOX))
+H('barrel', svg(240, 232, BARREL))
+H('pot', svg(240, 232, POT))
+H('tent', svg(260, 232, TENT))
+LEAF = f'<path d="M60 150 L60 60" {S8}/><path d="M60 92 Q6 84 14 26 Q62 30 60 92 Z M60 92 Q114 84 106 26 Q58 30 60 92 Z" fill="#6fcf5a" {S6}/><path d="M60 66 Q34 30 60 4 Q86 30 60 66 Z" fill="#8fe07a" {S6}/>'
+H('leaf', svg(120, 156, LEAF))
+
+
+def small_mole(x, y, k, cap=0, laugh=False):
+    return f'<g transform="translate({x - 170 * k} {y - 150 * k}) scale({k})">{mole_head(CAPS[cap], laugh)}</g>'
+
+
+H('step-box', svg(120, 120, small_mole(60, 40, 0.24) + f'<g transform="translate(18 54) scale(0.32 0.28)">{BOX}</g>'))
+H('step-barrel', svg(120, 120, small_mole(60, 38, 0.24, 2) + f'<g transform="translate(20 52) scale(0.33 0.29)">{BARREL}</g>'))
+H('step-blue', svg(120, 120, small_mole(60, 62, 0.34, 1)))
+H('step-leaf', svg(120, 120, small_mole(60, 76, 0.28, 0, True) + f'<g transform="translate(40 2) scale(0.32)">{LEAF}</g>'))
+_sticker(H, 'sticker-peek', small_mole(120, 96, 0.44) + f'<g transform="translate(64 118) scale(0.43 0.36)">{BOX}</g>', '#ffe9b8')
+_sticker(H, 'sticker-blue', small_mole(120, 124, 0.56, 1, True), '#d8f3ff')
+_sticker(H, 'sticker-leaf', small_mole(120, 142, 0.5, 2, True) + f'<g transform="translate(88 24) scale(0.52)">{LEAF}</g>', '#dff5d0')
+_sticker(H, 'sticker-tent', f'<g transform="translate(46 58) scale(0.57)">{TENT}</g>', '#ffd9ec')
+
+# ---- Scoot's BUBBLE POP -------------------------------------------------------------------------------------------------
+
+
+def bub(x, y, r):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c9f0ff" {S6}/><ellipse cx="{x - r * 0.42:.1f}" cy="{y - r * 0.46:.1f}" rx="{r * 0.22:.1f}" ry="{r * 0.13:.1f}" fill="#fff" transform="rotate(-40 {x - r * 0.42:.1f} {y - r * 0.46:.1f})"/>'
+
+
+O('step-blow', svg(120, 120, bub(68, 48, 38) + f'<path d="M40 82 L18 108" stroke="{GOLD}" stroke-width="13" stroke-linecap="round"/>'))
+O('step-lots', svg(120, 120, bub(40, 44, 30) + bub(86, 74, 26) + bub(38, 94, 15) + bub(90, 24, 13)))
+O('step-giant', svg(120, 120, bub(60, 60, 54) + hero(60, 96, 0.38, 'scoot')))
+_sticker(O, 'sticker-ball', bub(120, 122, 76) + f'<g transform="translate(66 68) scale(0.72)">{BALL}</g>', '#ffd9ec')
+_sticker(O, 'sticker-sock', bub(120, 122, 76) + f'<g transform="translate(76 66) scale(0.74)">{SOCK}</g>', '#ffe9b8')
+_sticker(O, 'sticker-duck', bub(120, 122, 76) + f'<g transform="translate(120 122) scale(0.6)"><g transform="translate(-75 -75)">{duck()}</g></g>', '#dfe6ff')
+_sticker(O, 'sticker-giant', bub(120, 122, 82) + hero(120, 176, 0.56, 'scoot'), '#e6dcff')
+
+print('hero art written to art/flat/squad, swing, gang, sky, strong, zipline, delivery, wash, skatepark, hideseek, bubblepop, ui')

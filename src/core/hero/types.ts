@@ -421,7 +421,70 @@ export interface WashStepConfig extends HeroStepBase {
   voice: { intro: string; hint: string; rub: string; done: string };
 }
 
+/** SKATE: one round of the missing-piece puzzle: holes in the path, and pieces to drag in. (Its level comes from PuzzleLevels.) */
+export interface SkateStepConfig extends HeroStepBase {
+  type: 'skate';
+  /** The path: how high it is (stage y), and her size on it. */
+  path: { key: string; y: number; zoom: number };
+  /** The pieces: their picture is `piece` + the kind ("skatepark.piece-" + "ramp"). */
+  piece: string;
+  /** Where the pieces wait (the middle of their pictures). */
+  trayY: number;
+  /** How fast she rides (stage px a second). */
+  speed: number;
+  /** The last, silly one: only a trampoline, and up she goes. */
+  silly?: { up: string; down: string };
+  voice: { intro: string; extra: string; hint: string; other: string; glow: string; show: string; auto: string; fits: string; ride: string; trick: string; done: string; piece: string };
+}
+
+/** SEEK: one round of hide and seek: watch where the moles run, then find them. */
+export interface SeekStepConfig extends HeroStepBase {
+  type: 'seek';
+  /** What they can hide behind, and where these stand: for three and for five of them. */
+  places: Array<{ key: string; scale: number }>;
+  three: Point[];
+  five: Point[];
+  /** How big the moles are here. */
+  mole: number;
+  /** The last, silly one: a mole in the open, with a leaf on his head. */
+  leaf?: { key: string; scale: number; found: string };
+  voice: { watch: string; count: string; swap: string; seek: string; first: string; rest: string; notFirst: string; hint: string; empty: string; glow: string; show: string; auto: string; found: string; done: string };
+}
+
+/** BUBBLES: hold the button to blow them (`blow`), a whole sky full of them (`lots`), and one with Scoot inside (`giant`). */
+interface BubbleBase extends HeroStepBase {
+  bubble: string;
+  button: { key: string; x: number; y: number; scale: number };
+}
+export interface BlowStepConfig extends BubbleBase {
+  type: 'blow';
+  /** What is inside, one in each bubble. */
+  toys: Array<{ key: string; scale: number; sfx: string }>;
+  /** Holding so long (ms) = the biggest bubble. */
+  fullMs: number;
+  voice: { intro: string; hint: string; small: string; middle: string; big: string; pop: string; tap: string; free: string; done: string };
+}
+export interface LotsStepConfig extends HeroStepBase {
+  type: 'lots';
+  bubble: string;
+  count: number;
+  /** One of them has this inside. */
+  inside: { key: string; scale: number; sfx: string };
+  voice: { intro: string; hint: string; more: string; done: string };
+}
+export interface GiantStepConfig extends BubbleBase {
+  type: 'giant';
+  /** So long the button is held, in total (ms). */
+  holdMs: number;
+  voice: { intro: string; hint: string; up: string; tap: string; done: string };
+}
+
 export type HeroStepConfig =
+  | SkateStepConfig
+  | SeekStepConfig
+  | BlowStepConfig
+  | LotsStepConfig
+  | GiantStepConfig
   | DeliverStepConfig
   | FrogsStepConfig
   | WashStepConfig

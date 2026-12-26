@@ -221,6 +221,34 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 2000,
     "height": 1400
   },
+  "bubblepop.step-blow": {
+    "width": 120,
+    "height": 120
+  },
+  "bubblepop.step-giant": {
+    "width": 120,
+    "height": 120
+  },
+  "bubblepop.step-lots": {
+    "width": 120,
+    "height": 120
+  },
+  "bubblepop.sticker-ball": {
+    "width": 240,
+    "height": 240
+  },
+  "bubblepop.sticker-duck": {
+    "width": 240,
+    "height": 240
+  },
+  "bubblepop.sticker-giant": {
+    "width": 240,
+    "height": 240
+  },
+  "bubblepop.sticker-sock": {
+    "width": 240,
+    "height": 240
+  },
   "chars.balloon": {
     "width": 120,
     "height": 220
@@ -1741,6 +1769,58 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 200,
     "height": 80
   },
+  "hideseek.barrel": {
+    "width": 240,
+    "height": 232
+  },
+  "hideseek.box": {
+    "width": 260,
+    "height": 232
+  },
+  "hideseek.leaf": {
+    "width": 120,
+    "height": 156
+  },
+  "hideseek.pot": {
+    "width": 240,
+    "height": 232
+  },
+  "hideseek.step-barrel": {
+    "width": 120,
+    "height": 120
+  },
+  "hideseek.step-blue": {
+    "width": 120,
+    "height": 120
+  },
+  "hideseek.step-box": {
+    "width": 120,
+    "height": 120
+  },
+  "hideseek.step-leaf": {
+    "width": 120,
+    "height": 120
+  },
+  "hideseek.sticker-blue": {
+    "width": 240,
+    "height": 240
+  },
+  "hideseek.sticker-leaf": {
+    "width": 240,
+    "height": 240
+  },
+  "hideseek.sticker-peek": {
+    "width": 240,
+    "height": 240
+  },
+  "hideseek.sticker-tent": {
+    "width": 240,
+    "height": 240
+  },
+  "hideseek.tent": {
+    "width": 260,
+    "height": 232
+  },
   "lights.bg-street": {
     "width": 2000,
     "height": 1400
@@ -2920,6 +3000,62 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "scratch.sun": {
     "width": 200,
     "height": 200
+  },
+  "skatepark.piece-bridge": {
+    "width": 290,
+    "height": 280
+  },
+  "skatepark.piece-dip": {
+    "width": 290,
+    "height": 280
+  },
+  "skatepark.piece-hill": {
+    "width": 290,
+    "height": 280
+  },
+  "skatepark.piece-ramp": {
+    "width": 290,
+    "height": 280
+  },
+  "skatepark.piece-tramp": {
+    "width": 290,
+    "height": 280
+  },
+  "skatepark.slab": {
+    "width": 400,
+    "height": 150
+  },
+  "skatepark.step-bridge": {
+    "width": 120,
+    "height": 120
+  },
+  "skatepark.step-hill": {
+    "width": 120,
+    "height": 120
+  },
+  "skatepark.step-ramp": {
+    "width": 120,
+    "height": 120
+  },
+  "skatepark.step-tramp": {
+    "width": 120,
+    "height": 120
+  },
+  "skatepark.sticker-bridge": {
+    "width": 240,
+    "height": 240
+  },
+  "skatepark.sticker-ramp": {
+    "width": 240,
+    "height": 240
+  },
+  "skatepark.sticker-scoot": {
+    "width": 240,
+    "height": 240
+  },
+  "skatepark.sticker-tramp": {
+    "width": 240,
+    "height": 240
   },
   "sky.bg-sky": {
     "width": 2000,

@@ -75,11 +75,11 @@ export class Mole {
     this.all.add(this.held);
   }
   /** Something funny on its head, over the cap. */
-  wear(key?: string, scale = 1): void {
+  wear(key?: string, scale = 1, angle = 168): void {
     this.hat?.destroy();
     this.hat = undefined;
     if (!key) return;
-    this.hat = addArt(this.scene, -6, -212, key).setAngle(168);
+    this.hat = addArt(this.scene, -6, -212, key).setAngle(angle);
     this.hat.setScale(this.hat.scaleX * scale, this.hat.scaleY * scale);
     this.head.add(this.hat);
   }

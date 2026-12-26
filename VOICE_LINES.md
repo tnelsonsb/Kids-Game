@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1736.
+Recorded by you so far: **0** of 1854.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -300,6 +300,48 @@ Recorded by you so far: **0** of 1736.
 | 🤖 | `house.movein.welcome~2.m4a` | Bear loves his new house! Thank you, {name}! |
 | 🤖 | `house.again.m4a` | Should we build another house? |
 | 🤖 | `house.again~2.m4a` | Want to build one more? |
+
+## Bubble pop
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `bubblepop.name.m4a` | Bubble Pop! |
+| 🤖 | `bubblepop.intro.m4a` | Scoot has her bubble wand! Bubble time! |
+| 🤖 | `bubblepop.intro~2.m4a` | Hello, {name}! Do you like bubbles? |
+| 🤖 | `bubblepop.again.m4a` | More bubbles? Yes, please! |
+| 🤖 | `bubblepop.again~2.m4a` | Should we blow some more bubbles? |
+| 🤖 | `bubblepop.blow.intro.m4a` | Hold the big button... and blow! |
+| 🤖 | `bubblepop.blow.hint.m4a` | Press the button... and hold it! Then let go! |
+| 🤖 | `bubblepop.blow.hint~2.m4a` | Hold it long for a big, big bubble! |
+| 🤖 | `bubblepop.blow.small.m4a` | Aww! A teeny tiny bubble! |
+| 🤖 | `bubblepop.blow.small~2.m4a` | So little! Hold it longer for a big one! |
+| 🤖 | `bubblepop.blow.middle.m4a` | A round, wobbly bubble! |
+| 🤖 | `bubblepop.blow.middle~2.m4a` | Ooh, pretty bubble! |
+| 🤖 | `bubblepop.blow.big.m4a` | Wow! What a big, big bubble! |
+| 🤖 | `bubblepop.blow.big~2.m4a` | Huge! That one is enormous! |
+| 🤖 | `bubblepop.blow.pop.m4a` | Look, there are toys inside! Tap the bubbles! |
+| 🤖 | `bubblepop.blow.tap.m4a` | Tap a bubble to pop it! |
+| 🤖 | `bubblepop.blow.tap~2.m4a` | Who is stuck in there? Pop! |
+| 🤖 | `bubblepop.blow.free.m4a` | Pop! It is free! |
+| 🤖 | `bubblepop.blow.free~2.m4a` | Pop! Down it comes! |
+| 🤖 | `bubblepop.blow.free~3.m4a` | Splish! Got it! |
+| 🤖 | `bubblepop.blow.done.m4a` | All the toys are free! |
+| 🤖 | `bubblepop.blow.done~2.m4a` | Pop, pop, pop! Good popping, {name}! |
+| 🤖 | `bubblepop.lots.intro.m4a` | Oh my! Bubbles everywhere! Pop them all! |
+| 🤖 | `bubblepop.lots.hint.m4a` | Tap the bubbles! Pop, pop, pop! |
+| 🤖 | `bubblepop.lots.hint~2.m4a` | Slide your finger through them! |
+| 🤖 | `bubblepop.lots.more.m4a` | Pop! Pop! Pop! |
+| 🤖 | `bubblepop.lots.more~2.m4a` | So many bubbles! Keep popping! |
+| 🤖 | `bubblepop.lots.done.m4a` | Not one bubble left! |
+| 🤖 | `bubblepop.lots.done~2.m4a` | You popped them all, {name}! |
+| 🤖 | `bubblepop.giant.intro.m4a` | One more! The biggest bubble in the world! |
+| 🤖 | `bubblepop.giant.hint.m4a` | Hold the button! Bigger, bigger, bigger! |
+| 🤖 | `bubblepop.giant.hint~2.m4a` | Don't let go! Keep blowing! |
+| 🤖 | `bubblepop.giant.up.m4a` | Uh oh! Scoot is inside! Up, up, and away! |
+| 🤖 | `bubblepop.giant.tap.m4a` | Tap the giant bubble to let her out! |
+| 🤖 | `bubblepop.giant.tap~2.m4a` | Help! Pop it, pop it! |
+| 🤖 | `bubblepop.giant.done.m4a` | Pop! Down she comes! Hee hee! |
+| 🤖 | `bubblepop.giant.done~2.m4a` | Bubble rides are the best! |
 
 ## Coloring
 
@@ -763,6 +805,51 @@ Recorded by you so far: **0** of 1736.
 | 🤖 | `giggle.party.yum~3.m4a` | Mmm! So good! |
 | 🤖 | `giggle.party.done.m4a` | Cake for everyone! Best party ever! |
 | 🤖 | `giggle.party.done~2.m4a` | Friends again! What a party, {name}! |
+
+## Hide seek
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `hideseek.name.m4a` | Hide and Seek! |
+| 🤖 | `hideseek.intro.m4a` | The moles want to play hide and seek! |
+| 🤖 | `hideseek.intro~2.m4a` | Hello, {name}! Will you help Scoot find the moles? |
+| 🤖 | `hideseek.again.m4a` | Hide and seek! One more time? |
+| 🤖 | `hideseek.again~2.m4a` | The moles want to hide again! |
+| 🤖 | `hideseek.go.watch.m4a` | Watch closely! Where do they hide? |
+| 🤖 | `hideseek.go.watch~2.m4a` | Look, look! Remember where they go! |
+| 🤖 | `hideseek.go.count.m4a` | Scoot covers her eyes... and counts! |
+| 🤖 | `hideseek.go.swap.m4a` | Hee hee! Look! One of them is sneaking to a new spot! |
+| 🤖 | `hideseek.go.seek.m4a` | Ready or not, here we come! Where are they? |
+| 🤖 | `hideseek.go.seek~2.m4a` | Where did they go? Tap a hiding spot! |
+| 🤖 | `hideseek.go.blue.m4a` | First, find the mole with the blue hat! |
+| 🤖 | `hideseek.go.rest.m4a` | You found the blue hat! Now find the others! |
+| 🤖 | `hideseek.go.notblue.m4a` | That mole has a different hat! Where is the blue one? |
+| 🤖 | `hideseek.go.notblue~2.m4a` | Not yet! We want the blue hat first! |
+| 🤖 | `hideseek.go.hint.m4a` | Do you remember? Tap where a mole is hiding! |
+| 🤖 | `hideseek.go.hint~2.m4a` | Think, think... where did they run? |
+| 🤖 | `hideseek.go.empty.m4a` | Nobody here! Try another spot! |
+| 🤖 | `hideseek.go.empty~2.m4a` | Empty! Hmm, where else? |
+| 🤖 | `hideseek.go.empty~3.m4a` | No mole in there! Keep looking! |
+| 🤖 | `hideseek.go.glow.m4a` | Shh! I hear giggling over there! |
+| 🤖 | `hideseek.go.glow~2.m4a` | Look, something is shining! |
+| 🤖 | `hideseek.go.show.m4a` | Tap right here! |
+| 🤖 | `hideseek.go.show~2.m4a` | I think there is a mole behind this one! |
+| 🤖 | `hideseek.go.auto.m4a` | Peekaboo! Here I am! |
+| 🤖 | `hideseek.go.found.m4a` | There you are! |
+| 🤖 | `hideseek.go.found~2.m4a` | Peekaboo! You found one! |
+| 🤖 | `hideseek.go.found~3.m4a` | Hee hee! You got me! |
+| 🤖 | `hideseek.go.done.m4a` | You found every mole! |
+| 🤖 | `hideseek.go.done~2.m4a` | What a good memory, {name}! |
+| 🤖 | `hideseek.go.done~3.m4a` | You looked, and you remembered! |
+| 🤖 | `hideseek.leaf.intro.m4a` | One more mole wants to hide! No peeking! |
+| 🤖 | `hideseek.leaf.seek.m4a` | Hmm... where could that mole be? |
+| 🤖 | `hideseek.leaf.hint.m4a` | Is that a tree? Or is it a mole? |
+| 🤖 | `hideseek.leaf.hint~2.m4a` | That is a funny little tree! Tap it! |
+| 🤖 | `hideseek.leaf.empty.m4a` | Not in there! Look all around! |
+| 🤖 | `hideseek.leaf.empty~2.m4a` | Hmm! Nobody! What about that funny tree? |
+| 🤖 | `hideseek.leaf.found.m4a` | A leaf on his head! Silly mole, we can see you! |
+| 🤖 | `hideseek.leaf.done.m4a` | Best hiding spot ever! Hee hee hee! |
+| 🤖 | `hideseek.leaf.done~2.m4a` | You found him, {name}! What a silly mole! |
 
 ## Lights
 
@@ -1418,6 +1505,52 @@ Recorded by you so far: **0** of 1736.
 | 🤖 | `scratch.sky.intro.m4a` | Something is up in the sky... rub to find it! |
 | 🤖 | `scratch.sky.done.m4a` | A hot air balloon! Up, up, up! |
 | 🤖 | `scratch.sky.done~2.m4a` | Up it floats! Wave bye-bye, {name}! |
+
+## Skate park
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `skatepark.name.m4a` | Skate Park! |
+| 🤖 | `skatepark.intro.m4a` | Uh oh! Scoot's skate path has a hole in it! |
+| 🤖 | `skatepark.intro~2.m4a` | Hello, {name}! Can you help Scoot fix her skate park? |
+| 🤖 | `skatepark.again.m4a` | Zoom! Should we build another path? |
+| 🤖 | `skatepark.again~2.m4a` | Scoot wants to skate again! |
+|  | `skatepark.go.intro.m4a` | Which piece fits? Drag it into the hole! |
+|  | `skatepark.go.intro~2.m4a` | Something is missing! Find the piece that fits! |
+|  | `skatepark.go.next.m4a` | Look at the path! What is missing now? |
+|  | `skatepark.go.next~2.m4a` | More holes to fix! Which piece goes where? |
+|  | `skatepark.go.extra.m4a` | Careful! One of these does not fit anywhere! |
+|  | `skatepark.go.hint.m4a` | Look at the shape of the hole. Which piece looks the same? |
+|  | `skatepark.go.hint~2.m4a` | Pick up a piece... and try it! |
+|  | `skatepark.go.other.m4a` | Hmm, not that one. Try another piece! |
+|  | `skatepark.go.other~2.m4a` | Oops, a different shape! Keep looking! |
+|  | `skatepark.go.other~3.m4a` | Good try! Which other one could it be? |
+|  | `skatepark.go.glow.m4a` | See the shiny one? That piece fits! |
+|  | `skatepark.go.glow~2.m4a` | Look, one piece is sparkling! |
+|  | `skatepark.go.show.m4a` | Slide it over here! |
+|  | `skatepark.go.show~2.m4a` | Follow the hand... right into the hole! |
+|  | `skatepark.go.auto.m4a` | Here it goes! Click! |
+|  | `skatepark.go.fits.m4a` | Click! It fits! |
+|  | `skatepark.go.fits~2.m4a` | Yes! Just the right shape! |
+|  | `skatepark.go.fits~3.m4a` | Snap! That is the one! |
+|  | `skatepark.go.ride.m4a` | The path is fixed! Tap for a trick! |
+|  | `skatepark.go.ride~2.m4a` | Here she goes! Tap, tap, tap! |
+|  | `skatepark.go.trick.m4a` | Woo hoo! What a trick! |
+|  | `skatepark.go.trick~2.m4a` | Spin, Scoot, spin! |
+|  | `skatepark.go.trick~3.m4a` | Up and over! |
+|  | `skatepark.go.done.m4a` | You kept trying, and it fits! |
+|  | `skatepark.go.done~2.m4a` | What a ride! You fixed the path, {name}! |
+|  | `skatepark.go.done~3.m4a` | Smooth as butter! Good thinking! |
+|  | `skatepark.piece.ramp.m4a` | The ramp! |
+|  | `skatepark.piece.hill.m4a` | The bumpy hill! |
+|  | `skatepark.piece.dip.m4a` | The dip! |
+|  | `skatepark.piece.bridge.m4a` | The bridge! |
+|  | `skatepark.piece.tramp.m4a` | A trampoline? |
+|  | `skatepark.bounce.intro.m4a` | Last hole! Ooh... what is this bouncy thing? |
+|  | `skatepark.bounce.up.m4a` | Boing! Whoa! Where did she go? |
+|  | `skatepark.bounce.down.m4a` | There she is! Floating down like a feather! |
+|  | `skatepark.bounce.done.m4a` | Again, again! That was so silly! |
+|  | `skatepark.bounce.done~2.m4a` | Scoot touched the clouds! Hee hee! |
 
 ## Sky rescue
 

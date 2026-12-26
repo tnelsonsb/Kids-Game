@@ -7,6 +7,7 @@ import { Lane } from './Lane';
 import { Rooftops } from './Rooftops';
 import { Sky } from './Sky';
 import { Wall } from './Wall';
+import { BlowStep } from './steps/BlowStep';
 import { BridgeStep } from './steps/BridgeStep';
 import { ChaseStep } from './steps/ChaseStep';
 import { ClearStep } from './steps/ClearStep';
@@ -15,6 +16,7 @@ import { DonutStep } from './steps/DonutStep';
 import { DucksStep } from './steps/DucksStep';
 import { FlyStep } from './steps/FlyStep';
 import { FrogsStep } from './steps/FrogsStep';
+import { GiantStep } from './steps/GiantStep';
 import { GiveStep } from './steps/GiveStep';
 import { HomeStep } from './steps/HomeStep';
 import { JamStep } from './steps/JamStep';
@@ -23,9 +25,12 @@ import { LiftStep } from './steps/LiftStep';
 import { RainStep } from './steps/RainStep';
 import type { HeroContext, Place } from './steps/HeroStep';
 import { LightsStep } from './steps/LightsStep';
+import { LotsStep } from './steps/LotsStep';
 import { PartyStep } from './steps/PartyStep';
 import { PeekStep } from './steps/PeekStep';
 import { PhoneStep } from './steps/PhoneStep';
+import { SeekStep } from './steps/SeekStep';
+import { SkateStep } from './steps/SkateStep';
 import { SuitStep } from './steps/SuitStep';
 import { SwingStep } from './steps/SwingStep';
 import { WashStep } from './steps/WashStep';
@@ -56,6 +61,11 @@ const STEP_TYPES: { [T in HeroStepConfig['type']]: (ctx: HeroContext, cfg: Extra
   deliver: (ctx, cfg) => new DeliverStep(ctx, cfg),
   frogs: (ctx, cfg) => new FrogsStep(ctx, cfg),
   wash: (ctx, cfg) => new WashStep(ctx, cfg),
+  skate: (ctx, cfg) => new SkateStep(ctx, cfg),
+  seek: (ctx, cfg) => new SeekStep(ctx, cfg),
+  blow: (ctx, cfg) => new BlowStep(ctx, cfg),
+  lots: (ctx, cfg) => new LotsStep(ctx, cfg),
+  giant: (ctx, cfg) => new GiantStep(ctx, cfg),
 };
 
 /**

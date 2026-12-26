@@ -1,6 +1,6 @@
 # Whoosh Squad: the words to approve
 
-388 clips, about 11772 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+506 clips, about 15427 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
@@ -280,6 +280,113 @@
 - “Tap a friend... and give them some cake!” · “Who is still hungry? Tap them!”  `giggle.party.hint`
 - “Yum! Birthday cake!” · “Nom, nom, nom!” · “Mmm! So good!”  `giggle.party.yum`
 - “Cake for everyone! Best party ever!” · “Friends again! What a party, {name}!”  `giggle.party.done`
+
+## Skate park (41 clips)
+
+**Start and end**
+
+- “Skate Park!”  `skatepark.name`
+- “Uh oh! Scoot's skate path has a hole in it!” · “Hello, {name}! Can you help Scoot fix her skate park?”  `skatepark.intro`
+- “Zoom! Should we build another path?” · “Scoot wants to skate again!”  `skatepark.again`
+
+**Go**
+
+- “Which piece fits? Drag it into the hole!” · “Something is missing! Find the piece that fits!”  `skatepark.go.intro`
+- “Look at the path! What is missing now?” · “More holes to fix! Which piece goes where?”  `skatepark.go.next`
+- “Careful! One of these does not fit anywhere!”  `skatepark.go.extra`
+- “Look at the shape of the hole. Which piece looks the same?” · “Pick up a piece... and try it!”  `skatepark.go.hint`
+- “Hmm, not that one. Try another piece!” · “Oops, a different shape! Keep looking!” · “Good try! Which other one could it be?”  `skatepark.go.other`
+- “See the shiny one? That piece fits!” · “Look, one piece is sparkling!”  `skatepark.go.glow`
+- “Slide it over here!” · “Follow the hand... right into the hole!”  `skatepark.go.show`
+- “Here it goes! Click!”  `skatepark.go.auto`
+- “Click! It fits!” · “Yes! Just the right shape!” · “Snap! That is the one!”  `skatepark.go.fits`
+- “The path is fixed! Tap for a trick!” · “Here she goes! Tap, tap, tap!”  `skatepark.go.ride`
+- “Woo hoo! What a trick!” · “Spin, Scoot, spin!” · “Up and over!”  `skatepark.go.trick`
+- “You kept trying, and it fits!” · “What a ride! You fixed the path, {name}!” · “Smooth as butter! Good thinking!”  `skatepark.go.done`
+
+**The pieces**
+
+- “The ramp!”  `skatepark.piece.ramp`
+- “The bumpy hill!”  `skatepark.piece.hill`
+- “The dip!”  `skatepark.piece.dip`
+- “The bridge!”  `skatepark.piece.bridge`
+- “A trampoline?”  `skatepark.piece.tramp`
+
+**The trampoline**
+
+- “Last hole! Ooh... what is this bouncy thing?”  `skatepark.bounce.intro`
+- “Boing! Whoa! Where did she go?”  `skatepark.bounce.up`
+- “There she is! Floating down like a feather!”  `skatepark.bounce.down`
+- “Again, again! That was so silly!” · “Scoot touched the clouds! Hee hee!”  `skatepark.bounce.done`
+
+## Hide seek (40 clips)
+
+**Start and end**
+
+- “Hide and Seek!”  `hideseek.name`
+- “The moles want to play hide and seek!” · “Hello, {name}! Will you help Scoot find the moles?”  `hideseek.intro`
+- “Hide and seek! One more time?” · “The moles want to hide again!”  `hideseek.again`
+
+**Go**
+
+- “Watch closely! Where do they hide?” · “Look, look! Remember where they go!”  `hideseek.go.watch`
+- “Scoot covers her eyes... and counts!”  `hideseek.go.count`
+- “Hee hee! Look! One of them is sneaking to a new spot!”  `hideseek.go.swap`
+- “Ready or not, here we come! Where are they?” · “Where did they go? Tap a hiding spot!”  `hideseek.go.seek`
+- “First, find the mole with the blue hat!”  `hideseek.go.blue`
+- “You found the blue hat! Now find the others!”  `hideseek.go.rest`
+- “That mole has a different hat! Where is the blue one?” · “Not yet! We want the blue hat first!”  `hideseek.go.notblue`
+- “Do you remember? Tap where a mole is hiding!” · “Think, think... where did they run?”  `hideseek.go.hint`
+- “Nobody here! Try another spot!” · “Empty! Hmm, where else?” · “No mole in there! Keep looking!”  `hideseek.go.empty`
+- “Shh! I hear giggling over there!” · “Look, something is shining!”  `hideseek.go.glow`
+- “Tap right here!” · “I think there is a mole behind this one!”  `hideseek.go.show`
+- “Peekaboo! Here I am!”  `hideseek.go.auto`
+- “There you are!” · “Peekaboo! You found one!” · “Hee hee! You got me!”  `hideseek.go.found`
+- “You found every mole!” · “What a good memory, {name}!” · “You looked, and you remembered!”  `hideseek.go.done`
+
+**The silly mole**
+
+- “One more mole wants to hide! No peeking!”  `hideseek.leaf.intro`
+- “Hmm... where could that mole be?”  `hideseek.leaf.seek`
+- “Is that a tree? Or is it a mole?” · “That is a funny little tree! Tap it!”  `hideseek.leaf.hint`
+- “Not in there! Look all around!” · “Hmm! Nobody! What about that funny tree?”  `hideseek.leaf.empty`
+- “A leaf on his head! Silly mole, we can see you!”  `hideseek.leaf.found`
+- “Best hiding spot ever! Hee hee hee!” · “You found him, {name}! What a silly mole!”  `hideseek.leaf.done`
+
+## Bubble pop (37 clips)
+
+**Start and end**
+
+- “Bubble Pop!”  `bubblepop.name`
+- “Scoot has her bubble wand! Bubble time!” · “Hello, {name}! Do you like bubbles?”  `bubblepop.intro`
+- “More bubbles? Yes, please!” · “Should we blow some more bubbles?”  `bubblepop.again`
+
+**Blow bubbles**
+
+- “Hold the big button... and blow!”  `bubblepop.blow.intro`
+- “Press the button... and hold it! Then let go!” · “Hold it long for a big, big bubble!”  `bubblepop.blow.hint`
+- “Aww! A teeny tiny bubble!” · “So little! Hold it longer for a big one!”  `bubblepop.blow.small`
+- “A round, wobbly bubble!” · “Ooh, pretty bubble!”  `bubblepop.blow.middle`
+- “Wow! What a big, big bubble!” · “Huge! That one is enormous!”  `bubblepop.blow.big`
+- “Look, there are toys inside! Tap the bubbles!”  `bubblepop.blow.pop`
+- “Tap a bubble to pop it!” · “Who is stuck in there? Pop!”  `bubblepop.blow.tap`
+- “Pop! It is free!” · “Pop! Down it comes!” · “Splish! Got it!”  `bubblepop.blow.free`
+- “All the toys are free!” · “Pop, pop, pop! Good popping, {name}!”  `bubblepop.blow.done`
+
+**Bubbles everywhere**
+
+- “Oh my! Bubbles everywhere! Pop them all!”  `bubblepop.lots.intro`
+- “Tap the bubbles! Pop, pop, pop!” · “Slide your finger through them!”  `bubblepop.lots.hint`
+- “Pop! Pop! Pop!” · “So many bubbles! Keep popping!”  `bubblepop.lots.more`
+- “Not one bubble left!” · “You popped them all, {name}!”  `bubblepop.lots.done`
+
+**The giant bubble**
+
+- “One more! The biggest bubble in the world!”  `bubblepop.giant.intro`
+- “Hold the button! Bigger, bigger, bigger!” · “Don't let go! Keep blowing!”  `bubblepop.giant.hint`
+- “Uh oh! Scoot is inside! Up, up, and away!”  `bubblepop.giant.up`
+- “Tap the giant bubble to let her out!” · “Help! Pop it, pop it!”  `bubblepop.giant.tap`
+- “Pop! Down she comes! Hee hee!” · “Bubble rides are the best!”  `bubblepop.giant.done`
 
 ## Sky rescue (58 clips)
 

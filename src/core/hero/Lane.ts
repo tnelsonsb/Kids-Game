@@ -4,7 +4,7 @@ import { addArt, setBaseScale } from '../art';
 import { puff } from '../fx/particles';
 import { VIEW_EDGE } from '../layout';
 import { groundShadow } from '../three/groundShadow';
-import { createHero, type Hero, heroFeet } from './Hero';
+import { createHero, type Hero, heroFeet, lastCape } from './Hero';
 import { Mole } from './Mole';
 import type { HeroRecipe, LaneSpec, Look } from './types';
 
@@ -22,6 +22,8 @@ export class Lane {
   target = 0;
   /** Things that lie on the road and slide past with it. */
   readonly onRoad: Array<Phaser.GameObjects.Image | Phaser.GameObjects.Container> = [];
+  /** She rides along the path herself (SkateStep), and the street stands still. */
+  rolling = false;
   /** How far the hero is off the ground (stage px). */
   up = 0;
 
@@ -40,7 +42,7 @@ export class Lane {
     // (Enough of them for the widest screen, and one more waiting outside.)
     const n = Math.max(s.along.length, Math.ceil((VIEW_EDGE.right - VIEW_EDGE.left) / s.gap) + 2);
     this.along = Array.from({ length: Math.ceil(n / s.along.length) * s.along.length }, (_, i) => addArt(scene, VIEW_EDGE.left + i * s.gap, s.houseY, s.along[i % s.along.length]).setOrigin(0.5, 1).setDepth(5));
-    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: r.capes[0].color });
+    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: lastCape(r) });
     this.hero.container.setDepth(100);
     groundShadow(scene, this.hero.container, { width: 210, height: 46, feet: heroFeet(r.hero) }, () => this.view.roofY + 6);
     this.moles = Array.from({ length: s.mole.colors }, (_, i) => new Mole(scene, VIEW_EDGE.left - 400, s.hero.y, i, s.mole.scale));
@@ -80,7 +82,7 @@ export class Lane {
       },
       onComplete: () => {
         this.up = 0;
-        this.hero.pose(this.target > 0 ? 'skate' : 'stand');
+        this.hero.pose(this.rolling || this.target > 0 ? 'skate' : 'stand');
         this.hero.happy(false);
         this.hero.jump();
         puff(this.scene, this.view.x, this.view.roofY, 0xffffff, 6);

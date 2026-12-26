@@ -5,7 +5,7 @@ import { layerFor } from '../three/mode';
 import { HEROES, joints } from './heroRigs';
 
 export type PlayableHero = 'zip' | 'scoot' | 'kite' | 'tug';
-export type HeroPose = 'stand' | 'hang' | 'hangUp' | 'fly' | 'cheer' | 'show' | 'skate' | 'blow' | 'soar' | 'push' | 'heave' | 'lift' | 'shove';
+export type HeroPose = 'stand' | 'hang' | 'hangUp' | 'fly' | 'cheer' | 'show' | 'skate' | 'blow' | 'soar' | 'push' | 'heave' | 'lift' | 'shove' | 'cover';
 /** What a hero puts on at the start of a game. */
 export type HeroGear = 'goggles' | 'cape' | 'reel' | 'helmet' | 'wand' | 'mask' | 'wings' | 'ribbon' | 'mitts' | 'boots';
 /** Without 3D: the picture of each hero. */

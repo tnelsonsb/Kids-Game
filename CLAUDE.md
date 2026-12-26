@@ -523,6 +523,11 @@ src/
                      some help); two parcels a round. FrogsStep = the parcel that hops away, then frogs everywhere.
                      WINDOW WASH (recipe.wall; easygoing): Wall.ts = Zip on his rope, watches the finger. WashStep = windows with splats of mud that
                      shrink under the sponge (RUB = how fast; the last bits fall off), a guest inside waves; `bath` = the mole in his tub.
+                     SCOOT'S PUZZLES (recipe.lane, with things standing in her street): SKATE PARK: SkateStep = holes in the path, drag in the
+                     piece that fits, then she rides it by herself (tap = trick; `silly` = the trampoline). parkShapes.ts = how high the path
+                     is over each piece, shared by the 3D models and the ride. HIDE AND SEEK: SeekStep = the moles hide, she counts, tap where
+                     they are (tricky: one sneaks to another place, blue hat first; `leaf` = the silly one). BUBBLE POP (easygoing): Blower.ts =
+                     the button and the bubble at her wand; BlowStep, LotsStep, GiantStep.
     puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
                      without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
                      a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
@@ -668,6 +673,8 @@ src/
                      3D: scripts/models/zipline.ts. Borrows from swing and sky
                      special-delivery/, window-wash/ = HeroRecipes (world: zip). Art groups delivery, wash (make-hero-art.py); 3D:
                      scripts/models/delivery.ts, wash.ts. Friends, kitten and mole are borrowed
+                     skate-park/, hide-seek/, bubble-pop/ = HeroRecipes (world: scoot). Art groups skatepark, hideseek, bubblepop
+                     (make-hero-art.py); 3D: scripts/models/skatepark.ts, hideseek.ts. Street, moles, bubble and toys are borrowed
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1168,5 +1175,7 @@ offline packaging, before going native):
    Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026, not yet on the iPad. On the PC: 60 fps, 36 MB of photos.
    Phase 4 (SPECIAL DELIVERY, WINDOW WASH) built Dec 26 2026, not yet on the iPad; 39 and 27 MB of photos. The owner approved the words of all three games
    and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits), the owner still has to listen.
+   Phase 5 (Scoot: SKATE PARK, HIDE AND SEEK, BUBBLE POP) built Dec 26 2026, not yet on the iPad; 20, 36 and 29 MB of
+   photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits), the owner still has to listen.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
