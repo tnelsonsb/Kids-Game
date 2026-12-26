@@ -331,6 +331,9 @@ export class Hero3D implements Hero {
     // (It flaps once.)
     this.q.lift.v += 9;
   }
+  ribbon(color: number): void {
+    this.tail?.tint(color);
+  }
   /** A big happy face. */
   happy(on: boolean): void {
     this.joy = on;
@@ -622,6 +625,10 @@ class Tail {
   }
   show(on: boolean): void {
     this.group.visible = on;
+  }
+  tint(color: number): void {
+    this.look.color.setHex(color);
+    this.look.emissive.setHex(color);
   }
   dispose(): void {
     this.shape.dispose();

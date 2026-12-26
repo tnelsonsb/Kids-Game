@@ -18,6 +18,9 @@ M = writer('art/flat/wash')  # Zip's WINDOW WASH
 P = writer('art/flat/skatepark')  # Scoot's SKATE PARK
 H = writer('art/flat/hideseek')  # Scoot's HIDE AND SEEK
 O = writer('art/flat/bubblepop')  # Scoot's BUBBLE POP
+N = writer('art/flat/starry')  # Kite's STARRY NIGHT
+R = writer('art/flat/painter')  # Kite's RAINBOW PAINTER
+Y = writer('art/flat/birds')  # Kite's BABY BIRDS
 UI = writer('art/flat/ui')
 
 TEAL, TEAL_DARK, CORAL, GOLD, CREAM, LEATHER = '#25a7a5', '#14807f', '#ff7f6b', '#ffc23c', '#fff3df', '#a8602f'
@@ -676,5 +679,116 @@ _sticker(O, 'sticker-ball', bub(120, 122, 76) + f'<g transform="translate(66 68)
 _sticker(O, 'sticker-sock', bub(120, 122, 76) + f'<g transform="translate(76 66) scale(0.74)">{SOCK}</g>', '#ffe9b8')
 _sticker(O, 'sticker-duck', bub(120, 122, 76) + f'<g transform="translate(120 122) scale(0.6)"><g transform="translate(-75 -75)">{duck()}</g></g>', '#dfe6ff')
 _sticker(O, 'sticker-giant', bub(120, 122, 82) + hero(120, 176, 0.56, 'scoot'), '#e6dcff')
+
+
+# ---- Kite's STARRY NIGHT ------------------------------------------------------------------------------------------------
+import json
+
+SHAPES = json.load(open('src/core/hero/starShapes.json', encoding='utf-8'))
+DOTS = {1: [1], 2: [2], 3: [1, 2], 4: [2, 2], 5: [2, 1, 2], 6: [2, 2, 2], 7: [2, 3, 2], 8: [3, 2, 3]}
+
+
+def star_dots(n, x=115, y=115, k=1.0):
+    pts = ' L'.join(f'{x + (104 if i % 2 == 0 else 72) * k * math.sin(i * math.pi / 5):.1f},{y - (104 if i % 2 == 0 else 72) * k * math.cos(i * math.pi / 5):.1f}' for i in range(10))
+    out = f'<path d="M{pts} Z" fill="#ffd64a" {S6} stroke-linejoin="round"/>'
+    rows = DOTS[n]
+    for r, m in enumerate(rows):
+        for c in range(m):
+            out += f'<circle cx="{x + (c - (m - 1) / 2) * 34 * k:.1f}" cy="{y + (r - (len(rows) - 1) / 2) * 32 * k:.1f}" r="{12 * k:.1f}" fill="{INK}"/>'
+    return out
+
+
+def shape(name, x, y, k):
+    s = SHAPES[name]
+    pts = ' L'.join(f'{x + a * k:.1f},{y + b * k:.1f}' for a, b in s['stars'])
+    return f'<path d="M{pts} Z" fill="{s["color"]}" {S8} stroke-linejoin="round"/>' + smile(x, y + 30 * k, max(0.5, k))
+
+
+def nightmoon(x, y, r, awake=False):
+    eyes = f'<circle cx="{x - r * 0.34}" cy="{y}" r="{r * 0.1}" fill="{INK}"/><circle cx="{x + r * 0.34}" cy="{y}" r="{r * 0.1}" fill="{INK}"/>' if awake else f'<path d="M{x - r * 0.5} {y} Q{x - r * 0.34} {y + r * 0.16} {x - r * 0.18} {y} M{x + r * 0.18} {y} Q{x + r * 0.34} {y + r * 0.16} {x + r * 0.5} {y}" fill="none" {S5}/>'
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff0b0" {S8}/>{eyes}<ellipse cx="{x}" cy="{y + r * 0.42}" rx="{r * 0.13}" ry="{r * 0.15}" fill="{INK}"/>'
+            f'<path d="M{x - r * 0.86} {y - r * 0.5} Q{x - r * 0.2} {y - r * 1.7} {x + r * 1.05} {y - r * 0.9} Q{x + r * 0.7} {y - r * 0.8} {x + r * 0.86} {y - r * 0.5} Q{x} {y - r * 0.8} {x - r * 0.86} {y - r * 0.5} Z" fill="#6f7fe0" {S6}/><circle cx="{x + r * 1.05}" cy="{y - r * 0.86}" r="{r * 0.16}" fill="{CREAM}" {S5}/>')
+
+
+for i in DOTS:
+    N(f'star-{i}', svg(230, 230, star_dots(i)))
+for k, s in SHAPES.items():
+    N(f'pic-{k}', svg(s['w'], s['h'], shape(k, s['w'] / 2, s['h'] / 2, 1)))
+N('line', svg(200, 24, '<rect x="0" y="2" width="200" height="20" fill="#fff3a8"/>'))
+N('card', svg(260, 260, f'<circle cx="130" cy="130" r="122" fill="#dfe8ff" {S8}/>'))
+N('moon', svg(560, 560, nightmoon(270, 320, 215)))
+N('moon-awake', svg(560, 560, nightmoon(270, 320, 215, True)))
+N('bg-night', svg(2000, 1400, '<rect width="2000" height="1400" fill="#2f3f86"/>' + ''.join(f'<circle cx="{(i * 397) % 2000}" cy="{(i * 233) % 1000}" r="{4 + i % 4}" fill="#fff3c4"/>' for i in range(60)) + ''.join(f'<ellipse cx="{x}" cy="1330" rx="260" ry="120" fill="#5c6fc0"/>' for x in range(0, 2100, 330))))
+N('step-hat', svg(120, 120, star_dots(3, 60, 62, 0.52)))
+N('step-house', svg(120, 120, star_dots(5, 60, 62, 0.52)))
+N('step-fish', svg(120, 120, star_dots(8, 60, 62, 0.52)))
+N('step-moon', svg(120, 120, nightmoon(56, 70, 42)))
+_sticker(N, 'sticker-star', star_dots(5, 120, 124, 0.76), '#c9d4ff')
+_sticker(N, 'sticker-moon', nightmoon(114, 134, 62), '#a9b8f5')
+_sticker(N, 'sticker-rocket', shape('rocket', 120, 122, 0.24), '#dfe6ff')
+_sticker(N, 'sticker-fish', shape('fish', 120, 122, 0.22), '#c9f0ff')
+
+# ---- Kite's RAINBOW PAINTER ---------------------------------------------------------------------------------------------
+PAINTS = ['#ff5d55', '#ff9a3c', '#ffd93b', '#62cf5c', '#4aa8f5', '#a47cf0']
+
+
+def blob(x, y, k, color='#fff'):
+    return f'<path d="M{x - 84 * k} {y + 6 * k} Q{x - 96 * k} {y - 50 * k} {x - 46 * k} {y - 56 * k} Q{x - 20 * k} {y - 100 * k} {x + 24 * k} {y - 74 * k} Q{x + 80 * k} {y - 78 * k} {x + 80 * k} {y - 22 * k} Q{x + 104 * k} {y + 30 * k} {x + 54 * k} {y + 48 * k} Q{x + 30 * k} {y + 98 * k} {x - 16 * k} {y + 70 * k} Q{x - 74 * k} {y + 78 * k} {x - 84 * k} {y + 6 * k} Z" fill="{color}" {S6}/>'
+
+
+def tint_cloud(color):
+    return puffy(340, 220, [(66, 146, 54), (138, 96, 74), (226, 104, 68), (278, 152, 50), (172, 150, 62)], smile(176, 120, 0.9)).replace('#ffffff', color)
+
+
+R('cloud', tint_cloud('#ffffff'))
+R('blob', svg(210, 200, blob(104, 100, 1)))
+R('arc', svg(1000, 510, f'<path d="M30 510 A 470 470 0 0 1 970 510" fill="none" stroke="#fff" stroke-width="47"/>'))
+R('card', svg(400, 330, f'<rect x="10" y="10" width="380" height="310" rx="60" fill="{CREAM}" {S8}/>'))
+R('duck', svg(130, 150, duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8')))
+
+
+def mini_bow(cx, cy, r, colors):
+    return ''.join(f'<path d="M{cx - r * 0.86 ** i:.1f} {cy} A {r * 0.86 ** i:.1f} {r * 0.86 ** i:.1f} 0 0 1 {cx + r * 0.86 ** i:.1f} {cy}" fill="none" stroke="{c}" stroke-width="{r * 0.15:.1f}"/>' for i, c in enumerate(colors))
+
+
+GREY = '#dfe6f2'
+for n in (1, 2, 3):
+    R(f'step-{n}', svg(120, 120, mini_bow(60, 92, 50, PAINTS[:n * 2] + [GREY] * (6 - n * 2))))
+R('step-sneeze', svg(120, 120, small(duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8'), 14, 8, 0.7)))
+_sticker(R, 'sticker-rainbow', mini_bow(120, 172, 78, PAINTS), '#e4f5ff')
+_sticker(R, 'sticker-duck', small(duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8'), 60, 56, 0.96), '#fff0c4')
+_sticker(R, 'sticker-paint', blob(96, 100, 0.5, PAINTS[0]) + blob(152, 108, 0.5, PAINTS[2]) + blob(122, 158, 0.5, PAINTS[1]), '#dff5d0')
+_sticker(R, 'sticker-kite', small(BLUE_WINGS, 30, 70, 0.6) + hero(120, 206, 0.9, 'kite'), '#ffdff0')
+
+# ---- Kite's BABY BIRDS --------------------------------------------------------------------------------------------------
+BIRDS = ['#6ec3f7', '#ff8fbd', '#8fdc7a', '#b48ff0']
+
+
+def birdie(color, look='sit'):
+    """A round baby bird (170 x 170), looking at us."""
+    eyes = f'<path d="M48 76 Q58 86 68 76 M102 76 Q112 86 122 76" fill="none" {S5}/>' if look == 'sleep' else f'<circle cx="58" cy="76" r="9" fill="{INK}"/><circle cx="112" cy="76" r="9" fill="{INK}"/>'
+    beak = f'<ellipse cx="85" cy="106" rx="24" ry="22" fill="{BEAK}" {S5}/><ellipse cx="85" cy="108" rx="13" ry="12" fill="#d8455a"/>' if look == 'open' else f'<path d="M66 94 Q85 84 104 94 Q85 122 66 94 Z" fill="{BEAK}" {S5}/>'
+    return f'<path d="M84 22 Q74 2 90 4 M88 22 Q100 2 104 10" fill="none" {S6}/><circle cx="85" cy="92" r="70" fill="{color}" {S6}/><ellipse cx="85" cy="128" rx="40" ry="28" fill="#fff" opacity=".45"/>{eyes}{beak}'
+
+
+for i, c in enumerate(BIRDS):
+    for look in ('sit', 'open', 'sleep'):
+        Y(f'bird-{i + 1}-{look}', svg(170, 170, birdie(c, look)))
+NEST = f'<path d="M10 40 Q150 84 290 40 Q276 144 150 146 Q24 144 10 40 Z" fill="#c08a52" {S8}/><path d="M30 76 Q150 118 270 76 M48 106 Q150 138 252 106" fill="none" stroke="#8a5a34" stroke-width="7"/>'
+BOWTIE = f'<path d="M60 40 Q20 4 10 24 L10 62 Q20 78 60 46 Q100 78 110 62 L110 24 Q100 4 60 40 Z" fill="#fff" {S6}/><circle cx="60" cy="43" r="13" fill="#fff" {S5}/>'
+Y('nest', svg(300, 160, NEST))
+Y('bow', svg(120, 86, BOWTIE))
+Y('tree', svg(860, 1160, f'<path d="M390 1150 Q440 700 410 300 L500 300 Q500 700 540 1150 Z M420 560 L700 470 L700 510 L440 640 Z M420 280 L200 180 L190 220 L420 350 Z M430 860 L170 780 L170 820 L440 930 Z" fill="#a8703f" {S8}/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#6fc65a"/>' for x, y, r in ((450, 170, 150), (290, 230, 120), (610, 230, 130), (720, 470, 110), (160, 780, 110)))))
+BERRY = f'<path d="M50 34 Q50 14 66 8" fill="none" {S6}/><circle cx="50" cy="62" r="36" fill="#e8435a" {S6}/><ellipse cx="38" cy="50" rx="9" ry="6" fill="#fff" opacity=".7"/><path d="M50 32 Q24 8 18 28 Q30 42 50 32 Z" fill="#6fc65a" {S5}/>'
+Y('berry', svg(100, 104, BERRY))
+Y('tray', svg(620, 170, f'<ellipse cx="310" cy="96" rx="300" ry="62" fill="#94632f" {S8}/><ellipse cx="310" cy="80" rx="286" ry="50" fill="#d9a566" {S6}/>'))
+Y('step-pick', svg(120, 120, small(birdie(BIRDS[0]), 12, 10, 0.57)))
+Y('step-nest', svg(120, 120, small(birdie(BIRDS[1]), 26, 0, 0.4) + small(NEST, 9, 56, 0.34)))
+Y('step-big', svg(120, 120, small(birdie(BIRDS[3]), 14, 0, 0.54) + small(NEST, 27, 74, 0.22)))
+Y('step-feed', svg(120, 120, small(BERRY, 14, 8, 0.94)))
+_sticker(Y, 'sticker-blue', small(birdie(BIRDS[0]), 50, 48, 0.82), '#fff0c4')
+_sticker(Y, 'sticker-nest', small(birdie(BIRDS[1], 'open'), 76, 48, 0.54) + small(NEST, 48, 122, 0.48), '#dff5d0')
+_sticker(Y, 'sticker-big', small(birdie(BIRDS[3]), 58, 38, 0.74) + small(NEST, 66, 142, 0.36), '#d8f3ff')
+_sticker(Y, 'sticker-sleep', small(birdie(BIRDS[2], 'sleep'), 50, 52, 0.82), '#c9d4ff')
 
 print('hero art written to art/flat/squad, swing, gang, sky, strong, zipline, delivery, wash, skatepark, hideseek, bubblepop, ui')

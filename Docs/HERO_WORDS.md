@@ -1,6 +1,6 @@
 # Whoosh Squad: the words to approve
 
-506 clips, about 15427 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+663 clips, about 20119 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
@@ -47,7 +47,7 @@
 - “Purple!”  `hero.cape.purple`
 - “Pink!”  `hero.cape.pink`
 
-**count**
+**Counting on**
 
 - “One!”  `hero.count.1`
 - “Two!”  `hero.count.2`
@@ -444,6 +444,172 @@
 - “Slide your finger down... down... down!” · “Mama duck is waiting! Fly down to the pond!”  `sky.home.hint`
 - “Hop! Splash!” · “Quack, quack! Hello, Mama!” · “Plop! Into the water!”  `sky.home.hop`
 - “Everyone is home with Mama!” · “The ducks are home! You are so kind, {name}!”  `sky.home.done`
+
+## Starry night (53 clips)
+
+**Start and end**
+
+- “Starry Night!”  `starry.name`
+- “The stars are hiding a picture! Shall we find it?” · “Good evening, {name}! Come fly in the starry sky!”  `starry.intro`
+- “More star pictures? Let us fly up again!” · “The stars have more secrets! One more time?”  `starry.again`
+
+**Go**
+
+- “Tap the star with one dot! Then two, then three!” · “Count the dots, and tap the stars in order!”  `starry.go.intro`
+- “New stars! What could this one be?” · “Another secret picture! Start with one dot!”  `starry.go.next`
+- “Look, that star is glowing!” · “One star is winking at you!”  `starry.go.glow`
+- “Tap this star!” · “Kite wants to fly right here!”  `starry.go.show`
+- “Kite knows! Whoosh, over there!”  `starry.go.auto`
+- “You joined all the stars!” · “One star after the other! Well counted, {name}!” · “You kept counting, and there it is!”  `starry.go.done`
+
+**Which star**
+
+- “Where is the star with one dot?”  `starry.find.1`
+- “Now find two dots!”  `starry.find.2`
+- “Three dots! Can you see them?”  `starry.find.3`
+- “Which star has four dots?”  `starry.find.4`
+- “Look for five dots!”  `starry.find.5`
+- “Six dots now! Where are they?”  `starry.find.6`
+- “Seven dots! Count them!”  `starry.find.7`
+- “The last one! Eight dots!”  `starry.find.8`
+
+**Counting on**
+
+- “And six!”  `starry.count.6`
+- “And seven!”  `starry.count.7`
+- “And eight!”  `starry.count.8`
+
+**Guess the picture**
+
+- “Stop! Can you guess what it will be?”  `starry.guess.intro`
+- “Look at the lines. Which picture is it?” · “What do you think? Tap a picture!”  `starry.guess.hint`
+- “Hmm, look at the lines again!” · “Good guess! But look at the shape!”  `starry.guess.other`
+- “Yes! You guessed it! Let's finish it!” · “Clever eyes! Now the last stars!”  `starry.guess.yes`
+
+**The pictures**
+
+- “A party hat!”  `starry.pic.hat`
+- “Yum! A slice of watermelon!”  `starry.pic.melon`
+- “A sailboat! Ahoy!”  `starry.pic.sail`
+- “A cozy little house!”  `starry.pic.house`
+- “Meow! A kitty cat!”  `starry.pic.cat`
+- “Ooh! A sparkly jewel!”  `starry.pic.gem`
+- “Blub, blub! A fish!”  `starry.pic.fish`
+- “Three, two, one... a rocket!”  `starry.pic.rocket`
+- “Flutter, flutter! A butterfly!”  `starry.pic.butterfly`
+
+**The sleepy moon**
+
+- “Shh! The moon is fast asleep! Do you want to tickle him?”  `starry.moon.intro`
+- “Tap the sleepy moon!” · “Tickle his round tummy!”  `starry.moon.hint`
+- “Honk... shoo! What a snore!” · “Hee hee! The moon is snoring!” · “Whoa! He blew Kite away!”  `starry.moon.snore`
+- “Oh! He woke up! Hello, Moon!”  `starry.moon.awake`
+- “Good night, Moon! Good night, stars!” · “Sweet dreams, silly Moon! Good night, {name}!”  `starry.moon.done`
+
+## Rainbow painter (58 clips)
+
+**Start and end**
+
+- “Rainbow Painter!”  `painter.name`
+- “Oh no! The rainbow lost its colors!” · “Hello, {name}! The rainbow needs a painter!”  `painter.intro`
+- “Shall we paint another rainbow?” · “The rainbow wants fresh paint! Again?”  `painter.again`
+
+**Go**
+
+- “Fly through a cloud to color the ribbon!” · “Tap a colorful cloud! Splash!”  `painter.go.intro`
+- “More stripes to paint!” · “The rainbow is still a little empty! Keep painting!”  `painter.go.next`
+- “Look at the paint. Which cloud do we need?” · “Which color comes next? Tap a cloud!”  `painter.go.hint`
+- “One more color to mix in!” · “Now swirl in another cloud!”  `painter.go.more`
+- “That is the same color again! Try a different cloud!”  `painter.go.same`
+- “That makes a funny cloud! Try again!” · “Oh, a silly cloud! What else could we mix?” · “Hee hee! Not that color. Have another go!”  `painter.go.other`
+- “See the shiny cloud?” · “That cloud is glowing! Fly there!”  `painter.go.glow`
+- “Tap this cloud!” · “Kite needs this one!”  `painter.go.show`
+- “Kite will help! Splash!”  `painter.go.auto`
+- “The perfect color! Now slide along the rainbow!” · “That is it! Hold your finger down and paint!”  `painter.go.ready`
+- “Hold your finger on the rainbow!” · “Slide along the stripe to paint it!”  `painter.go.paint`
+- “What a beautiful stripe!” · “Swoosh! All painted!”  `painter.go.stripe`
+- “The rainbow is coming back!” · “You are a wonderful painter, {name}!” · “You tried and tried, and look at it now!”  `painter.go.done`
+
+**The stripe**
+
+- “This stripe wants to be red!”  `painter.want.red`
+- “This stripe wants to be orange!”  `painter.want.orange`
+- “This stripe wants to be yellow!”  `painter.want.yellow`
+- “This stripe wants to be green!”  `painter.want.green`
+- “This stripe wants to be blue!”  `painter.want.blue`
+- “This stripe wants to be purple!”  `painter.want.purple`
+
+**What to mix**
+
+- “We need red... and yellow!”  `painter.need.orange`
+- “We need yellow... and blue!”  `painter.need.green`
+- “We need red... and blue!”  `painter.need.purple`
+
+**A color**
+
+- “Splash! Red!”  `painter.dip.red`
+- “Splash! Orange!”  `painter.dip.orange`
+- “Splash! Yellow!”  `painter.dip.yellow`
+- “Splash! Green!”  `painter.dip.green`
+- “Splash! Blue!”  `painter.dip.blue`
+- “Splash! Purple!”  `painter.dip.purple`
+
+**Mixing**
+
+- “Red and yellow make orange!”  `painter.mix.orange`
+- “Yellow and blue make green!”  `painter.mix.green`
+- “Red and blue make purple!”  `painter.mix.purple`
+
+**The sneeze**
+
+- “The whole rainbow is back! But this cloud has a tickly nose...”  `painter.sneeze.intro`
+- “Tap the tickly cloud!” · “Tickle, tickle! Tap his nose!”  `painter.sneeze.hint`
+- “Ah... ah...” · “Uh oh! Ah... ahhh...”  `painter.sneeze.ah`
+- “Ah... choo!”  `painter.sneeze.choo`
+- “A purple duck! Where did you come from?”  `painter.sneeze.duck`
+- “Bless you, cloud! What a colorful day!” · “Quack! A purple duck and a rainbow! Thank you, {name}!”  `painter.sneeze.done`
+
+## Baby birds (46 clips)
+
+**Start and end**
+
+- “Baby Birds!”  `birds.name`
+- “Tweet, tweet! The baby birds are lost!” · “Hello, {name}! Some baby birds need a ride home!”  `birds.intro`
+- “The baby birds want another ride!” · “Tweet! Shall we fly them home again?”  `birds.again`
+
+**Pick them up**
+
+- “Fly to the baby birds! They want a ride!”  `birds.pick.intro`
+- “Tap a baby bird!” · “Slide your finger over to the little bird!”  `birds.pick.hint`
+- “Tweet! Hop on!” · “Hello, little fluffy one!” · “Hold on tight, little bird!”  `birds.pick.got`
+- “All aboard! Time to fly home!” · “Three baby birds on her wings! Lovely, {name}!”  `birds.pick.done`
+
+**Fly them home**
+
+- “Here is their tree! Look, three nests!”  `birds.nest.intro`
+- “This bird lives up high! Fly up, up, up!”  `birds.nest.high`
+- “This bird lives in the middle!”  `birds.nest.middle`
+- “This bird lives down low! Fly down, down, down!”  `birds.nest.low`
+- “Look for the bow in the same color!” · “Which nest is it? Tap it!”  `birds.nest.hint`
+- “That is another bird's nest!” · “Not this one! Look at the bows!”  `birds.nest.other`
+- “Plop! Home again!” · “Snug in the nest!” · “Tweet, tweet! Thank you!”  `birds.nest.home`
+- “Every little bird is home!” · “High, middle and low! Well flown, {name}!”  `birds.nest.done`
+
+**The big bird**
+
+- “Wait! Here comes one more baby bird! Oh my, he is so big!”  `birds.big.intro`
+- “He wants the littlest nest! Tap to help him squeeze in!”  `birds.big.want`
+- “Push him in! Tap, tap!” · “Tap the big, big bird!”  `birds.big.hint`
+- “Squeeze!” · “Oof! A little bit more!” · “Wiggle, wiggle, squish!”  `birds.big.push`
+- “He fits! Well... almost! Hee hee!” · “What a squishy, squashy nest!”  `birds.big.done`
+
+**Bedtime berries**
+
+- “Night is coming, and the birds are hungry! Feed them some berries!”  `birds.feed.intro`
+- “Give a berry to a hungry bird!” · “Look, an open beak! Bring a berry!”  `birds.feed.hint`
+- “Yum, yum! Berry nice!” · “Gulp! One more?” · “Mmm! Juicy!”  `birds.feed.yum`
+- “Shh... a sleepy little bird!” · “Yawn... good night, birdie!” · “A full tummy, and off to sleep!”  `birds.feed.sleep`
+- “All the birds are asleep! Sleep tight!” · “Shh! You took such good care of them, {name}!”  `birds.feed.done`
 
 ## Super strong (52 clips)
 

@@ -75,11 +75,12 @@ export interface LaneSpec {
 export interface SkySpec {
   /** Where she stands at the start: her place, and the ground under her. */
   hero: Point;
-  hill: GroundSpec;
+  /** (Left out = she is flying already.) */
+  hill?: GroundSpec;
   /** Clouds far away: their pictures, in turn, and how many. */
   far: { keys: string[]; count: number };
   /** The ducklings: how big. */
-  duck: { scale: number };
+  duck?: { scale: number };
 }
 /** A piece of ground: its picture, and where its lower edge is when it's in view (stage y). */
 export interface GroundSpec {
@@ -479,7 +480,117 @@ export interface GiantStepConfig extends BubbleBase {
   voice: { intro: string; hint: string; up: string; tap: string; done: string };
 }
 
+/** STARLINE: one round of connect-the-stars: tap the stars in counting order, and they draw a picture (starShapes.json). */
+export interface StarlineStepConfig extends HeroStepBase {
+  type: 'starline';
+  /** The pictures: easy (3 stars), medium (5), tricky (8). */
+  shapes: Record<1 | 2 | 3, string[]>;
+  /** Pictures by name: `star` + the number of dots, `pic` + the shape. */
+  star: string;
+  pic: string;
+  line: string;
+  at: Point;
+  /** Tricky: after so many stars, guess what it will be. */
+  guess: { after: number; card: string; spots: Point[] };
+  voice: { intro: string; find: string; count: string; pic: string; glow: string; show: string; auto: string; done: string; guess: string; guessHint: string; guessOther: string; guessYes: string };
+}
+/** MOON: tap the sleeping moon: he snores, and Kite is blown away. */
+export interface MoonStepConfig extends HeroStepBase {
+  type: 'moon';
+  asleep: string;
+  awake: string;
+  at: Point;
+  snores: number;
+  /** The pictures the child made, small, around him. */
+  pic: string;
+  voice: { intro: string; hint: string; snore: string; awake: string; done: string };
+}
+
+/** The rainbow's stripes from the outside in, and its place. */
+export interface ArchSpec {
+  key: string;
+  x: number;
+  y: number;
+  radius: number;
+  foot: string;
+}
+/** ARCS: one round of Rainbow Painter: color the ribbon in the clouds, then paint these stripes. */
+export interface ArcsStepConfig extends HeroStepBase {
+  type: 'arcs';
+  arch: ArchSpec;
+  /** All the paints by name, from the outside of the rainbow in; `mixes` = which two make it. */
+  paints: Record<string, number>;
+  mixes: Record<string, [string, string]>;
+  arcs: string[];
+  cloud: string;
+  clouds: Point[];
+  blob: string;
+  card: { key: string; x: number; y: number };
+  voice: { intro: string; hint: string; more: string; same: string; other: string; glow: string; show: string; auto: string; ready: string; paint: string; stripe: string; done: string; want: string; need: string; dip: string; mix: string };
+}
+/** SNEEZE: tickle the cloud: ah... ah... choo, and out comes a purple duckling. */
+export interface SneezeStepConfig extends HeroStepBase {
+  type: 'sneeze';
+  cloud: string;
+  duck: string;
+  umbrella: string;
+  at: Point;
+  paints: number[];
+  voice: { intro: string; hint: string; ah: string; choo: string; duck: string; done: string };
+}
+
+/** GATHER: fly to the baby birds, and they hop on. */
+export interface GatherStepConfig extends HeroStepBase {
+  type: 'gather';
+  cloud: string;
+  birds: Array<Point & { key: string; scale: number }>;
+  voice: { intro: string; hint: string; got: string; done: string };
+}
+export interface NestTreeSpec {
+  key: string;
+  nest: string;
+  bow: string;
+  x: number;
+  bottom: number;
+  /** In the order of the birds: where its nest is, how big, and the color of its bow. */
+  nests: Array<Point & { scale: number; color: number; voice: string }>;
+}
+/** NESTS: fly each bird to its own nest: high, middle or low. */
+export interface NestsStepConfig extends HeroStepBase {
+  type: 'nests';
+  ground: GroundSpec;
+  tree: NestTreeSpec;
+  voice: { intro: string; hint: string; other: string; home: string; done: string };
+}
+/** SQUEEZE: the biggest bird wants the littlest nest. */
+export interface SqueezeStepConfig extends HeroStepBase {
+  type: 'squeeze';
+  bird: { key: string; scale: number };
+  /** Which nest, and so many pushes. */
+  nest: number;
+  pushes: number;
+  voice: { intro: string; want: string; hint: string; push: string; done: string };
+}
+/** BERRIES: feed the birds until they sleep. */
+export interface BerriesStepConfig extends HeroStepBase {
+  type: 'berries';
+  berry: string;
+  tray: { key: string; x: number; y: number };
+  /** So many berries for the little birds, and for the big one. */
+  each: number;
+  big: number;
+  voice: { intro: string; hint: string; yum: string; sleep: string; done: string };
+}
+
 export type HeroStepConfig =
+  | StarlineStepConfig
+  | MoonStepConfig
+  | ArcsStepConfig
+  | SneezeStepConfig
+  | GatherStepConfig
+  | NestsStepConfig
+  | SqueezeStepConfig
+  | BerriesStepConfig
   | SkateStepConfig
   | SeekStepConfig
   | BlowStepConfig

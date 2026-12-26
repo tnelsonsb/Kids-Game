@@ -4,7 +4,9 @@ import { addArt, setBaseScale } from '../art';
 import { puff } from '../fx/particles';
 import { VIEW_EDGE } from '../layout';
 import { groundShadow } from '../three/groundShadow';
-import { createHero, type Hero, heroFeet } from './Hero';
+import { createHero, type Hero, heroFeet, lastCape } from './Hero';
+import type { Arch } from './Arch';
+import type { BabyBird, NestTree } from './NestTree';
 import { sized } from './sized';
 import type { GroundSpec, HeroRecipe, Look, Point } from './types';
 
@@ -29,6 +31,12 @@ export class Sky {
   readonly to: Point = { x: 0, y: 0 };
   readonly room = { ...ROOM };
   flying = false;
+  /** What the steps of one game leave for each other: the star pictures so far, the rainbow, the tree with the nests. */
+  readonly found: string[] = [];
+  arch?: Arch;
+  tree?: NestTree;
+  /** The baby birds on board, in the order they hopped on. */
+  readonly passengers: BabyBird[] = [];
 
   private v = { x: 0, y: 0 };
   private view: Look;
@@ -48,15 +56,17 @@ export class Sky {
       const img = sized(addArt(scene, VIEW_EDGE.left + ((i + 0.3) * wide) / s.far.count, 180 + ((i * 397) % 760), s.far.keys[i % s.far.keys.length]), 0.5 + slow * 0.9);
       this.far.push({ img: img.setDepth(-60 + i).setAlpha(0.85), slow });
     }
-    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: r.capes[0].color });
+    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: lastCape(r) });
     this.hero.container.setDepth(100);
     groundShadow(scene, this.hero.container, { width: 210, height: 46, feet: heroFeet(r.hero) }, () => (this.flying ? null : this.view.roofY + 6));
-    this.ground = this.lay(s.hill).setY(s.hill.bottom);
+    if (s.hill) this.ground = this.lay(s.hill).setY(s.hill.bottom);
 
     const tick = (_t: number, delta: number) => this.tick(Math.min(delta, 50) / 1000);
     scene.events.on(Phaser.Scenes.Events.UPDATE, tick);
     scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => scene.events.off(Phaser.Scenes.Events.UPDATE, tick));
     this.tick(0);
+    // (In these games she is up in the air from the start.)
+    if (!s.hill) this.takeOff(s.hero);
   }
 
   /** Look at her from closer by, while she stands (undefined = her usual place). */

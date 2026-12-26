@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 1854.
+Recorded by you so far: **0** of 2011.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -232,6 +232,57 @@ Recorded by you so far: **0** of 1854.
 | 🤖 | `airport.land.hint~2.m4a` | Down to the runway! Slide your finger down! |
 | 🤖 | `airport.land.done.m4a` | Bump, bump... we landed! So soft! |
 | 🤖 | `airport.land.done~2.m4a` | We are here! Thank you, pilot {name}! |
+
+## Baby birds
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `birds.name.m4a` | Baby Birds! |
+| 🤖 | `birds.intro.m4a` | Tweet, tweet! The baby birds are lost! |
+| 🤖 | `birds.intro~2.m4a` | Hello, {name}! Some baby birds need a ride home! |
+| 🤖 | `birds.again.m4a` | The baby birds want another ride! |
+| 🤖 | `birds.again~2.m4a` | Tweet! Shall we fly them home again? |
+| 🤖 | `birds.pick.intro.m4a` | Fly to the baby birds! They want a ride! |
+| 🤖 | `birds.pick.hint.m4a` | Tap a baby bird! |
+| 🤖 | `birds.pick.hint~2.m4a` | Slide your finger over to the little bird! |
+| 🤖 | `birds.pick.got.m4a` | Tweet! Hop on! |
+| 🤖 | `birds.pick.got~2.m4a` | Hello, little fluffy one! |
+| 🤖 | `birds.pick.got~3.m4a` | Hold on tight, little bird! |
+| 🤖 | `birds.pick.done.m4a` | All aboard! Time to fly home! |
+| 🤖 | `birds.pick.done~2.m4a` | Three baby birds on her wings! Lovely, {name}! |
+| 🤖 | `birds.nest.intro.m4a` | Here is their tree! Look, three nests! |
+| 🤖 | `birds.nest.high.m4a` | This bird lives up high! Fly up, up, up! |
+| 🤖 | `birds.nest.middle.m4a` | This bird lives in the middle! |
+| 🤖 | `birds.nest.low.m4a` | This bird lives down low! Fly down, down, down! |
+| 🤖 | `birds.nest.hint.m4a` | Look for the bow in the same color! |
+| 🤖 | `birds.nest.hint~2.m4a` | Which nest is it? Tap it! |
+| 🤖 | `birds.nest.other.m4a` | That is another bird's nest! |
+| 🤖 | `birds.nest.other~2.m4a` | Not this one! Look at the bows! |
+| 🤖 | `birds.nest.home.m4a` | Plop! Home again! |
+| 🤖 | `birds.nest.home~2.m4a` | Snug in the nest! |
+| 🤖 | `birds.nest.home~3.m4a` | Tweet, tweet! Thank you! |
+| 🤖 | `birds.nest.done.m4a` | Every little bird is home! |
+| 🤖 | `birds.nest.done~2.m4a` | High, middle and low! Well flown, {name}! |
+| 🤖 | `birds.big.intro.m4a` | Wait! Here comes one more baby bird! Oh my, he is so big! |
+| 🤖 | `birds.big.want.m4a` | He wants the littlest nest! Tap to help him squeeze in! |
+| 🤖 | `birds.big.hint.m4a` | Push him in! Tap, tap! |
+| 🤖 | `birds.big.hint~2.m4a` | Tap the big, big bird! |
+| 🤖 | `birds.big.push.m4a` | Squeeze! |
+| 🤖 | `birds.big.push~2.m4a` | Oof! A little bit more! |
+| 🤖 | `birds.big.push~3.m4a` | Wiggle, wiggle, squish! |
+| 🤖 | `birds.big.done.m4a` | He fits! Well... almost! Hee hee! |
+| 🤖 | `birds.big.done~2.m4a` | What a squishy, squashy nest! |
+| 🤖 | `birds.feed.intro.m4a` | Night is coming, and the birds are hungry! Feed them some berries! |
+| 🤖 | `birds.feed.hint.m4a` | Give a berry to a hungry bird! |
+| 🤖 | `birds.feed.hint~2.m4a` | Look, an open beak! Bring a berry! |
+| 🤖 | `birds.feed.yum.m4a` | Yum, yum! Berry nice! |
+| 🤖 | `birds.feed.yum~2.m4a` | Gulp! One more? |
+| 🤖 | `birds.feed.yum~3.m4a` | Mmm! Juicy! |
+| 🤖 | `birds.feed.sleep.m4a` | Shh... a sleepy little bird! |
+| 🤖 | `birds.feed.sleep~2.m4a` | Yawn... good night, birdie! |
+| 🤖 | `birds.feed.sleep~3.m4a` | A full tummy, and off to sleep! |
+| 🤖 | `birds.feed.done.m4a` | All the birds are asleep! Sleep tight! |
+| 🤖 | `birds.feed.done~2.m4a` | Shh! You took such good care of them, {name}! |
 
 ## Bear house
 
@@ -1267,6 +1318,69 @@ Recorded by you so far: **0** of 1854.
 | 🤖 | `racecar.again.m4a` | Should we build another race car? |
 | 🤖 | `racecar.again~2.m4a` | Want to build one more? |
 
+## Rainbow painter
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `painter.name.m4a` | Rainbow Painter! |
+| 🤖 | `painter.intro.m4a` | Oh no! The rainbow lost its colors! |
+| 🤖 | `painter.intro~2.m4a` | Hello, {name}! The rainbow needs a painter! |
+| 🤖 | `painter.again.m4a` | Shall we paint another rainbow? |
+| 🤖 | `painter.again~2.m4a` | The rainbow wants fresh paint! Again? |
+| 🤖 | `painter.go.intro.m4a` | Fly through a cloud to color the ribbon! |
+| 🤖 | `painter.go.intro~2.m4a` | Tap a colorful cloud! Splash! |
+| 🤖 | `painter.go.next.m4a` | More stripes to paint! |
+| 🤖 | `painter.go.next~2.m4a` | The rainbow is still a little empty! Keep painting! |
+| 🤖 | `painter.go.hint.m4a` | Look at the paint. Which cloud do we need? |
+| 🤖 | `painter.go.hint~2.m4a` | Which color comes next? Tap a cloud! |
+| 🤖 | `painter.go.more.m4a` | One more color to mix in! |
+| 🤖 | `painter.go.more~2.m4a` | Now swirl in another cloud! |
+| 🤖 | `painter.go.same.m4a` | That is the same color again! Try a different cloud! |
+| 🤖 | `painter.go.other.m4a` | That makes a funny cloud! Try again! |
+| 🤖 | `painter.go.other~2.m4a` | Oh, a silly cloud! What else could we mix? |
+| 🤖 | `painter.go.other~3.m4a` | Hee hee! Not that color. Have another go! |
+| 🤖 | `painter.go.glow.m4a` | See the shiny cloud? |
+| 🤖 | `painter.go.glow~2.m4a` | That cloud is glowing! Fly there! |
+| 🤖 | `painter.go.show.m4a` | Tap this cloud! |
+| 🤖 | `painter.go.show~2.m4a` | Kite needs this one! |
+| 🤖 | `painter.go.auto.m4a` | Kite will help! Splash! |
+| 🤖 | `painter.go.ready.m4a` | The perfect color! Now slide along the rainbow! |
+| 🤖 | `painter.go.ready~2.m4a` | That is it! Hold your finger down and paint! |
+| 🤖 | `painter.go.paint.m4a` | Hold your finger on the rainbow! |
+| 🤖 | `painter.go.paint~2.m4a` | Slide along the stripe to paint it! |
+| 🤖 | `painter.go.stripe.m4a` | What a beautiful stripe! |
+| 🤖 | `painter.go.stripe~2.m4a` | Swoosh! All painted! |
+| 🤖 | `painter.go.done.m4a` | The rainbow is coming back! |
+| 🤖 | `painter.go.done~2.m4a` | You are a wonderful painter, {name}! |
+| 🤖 | `painter.go.done~3.m4a` | You tried and tried, and look at it now! |
+| 🤖 | `painter.want.red.m4a` | This stripe wants to be red! |
+| 🤖 | `painter.want.orange.m4a` | This stripe wants to be orange! |
+| 🤖 | `painter.want.yellow.m4a` | This stripe wants to be yellow! |
+| 🤖 | `painter.want.green.m4a` | This stripe wants to be green! |
+| 🤖 | `painter.want.blue.m4a` | This stripe wants to be blue! |
+| 🤖 | `painter.want.purple.m4a` | This stripe wants to be purple! |
+| 🤖 | `painter.need.orange.m4a` | We need red... and yellow! |
+| 🤖 | `painter.need.green.m4a` | We need yellow... and blue! |
+| 🤖 | `painter.need.purple.m4a` | We need red... and blue! |
+| 🤖 | `painter.dip.red.m4a` | Splash! Red! |
+| 🤖 | `painter.dip.orange.m4a` | Splash! Orange! |
+| 🤖 | `painter.dip.yellow.m4a` | Splash! Yellow! |
+| 🤖 | `painter.dip.green.m4a` | Splash! Green! |
+| 🤖 | `painter.dip.blue.m4a` | Splash! Blue! |
+| 🤖 | `painter.dip.purple.m4a` | Splash! Purple! |
+| 🤖 | `painter.mix.orange.m4a` | Red and yellow make orange! |
+| 🤖 | `painter.mix.green.m4a` | Yellow and blue make green! |
+| 🤖 | `painter.mix.purple.m4a` | Red and blue make purple! |
+| 🤖 | `painter.sneeze.intro.m4a` | The whole rainbow is back! But this cloud has a tickly nose... |
+| 🤖 | `painter.sneeze.hint.m4a` | Tap the tickly cloud! |
+| 🤖 | `painter.sneeze.hint~2.m4a` | Tickle, tickle! Tap his nose! |
+| 🤖 | `painter.sneeze.ah.m4a` | Ah... ah... |
+| 🤖 | `painter.sneeze.ah~2.m4a` | Uh oh! Ah... ahhh... |
+| 🤖 | `painter.sneeze.choo.m4a` | Ah... choo! |
+| 🤖 | `painter.sneeze.duck.m4a` | A purple duck! Where did you come from? |
+| 🤖 | `painter.sneeze.done.m4a` | Bless you, cloud! What a colorful day! |
+| 🤖 | `painter.sneeze.done~2.m4a` | Quack! A purple duck and a rainbow! Thank you, {name}! |
+
 ## Rainbow pizza
 
 | Voice | File name | Words |
@@ -1515,42 +1629,42 @@ Recorded by you so far: **0** of 1854.
 | 🤖 | `skatepark.intro~2.m4a` | Hello, {name}! Can you help Scoot fix her skate park? |
 | 🤖 | `skatepark.again.m4a` | Zoom! Should we build another path? |
 | 🤖 | `skatepark.again~2.m4a` | Scoot wants to skate again! |
-|  | `skatepark.go.intro.m4a` | Which piece fits? Drag it into the hole! |
-|  | `skatepark.go.intro~2.m4a` | Something is missing! Find the piece that fits! |
-|  | `skatepark.go.next.m4a` | Look at the path! What is missing now? |
-|  | `skatepark.go.next~2.m4a` | More holes to fix! Which piece goes where? |
-|  | `skatepark.go.extra.m4a` | Careful! One of these does not fit anywhere! |
-|  | `skatepark.go.hint.m4a` | Look at the shape of the hole. Which piece looks the same? |
-|  | `skatepark.go.hint~2.m4a` | Pick up a piece... and try it! |
-|  | `skatepark.go.other.m4a` | Hmm, not that one. Try another piece! |
-|  | `skatepark.go.other~2.m4a` | Oops, a different shape! Keep looking! |
-|  | `skatepark.go.other~3.m4a` | Good try! Which other one could it be? |
-|  | `skatepark.go.glow.m4a` | See the shiny one? That piece fits! |
-|  | `skatepark.go.glow~2.m4a` | Look, one piece is sparkling! |
-|  | `skatepark.go.show.m4a` | Slide it over here! |
-|  | `skatepark.go.show~2.m4a` | Follow the hand... right into the hole! |
-|  | `skatepark.go.auto.m4a` | Here it goes! Click! |
-|  | `skatepark.go.fits.m4a` | Click! It fits! |
-|  | `skatepark.go.fits~2.m4a` | Yes! Just the right shape! |
-|  | `skatepark.go.fits~3.m4a` | Snap! That is the one! |
-|  | `skatepark.go.ride.m4a` | The path is fixed! Tap for a trick! |
-|  | `skatepark.go.ride~2.m4a` | Here she goes! Tap, tap, tap! |
-|  | `skatepark.go.trick.m4a` | Woo hoo! What a trick! |
-|  | `skatepark.go.trick~2.m4a` | Spin, Scoot, spin! |
-|  | `skatepark.go.trick~3.m4a` | Up and over! |
-|  | `skatepark.go.done.m4a` | You kept trying, and it fits! |
-|  | `skatepark.go.done~2.m4a` | What a ride! You fixed the path, {name}! |
-|  | `skatepark.go.done~3.m4a` | Smooth as butter! Good thinking! |
-|  | `skatepark.piece.ramp.m4a` | The ramp! |
-|  | `skatepark.piece.hill.m4a` | The bumpy hill! |
-|  | `skatepark.piece.dip.m4a` | The dip! |
-|  | `skatepark.piece.bridge.m4a` | The bridge! |
-|  | `skatepark.piece.tramp.m4a` | A trampoline? |
-|  | `skatepark.bounce.intro.m4a` | Last hole! Ooh... what is this bouncy thing? |
-|  | `skatepark.bounce.up.m4a` | Boing! Whoa! Where did she go? |
-|  | `skatepark.bounce.down.m4a` | There she is! Floating down like a feather! |
-|  | `skatepark.bounce.done.m4a` | Again, again! That was so silly! |
-|  | `skatepark.bounce.done~2.m4a` | Scoot touched the clouds! Hee hee! |
+| 🤖 | `skatepark.go.intro.m4a` | Which piece fits? Drag it into the hole! |
+| 🤖 | `skatepark.go.intro~2.m4a` | Something is missing! Find the piece that fits! |
+| 🤖 | `skatepark.go.next.m4a` | Look at the path! What is missing now? |
+| 🤖 | `skatepark.go.next~2.m4a` | More holes to fix! Which piece goes where? |
+| 🤖 | `skatepark.go.extra.m4a` | Careful! One of these does not fit anywhere! |
+| 🤖 | `skatepark.go.hint.m4a` | Look at the shape of the hole. Which piece looks the same? |
+| 🤖 | `skatepark.go.hint~2.m4a` | Pick up a piece... and try it! |
+| 🤖 | `skatepark.go.other.m4a` | Hmm, not that one. Try another piece! |
+| 🤖 | `skatepark.go.other~2.m4a` | Oops, a different shape! Keep looking! |
+| 🤖 | `skatepark.go.other~3.m4a` | Good try! Which other one could it be? |
+| 🤖 | `skatepark.go.glow.m4a` | See the shiny one? That piece fits! |
+| 🤖 | `skatepark.go.glow~2.m4a` | Look, one piece is sparkling! |
+| 🤖 | `skatepark.go.show.m4a` | Slide it over here! |
+| 🤖 | `skatepark.go.show~2.m4a` | Follow the hand... right into the hole! |
+| 🤖 | `skatepark.go.auto.m4a` | Here it goes! Click! |
+| 🤖 | `skatepark.go.fits.m4a` | Click! It fits! |
+| 🤖 | `skatepark.go.fits~2.m4a` | Yes! Just the right shape! |
+| 🤖 | `skatepark.go.fits~3.m4a` | Snap! That is the one! |
+| 🤖 | `skatepark.go.ride.m4a` | The path is fixed! Tap for a trick! |
+| 🤖 | `skatepark.go.ride~2.m4a` | Here she goes! Tap, tap, tap! |
+| 🤖 | `skatepark.go.trick.m4a` | Woo hoo! What a trick! |
+| 🤖 | `skatepark.go.trick~2.m4a` | Spin, Scoot, spin! |
+| 🤖 | `skatepark.go.trick~3.m4a` | Up and over! |
+| 🤖 | `skatepark.go.done.m4a` | You kept trying, and it fits! |
+| 🤖 | `skatepark.go.done~2.m4a` | What a ride! You fixed the path, {name}! |
+| 🤖 | `skatepark.go.done~3.m4a` | Smooth as butter! Good thinking! |
+| 🤖 | `skatepark.piece.ramp.m4a` | The ramp! |
+| 🤖 | `skatepark.piece.hill.m4a` | The bumpy hill! |
+| 🤖 | `skatepark.piece.dip.m4a` | The dip! |
+| 🤖 | `skatepark.piece.bridge.m4a` | The bridge! |
+| 🤖 | `skatepark.piece.tramp.m4a` | A trampoline? |
+| 🤖 | `skatepark.bounce.intro.m4a` | Last hole! Ooh... what is this bouncy thing? |
+| 🤖 | `skatepark.bounce.up.m4a` | Boing! Whoa! Where did she go? |
+| 🤖 | `skatepark.bounce.down.m4a` | There she is! Floating down like a feather! |
+| 🤖 | `skatepark.bounce.done.m4a` | Again, again! That was so silly! |
+| 🤖 | `skatepark.bounce.done~2.m4a` | Scoot touched the clouds! Hee hee! |
 
 ## Sky rescue
 
@@ -1806,6 +1920,64 @@ Recorded by you so far: **0** of 1854.
 | 🤖 | `delivery.frogs.pop~2.m4a` | Ribbit, ribbit! So many frogs! |
 | 🤖 | `delivery.frogs.done.m4a` | Frogs everywhere! What a silly parcel, {name}! |
 | 🤖 | `delivery.frogs.done~2.m4a` | Ribbit! The frogs say thank you! |
+
+## Starry night
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `starry.name.m4a` | Starry Night! |
+| 🤖 | `starry.intro.m4a` | The stars are hiding a picture! Shall we find it? |
+| 🤖 | `starry.intro~2.m4a` | Good evening, {name}! Come fly in the starry sky! |
+| 🤖 | `starry.again.m4a` | More star pictures? Let us fly up again! |
+| 🤖 | `starry.again~2.m4a` | The stars have more secrets! One more time? |
+| 🤖 | `starry.go.intro.m4a` | Tap the star with one dot! Then two, then three! |
+| 🤖 | `starry.go.intro~2.m4a` | Count the dots, and tap the stars in order! |
+| 🤖 | `starry.go.next.m4a` | New stars! What could this one be? |
+| 🤖 | `starry.go.next~2.m4a` | Another secret picture! Start with one dot! |
+| 🤖 | `starry.go.glow.m4a` | Look, that star is glowing! |
+| 🤖 | `starry.go.glow~2.m4a` | One star is winking at you! |
+| 🤖 | `starry.go.show.m4a` | Tap this star! |
+| 🤖 | `starry.go.show~2.m4a` | Kite wants to fly right here! |
+| 🤖 | `starry.go.auto.m4a` | Kite knows! Whoosh, over there! |
+| 🤖 | `starry.go.done.m4a` | You joined all the stars! |
+| 🤖 | `starry.go.done~2.m4a` | One star after the other! Well counted, {name}! |
+| 🤖 | `starry.go.done~3.m4a` | You kept counting, and there it is! |
+| 🤖 | `starry.find.1.m4a` | Where is the star with one dot? |
+| 🤖 | `starry.find.2.m4a` | Now find two dots! |
+| 🤖 | `starry.find.3.m4a` | Three dots! Can you see them? |
+| 🤖 | `starry.find.4.m4a` | Which star has four dots? |
+| 🤖 | `starry.find.5.m4a` | Look for five dots! |
+| 🤖 | `starry.find.6.m4a` | Six dots now! Where are they? |
+| 🤖 | `starry.find.7.m4a` | Seven dots! Count them! |
+| 🤖 | `starry.find.8.m4a` | The last one! Eight dots! |
+| 🤖 | `starry.count.6.m4a` | And six! |
+| 🤖 | `starry.count.7.m4a` | And seven! |
+| 🤖 | `starry.count.8.m4a` | And eight! |
+| 🤖 | `starry.guess.intro.m4a` | Stop! Can you guess what it will be? |
+| 🤖 | `starry.guess.hint.m4a` | Look at the lines. Which picture is it? |
+| 🤖 | `starry.guess.hint~2.m4a` | What do you think? Tap a picture! |
+| 🤖 | `starry.guess.other.m4a` | Hmm, look at the lines again! |
+| 🤖 | `starry.guess.other~2.m4a` | Good guess! But look at the shape! |
+| 🤖 | `starry.guess.yes.m4a` | Yes! You guessed it! Let's finish it! |
+| 🤖 | `starry.guess.yes~2.m4a` | Clever eyes! Now the last stars! |
+| 🤖 | `starry.pic.hat.m4a` | A party hat! |
+| 🤖 | `starry.pic.melon.m4a` | Yum! A slice of watermelon! |
+| 🤖 | `starry.pic.sail.m4a` | A sailboat! Ahoy! |
+| 🤖 | `starry.pic.house.m4a` | A cozy little house! |
+| 🤖 | `starry.pic.cat.m4a` | Meow! A kitty cat! |
+| 🤖 | `starry.pic.gem.m4a` | Ooh! A sparkly jewel! |
+| 🤖 | `starry.pic.fish.m4a` | Blub, blub! A fish! |
+| 🤖 | `starry.pic.rocket.m4a` | Three, two, one... a rocket! |
+| 🤖 | `starry.pic.butterfly.m4a` | Flutter, flutter! A butterfly! |
+| 🤖 | `starry.moon.intro.m4a` | Shh! The moon is fast asleep! Do you want to tickle him? |
+| 🤖 | `starry.moon.hint.m4a` | Tap the sleepy moon! |
+| 🤖 | `starry.moon.hint~2.m4a` | Tickle his round tummy! |
+| 🤖 | `starry.moon.snore.m4a` | Honk... shoo! What a snore! |
+| 🤖 | `starry.moon.snore~2.m4a` | Hee hee! The moon is snoring! |
+| 🤖 | `starry.moon.snore~3.m4a` | Whoa! He blew Kite away! |
+| 🤖 | `starry.moon.awake.m4a` | Oh! He woke up! Hello, Moon! |
+| 🤖 | `starry.moon.done.m4a` | Good night, Moon! Good night, stars! |
+| 🤖 | `starry.moon.done~2.m4a` | Sweet dreams, silly Moon! Good night, {name}! |
 
 ## Super strong
 

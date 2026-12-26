@@ -46,6 +46,8 @@ export interface Hero {
   lean(angle: number): void;
   wear(what: HeroGear, on: boolean): void;
   cape(color: number): void;
+  /** Kite's ribbon in another color. */
+  ribbon(color: number): void;
 }
 
 /** The cape color picked last time (0 = never picked: the first one). */
@@ -123,4 +125,5 @@ class FlatHero implements Hero {
   }
   wear(): void {}
   cape(): void {}
+  ribbon(): void {}
 }

@@ -528,6 +528,13 @@ src/
                      is over each piece, shared by the 3D models and the ride. HIDE AND SEEK: SeekStep = the moles hide, she counts, tap where
                      they are (tricky: one sneaks to another place, blue hat first; `leaf` = the silly one). BUBBLE POP (easygoing): Blower.ts =
                      the button and the bubble at her wand; BlowStep, LotsStep, GiantStep.
+                     KITE'S OTHER GAMES (recipe.sky without a hill = she flies from the start; Sky keeps what steps leave for each other:
+                     found, arch, tree, passengers). STARRY NIGHT: StarlineStep = stars with dots, tap them in counting order, the line
+                     becomes a picture (starShapes.json = the corners of all nine, shared by game, 3D models and flat art; tricky = guess it
+                     after 5 stars), MoonStep. RAINBOW PAINTER: Arch.ts = six stripes from one white picture; ArcsStep = fly through a cloud,
+                     the ribbon takes its color (`hero.ribbon`), mix two (`mixes`), then paint the stripe; SneezeStep. BABY BIRDS (easygoing):
+                     NestTree.ts = the tree, its nests, BabyBird (sit / open / sleep); GatherStep, NestsStep (high, low, middle), SqueezeStep,
+                     BerriesStep. glowAt.ts = the breathing light behind the right thing.
     puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
                      without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
                      a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
@@ -675,6 +682,9 @@ src/
                      scripts/models/delivery.ts, wash.ts. Friends, kitten and mole are borrowed
                      skate-park/, hide-seek/, bubble-pop/ = HeroRecipes (world: scoot). Art groups skatepark, hideseek, bubblepop
                      (make-hero-art.py); 3D: scripts/models/skatepark.ts, hideseek.ts. Street, moles, bubble and toys are borrowed
+                     starry-night/, rainbow-painter/, baby-birds/ = HeroRecipes (world: kite). Art groups starry, painter, birds
+                     (make-hero-art.py; draw with <path>, not <polygon>: step icons lose polygons); 3D: scripts/models/starry.ts, painter.ts,
+                     birds.ts. Sky, clouds, hill and umbrella are borrowed
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1177,5 +1187,7 @@ offline packaging, before going native):
    and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits), the owner still has to listen.
    Phase 5 (Scoot: SKATE PARK, HIDE AND SEEK, BUBBLE POP) built Dec 26 2026, not yet on the iPad; 20, 36 and 29 MB of
    photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits), the owner still has to listen.
+   Phase 6 (Kite: STARRY NIGHT, RAINBOW PAINTER, BABY BIRDS) built Dec 26 2026, not yet on the iPad; 27, 17 and 39 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 167 clips recorded Dec 26 2026 with the squad's narrator (2228 credits), the owner still has to listen.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

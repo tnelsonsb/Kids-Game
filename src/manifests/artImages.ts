@@ -221,6 +221,106 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 2000,
     "height": 1400
   },
+  "birds.berry": {
+    "width": 100,
+    "height": 104
+  },
+  "birds.bird-1-open": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-1-sit": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-1-sleep": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-2-open": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-2-sit": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-2-sleep": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-3-open": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-3-sit": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-3-sleep": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-4-open": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-4-sit": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bird-4-sleep": {
+    "width": 170,
+    "height": 170
+  },
+  "birds.bow": {
+    "width": 120,
+    "height": 86
+  },
+  "birds.nest": {
+    "width": 300,
+    "height": 160
+  },
+  "birds.step-big": {
+    "width": 120,
+    "height": 120
+  },
+  "birds.step-feed": {
+    "width": 120,
+    "height": 120
+  },
+  "birds.step-nest": {
+    "width": 120,
+    "height": 120
+  },
+  "birds.step-pick": {
+    "width": 120,
+    "height": 120
+  },
+  "birds.sticker-big": {
+    "width": 240,
+    "height": 240
+  },
+  "birds.sticker-blue": {
+    "width": 240,
+    "height": 240
+  },
+  "birds.sticker-nest": {
+    "width": 240,
+    "height": 240
+  },
+  "birds.sticker-sleep": {
+    "width": 240,
+    "height": 240
+  },
+  "birds.tray": {
+    "width": 620,
+    "height": 170
+  },
+  "birds.tree": {
+    "width": 860,
+    "height": 1160
+  },
   "bubblepop.step-blow": {
     "width": 120,
     "height": 120
@@ -1961,6 +2061,58 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 298,
     "height": 120
   },
+  "painter.arc": {
+    "width": 1000,
+    "height": 510
+  },
+  "painter.blob": {
+    "width": 210,
+    "height": 200
+  },
+  "painter.card": {
+    "width": 400,
+    "height": 330
+  },
+  "painter.cloud": {
+    "width": 340,
+    "height": 220
+  },
+  "painter.duck": {
+    "width": 130,
+    "height": 150
+  },
+  "painter.step-1": {
+    "width": 120,
+    "height": 120
+  },
+  "painter.step-2": {
+    "width": 120,
+    "height": 120
+  },
+  "painter.step-3": {
+    "width": 120,
+    "height": 120
+  },
+  "painter.step-sneeze": {
+    "width": 120,
+    "height": 120
+  },
+  "painter.sticker-duck": {
+    "width": 240,
+    "height": 240
+  },
+  "painter.sticker-kite": {
+    "width": 240,
+    "height": 240
+  },
+  "painter.sticker-paint": {
+    "width": 240,
+    "height": 240
+  },
+  "painter.sticker-rainbow": {
+    "width": 240,
+    "height": 240
+  },
   "pancake.batter-1": {
     "width": 260,
     "height": 260
@@ -3484,6 +3636,126 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "squad.friend-zip": {
     "width": 300,
     "height": 340
+  },
+  "starry.bg-night": {
+    "width": 2000,
+    "height": 1400
+  },
+  "starry.card": {
+    "width": 260,
+    "height": 260
+  },
+  "starry.line": {
+    "width": 200,
+    "height": 24
+  },
+  "starry.moon-awake": {
+    "width": 560,
+    "height": 560
+  },
+  "starry.moon": {
+    "width": 560,
+    "height": 560
+  },
+  "starry.pic-butterfly": {
+    "width": 740,
+    "height": 660
+  },
+  "starry.pic-cat": {
+    "width": 620,
+    "height": 600
+  },
+  "starry.pic-fish": {
+    "width": 780,
+    "height": 560
+  },
+  "starry.pic-gem": {
+    "width": 660,
+    "height": 580
+  },
+  "starry.pic-hat": {
+    "width": 560,
+    "height": 700
+  },
+  "starry.pic-house": {
+    "width": 600,
+    "height": 660
+  },
+  "starry.pic-melon": {
+    "width": 700,
+    "height": 580
+  },
+  "starry.pic-rocket": {
+    "width": 620,
+    "height": 720
+  },
+  "starry.pic-sail": {
+    "width": 640,
+    "height": 700
+  },
+  "starry.star-1": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-2": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-3": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-4": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-5": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-6": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-7": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.star-8": {
+    "width": 230,
+    "height": 230
+  },
+  "starry.step-fish": {
+    "width": 120,
+    "height": 120
+  },
+  "starry.step-hat": {
+    "width": 120,
+    "height": 120
+  },
+  "starry.step-house": {
+    "width": 120,
+    "height": 120
+  },
+  "starry.step-moon": {
+    "width": 120,
+    "height": 120
+  },
+  "starry.sticker-fish": {
+    "width": 240,
+    "height": 240
+  },
+  "starry.sticker-moon": {
+    "width": 240,
+    "height": 240
+  },
+  "starry.sticker-rocket": {
+    "width": 240,
+    "height": 240
+  },
+  "starry.sticker-star": {
+    "width": 240,
+    "height": 240
   },
   "stickers.sticker-bear": {
     "width": 240,
