@@ -1,6 +1,6 @@
 # Whoosh Squad: the words to approve
 
-663 clips, about 20119 letters. Lines side by side are different ways of saying the same thing: the game picks one.
+807 clips, about 24409 letters. Lines side by side are different ways of saying the same thing: the game picks one.
 `{name}` is the child's name; it is left out neatly when no name is set. The small code is the line's file name.
 (Made by scripts/world-words.ts. Change the words in src/activities/<game>/voice.ts, not here.)
 
@@ -667,3 +667,145 @@
 - “Look! A tiny duck wants to help!”  `strong.jam.duck`
 - “Pop! The little duck did it!”  `strong.jam.pop`
 - “Jam for everyone! Little helpers are strong too!” · “You are a super helper, {name}!”  `strong.jam.done`
+
+## Stack smash (52 clips)
+
+**Start and end**
+
+- “Stack and Smash!”  `stack.name`
+- “Tug wants to build a tall tower! And then... crash!” · “Hello, {name}! Tug needs blocks, lots of blocks!”  `stack.intro`
+- “Shall we build another tower?” · “More towers to knock down! Again?”  `stack.again`
+
+**Go**
+
+- “Look at the picture! Let's build the same tower!”  `stack.go.copy`
+- “This tower starts with the biggest block! Then smaller, and smaller!”  `stack.go.size`
+- “Look at the tower from the bottom up! What comes next?”  `stack.go.pattern`
+- “Which color comes next? Look at the picture!” · “Give Tug the same block as in the picture!”  `stack.go.copyHint`
+- “Which block is the biggest one now?” · “Big ones at the bottom, little ones on top!”  `stack.go.sizeHint`
+- “Say it with me, from the bottom to the top!” · “It goes on and on! What comes next?”  `stack.go.patternHint`
+- “Wobble, wobble! Try another one!” · “Hmm, Tug thinks a different one comes first!”  `stack.go.other`
+- “Psst! This block is glowing!” · “Do you see the shiny one?”  `stack.go.glow`
+- “Give this one to Tug!” · “Tug needs this block!”  `stack.go.show`
+- “Tug takes this one! Hup!”  `stack.go.auto`
+
+**What goes on the tower**
+
+- “The red block!”  `stack.add.red`
+- “The yellow block!”  `stack.add.yellow`
+- “The blue block!”  `stack.add.blue`
+- “The green block!”  `stack.add.green`
+- “The very biggest!”  `stack.add.1`
+- “A little smaller!”  `stack.add.2`
+- “Smaller again!”  `stack.add.3`
+- “And the teeny tiny one!”  `stack.add.4`
+- “Pumpkin!”  `stack.add.pumpkin`
+- “Donut!”  `stack.add.donut`
+- “A wheel of cheese!”  `stack.add.cheese`
+
+**One gentle poke**
+
+- “What a tower! Now tap it... for one gentle poke!” · “So tall! Tap, and Tug gives it a tiny poke!”  `stack.poke.ready`
+- “Tap the tower! Just a little poke!”  `stack.poke.hint`
+- “Boop!” · “Just one finger...”  `stack.poke.wobble`
+- “Crash! Hee hee!” · “Boom! Tumble, tumble!” · “Oopsie! All fall down!”  `stack.poke.crash`
+- “You built it, {name}! And Tug knocked it down!” · “Great building! Great crashing!” · “You looked so carefully!”  `stack.poke.done`
+
+**The snoring box**
+
+- “Here is one more tower! But listen... what is that noise?”  `stack.box.intro`
+- “Tap the tower!” · “Poke, poke! What is in there?”  `stack.box.hint`
+- “Somebody is snoring!” · “Zzz... it comes from the box!”  `stack.box.snore`
+- “Knock, knock! Tap the box!”  `stack.box.knock`
+- “Oh! A sleepy mole was in the box!”  `stack.box.awake`
+- “Good morning, little mole! What a silly bed!” · “Sorry, mole! Tug gives you a big hug! Bye-bye, {name}!”  `stack.box.done`
+
+## Moving day (51 clips)
+
+**Start and end**
+
+- “Moving Day!”  `moving.name`
+- “It's moving day! Everything goes into the big truck!” · “Hello, {name}! Will you help Tug pack the truck?”  `moving.intro`
+- “Shall we pack the truck again?” · “There is more to move! One more time?”  `moving.again`
+
+**Pack the truck**
+
+- “Put everything on its own shadow!” · “Look at the shapes in the truck! What fits where?”  `moving.pack.intro`
+- “No shadows this time! Can you make it all fit?” · “Fill up the whole truck! You choose where!”  `moving.pack.free`
+- “Beep, beep! Here is another truck!” · “The next truck is waiting! Load it up!”  `moving.pack.next`
+- “Drag something into the truck!” · “What could go in next?”  `moving.pack.hint`
+- “Hmm, it doesn't fit there! Try another spot!” · “Almost! Is there a better place for it?”  `moving.pack.other`
+- “See that spot? It is glowing!” · “Look, a shiny spot in the truck!”  `moving.pack.glow`
+- “Slide it right in here!” · “This is the perfect spot!”  `moving.pack.show`
+- “Tug knows! Up it goes!”  `moving.pack.auto`
+- “Snug as a bug!” · “Clunk! That fits!” · “In it goes!”  `moving.pack.in`
+- “All packed! Off you go, truck!” · “Not one hole left! Great packing, {name}!” · “You tried here and there, and now it all fits!”  `moving.pack.done`
+
+**Things to sort**
+
+- “The tall fridge!”  `moving.item.fridge`
+- “The tall, tall lamp!”  `moving.item.lamp`
+- “The soft sofa!”  `moving.item.sofa`
+- “The cozy bed!”  `moving.item.bed`
+- “The bathtub!”  `moving.item.tub`
+- “The kitchen table!”  `moving.item.table`
+- “A little plant!”  `moving.item.plant`
+- “Tug's little drum!”  `moving.item.drum`
+
+**The new house**
+
+- “Here is the new house! Where does everything go?”  `moving.rooms.intro`
+- “Which room is it for? Drag it in!” · “Look at the rooms! Where does it belong?”  `moving.rooms.hint`
+- “Hee hee! In that room? Try another one!” · “That would be silly! Look for a better room!”  `moving.rooms.other`
+- “The bed goes in the bedroom! Good night!”  `moving.rooms.bed`
+- “The bathtub goes in the bathroom! Splish, splash!”  `moving.rooms.tub`
+- “The table goes in the kitchen! Yum!”  `moving.rooms.table`
+- “The sofa goes in the living room! So cozy!”  `moving.rooms.sofa`
+
+**The silly sofa**
+
+- “Phew! Tug wants to sit down...”  `moving.sofa.intro`
+- “Did the sofa just quack?” · “Quack! What a silly sofa!” · “Is there a duck in there?”  `moving.sofa.quack`
+- “Tap Tug! Bounce on the sofa!” · “Tap the squeaky sofa!”  `moving.sofa.hint`
+- “A new house, and a sofa that quacks!” · “You moved the whole house, {name}!”  `moving.sofa.done`
+
+## Tug of war (41 clips)
+
+**Start and end**
+
+- “Tug of War!”  `rope.name`
+- “The Giggle Gang has a long rope! Who is stronger?” · “Hello, {name}! Tug and the moles want to play with a rope!”  `rope.intro`
+- “Shall we pull the rope again?” · “The moles want another go! Ready?”  `rope.again`
+
+**Pull the rope**
+
+- “Help Tug pull! Slide your finger back!”  `rope.pull.intro`
+- “Slide back... and pull the rope!” · “Tap, tap! Every tap is a pull!”  `rope.pull.hint`
+- “Heave!” · “And pull, Tug, pull!” · “Oof! Those moles are strong!”  `rope.pull.heave`
+- “Three moles are too strong for Tug! Who can help?” · “Whoa! The moles pull back! We need more friends!”  `rope.pull.stuck`
+
+**Call the friends**
+
+- “Look, there are friends! Tap them, and they come to help!”  `rope.call.intro`
+- “Call a friend! Tap!” · “Who else can help Tug pull?”  `rope.call.hint`
+- “Zip is coming! Swoosh!”  `rope.call.zip`
+- “Here comes Scoot!”  `rope.call.scoot`
+- “Kite flies over to help!”  `rope.call.kite`
+- “Three friends! Now we are strong together!” · “Everyone holds on tight!”  `rope.call.done`
+
+**All together**
+
+- “All together now! One, two, three... pull!”  `rope.war.intro`
+- “One, two, three! Tap to pull!” · “Pull the rope back with your finger!”  `rope.war.hint`
+- “And pull!” · “All together!” · “Heave ho, everyone!”  `rope.war.heave`
+- “Oh no... Tug has to sneeze...”  `rope.war.ah`
+- “Achoo! There goes the rope!”  `rope.war.choo`
+- “Bless you, Tug! Once more, all together!” · “Hee hee! Pull it back again!”  `rope.war.again`
+- “Splash! The moles are in the mud!” · “Whee! Right into the mud!”  `rope.war.win`
+
+**In the mud**
+
+- “Mud is fun! Everybody jumps in!”  `rope.mud.intro`
+- “Tap the mud! Splat!” · “Splash some more! Tap!”  `rope.mud.hint`
+- “Splat!” · “Squish, squash!” · “So muddy!”  `rope.mud.splat`
+- “Everybody is muddy, and everybody won!” · “What a team! Hooray for {name}!”  `rope.mud.done`

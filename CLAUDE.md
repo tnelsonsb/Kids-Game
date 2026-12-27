@@ -535,6 +535,12 @@ src/
                      the ribbon takes its color (`hero.ribbon`), mix two (`mixes`), then paint the stripe; SneezeStep. BABY BIRDS (easygoing):
                      NestTree.ts = the tree, its nests, BabyBird (sit / open / sleep); GatherStep, NestsStep (high, low, middle), SqueezeStep,
                      BerriesStep. glowAt.ts = the breathing light behind the right thing.
+                     TUG'S OTHER GAMES (recipe.ground, like Super Strong). STACK AND SMASH: StackStep = hand Tug what comes next (copy colors /
+                     big to small / how does the pattern go on), then a tap = one poke; Tumble.ts = things fall, bounce and roll;
+                     WakeStep = a mole asleep in the bottom box. MOVING DAY: PackStep = furniture fills cells (packing.ts: what fits, and
+                     can the rest still go in? so it never gets stuck; layouts are recipe data, every cell filled); RoomsStep = each thing into
+                     its room, then Tug on the quacking sofa. TUG OF WAR (easygoing): TeamRope.ts = the rope, the moles, the friends, the mud
+                     (kept in ground.rope for all steps); PullStep (slide, hold or tap; `alone` = the moles win, `sneezeAt`), CallStep, MudStep.
     puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
                      without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
                      a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
@@ -685,6 +691,8 @@ src/
                      starry-night/, rainbow-painter/, baby-birds/ = HeroRecipes (world: kite). Art groups starry, painter, birds
                      (make-hero-art.py; draw with <path>, not <polygon>: step icons lose polygons); 3D: scripts/models/starry.ts, painter.ts,
                      birds.ts. Sky, clouds, hill and umbrella are borrowed
+                     stack-smash/, moving-day/, tug-of-war/ = HeroRecipes (world: tug). Art groups stack, moving, rope (make-hero-art.py); 3D:
+                     scripts/models/stack.ts, moving.ts (150 px = one cell), rope.ts. Street, farm, moles and the friends' pictures are borrowed
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -1189,5 +1197,7 @@ offline packaging, before going native):
    photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits), the owner still has to listen.
    Phase 6 (Kite: STARRY NIGHT, RAINBOW PAINTER, BABY BIRDS) built Dec 26 2026, not yet on the iPad; 27, 17 and 39 MB of photos, 56 fps on
    the PC. The owner OK'd the words; all 167 clips recorded Dec 26 2026 with the squad's narrator (2228 credits), the owner still has to listen.
+   Phase 7 (Tug: STACK AND SMASH, MOVING DAY, TUG OF WAR) built Dec 26 2026, not yet on the iPad; 20, 24 and 25 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 152 clips recorded Dec 26 2026 with the squad's narrator (2015 credits), the owner still has to listen.
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

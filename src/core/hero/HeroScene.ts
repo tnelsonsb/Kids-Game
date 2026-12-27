@@ -43,6 +43,13 @@ import { GatherStep } from './steps/GatherStep';
 import { NestsStep } from './steps/NestsStep';
 import { SqueezeStep } from './steps/SqueezeStep';
 import { BerriesStep } from './steps/BerriesStep';
+import { StackStep } from './steps/StackStep';
+import { WakeStep } from './steps/WakeStep';
+import { PackStep } from './steps/PackStep';
+import { RoomsStep } from './steps/RoomsStep';
+import { PullStep } from './steps/PullStep';
+import { CallStep } from './steps/CallStep';
+import { MudStep } from './steps/MudStep';
 import type { HeroRecipe, HeroStepConfig } from './types';
 
 /** The hero step library: a game's steps name one of these by `type`. */
@@ -74,6 +81,13 @@ const STEP_TYPES: { [T in HeroStepConfig['type']]: (ctx: HeroContext, cfg: Extra
   blow: (ctx, cfg) => new BlowStep(ctx, cfg),
   lots: (ctx, cfg) => new LotsStep(ctx, cfg),
   giant: (ctx, cfg) => new GiantStep(ctx, cfg),
+  stack: (ctx, cfg) => new StackStep(ctx, cfg),
+  wake: (ctx, cfg) => new WakeStep(ctx, cfg),
+  pack: (ctx, cfg) => new PackStep(ctx, cfg),
+  rooms: (ctx, cfg) => new RoomsStep(ctx, cfg),
+  pull: (ctx, cfg) => new PullStep(ctx, cfg),
+  call: (ctx, cfg) => new CallStep(ctx, cfg),
+  mud: (ctx, cfg) => new MudStep(ctx, cfg),
   starline: (ctx, cfg) => new StarlineStep(ctx, cfg),
   moon: (ctx, cfg) => new MoonStep(ctx, cfg),
   arcs: (ctx, cfg) => new ArcsStep(ctx, cfg),

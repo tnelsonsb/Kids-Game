@@ -2061,6 +2061,78 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 298,
     "height": 120
   },
+  "moving.bed": {
+    "width": 300,
+    "height": 150
+  },
+  "moving.drum": {
+    "width": 150,
+    "height": 150
+  },
+  "moving.fridge": {
+    "width": 150,
+    "height": 300
+  },
+  "moving.house": {
+    "width": 1000,
+    "height": 860
+  },
+  "moving.lamp": {
+    "width": 150,
+    "height": 300
+  },
+  "moving.plant": {
+    "width": 150,
+    "height": 150
+  },
+  "moving.sofa": {
+    "width": 300,
+    "height": 150
+  },
+  "moving.step-1": {
+    "width": 120,
+    "height": 120
+  },
+  "moving.step-2": {
+    "width": 120,
+    "height": 120
+  },
+  "moving.step-3": {
+    "width": 120,
+    "height": 120
+  },
+  "moving.step-rooms": {
+    "width": 120,
+    "height": 120
+  },
+  "moving.sticker-house": {
+    "width": 240,
+    "height": 240
+  },
+  "moving.sticker-sofa": {
+    "width": 240,
+    "height": 240
+  },
+  "moving.sticker-truck": {
+    "width": 240,
+    "height": 240
+  },
+  "moving.sticker-tub": {
+    "width": 240,
+    "height": 240
+  },
+  "moving.table": {
+    "width": 300,
+    "height": 150
+  },
+  "moving.truck": {
+    "width": 920,
+    "height": 640
+  },
+  "moving.tub": {
+    "width": 300,
+    "height": 150
+  },
   "painter.arc": {
     "width": 1000,
     "height": 510
@@ -2953,6 +3025,58 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
     "width": 240,
     "height": 240
   },
+  "rope.flag": {
+    "width": 100,
+    "height": 120
+  },
+  "rope.mud-front": {
+    "width": 460,
+    "height": 80
+  },
+  "rope.mud": {
+    "width": 460,
+    "height": 140
+  },
+  "rope.rope": {
+    "width": 400,
+    "height": 36
+  },
+  "rope.splat": {
+    "width": 120,
+    "height": 120
+  },
+  "rope.step-call": {
+    "width": 120,
+    "height": 120
+  },
+  "rope.step-mud": {
+    "width": 120,
+    "height": 120
+  },
+  "rope.step-pull": {
+    "width": 120,
+    "height": 120
+  },
+  "rope.step-war": {
+    "width": 120,
+    "height": 120
+  },
+  "rope.sticker-flag": {
+    "width": 240,
+    "height": 240
+  },
+  "rope.sticker-moles": {
+    "width": 240,
+    "height": 240
+  },
+  "rope.sticker-splash": {
+    "width": 240,
+    "height": 240
+  },
+  "rope.sticker-tug": {
+    "width": 240,
+    "height": 240
+  },
   "sandwich.bg-dining": {
     "width": 2000,
     "height": 1400
@@ -3636,6 +3760,70 @@ export const ART_IMAGES: Record<string, { width: number; height: number }> = {
   "squad.friend-zip": {
     "width": 300,
     "height": 340
+  },
+  "stack.block": {
+    "width": 240,
+    "height": 130
+  },
+  "stack.box": {
+    "width": 340,
+    "height": 250
+  },
+  "stack.card": {
+    "width": 320,
+    "height": 420
+  },
+  "stack.cheese": {
+    "width": 240,
+    "height": 110
+  },
+  "stack.donut": {
+    "width": 240,
+    "height": 110
+  },
+  "stack.lid": {
+    "width": 370,
+    "height": 76
+  },
+  "stack.nightcap": {
+    "width": 220,
+    "height": 140
+  },
+  "stack.pumpkin": {
+    "width": 240,
+    "height": 150
+  },
+  "stack.step-1": {
+    "width": 120,
+    "height": 120
+  },
+  "stack.step-2": {
+    "width": 120,
+    "height": 120
+  },
+  "stack.step-3": {
+    "width": 120,
+    "height": 120
+  },
+  "stack.step-box": {
+    "width": 120,
+    "height": 120
+  },
+  "stack.sticker-food": {
+    "width": 240,
+    "height": 240
+  },
+  "stack.sticker-mole": {
+    "width": 240,
+    "height": 240
+  },
+  "stack.sticker-tower": {
+    "width": 240,
+    "height": 240
+  },
+  "stack.sticker-tug": {
+    "width": 240,
+    "height": 240
   },
   "starry.bg-night": {
     "width": 2000,

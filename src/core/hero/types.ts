@@ -582,7 +582,122 @@ export interface BerriesStepConfig extends HeroStepBase {
   voice: { intro: string; hint: string; yum: string; sleep: string; done: string };
 }
 
+/** One thing on a tower: a picture, how big, how high (stage px at size 1), and what it is called (voice line `add` + name). */
+export interface TowerPiece {
+  name: string;
+  key: string;
+  tint?: number;
+  scale: number;
+  height: number;
+}
+/** STACK: one round: hand Tug what comes next, and then he gives the tower one gentle poke. */
+export interface StackStepConfig extends HeroStepBase {
+  type: 'stack';
+  /** The middle of the tower's foot. */
+  tower: Point;
+  /** Where Tug stands. */
+  heroX: number;
+  /** Easy: copy the colors on the card. Medium: big to small. Tricky: how does the pattern go on? */
+  colors: TowerPiece[];
+  sizes: TowerPiece[];
+  foods: TowerPiece[];
+  card: { key: string; x: number; y: number };
+  /** The things to choose from stand in a column. */
+  tray: { x: number; from: number; to: number };
+  voice: { copy: string; size: string; pattern: string; copyHint: string; sizeHint: string; patternHint: string; other: string; glow: string; show: string; auto: string; add: string; ready: string; pokeHint: string; wobble: string; crash: string; done: string };
+}
+/** WAKE: the last tower has somebody asleep in the bottom box. */
+export interface WakeStepConfig extends HeroStepBase {
+  type: 'wake';
+  tower: Point;
+  heroX: number;
+  box: string;
+  lid: string;
+  top: TowerPiece[];
+  mole: { color: number; scale: number; cap: string };
+  voice: { intro: string; hint: string; snore: string; knock: string; awake: string; done: string };
+}
+
+/** A layout for the truck: how many cells, and each piece with its column and row (from the upper left). */
+export interface PackLayout {
+  cols: number;
+  rows: number;
+  at: Array<[string, number, number]>;
+}
+/** PACK: one round of Moving Day. Easy and medium: every piece has its shadow in the truck; tricky: none. */
+export interface PackStepConfig extends HeroStepBase {
+  type: 'pack';
+  truck: { key: string; x: number; y: number };
+  /** The inside of the truck: its middle and floor, and how big (stage px). */
+  inside: { x: number; bottom: number; w: number; h: number };
+  /** How many cells each piece fills; the pictures have 150 px a cell. */
+  pieces: Record<string, [number, number]>;
+  picture: string;
+  layouts: Record<1 | 2 | 3, PackLayout[]>;
+  trayY: number;
+  voice: { intro: string; free: string; hint: string; other: string; glow: string; show: string; auto: string; in: string; done: string; item: string };
+}
+/** ROOMS: everything into its room of the new house, and then Tug sits down on the sofa. */
+export interface RoomsStepConfig extends HeroStepBase {
+  type: 'rooms';
+  house: { key: string; x: number; y: number };
+  picture: string;
+  /** Where each thing stands in its room (the middle of its foot). */
+  rooms: Record<string, Point>;
+  sofa: string;
+  trayY: number;
+  voice: { intro: string; hint: string; other: string; in: string; sit: string; quack: string; sofaHint: string; done: string };
+}
+
+/** The rope, the mud in the middle, and who stands where (stage x when nobody pulls). */
+export interface TeamRopeSpec {
+  key: string;
+  flag: string;
+  mud: string;
+  front: string;
+  y: number;
+  hero: number;
+  middle: number;
+  moles: number[];
+  /** Where the friends hold on, one behind the other. */
+  friends: number[];
+  /** How high the rope is above the ground. */
+  high: number;
+}
+/** PULL: pull the rope. Alone, the moles win; with friends, they fly into the mud. */
+export interface PullStepConfig extends HeroStepBase {
+  type: 'pull';
+  rope: TeamRopeSpec;
+  /** So far to the left (stage px): then it's won, or (alone) then the moles pull back. */
+  goal: number;
+  alone: boolean;
+  /** Here Tug has to sneeze. */
+  sneezeAt?: number;
+  voice: { intro: string; hint: string; heave: string; end: string; ah?: string; choo?: string; again?: string };
+}
+/** CALL: tap the friends, and they come and hold on, counted. */
+export interface CallStepConfig extends HeroStepBase {
+  type: 'call';
+  friends: Array<Point & { key: string; scale: number; voice: string }>;
+  count: string;
+  voice: { intro: string; hint: string; done: string };
+}
+/** MUD: everybody jumps in; every tap is a splat. */
+export interface MudStepConfig extends HeroStepBase {
+  type: 'mud';
+  splat: string;
+  splats: number;
+  voice: { intro: string; hint: string; splat: string; done: string };
+}
+
 export type HeroStepConfig =
+  | StackStepConfig
+  | WakeStepConfig
+  | PackStepConfig
+  | RoomsStepConfig
+  | PullStepConfig
+  | CallStepConfig
+  | MudStepConfig
   | StarlineStepConfig
   | MoonStepConfig
   | ArcsStepConfig

@@ -16,7 +16,7 @@ say the name, or leave it out to keep them usable for any child.
 Lines without your own recording use the generated voice (`npm run make-voice`).
 🎙 = your recording, 🤖 = generated voice, blank = device's built-in voice.
 
-Recorded by you so far: **0** of 2011.
+Recorded by you so far: **0** of 2155.
 (Refresh this list with `npm run voice-list`.)
 
 ## Shared (every activity)
@@ -999,6 +999,62 @@ Recorded by you so far: **0** of 2011.
 | 🤖 | `monstertruck.again.m4a` | Should we build another monster truck? |
 | 🤖 | `monstertruck.again~2.m4a` | Want to build one more? |
 
+## Moving day
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `moving.name.m4a` | Moving Day! |
+| 🤖 | `moving.intro.m4a` | It's moving day! Everything goes into the big truck! |
+| 🤖 | `moving.intro~2.m4a` | Hello, {name}! Will you help Tug pack the truck? |
+| 🤖 | `moving.again.m4a` | Shall we pack the truck again? |
+| 🤖 | `moving.again~2.m4a` | There is more to move! One more time? |
+| 🤖 | `moving.pack.intro.m4a` | Put everything on its own shadow! |
+| 🤖 | `moving.pack.intro~2.m4a` | Look at the shapes in the truck! What fits where? |
+| 🤖 | `moving.pack.free.m4a` | No shadows this time! Can you make it all fit? |
+| 🤖 | `moving.pack.free~2.m4a` | Fill up the whole truck! You choose where! |
+| 🤖 | `moving.pack.next.m4a` | Beep, beep! Here is another truck! |
+| 🤖 | `moving.pack.next~2.m4a` | The next truck is waiting! Load it up! |
+| 🤖 | `moving.pack.hint.m4a` | Drag something into the truck! |
+| 🤖 | `moving.pack.hint~2.m4a` | What could go in next? |
+| 🤖 | `moving.pack.other.m4a` | Hmm, it doesn't fit there! Try another spot! |
+| 🤖 | `moving.pack.other~2.m4a` | Almost! Is there a better place for it? |
+| 🤖 | `moving.pack.glow.m4a` | See that spot? It is glowing! |
+| 🤖 | `moving.pack.glow~2.m4a` | Look, a shiny spot in the truck! |
+| 🤖 | `moving.pack.show.m4a` | Slide it right in here! |
+| 🤖 | `moving.pack.show~2.m4a` | This is the perfect spot! |
+| 🤖 | `moving.pack.auto.m4a` | Tug knows! Up it goes! |
+| 🤖 | `moving.pack.in.m4a` | Snug as a bug! |
+| 🤖 | `moving.pack.in~2.m4a` | Clunk! That fits! |
+| 🤖 | `moving.pack.in~3.m4a` | In it goes! |
+| 🤖 | `moving.pack.done.m4a` | All packed! Off you go, truck! |
+| 🤖 | `moving.pack.done~2.m4a` | Not one hole left! Great packing, {name}! |
+| 🤖 | `moving.pack.done~3.m4a` | You tried here and there, and now it all fits! |
+| 🤖 | `moving.item.fridge.m4a` | The tall fridge! |
+| 🤖 | `moving.item.lamp.m4a` | The tall, tall lamp! |
+| 🤖 | `moving.item.sofa.m4a` | The soft sofa! |
+| 🤖 | `moving.item.bed.m4a` | The cozy bed! |
+| 🤖 | `moving.item.tub.m4a` | The bathtub! |
+| 🤖 | `moving.item.table.m4a` | The kitchen table! |
+| 🤖 | `moving.item.plant.m4a` | A little plant! |
+| 🤖 | `moving.item.drum.m4a` | Tug's little drum! |
+| 🤖 | `moving.rooms.intro.m4a` | Here is the new house! Where does everything go? |
+| 🤖 | `moving.rooms.hint.m4a` | Which room is it for? Drag it in! |
+| 🤖 | `moving.rooms.hint~2.m4a` | Look at the rooms! Where does it belong? |
+| 🤖 | `moving.rooms.other.m4a` | Hee hee! In that room? Try another one! |
+| 🤖 | `moving.rooms.other~2.m4a` | That would be silly! Look for a better room! |
+| 🤖 | `moving.rooms.bed.m4a` | The bed goes in the bedroom! Good night! |
+| 🤖 | `moving.rooms.tub.m4a` | The bathtub goes in the bathroom! Splish, splash! |
+| 🤖 | `moving.rooms.table.m4a` | The table goes in the kitchen! Yum! |
+| 🤖 | `moving.rooms.sofa.m4a` | The sofa goes in the living room! So cozy! |
+| 🤖 | `moving.sofa.intro.m4a` | Phew! Tug wants to sit down... |
+| 🤖 | `moving.sofa.quack.m4a` | Did the sofa just quack? |
+| 🤖 | `moving.sofa.quack~2.m4a` | Quack! What a silly sofa! |
+| 🤖 | `moving.sofa.quack~3.m4a` | Is there a duck in there? |
+| 🤖 | `moving.sofa.hint.m4a` | Tap Tug! Bounce on the sofa! |
+| 🤖 | `moving.sofa.hint~2.m4a` | Tap the squeaky sofa! |
+| 🤖 | `moving.sofa.done.m4a` | A new house, and a sofa that quacks! |
+| 🤖 | `moving.sofa.done~2.m4a` | You moved the whole house, {name}! |
+
 ## Pancake
 
 | Voice | File name | Words |
@@ -1921,6 +1977,63 @@ Recorded by you so far: **0** of 2011.
 | 🤖 | `delivery.frogs.done.m4a` | Frogs everywhere! What a silly parcel, {name}! |
 | 🤖 | `delivery.frogs.done~2.m4a` | Ribbit! The frogs say thank you! |
 
+## Stack smash
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `stack.name.m4a` | Stack and Smash! |
+| 🤖 | `stack.intro.m4a` | Tug wants to build a tall tower! And then... crash! |
+| 🤖 | `stack.intro~2.m4a` | Hello, {name}! Tug needs blocks, lots of blocks! |
+| 🤖 | `stack.again.m4a` | Shall we build another tower? |
+| 🤖 | `stack.again~2.m4a` | More towers to knock down! Again? |
+| 🤖 | `stack.go.copy.m4a` | Look at the picture! Let's build the same tower! |
+| 🤖 | `stack.go.size.m4a` | This tower starts with the biggest block! Then smaller, and smaller! |
+| 🤖 | `stack.go.pattern.m4a` | Look at the tower from the bottom up! What comes next? |
+| 🤖 | `stack.go.copyHint.m4a` | Which color comes next? Look at the picture! |
+| 🤖 | `stack.go.copyHint~2.m4a` | Give Tug the same block as in the picture! |
+| 🤖 | `stack.go.sizeHint.m4a` | Which block is the biggest one now? |
+| 🤖 | `stack.go.sizeHint~2.m4a` | Big ones at the bottom, little ones on top! |
+| 🤖 | `stack.go.patternHint.m4a` | Say it with me, from the bottom to the top! |
+| 🤖 | `stack.go.patternHint~2.m4a` | It goes on and on! What comes next? |
+| 🤖 | `stack.go.other.m4a` | Wobble, wobble! Try another one! |
+| 🤖 | `stack.go.other~2.m4a` | Hmm, Tug thinks a different one comes first! |
+| 🤖 | `stack.go.glow.m4a` | Psst! This block is glowing! |
+| 🤖 | `stack.go.glow~2.m4a` | Do you see the shiny one? |
+| 🤖 | `stack.go.show.m4a` | Give this one to Tug! |
+| 🤖 | `stack.go.show~2.m4a` | Tug needs this block! |
+| 🤖 | `stack.go.auto.m4a` | Tug takes this one! Hup! |
+| 🤖 | `stack.add.red.m4a` | The red block! |
+| 🤖 | `stack.add.yellow.m4a` | The yellow block! |
+| 🤖 | `stack.add.blue.m4a` | The blue block! |
+| 🤖 | `stack.add.green.m4a` | The green block! |
+| 🤖 | `stack.add.1.m4a` | The very biggest! |
+| 🤖 | `stack.add.2.m4a` | A little smaller! |
+| 🤖 | `stack.add.3.m4a` | Smaller again! |
+| 🤖 | `stack.add.4.m4a` | And the teeny tiny one! |
+| 🤖 | `stack.add.pumpkin.m4a` | Pumpkin! |
+| 🤖 | `stack.add.donut.m4a` | Donut! |
+| 🤖 | `stack.add.cheese.m4a` | A wheel of cheese! |
+| 🤖 | `stack.poke.ready.m4a` | What a tower! Now tap it... for one gentle poke! |
+| 🤖 | `stack.poke.ready~2.m4a` | So tall! Tap, and Tug gives it a tiny poke! |
+| 🤖 | `stack.poke.hint.m4a` | Tap the tower! Just a little poke! |
+| 🤖 | `stack.poke.wobble.m4a` | Boop! |
+| 🤖 | `stack.poke.wobble~2.m4a` | Just one finger... |
+| 🤖 | `stack.poke.crash.m4a` | Crash! Hee hee! |
+| 🤖 | `stack.poke.crash~2.m4a` | Boom! Tumble, tumble! |
+| 🤖 | `stack.poke.crash~3.m4a` | Oopsie! All fall down! |
+| 🤖 | `stack.poke.done.m4a` | You built it, {name}! And Tug knocked it down! |
+| 🤖 | `stack.poke.done~2.m4a` | Great building! Great crashing! |
+| 🤖 | `stack.poke.done~3.m4a` | You looked so carefully! |
+| 🤖 | `stack.box.intro.m4a` | Here is one more tower! But listen... what is that noise? |
+| 🤖 | `stack.box.hint.m4a` | Tap the tower! |
+| 🤖 | `stack.box.hint~2.m4a` | Poke, poke! What is in there? |
+| 🤖 | `stack.box.snore.m4a` | Somebody is snoring! |
+| 🤖 | `stack.box.snore~2.m4a` | Zzz... it comes from the box! |
+| 🤖 | `stack.box.knock.m4a` | Knock, knock! Tap the box! |
+| 🤖 | `stack.box.awake.m4a` | Oh! A sleepy mole was in the box! |
+| 🤖 | `stack.box.done.m4a` | Good morning, little mole! What a silly bed! |
+| 🤖 | `stack.box.done~2.m4a` | Sorry, mole! Tug gives you a big hug! Bye-bye, {name}! |
+
 ## Starry night
 
 | Voice | File name | Words |
@@ -2171,6 +2284,52 @@ Recorded by you so far: **0** of 2011.
 | 🤖 | `tree.star.hint~2.m4a` | Tap the star! |
 | 🤖 | `tree.star.done.m4a` | Ooh, look! The tree is shining! And presents! |
 | 🤖 | `tree.star.done~2.m4a` | Wow, {name}! Our Christmas tree is all lit up! |
+
+## Tug of war
+
+| Voice | File name | Words |
+|---|---|---|
+| 🤖 | `rope.name.m4a` | Tug of War! |
+| 🤖 | `rope.intro.m4a` | The Giggle Gang has a long rope! Who is stronger? |
+| 🤖 | `rope.intro~2.m4a` | Hello, {name}! Tug and the moles want to play with a rope! |
+| 🤖 | `rope.again.m4a` | Shall we pull the rope again? |
+| 🤖 | `rope.again~2.m4a` | The moles want another go! Ready? |
+| 🤖 | `rope.pull.intro.m4a` | Help Tug pull! Slide your finger back! |
+| 🤖 | `rope.pull.hint.m4a` | Slide back... and pull the rope! |
+| 🤖 | `rope.pull.hint~2.m4a` | Tap, tap! Every tap is a pull! |
+| 🤖 | `rope.pull.heave.m4a` | Heave! |
+| 🤖 | `rope.pull.heave~2.m4a` | And pull, Tug, pull! |
+| 🤖 | `rope.pull.heave~3.m4a` | Oof! Those moles are strong! |
+| 🤖 | `rope.pull.stuck.m4a` | Three moles are too strong for Tug! Who can help? |
+| 🤖 | `rope.pull.stuck~2.m4a` | Whoa! The moles pull back! We need more friends! |
+| 🤖 | `rope.call.intro.m4a` | Look, there are friends! Tap them, and they come to help! |
+| 🤖 | `rope.call.hint.m4a` | Call a friend! Tap! |
+| 🤖 | `rope.call.hint~2.m4a` | Who else can help Tug pull? |
+| 🤖 | `rope.call.zip.m4a` | Zip is coming! Swoosh! |
+| 🤖 | `rope.call.scoot.m4a` | Here comes Scoot! |
+| 🤖 | `rope.call.kite.m4a` | Kite flies over to help! |
+| 🤖 | `rope.call.done.m4a` | Three friends! Now we are strong together! |
+| 🤖 | `rope.call.done~2.m4a` | Everyone holds on tight! |
+| 🤖 | `rope.war.intro.m4a` | All together now! One, two, three... pull! |
+| 🤖 | `rope.war.hint.m4a` | One, two, three! Tap to pull! |
+| 🤖 | `rope.war.hint~2.m4a` | Pull the rope back with your finger! |
+| 🤖 | `rope.war.heave.m4a` | And pull! |
+| 🤖 | `rope.war.heave~2.m4a` | All together! |
+| 🤖 | `rope.war.heave~3.m4a` | Heave ho, everyone! |
+| 🤖 | `rope.war.ah.m4a` | Oh no... Tug has to sneeze... |
+| 🤖 | `rope.war.choo.m4a` | Achoo! There goes the rope! |
+| 🤖 | `rope.war.again.m4a` | Bless you, Tug! Once more, all together! |
+| 🤖 | `rope.war.again~2.m4a` | Hee hee! Pull it back again! |
+| 🤖 | `rope.war.win.m4a` | Splash! The moles are in the mud! |
+| 🤖 | `rope.war.win~2.m4a` | Whee! Right into the mud! |
+| 🤖 | `rope.mud.intro.m4a` | Mud is fun! Everybody jumps in! |
+| 🤖 | `rope.mud.hint.m4a` | Tap the mud! Splat! |
+| 🤖 | `rope.mud.hint~2.m4a` | Splash some more! Tap! |
+| 🤖 | `rope.mud.splat.m4a` | Splat! |
+| 🤖 | `rope.mud.splat~2.m4a` | Squish, squash! |
+| 🤖 | `rope.mud.splat~3.m4a` | So muddy! |
+| 🤖 | `rope.mud.done.m4a` | Everybody is muddy, and everybody won! |
+| 🤖 | `rope.mud.done~2.m4a` | What a team! Hooray for {name}! |
 
 ## Window wash
 
