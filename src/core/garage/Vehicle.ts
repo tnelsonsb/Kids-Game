@@ -121,7 +121,36 @@ export class Vehicle implements Buildable {
     const i = this.seat ? this.container.getIndex(this.seat) + 1 : 0;
     this.container.addAt(bear.container, i);
     this.driver = bear;
+    const ladder = this.byKey.get('firetruck.ladder');
+    if (ladder) this.rideFireTruck(bear.container, ladder);
     return bear;
+  }
+
+  /** Follow the existing hop after the drive step has placed the truck. Only the
+   *  parts move locally, so the touch box and the spray origin stay put. */
+  private rideFireTruck(driver: Phaser.GameObjects.Container, ladder: Phaser.GameObjects.Image): void {
+    const wheels = this.wheels.map(wheel => ({ wheel, rest: wheel.y }));
+    const rest = this.container.y;
+    const seat = driver.y;
+    let follow = rest;
+    let sway = 0;
+    const ride = (_time: number, delta: number) => {
+      const dt = Math.min(delta, 64) / 1000;
+      const y = this.container.y;
+      follow += (y - follow) * (1 - Math.exp(-18 * dt));
+      const lag = Phaser.Math.Clamp(follow - y, -12, 12);
+      sway += (lag - sway) * (1 - Math.exp(-14 * dt));
+      // Tuck the tyres into the arches on landing. Keep the existing spin.
+      const travel = Phaser.Math.Clamp((rest - y) * 0.65 + lag * 0.45, -4, 5);
+      for (const { wheel, rest } of wheels) wheel.y = rest + travel;
+      // Rock on the two mounts. Bear settles a little later than the ladder.
+      ladder.rotation = lag * 0.0018;
+      driver.rotation = -0.09 + sway * 0.008;
+      driver.y = seat + sway * 0.65;
+    };
+    const events = this.scene.events;
+    events.on(Phaser.Scenes.Events.POST_UPDATE, ride);
+    this.container.once(Phaser.GameObjects.Events.DESTROY, () => events.off(Phaser.Scenes.Events.POST_UPDATE, ride));
   }
 
   /** Wheels turn (call every frame while moving; `dist` = stage px moved). */

@@ -43,8 +43,12 @@ truck_body = (f'<rect x="20" y="60" width="190" height="90" rx="14" fill="#ff4d4
               f'<path d="{CAB}" fill="#ff4d4d" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
               f'<path d="{WINDOW}" fill="{SKY}" stroke="{INK}" stroke-width="6"/>'
               '<rect x="24" y="112" width="262" height="11" fill="#fff"/>'
-              f'<rect x="30" y="32" width="166" height="14" rx="5" fill="{GREY}" stroke="{INK}" stroke-width="6"/>'
-              f'<rect x="226" y="20" width="34" height="20" rx="8" fill="#4da3ff" stroke="{INK}" stroke-width="6"/>'
+              '<circle cx="115" cy="86" r="24" fill="#fff1d5"/><circle cx="115" cy="86" r="19" fill="#ffb727"/>'
+              '<circle cx="115" cy="86" r="8" fill="#e74c39"/>'
+              + ''.join(f'<rect x="{x}" y="74" width="37" height="25" rx="5" fill="{GREY}"/>' for x in (42, 153))
+              + ''.join(f'<rect x="{x}" y="29" width="9" height="28" rx="4" fill="{STEEL}"/>' for x in range(42, 190, 28))
+              + ''.join(f'<rect x="29" y="{y}" width="166" height="10" rx="5" fill="{GREY}"/>' for y in (23, 48))
+              + f'<rect x="226" y="20" width="34" height="20" rx="8" fill="#4da3ff" stroke="{INK}" stroke-width="6"/>'
               + f'<g transform="translate(75 155)">{wheel_drawing(30)}</g><g transform="translate(240 155)">{wheel_drawing(30)}</g>')
 sticker('sticker-fire-truck', f'<g transform="translate(36 52) scale(0.56)">{truck_body}</g>', '#fff1e0')
 sticker('sticker-helmet', (f'<path d="M50 140 Q50 70 120 66 Q190 70 190 140 Z" fill="#ff4d4d" stroke="{INK}" stroke-width="8" stroke-linejoin="round"/>'
