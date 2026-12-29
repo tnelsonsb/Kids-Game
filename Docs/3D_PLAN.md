@@ -11,8 +11,10 @@ Read CLAUDE.md first: its rules (no reading, one finger, nothing is ever wrong, 
 - Voices, music, sounds, saves, parent settings and gameplay do not change.
 
 ## Branch rules
-- All 3D work goes on a branch called `3d`. **Never push it to `main`**: .github/workflows/deploy.yml publishes the public website on every push to main.
-- The repository is public. Test with `npm run dev` over Wi-Fi, or run the TestFlight workflow from the `3d` branch.
+- **The 3D upgrade is finished** and has been in `main` since December 22, 2026. The old `3d` branch is history: don't work on it.
+- Graphics work now goes on the `graphics` branch, or a branch made from it (see AGENTS.md). It starts from the tag `before-graphics`.
+- **Never commit to `main` or push to it without the owner's OK**: .github/workflows/deploy.yml publishes the public website on every push to main.
+- The repository is public. Test with `npm run dev` over Wi-Fi. TestFlight builds only when the owner asks for one.
 
 ## Approach
 Phaser keeps running the game (touch, steps, tweens, timing, buttons) on a transparent canvas on top. Three.js draws the world on its own canvas behind it.

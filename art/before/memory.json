@@ -1,0 +1,278 @@
+{
+ "cupcake": {
+  "world": "kitchen",
+  "steps": 8,
+  "photosMB": 68.1,
+  "all3dMB": 83.1
+ },
+ "pancake": {
+  "world": "kitchen",
+  "steps": 7,
+  "photosMB": 58.3,
+  "all3dMB": 67.2
+ },
+ "pizza": {
+  "world": "kitchen",
+  "steps": 7,
+  "photosMB": 61.7,
+  "all3dMB": 96.6
+ },
+ "rainbow-pizza": {
+  "world": "kitchen",
+  "steps": 7,
+  "photosMB": 61.8,
+  "all3dMB": 86.7
+ },
+ "sandwich": {
+  "world": "kitchen",
+  "steps": 5,
+  "photosMB": 39.4,
+  "all3dMB": 49
+ },
+ "smoothie": {
+  "world": "kitchen",
+  "steps": 6,
+  "photosMB": 32.7,
+  "all3dMB": 35.9
+ },
+ "fire-truck": {
+  "world": "garage",
+  "steps": 4,
+  "photosMB": 32.8,
+  "all3dMB": 41.3
+ },
+ "monster-truck": {
+  "world": "garage",
+  "steps": 4,
+  "photosMB": 32.8,
+  "all3dMB": 41.3
+ },
+ "police-car": {
+  "world": "garage",
+  "steps": 4,
+  "photosMB": 32.8,
+  "all3dMB": 41.3
+ },
+ "race-car": {
+  "world": "garage",
+  "steps": 4,
+  "photosMB": 32.8,
+  "all3dMB": 41.3
+ },
+ "bear-house": {
+  "world": "construction",
+  "steps": 9,
+  "photosMB": 49.6,
+  "all3dMB": 53.6
+ },
+ "playground": {
+  "world": "construction",
+  "steps": 7,
+  "photosMB": 53.8,
+  "all3dMB": 59.7
+ },
+ "pool": {
+  "world": "construction",
+  "steps": 8,
+  "photosMB": 56.4,
+  "all3dMB": 62.4
+ },
+ "road": {
+  "world": "construction",
+  "steps": 5,
+  "photosMB": 63.1,
+  "all3dMB": 69.2
+ },
+ "eggs": {
+  "world": "farm",
+  "steps": 3,
+  "photosMB": 17.7,
+  "all3dMB": 20
+ },
+ "feed": {
+  "world": "farm",
+  "steps": 5,
+  "photosMB": 14.7,
+  "all3dMB": 17.2
+ },
+ "garden": {
+  "world": "farm",
+  "steps": 5,
+  "photosMB": 22.4,
+  "all3dMB": 24.8
+ },
+ "tractor": {
+  "world": "farm",
+  "steps": 5,
+  "photosMB": 30.6,
+  "all3dMB": 33
+ },
+ "coloring": {
+  "world": "studio",
+  "steps": 3,
+  "photosMB": 0,
+  "all3dMB": 47.8
+ },
+ "doodle": {
+  "world": "studio",
+  "steps": 4,
+  "photosMB": 0,
+  "all3dMB": 27.6
+ },
+ "magic": {
+  "world": "studio",
+  "steps": 3,
+  "photosMB": 0,
+  "all3dMB": 55.5
+ },
+ "scratch": {
+  "world": "studio",
+  "steps": 3,
+  "photosMB": 0,
+  "all3dMB": 42.4
+ },
+ "airport": {
+  "world": "city",
+  "steps": 5,
+  "photosMB": 42.4,
+  "all3dMB": 44.7
+ },
+ "fire-rescue": {
+  "world": "city",
+  "steps": 4,
+  "photosMB": 56.1,
+  "all3dMB": 69.5
+ },
+ "garbage-truck": {
+  "world": "city",
+  "steps": 4,
+  "photosMB": 36.8,
+  "all3dMB": 50.3
+ },
+ "train-yard": {
+  "world": "city",
+  "steps": 4,
+  "photosMB": 51.1,
+  "all3dMB": 53.3
+ },
+ "lights": {
+  "world": "winter",
+  "steps": 3,
+  "photosMB": 36.5,
+  "all3dMB": 38.8
+ },
+ "sledding": {
+  "world": "winter",
+  "steps": 2,
+  "photosMB": 38.5,
+  "all3dMB": 40.6
+ },
+ "snowman": {
+  "world": "winter",
+  "steps": 3,
+  "photosMB": 16.9,
+  "all3dMB": 19.2
+ },
+ "tree": {
+  "world": "winter",
+  "steps": 7,
+  "photosMB": 41.4,
+  "all3dMB": 44
+ },
+ "rooftop-swing": {
+  "world": "hero/zip",
+  "steps": 5,
+  "photosMB": 58.6,
+  "all3dMB": 75.7
+ },
+ "special-delivery": {
+  "world": "hero/zip",
+  "steps": 4,
+  "photosMB": 34.6,
+  "all3dMB": 39
+ },
+ "window-wash": {
+  "world": "hero/zip",
+  "steps": 3,
+  "photosMB": 24.4,
+  "all3dMB": 27.2
+ },
+ "zip-line": {
+  "world": "hero/zip",
+  "steps": 4,
+  "photosMB": 34.2,
+  "all3dMB": 36.6
+ },
+ "bubble-pop": {
+  "world": "hero/scoot",
+  "steps": 3,
+  "photosMB": 26.3,
+  "all3dMB": 28.5
+ },
+ "giggle-gang": {
+  "world": "hero/scoot",
+  "steps": 6,
+  "photosMB": 40.4,
+  "all3dMB": 57.5
+ },
+ "hide-seek": {
+  "world": "hero/scoot",
+  "steps": 4,
+  "photosMB": 33.2,
+  "all3dMB": 35.6
+ },
+ "skate-park": {
+  "world": "hero/scoot",
+  "steps": 4,
+  "photosMB": 17.1,
+  "all3dMB": 19.5
+ },
+ "baby-birds": {
+  "world": "hero/kite",
+  "steps": 4,
+  "photosMB": 36.9,
+  "all3dMB": 39.2
+ },
+ "rainbow-painter": {
+  "world": "hero/kite",
+  "steps": 4,
+  "photosMB": 15,
+  "all3dMB": 17.3
+ },
+ "sky-rescue": {
+  "world": "hero/kite",
+  "steps": 6,
+  "photosMB": 39.4,
+  "all3dMB": 56.6
+ },
+ "starry-night": {
+  "world": "hero/kite",
+  "steps": 4,
+  "photosMB": 24.4,
+  "all3dMB": 26.6
+ },
+ "moving-day": {
+  "world": "hero/tug",
+  "steps": 4,
+  "photosMB": 21.4,
+  "all3dMB": 23.8
+ },
+ "stack-smash": {
+  "world": "hero/tug",
+  "steps": 4,
+  "photosMB": 17.1,
+  "all3dMB": 19.5
+ },
+ "super-strong": {
+  "world": "hero/tug",
+  "steps": 6,
+  "photosMB": 47.9,
+  "all3dMB": 65.3
+ },
+ "tug-of-war": {
+  "world": "hero/tug",
+  "steps": 4,
+  "photosMB": 20.9,
+  "all3dMB": 25.3
+ }
+}

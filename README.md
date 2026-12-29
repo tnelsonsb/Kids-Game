@@ -1,9 +1,9 @@
 # Theo's Game 🐻
 
 A play-and-make game for little ones (ages 2–5), made for iPad. The home screen has
-eight "worlds" with 34 games: the **Kitchen**, the **Garage** (build a vehicle), the **Building Site**, the **Farm**,
+eight "worlds" with 46 games: the **Kitchen**, the **Garage** (build a vehicle), the **Building Site**, the **Farm**,
 the **Art Studio**, **Bear City** (garbage truck, fire rescue, train yard, airport), **Winter** and
-the **Whoosh Squad** (four superhero kids). It works offline and has no ads, tracking or internet use
+the **Whoosh Squad** (four superhero kids with four games each). It works offline and has no ads, tracking or internet use
 during play.
 
 ## Run it on your PC and play on the iPad (same Wi-Fi)
@@ -53,7 +53,7 @@ No code needed: just drop files in with the right name.
 | Your voice | `src/assets/voice/` | the line id, e.g. `common.greatJob.m4a`: full list in [VOICE_LINES.md](VOICE_LINES.md) |
 | Sound effects | `src/assets/audio/sfx/` | the sound id, e.g. `pop.mp3` (see `src/manifests/audio.ts`) |
 | Music | `src/assets/audio/music/` | the music id, e.g. `kitchen.mp3` |
-| Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `pizza/topping-olive.png` (optional: the art is drawn in code, see [ASSETS.md](ASSETS.md)); check them at `?gallery` |
+| Pictures | `src/assets/images/<group>/` | same name as the SVG, e.g. `pizza/topping-olive.png` (only shows where the game has no 3D version of that picture, see [ASSETS.md](ASSETS.md)); check them at `?gallery` |
 
 **The voice:** every line is pre-made as a small MP3 in a warm, friendly voice made
 with ElevenLabs, so it sounds the same on every device and works offline. After changing any words in a voice-line
@@ -79,6 +79,9 @@ records .m4a.
 | `npm run icons` | Rebuild the home-screen icons from the 3D picture in `art/icon/` |
 | `npm run make-voice` | Remake voice clips for new or changed lines (needs the local `tools/voicegen` toolbox and the ElevenLabs key in `.env`) |
 | `npm run draw-art` | Shade all the flat drawings and redraw the chef and bear puppets (see [ASSETS.md](ASSETS.md)) |
+| `npm run check-art` | Check that no 3D model was lost, renamed or made in a way the app can't show |
+| `npm run play-all` | Play every game offline, from start to sticker (after `npm run build`) |
+| `npm run step-pictures -- --to art/after` | Take a picture of every step of every game (after `npm run build`) |
 | `npm run voice-list` | Refresh VOICE_LINES.md (what to record, and which you've done) |
 
 How the code is organized: see [CLAUDE.md](CLAUDE.md).

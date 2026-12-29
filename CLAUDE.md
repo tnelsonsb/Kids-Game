@@ -147,6 +147,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run play-all [-- worlds]`: plays every game to its sticker with random taps, from the offline copy with the server switched
   off (after `npm run build`). `npm run store-shots`: App Store pictures of home, Zip, train and Tug into art/store/. Both drive an
   invisible Edge through scripts/play/browser.ts; run one at a time, they are heavy.
+- `npm run step-pictures -- --to art/after [worlds or games]`: a picture of every step (after `npm run build`), and the photo memory per
+  game. art/before/ = the look before the graphics work (tag `before-graphics`): never overwrite it.
+- `npm run check-art`: every model against the saved list scripts/art-list.json (keys, photo facts, part and special material names, no
+  textures / compression / animation, 8 MB). `-- --prove` = breaks copies to test the check, `-- --save` = new list after an approved change.
 - `npm run typecheck`
 
 
@@ -1096,7 +1100,7 @@ offline packaging, before going native):
 
    fireworks at night), SCRATCH PICTURES (space, sea, sky). New sfx: crayon, brush, stamp, scratch,
 
-   rain, firework; music "studio". Not iPad-tested yet: drawing speed on the iPad 8 is the thing to check.
+   rain, firework; music "studio". Tested on the iPad 8 with the 3D version (Phase 8 of 16): "Runs great".
 
 15. ✅ WINTER world (Dec 2026, owner's pick: Christmas tree, snowman, sledding, lights on houses):
 
@@ -1146,23 +1150,23 @@ offline packaging, before going native):
    Dec 2026: owner tested on the iPad 8, "Runs great". Store screenshots: art/store/ipad + iphone.
    Release (owner's OK, Dec 2026): every `view3d` and MENUS are 'on' and 3D is merged into main (website + TestFlight). Last 2D-only main: commit e4897fb.
 17. BEAR CITY world (branch `city`, plan + phases in Docs/CITY_PLAN.md; stop for the owner's OK after each phase).
-   Phase 1 (sound at launch, app only) built Dec 2026, not yet tested on the iPad: platform/launchSound.ts →
+   Phase 1 (sound at launch, app only) built Dec 2026. KNOWN PROBLEM (owner, Dec 29 2026): in the iPad app the sound does NOT start by itself /
+   come back after another app; not looked into yet. platform/launchSound.ts →
    audio.startWithoutTap(). A muted iPad stays quiet until the first tap (audio session "ambient", then "playback").
    Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
    again if not, or always after 20 s away. The website still needs the first tap.
    Phase 2 (Bear City world, city engine, GARBAGE TRUCK) built
-   Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
+   Dec 2026. All four city games work on the iPad 8 (owner, Dec 29 2026). Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
    Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
-   still has to listen (`node scripts/world-words.ts city --listen` makes the page). The ElevenLabs key is only in the
+   listened: fine (`node scripts/world-words.ts city --listen` makes a page that plays them). The ElevenLabs key is only in the
    Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder.
-   Phase 4 (FIRE RESCUE) built Dec 2026, not yet on the iPad. A photo pose with `menu: true` is skipped in games
+   Phase 4 (FIRE RESCUE) built Dec 2026. A photo pose with `menu: true` is skipped in games
    (the town picture: saves 11 MB in every city game).
-   Phase 5 (TRAIN YARD) built Dec 2026, not yet on the iPad: photos 51 MB, about 170 draw calls at most.
-   Phase 6 (AIRPORT, the last of the four city games) built Dec 2026, not yet on the iPad: photos 40 MB, about 100 draw
+   Phase 5 (TRAIN YARD) built Dec 2026: photos 51 MB, about 170 draw calls at most.
+   Phase 6 (AIRPORT, the last of the four city games) built Dec 2026: photos 40 MB, about 100 draw
    calls.
    Phase 7 (icon = Bear behind the fire truck in 3D, launch screen, the name "Theo's Game" everywhere, store text, screenshots, all
-   30 games played offline on the PC) built Dec 2026, not yet on the iPad. Next, the owner's decision: iPad test, merge into main, TestFlight.
-   The owner holds the next TestFlight build until there is more to test.
+   30 games played offline on the PC) built Dec 2026. Merged into main.
 18. SUPERHERO world, the Whoosh Squad (branch `hero`, plan + phases in Docs/HERO_PLAN.md; stop for the owner's OK after each phase).
    Phase 1 (drawings) made Dec 2026, OK'd: the owner chose the Zip with the flying cap and goggles ("zip"; the other one is "zip-a",
    pictures only). scripts/models/heroes.ts (one body for all four), giggle.ts (mole, bus, hook, wand);
@@ -1174,11 +1178,10 @@ offline packaging, before going native):
    scripts/make_voice.py says which line ids (world.hero, hero.*, swing.*, giggle.*, sky.*, strong.*) get which voice, so a plain
    `make-voice` does the right thing. All 278 clips recorded Dec 26 2026; the owner listened: "All good". Hero games never use common.*
    or garage.paint.* lines (that's the other narrator): the same words are hero.count.*, hero.cape.*, hero.sticker, hero.doneHint.
-   Phase 4 (the world, eight home tiles, hero engine, ROOFTOP SWING; the other three heroes have a cone) built Dec 2026, not yet on
-   the iPad. On the PC: 60 fps, 56 MB of photos, about 60 draw calls.
-   Phase 5 (Scoot: CATCH THE GIGGLE GANG) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 63 draw calls at most.
-   Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
-   Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 46 MB of
+   Phase 4 (the world, eight home tiles, hero engine, ROOFTOP SWING; the other three heroes have a cone) built Dec 2026. On the PC: 60 fps, 56 MB of photos, about 60 draw calls.
+   Phase 5 (Scoot: CATCH THE GIGGLE GANG) built Dec 2026. On the PC: 60 fps, 38 MB of photos, 63 draw calls at most.
+   Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
+   Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026. On the PC: 60 fps, 46 MB of
    photos, 55 draw calls at most.
    Phase 8 (release materials) made Dec 2026: store text, screenshots 1, 2, 5 and 8 (home, swing, train, Tug), KIDS_CATEGORY.md, Apple's
    privacy manifest (ios/App/App/PrivacyInfo.xcprivacy), sticker book tabs per world, all 34 games
@@ -1186,18 +1189,21 @@ offline packaging, before going native):
    in airplane mode, Dec 26. The owner confirmed that the second narrator's voice allows commercial use. Merged into main Dec 26 2026.
    Next, the owner's step: submit in App Store Connect. Ask before every TestFlight build.
 19. HERO SUB-WORLDS (branch `hero-worlds`, plan + phases in Docs/HERO_WORLDS_PLAN.md; stop for the owner's OK after each phase).
+   ALL SEVEN PHASES DONE: the owner tested the 12 new games on the iPad 8 and listened to all their voice clips, Dec 29 2026: all work well.
+   Merged into main Dec 29 2026 (tag `before-graphics`). Graphics work by another agent goes on the `graphics` branch: AGENTS.md, Docs/GRAPHICS_BRIEF.md
+   and Docs/GRAPHICS_HANDOFF.md (read that one before changing any graphics or character movement).
    Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026.
-   Phase 2 (hero menus: worlds `zip`, `scoot`, `kite`, `tug` inside `hero`; 12 games shown with a cone) built Dec 26 2026, not yet on the iPad.
+   Phase 2 (hero menus: worlds `zip`, `scoot`, `kite`, `tug` inside `hero`; 12 games shown with a cone) built Dec 26 2026.
    `make-voice --only` also redoes other lines with the same
    words, so keep stand-in words different from recorded ones.
-   Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026, not yet on the iPad. On the PC: 60 fps, 36 MB of photos.
-   Phase 4 (SPECIAL DELIVERY, WINDOW WASH) built Dec 26 2026, not yet on the iPad; 39 and 27 MB of photos. The owner approved the words of all three games
-   and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits), the owner still has to listen.
-   Phase 5 (Scoot: SKATE PARK, HIDE AND SEEK, BUBBLE POP) built Dec 26 2026, not yet on the iPad; 20, 36 and 29 MB of
-   photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits), the owner still has to listen.
-   Phase 6 (Kite: STARRY NIGHT, RAINBOW PAINTER, BABY BIRDS) built Dec 26 2026, not yet on the iPad; 27, 17 and 39 MB of photos, 56 fps on
-   the PC. The owner OK'd the words; all 167 clips recorded Dec 26 2026 with the squad's narrator (2228 credits), the owner still has to listen.
-   Phase 7 (Tug: STACK AND SMASH, MOVING DAY, TUG OF WAR) built Dec 26 2026, not yet on the iPad; 20, 24 and 25 MB of photos, 56 fps on
-   the PC. The owner OK'd the words; all 152 clips recorded Dec 26 2026 with the squad's narrator (2015 credits), the owner still has to listen.
+   Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026. On the PC: 60 fps, 36 MB of photos.
+   Phase 4 (SPECIAL DELIVERY, WINDOW WASH) built Dec 26 2026; 39 and 27 MB of photos. The owner approved the words of all three games
+   and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits).
+   Phase 5 (Scoot: SKATE PARK, HIDE AND SEEK, BUBBLE POP) built Dec 26 2026; 20, 36 and 29 MB of
+   photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits).
+   Phase 6 (Kite: STARRY NIGHT, RAINBOW PAINTER, BABY BIRDS) built Dec 26 2026; 27, 17 and 39 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 167 clips recorded Dec 26 2026 with the squad's narrator (2228 credits).
+   Phase 7 (Tug: STACK AND SMASH, MOVING DAY, TUG OF WAR) built Dec 26 2026; 20, 24 and 25 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 152 clips recorded Dec 26 2026 with the squad's narrator (2015 credits).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 
