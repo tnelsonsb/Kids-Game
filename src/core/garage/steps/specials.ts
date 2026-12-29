@@ -2,7 +2,6 @@ import Phaser from 'phaser';
 import { app } from '../../../app/context';
 import { addArt, baseScale, setBaseScale } from '../../art';
 import { confettiBurst, puff, sparkleBurst } from '../../fx/particles';
-import { RENDER_SCALE } from '../../layout';
 import type { DriveSpecialSpec } from '../types';
 import type { Vehicle } from '../Vehicle';
 
@@ -79,6 +78,7 @@ class FireSpecial extends DriveSpecial {
   }
 
   spawn(x: number): void {
+    this.mountHose();
     const y = this.c.roadY + 210;
     this.add(x, y, this.spec.logs, 210);
     this.flame = this.add(x, y - 40, this.spec.flame, 211);
@@ -86,34 +86,150 @@ class FireSpecial extends DriveSpecial {
     this.c.scene.tweens.add({ targets: this.flame, scaleY: b.y * 1.12, scaleX: b.x * 0.94, angle: { from: -4, to: 4 }, duration: 260, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
   }
 
+  private nozzle!: Phaser.GameObjects.Graphics;
+  private jet!: Phaser.GameObjects.Graphics;
+  private elapsed = -1;
+
+  // Build the rounded barrel once. Its origin is the pivot on the ladder.
+  private mountHose(): void {
+    const scene = this.c.scene;
+    this.jet = scene.add.graphics().setDepth(220);
+    this.nozzle = scene.add.graphics().setDepth(221).setVisible(false);
+    const g = this.nozzle;
+    const sleeve = (x: number, w: number, h: number, shade: number, face: number, light: number) => {
+      g.fillStyle(shade).fillRoundedRect(x, -h / 2, w, h, 6);
+      g.fillStyle(face).fillRoundedRect(x, -h / 2, w, h - 5, 5);
+      g.fillStyle(light).fillRoundedRect(x + 2, -h / 2 + 3, w - 4, 5, 2);
+    };
+    sleeve(0, 88, 27, 0x15569c, 0x258ee4, 0x8de4ff);
+    sleeve(21, 16, 32, 0xe98a13, 0xffc336, 0xffed99);
+    sleeve(61, 32, 35, 0xe98a13, 0xffc336, 0xffed99);
+    sleeve(87, 11, 38, 0xe68e15, 0xffd451, 0xfff4b2);
+    g.fillStyle(0x164b87).fillCircle(0, 2, 21);
+    g.fillStyle(0x308ee1).fillCircle(0, -1, 19);
+    g.fillStyle(0xa1e8ff).fillCircle(-3, -5, 13);
+    g.fillStyle(0xffb629).fillCircle(0, 0, 11);
+    g.fillStyle(0xffedaa).fillCircle(-3, -4, 5);
+  }
+
+  override update(dx: number, dt: number): void {
+    super.update(dx, dt);
+    if (this.elapsed >= 0) this.elapsed += dt * 1000;
+    const t = this.elapsed;
+    const ease = (v: number) => Phaser.Math.SmoothStep(v, 0, 1);
+    const open = t < 0 ? ease(1 - (this.flame.x - this.stopX) / 480) : 1 - ease((t - 2350) / 540);
+    const g = this.jet.clear();
+    this.nozzle.setVisible(open > 0);
+    if (!open) return;
+
+    const v = this.c.vehicle;
+    const ladder = v.byKey.get('firetruck.ladder');
+    const pivot = v.toWorld(this.spec.waterFrom.x, ladder?.y ?? this.spec.waterFrom.y);
+    const kick = t < 0 ? 0 : Math.sin(t / 53) * Math.exp(-t / 145);
+    const angle = 0.06 - 0.76 * open - 0.065 * kick;
+    const scale = 1 - 0.1 * kick;
+    this.nozzle.setPosition(pivot.x, pivot.y).setRotation(angle).setScale(open * scale, open);
+    // The last water leaves at 1.96 s and travels for 480 ms, as before.
+    if (t <= 0 || t > 2850) return;
+    const x = pivot.x + 94 * scale * Math.cos(angle);
+    const y = pivot.y + 94 * scale * Math.sin(angle);
+    const targetX = this.flame.x + 12 * Math.sin(t / 174);
+    const targetY = this.flame.y - 95 + 90 * ease((t - 500) / 1500);
+    const width = targetX - x;
+    const fall = targetY - y;
+    const slope = Math.tan(angle) * width;
+    const head = Math.min(1, t / 480);
+    const tail = Math.max(0, (t - 1960) / 480);
+    if (head > tail) {
+      // A parabola tangent to the barrel. Slide the bright ripples along it.
+      const height = (u: number) => y + u * (slope + u * (fall - slope));
+      const line = (a: number, b: number, thickness: number, color: number, lift: number) => {
+        const n = Math.max(2, Math.ceil((b - a) * 28));
+        g.lineStyle(thickness, color, 1).beginPath();
+        for (let i = 0; i <= n; i++) {
+          const u = a + (b - a) * i / n;
+          const px = x + u * width;
+          const py = height(u) - lift;
+          if (i === 0) g.moveTo(px, py);
+          else g.lineTo(px, py);
+        }
+        g.strokePath();
+      };
+      line(tail, head, 26, 0x168ddd, 0);
+      line(tail, head, 21, 0x28c9fa, 2);
+      line(tail, head, 12, 0x76efff, 5);
+      for (let i = 0; i < 4; i++) {
+        const u = ((t / 480 + i * 0.3125) % 1.25) - 0.125;
+        const a = Math.max(tail, u - 0.12);
+        const b = Math.min(head, u);
+        if (b > a) line(a, b, 4, 0xeaffff, 7);
+        if (u > tail && u < head) {
+          const separation = u * u * (70 + i * 18);
+          this.bead(x + width * u, height(u) + separation, (5 + i) * ease((1 - u) * 5));
+        }
+      }
+      if (head < 1) this.bead(x + width * head, height(head), 12);
+      if (tail > 0) this.bead(x + width * tail, height(tail), 12);
+    }
+
+    // Short arcs of spray, then wisps rising from the cooling logs.
+    if (t < 480) return;
+    const fade = 1 - ease((t - 2440) / 380);
+    const pressure = ease((t - 480) / 125) * (1 - ease((t - 2400) / 220));
+    if (pressure > 0) {
+      for (const side of [-1, 1]) {
+        const reach = pressure * (68 + 10 * Math.sin(t / 48 + side));
+        const rise = pressure * (43 + 9 * Math.sin(t / 65 + side));
+        // Draw each colour all the way across, so the spray has an unbroken shine.
+        for (let layer = 0; layer < 2; layer++) {
+          g.fillStyle(layer ? 0x94f3ff : 0x31c7fa);
+          for (let j = 0; j <= 12; j++) {
+            const u = j / 12;
+            const px = targetX + side * reach * u;
+            const py = targetY - rise * u * (2.5 - 1.5 * u);
+            const r = pressure * (17 - 11 * u);
+            g.fillEllipse(px, py - layer * 0.28 * r, r * (layer ? 1.85 : 2.5), r * (layer ? 1.15 : 2), 12);
+          }
+        }
+      }
+    }
+    for (let i = 0; i < 10; i++) {
+      const age = (t - 480 - i * 42) / 420;
+      if (age < 0) break;
+      const u = age % 1;
+      const side = i % 2 ? 1 : -1;
+      this.bead(targetX + side * (60 + i * 6) * u, targetY - (240 + i * 19) * u * (1 - u) + 24 * u, (10 - 6 * u) * fade);
+    }
+    for (let i = 0; i < 7; i++) {
+      const r = (20 - 3 * Math.abs(i - 3) + 4 * Math.sin(t / 62 + i * 2)) * fade;
+      g.fillStyle(i % 2 ? 0x9ceaff : 0xe0fbff).fillCircle(targetX + (i - 3) * 14, targetY + 7 * Math.sin(i * 4 + t / 89), r);
+    }
+    for (let i = 0; i < 6; i++) {
+      const age = (t - 500 - i * 110) / 660;
+      if (age < 0) break;
+      const u = age % 1;
+      g.fillStyle(0xffffff, 0.52 * Math.sin(Math.PI * u) * fade).fillCircle(targetX + 38 * Math.sin(i * 4 + u), targetY - 135 * u, 12 + u * 25);
+    }
+  }
+
+  private bead(x: number, y: number, r: number): void {
+    if (r < 0.5) return;
+    this.jet.fillStyle(0x26bdfa).fillEllipse(x, y, 1.8 * r, 2.3 * r, 12);
+    this.jet.fillStyle(0xc3faff).fillCircle(x - r * 0.22, y - r * 0.35, r * 0.42);
+  }
+
+  override destroy(): void {
+    this.jet.destroy();
+    this.nozzle.destroy();
+    super.destroy();
+  }
+
   act(): void {
-    const { scene, vehicle } = this.c;
+    const { scene } = this.c;
     const flame = this.flame;
-    const from = this.spec.waterFrom;
+    this.elapsed = 0;
     app.audio.playSfx('spray');
     app.haptics.play('medium');
-    const drops = scene.time.addEvent({
-      delay: 35,
-      repeat: 55,
-      callback: () => {
-        const start = vehicle.toWorld(from.x, from.y);
-        const end = { x: flame.x + Phaser.Math.Between(-40, 40), y: flame.y - Phaser.Math.Between(40, 120) };
-        const drop = scene.add.image(start.x, start.y, 'fx.dot').setTint(0x6cc4ff).setDepth(220);
-        drop.setScale(Phaser.Math.FloatBetween(0.35, 0.6) / RENDER_SCALE);
-        const p = { t: 0 };
-        scene.tweens.add({
-          targets: p,
-          t: 1,
-          duration: 480,
-          onUpdate: () => {
-            drop.x = Phaser.Math.Linear(start.x, end.x, p.t);
-            drop.y = Phaser.Math.Linear(start.y, end.y, p.t) - Math.sin(p.t * Math.PI) * 220;
-          },
-          onComplete: () => drop.destroy(),
-        });
-      },
-    });
-    scene.events.once(Phaser.Scenes.Events.SHUTDOWN, () => drops.remove());
     scene.time.delayedCall(700, () => app.audio.playSfx('splash'));
     // The flame shrinks away into steam.
     scene.tweens.killTweensOf(flame);
@@ -124,9 +240,6 @@ class FireSpecial extends DriveSpecial {
       duration: 1500,
       delay: 500,
       ease: 'Sine.easeIn',
-      onUpdate: () => {
-        if (Math.random() < 0.25) puff(scene, flame.x + Phaser.Math.Between(-50, 50), flame.y - 80, 0xffffff, 2);
-      },
       onComplete: () => {
         puff(scene, flame.x, flame.y - 60, 0xffffff, 14);
         sparkleBurst(scene, flame.x, flame.y - 80, 24);
