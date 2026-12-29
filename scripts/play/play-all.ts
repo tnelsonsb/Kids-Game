@@ -12,9 +12,10 @@ import { readdirSync } from 'node:fs';
 import { preview } from 'vite';
 import { Browser } from './browser.ts';
 
-const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter', 'hero'];
+// (hero/zip = the menu of Zip, inside the Whoosh Squad's.)
+const WORLDS = ['kitchen', 'garage', 'construction', 'farm', 'studio', 'city', 'winter', 'hero/zip', 'hero/scoot', 'hero/kite', 'hero/tug'];
 const only = process.argv.slice(2);
-const worlds = WORLDS.filter((w) => !only.length || only.includes(w));
+const worlds = WORLDS.filter((w) => !only.length || only.some((o) => w.split('/').includes(o)));
 /** How long one game may take (real seconds). */
 const LONGEST = 100;
 const wait = (ms: number) => new Promise((ok) => setTimeout(ok, ms));
@@ -58,7 +59,7 @@ const PLAY = (s: number) => `
     if (check) { const m = check.getWorldTransformMatrix(); tap(m.tx, m.ty); adv(600); }
     // Hands off for a moment: what does the pointing hand say?
     s.__shown.do = undefined;
-    for (let i = 0; i < 14 && !s.__shown.do; i++) adv(500);
+    for (let i = 0; i < 80 && !s.__shown.do; i++) adv(500); // (puzzles give 12 s to think, and the hand is their third hint)
     const d = s.__shown.do;
     if (d) { const [k, a] = d; const x = a[0]?.x ?? a[0], y = a[0]?.y ?? a[1];
       if (k === 'showTap') { ev('mousedown', x, y); adv(1300); ev('mouseup', x, y); adv(300); tap(x, y); }
@@ -69,9 +70,12 @@ const PLAY = (s: number) => `
 
 const todo = [...worlds];
 await Promise.all(players.map(async (b) => {
-  for (let world = todo.shift(); world; world = todo.shift()) {
+  for (let path = todo.shift(); path; path = todo.shift()) {
+    const [outer, inner] = path.split('/');
+    const world = inner ?? outer;
     await b.game(url);
-    if (!(await b.run(`return open('Home', 'ui.world-${world}', 'Hub')`))) throw new Error(`${world}: its menu never opened`);
+    if (!(await b.run(`return open('Home', 'ui.world-${outer}', 'Hub')`))) throw new Error(`${outer}: its menu never opened`);
+    if (inner && !(await b.run(`return openInner('${inner}')`))) throw new Error(`${path}: its menu never opened`);
     const tiles = await b.run<string[]>(`await until(() => S('Hub').children.list.some((o) => o.texture?.key.startsWith('ui.tile-'))); return S('Hub').children.list.map((o) => o.texture?.key).filter((k) => k?.startsWith('ui.tile-')).slice(0, -S('Hub').children.list.filter((o) => o.texture?.key === 'ui.cone').length || undefined)`); // (the ones with a cone aren't built yet)
     for (const tile of tiles) {
       const from = Date.now();
@@ -81,7 +85,7 @@ await Promise.all(players.map(async (b) => {
         if (!(await b.run(`window.HAD = app.save.progress.stickers.length; return open('Hub', '${tile}')`))) note = 'never opened';
         while (!note && Date.now() - from < LONGEST * 1000) note = await b.run<string>(PLAY(8));
         // The sticker's screen has a house: back to the menu, like a child would.
-        const back = note === 'done' ? `adv(1500); await until(() => { const h = pictures(now(), 'ui.home-button').sort((a, b) => b.displayWidth - a.displayWidth)[0]; if (h && now().scene.key !== 'Hub') { const m = h.getWorldTransformMatrix(); tap(m.tx, m.ty); } adv(300); return act('Hub'); }, 9000);` : '';
+        const back = note === 'done' ? `adv(1500); await until(() => { if (!now()) return false; /* (the menu's tiles are loading) */ const h = pictures(now(), 'ui.home-button').sort((a, b) => b.displayWidth - a.displayWidth)[0]; if (h && now().scene.key !== 'Hub') { const m = h.getWorldTransformMatrix(); tap(m.tx, m.ty); } adv(300); return act('Hub'); }, 9000);` : '';
         await b.run(`${back} if (!act('Hub')) { now().goToWorld('${world}'); await until(() => act('Hub')); }`);
       } catch (e) {
         note = `broke: ${(e as Error).message.split('\n')[0]}`;

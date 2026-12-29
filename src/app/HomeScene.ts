@@ -5,8 +5,10 @@ import { BaseScene } from '../core/scenes/BaseScene';
 import { addBackdrop } from '../core/ui/Backdrop';
 import { createChef } from '../core/ui/Chef';
 import { app } from './context';
-import { releaseGameImages } from './artLoader';
-import { allStickers, allWorlds } from './registry';
+import { imagesWithKeys } from '../manifests/images';
+import { queueImages, releaseGameImages } from './artLoader';
+import { homeWorlds, worldTiles } from './registry';
+import { stickerBookPictures } from './StickerBookScene';
 import { addStickerBook, TileGrid } from './tiles';
 
 /**
@@ -19,13 +21,17 @@ export class HomeScene extends BaseScene {
     super('Home');
   }
 
+  /** Nothing from any world or game is needed here: free it all, then load the worlds' tiles. */
+  preload(): void {
+    releaseGameImages(this, [], worldTiles());
+    queueImages(this, imagesWithKeys(worldTiles()));
+  }
+
   create(): void {
     this.setupScene({ music: 'title', chef: true });
-    // Nothing from any world or game is needed here: free it all.
-    releaseGameImages(this);
     addBackdrop(this, 'bg.home');
 
-    const worlds = allWorlds();
+    const worlds = homeWorlds();
     // From eight worlds on, the two full rows need the whole width: Chef and the sticker book stand below them.
     const full = worlds.length > 7;
     const chef = (full ? createChef(this, 215, 1035, 0.45) : createChef(this, 200, 870, 0.6)).setDepth(20);
@@ -74,7 +80,7 @@ export class HomeScene extends BaseScene {
 
     addStickerBook(this, grid, () => {
       // The sticker book's pictures load first (stickers aren't kept in memory all the time).
-      this.goTo('Loading', { target: 'Stickers', groups: [], keys: allStickers() });
+      this.goTo('Loading', { target: 'Stickers', groups: [], keys: stickerBookPictures() });
       app.voice.say('hub.stickers');
     });
 

@@ -12,6 +12,18 @@ S = writer('art/flat/swing')
 G = writer('art/flat/gang')  # Scoot's CATCH THE GIGGLE GANG
 K = writer('art/flat/sky')  # Kite's SKY RESCUE
 B = writer('art/flat/strong')  # Tug's SUPER STRONG
+Z = writer('art/flat/zipline')  # Zip's ZIP LINE
+D = writer('art/flat/delivery')  # Zip's SPECIAL DELIVERY
+M = writer('art/flat/wash')  # Zip's WINDOW WASH
+P = writer('art/flat/skatepark')  # Scoot's SKATE PARK
+H = writer('art/flat/hideseek')  # Scoot's HIDE AND SEEK
+O = writer('art/flat/bubblepop')  # Scoot's BUBBLE POP
+N = writer('art/flat/starry')  # Kite's STARRY NIGHT
+R = writer('art/flat/painter')  # Kite's RAINBOW PAINTER
+Y = writer('art/flat/birds')  # Kite's BABY BIRDS
+A = writer('art/flat/stack')  # Tug's STACK AND SMASH
+V = writer('art/flat/moving')  # Tug's MOVING DAY
+T = writer('art/flat/rope')  # Tug's TUG OF WAR
 UI = writer('art/flat/ui')
 
 TEAL, TEAL_DARK, CORAL, GOLD, CREAM, LEATHER = '#25a7a5', '#14807f', '#ff7f6b', '#ffc23c', '#fff3df', '#a8602f'
@@ -416,4 +428,470 @@ tile('tile-rooftop-swing', 340, SKY, f'<path d="M218 118 L262 34" stroke="{ORANG
 tile('tile-giggle-gang', 340, '#ffc4dd', hero(170, 296, 1.15, 'scoot'))
 tile('tile-sky-rescue', 340, '#ffe9a8', hero(170, 296, 1.15, 'kite'))
 tile('tile-super-strong', 340, '#cbb2ff', hero(170, 296, 1.15, 'tug'))
-print('hero art written to art/flat/squad, swing, gang, sky, strong, ui')
+# The four heroes' own tiles, and their games that are still to come (the 3D ones: scripts/pictures/list.ts).
+for who, bg in (('zip', SKY), ('scoot', '#ffc4dd'), ('kite', '#ffe9a8'), ('tug', '#cbb2ff')):
+    tile(f'world-{who}', 460, bg, hero(230, 410, 1.75, who))
+for who, bg, games in (('zip', SKY, ('zip-line', 'special-delivery', 'window-wash')), ('scoot', '#ffc4dd', ('skate-park', 'hide-seek', 'bubble-pop')),
+                       ('kite', '#ffe9a8', ('starry-night', 'rainbow-painter', 'baby-birds')), ('tug', '#cbb2ff', ('stack-smash', 'moving-day', 'tug-of-war'))):
+    for g in games:
+        tile(f'tile-{g}', 340, bg, hero(170, 296, 1.15, who))
+# ---- Zip's zip line ------------------------------------------------------------------------------------------
+RING = f'<circle cx="65" cy="50" r="36" fill="none" stroke="{INK}" stroke-width="30"/><circle cx="65" cy="50" r="36" fill="none" stroke="{GOLD}" stroke-width="18"/>'
+Z('post', svg(130, 490, f'<rect x="53" y="92" width="24" height="380" fill="{CREAM}" {S6}/>' + ''.join(f'<rect x="56" y="{110 + i * 84}" width="18" height="42" fill="#ff6f61"/>' for i in range(4)) + f'<rect x="32" y="466" width="66" height="20" rx="8" fill="{TEAL}" {S6}/>' + RING))
+
+
+def wheel(x, y, k):
+    return small(f'<circle cx="40" cy="40" r="32" fill="{GOLD}" {S6}/><circle cx="40" cy="40" r="20" fill="{TEAL}" {S5}/><circle cx="40" cy="40" r="7" fill="#ff6f61"/><circle cx="40" cy="28" r="3" fill="#fff"/>', x, y, k)
+
+
+Z('pulley', svg(80, 80, wheel(0, 0, 1)))
+
+
+def rope(d, w=9):
+    return f'<path d="{d}" fill="none" stroke="{INK}" stroke-width="{w + 9}" stroke-linecap="round"/><path d="{d}" fill="none" stroke="{ORANGE}" stroke-width="{w}" stroke-linecap="round"/>'
+
+
+BANDS = ('#ff6f61', CREAM, '#4db7ea', CREAM, '#ffc23c')
+Z('balloon', svg(270, 410, (f'<path d="M96 268 L112 336 M174 268 L158 336" stroke="{INK}" stroke-width="7"/><path d="M135 14 C-34 14 -8 200 94 280 L176 280 C278 200 304 14 135 14 Z" fill="#ff6f61" {S8}/>'
+                            f'<path d="M135 14 C60 40 56 200 114 280 L156 280 C214 200 210 40 135 14 Z" fill="{CREAM}" {S6}/><path d="M135 14 C108 60 108 200 126 280 L144 280 C162 200 162 60 135 14 Z" fill="#4db7ea" {S6}/>'
+                            f'<rect x="96" y="332" width="78" height="62" rx="16" fill="#c98455" {S8}/><rect x="90" y="326" width="90" height="18" rx="9" fill="{GOLD}" {S6}/>')))
+Z('lighthouse', svg(230, 900, (''.join(f'<rect x="36" y="{170 + i * 146}" width="158" height="150" fill="{"#ff6f61" if i % 2 == 0 else CREAM}" {S8}/>' for i in range(5))
+                               + f'<rect x="60" y="72" width="110" height="80" rx="10" fill="{LIT}" {S8}/><path d="M44 76 Q115 -30 186 76 Z" fill="{TEAL}" {S8}/><rect x="14" y="146" width="202" height="34" rx="14" fill="{TEAL}" {S8}/>'
+                               + ''.join(f'<rect x="92" y="{y}" width="46" height="62" rx="23" fill="{PANE}" {S6}/>' for y in (362, 654)))))
+
+
+def zstep(name, body):
+    Z(f'step-{name}', svg(120, 120, body))
+
+
+def zcloud(x, y, k):
+    dots = [(84, 170, 66), (165, 122, 88), (275, 116, 84), (358, 172, 64), (220, 172, 78)]
+    return small(''.join(f'<circle cx="{a}" cy="{b}" r="{r + 8}" fill="{INK}"/>' for a, b, r in dots) + ''.join(f'<circle cx="{a}" cy="{b}" r="{r - 8}" fill="#ffffff"/>' for a, b, r in dots) + smile(218, 140, 1.3), x, y, k)
+
+
+LOOP = 'M14 92 Q58 100 82 70 Q98 40 72 26 Q42 18 38 48 Q40 88 106 88'
+zstep('line', rope('M14 34 Q34 104 62 62 Q84 26 106 84') + wheel(38, 40, 0.6))
+zstep('cloud', zcloud(5, 26, 0.25) + rope('M12 100 Q60 116 108 100', 7))
+zstep('teddy', rope('M8 22 L112 22', 7) + teddy(60, 68, 0.5))
+zstep('loop', rope(LOOP))
+
+
+def zsticker(name, body, bg):
+    _sticker(Z, f'sticker-{name}', body, bg)
+
+
+zsticker('ride', rope('M40 74 Q120 46 200 74', 8) + wheel(102, 44, 0.45) + hero(120, 212, 0.76), '#d8f3ff')
+zsticker('loop', small(rope(LOOP, 7), 24, 22, 1.6) + small(teddy(0, 0, 0.62), 122, 122, 1).replace('scale(1)', 'scale(1) rotate(180)'), '#ffe9b8')
+zsticker('pals', rope('M36 66 Q120 88 204 66', 8) + teddy(82, 132, 0.66, '#4db7ea') + teddy(158, 132, 0.66), '#e6dcff')
+zsticker('cloud', zcloud(42, 66, 0.36) + rope('M52 186 Q120 210 188 186', 8), '#a9d8ff')
+
+
+# ---- Zip's SPECIAL DELIVERY ------------------------------------------------------------------------------------------
+LILAC, LILAC_DARK = '#cbb8f0', '#b39ce0'
+D('block', svg(1040, 1080, (f'<rect x="30" y="50" width="980" height="1040" fill="{LILAC}" {S8}/>'
+                            + ''.join(f'<rect x="8" y="{y}" width="1024" height="30" rx="10" fill="{CREAM}" {S8}/>' for y in (480, 960)) + f'<rect x="6" y="8" width="1028" height="56" rx="20" fill="{TEAL}" {S8}/>')))
+
+
+def arch(w, h, x=0, y=0):
+    """A door's shape: straight sides, round on top."""
+    r = w * 0.42
+    return f'M{x} {y + h} L{x} {y + r} Q{x} {y} {x + r} {y} L{x + w - r} {y} Q{x + w} {y} {x + w} {y + r} L{x + w} {y + h} Z'
+
+
+def heart(x, y, r, color='#ff5c7a'):
+    return f'<path d="M{x} {y + r} C{x - r * 1.9} {y - r * 0.2} {x - r * 0.9} {y - r * 1.4} {x} {y - r * 0.45} C{x + r * 0.9} {y - r * 1.4} {x + r * 1.9} {y - r * 0.2} {x} {y + r} Z" fill="{color}" {S6}/>'
+
+
+def moon(x, y, r):
+    return f'<path d="M{x + r * 0.35} {y - r} A{r} {r} 0 1 0 {x + r * 0.95} {y + r * 0.45} A{r * 0.85} {r * 0.85} 0 0 1 {x + r * 0.35} {y - r} Z" fill="#fff1a8" {S6}/>'
+
+
+def flower(x, y, r):
+    petals = ''.join(f'<circle cx="{x + r * 0.62 * a:.1f}" cy="{y + r * 0.62 * b:.1f}" r="{r * 0.42}" fill="#ffffff" {S6}/>' for a, b in ((0, -1), (0.95, -0.31), (0.59, 0.81), (-0.59, 0.81), (-0.95, -0.31)))
+    return petals + f'<circle cx="{x}" cy="{y}" r="{r * 0.36}" fill="{GOLD}" {S6}/>'
+
+
+D('door-frame', svg(220, 300, f'<path d="{arch(212, 292, 4, 4)}" fill="{CREAM}" {S8}/><path d="{arch(172, 268, 24, 28)}" fill="#8a5a4a"/>'))
+D('door-leaf', svg(172, 262, f'<path d="{arch(164, 254, 4, 4)}" fill="#ffffff" {S8}/><rect x="30" y="160" width="112" height="76" rx="12" fill="#e6e6ee"/><circle cx="142" cy="142" r="10" fill="{GOLD}" {S5}/>'))
+# (On a dark plate, so every sign can be seen on every color.)
+for sign, body in (('star', star(60, 63, 38)), ('heart', heart(60, 63, 32)), ('moon', moon(57, 60, 33)), ('flower', flower(60, 61, 33))):
+    D(f'sign-{sign}', svg(120, 120, f'<circle cx="60" cy="60" r="54" fill="#35406e" {S8}/>' + body))
+D('shutter', svg(180, 210, f'<rect x="6" y="6" width="168" height="180" rx="14" fill="{CREAM}" {S8}/><rect x="24" y="24" width="132" height="144" rx="8" fill="{PANE}"/><path d="M90 24 L90 168 M24 92 L156 92" stroke="{CREAM}" stroke-width="10"/><rect x="2" y="180" width="176" height="24" rx="8" fill="{CREAM}" {S6}/>'))
+D('card', svg(250, 310, f'<rect x="8" y="8" width="234" height="294" rx="34" fill="#ffffff" {S8}/>'))
+
+
+def parcel(x, y, k, ribbon=CORAL):
+    return (f'<g transform="translate({x} {y}) scale({k})"><rect x="-60" y="-34" width="120" height="100" rx="12" fill="#e0a56c" {S8}/><rect x="-12" y="-34" width="24" height="100" fill="{ribbon}"/><rect x="-60" y="4" width="120" height="22" fill="{ribbon}"/>'
+            f'<path d="M0 -34 Q-52 -74 -40 -30 Z M0 -34 Q52 -74 40 -30 Z" fill="{ribbon}" {S6}/></g>')
+
+
+def frog(x, y, k):
+    g = '#6fcf5a'
+    return (f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="-38" cy="26" rx="20" ry="14" fill="{g}" {S6}/><ellipse cx="38" cy="26" rx="20" ry="14" fill="{g}" {S6}/><ellipse cx="0" cy="8" rx="46" ry="32" fill="{g}" {S6}/><ellipse cx="0" cy="20" rx="26" ry="16" fill="#e4f7b8"/>'
+            f'<circle cx="-22" cy="-24" r="17" fill="{g}" {S6}/><circle cx="22" cy="-24" r="17" fill="{g}" {S6}/><circle cx="-22" cy="-25" r="8" fill="{INK}"/><circle cx="22" cy="-25" r="8" fill="{INK}"/><path d="M-22 2 Q0 18 22 2" fill="none" {S5}/></g>')
+
+
+D('parcel', svg(150, 150, parcel(75, 74, 1)))
+D('frog', svg(120, 100, frog(60, 54, 0.98)))
+
+
+def mini_door(x, y, k, color):
+    return f'<g transform="translate({x} {y}) scale({k})"><path d="{arch(84, 124, -42, -62)}" fill="{color}" stroke="{INK}" stroke-width="{6 / k:.1f}"/></g>'
+
+
+D('step-parcel', svg(120, 120, parcel(60, 54, 0.82)))
+D('step-door', svg(120, 120, mini_door(60, 60, 0.82, '#5b9cf0') + star(60, 50, 20)))
+D('step-look', svg(120, 120, f'<path d="M8 62 Q60 10 112 62 Q60 112 8 62 Z" fill="#ffffff" {S6}/><circle cx="60" cy="61" r="24" fill="{TEAL}" {S6}/><circle cx="60" cy="61" r="10" fill="{INK}"/>'))
+D('step-frog', svg(120, 120, frog(60, 62, 1.05)))
+_sticker(D, 'sticker-parcel', parcel(120, 122, 1.15), '#d8f3ff')
+_sticker(D, 'sticker-door', mini_door(120, 122, 1.15, '#ff6b5e') + heart(120, 106, 26, '#ffd1dc'), '#ffe9b8')
+_sticker(D, 'sticker-frog', frog(120, 124, 1.4), '#ffd9ec')
+_sticker(D, 'sticker-zip', hero(100, 204, 0.8) + parcel(172, 168, 0.52), '#e6dcff')
+
+# ---- Zip's WINDOW WASH -------------------------------------------------------------------------------------------------
+MUD, MUD_DARK = '#8f6040', '#74492e'
+M('bg-wall', svg(2000, 1400, f'<rect width="2000" height="1400" fill="#bd9bf0"/>' + ''.join(f'<rect x="{x * 250 - (125 if y % 2 else 0) + 6}" y="{y * 140 + 6}" width="238" height="128" rx="14" fill="{"#c6a7f4" if (x + y) % 3 else "#b490ea"}"/>' for y in range(10) for x in range(9))))
+M('window', svg(600, 640, f'<path d="M14 14 L586 14 L586 580 L14 580 Z M70 40 L70 540 L530 540 L530 40 Z" fill="{CREAM}" {S8}/><rect x="4" y="560" width="592" height="56" rx="16" fill="{GOLD}" {S8}/>'))
+M('room', svg(480, 520, f'<rect width="480" height="520" fill="#ffe2b0"/><path d="M0 0 L110 0 Q90 170 0 250 Z" fill="{CORAL}"/><path d="M480 0 L370 0 Q390 170 480 250 Z" fill="{CORAL}"/><rect y="440" width="480" height="80" fill="#e0a56c"/>'))
+for i, d in enumerate(('M30 96 Q14 40 70 34 Q96 -2 140 26 Q196 22 188 80 Q206 130 158 146 Q130 184 92 160 Q36 172 30 96 Z', 'M22 84 Q26 30 84 40 Q124 6 158 44 Q204 60 184 108 Q188 158 136 152 Q98 186 66 152 Q16 146 22 84 Z')):
+    M(f'mud-{i + 1}', svg(210, 190, f'<path d="{d}" fill="{MUD if i == 0 else MUD_DARK}"/>'))
+
+
+def sponge(x, y, k):
+    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-78" y="-46" width="156" height="92" rx="26" fill="#ffd64a" {S8}/><rect x="-78" y="20" width="156" height="28" rx="14" fill="#6fd0a0" {S6}/>' + ''.join(f'<ellipse cx="{a}" cy="{b}" rx="{r}" ry="{r * 0.7}" fill="#e6b02e"/>' for a, b, r in ((-46, -18, 11), (-10, 0, 8), (24, -22, 12), (52, 2, 7))) + '</g>'
+
+
+def grandma(x, y, k):
+    hair = '#e9e6f2'
+    return (f'<g transform="translate({x} {y}) scale({k})"><circle cx="0" cy="-150" r="44" fill="{hair}" {S8}/><path d="M-110 180 Q-120 40 0 40 Q120 40 110 180 Z" fill="#8f6cc8" {S8}/><circle cx="0" cy="-46" r="100" fill="{hair}" {S8}/><ellipse cx="0" cy="-26" rx="80" ry="76" fill="#ffd3ae"/>'
+            f'<circle cx="-32" cy="-34" r="25" fill="#ffffff" stroke="{GOLD}" stroke-width="9"/><circle cx="32" cy="-34" r="25" fill="#ffffff" stroke="{GOLD}" stroke-width="9"/><circle cx="-32" cy="-32" r="9" fill="{INK}"/><circle cx="32" cy="-32" r="9" fill="{INK}"/><path d="M-28 12 Q0 40 28 12" fill="none" {S8}/><circle cx="-56" cy="2" r="13" fill="#ffab9a"/><circle cx="56" cy="2" r="13" fill="#ffab9a"/></g>')
+
+
+def bowl(x, y, k):
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-74 -96 Q-126 -40 -116 24 Q-100 104 0 104 Q100 104 116 24 Q126 -40 74 -96 Z" fill="#e2f7ff" {S8}/><path d="M-112 -28 L112 -28 Q124 98 0 98 Q-124 98 -112 -28 Z" fill="#7fd3f7"/>'
+            f'<path d="M34 28 L74 -2 L74 58 Z" fill="{ORANGE}" {S6}/><ellipse cx="-4" cy="28" rx="50" ry="34" fill="{ORANGE}" {S6}/><circle cx="-26" cy="20" r="8" fill="{INK}"/><path d="M-44 38 Q-32 46 -24 38" fill="none" {S5}/></g>')
+
+
+def tub(x, y, k):
+    return (f'<g transform="translate({x} {y}) scale({k})"><path d="M-230 -60 L230 -60 Q220 100 130 100 L-130 100 Q-220 100 -230 -60 Z" fill="#ffffff" {S8}/><rect x="-246" y="-84" width="492" height="38" rx="19" fill="{TEAL}" {S8}/>'
+            + ''.join(f'<circle cx="{a}" cy="{-92 - (i % 2) * 14}" r="{30 + (i * 7) % 12}" fill="#ffffff" stroke="#bfe4f5" stroke-width="5"/>' for i, a in enumerate(range(-190, 200, 62))) + '</g>')
+
+
+M('sponge', svg(180, 130, sponge(90, 64, 1)))
+M('suds', svg(110, 110, ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#ffffff" stroke="#bfe4f5" stroke-width="4"/>' for a, b, r in ((36, 62, 26), (72, 66, 28), (54, 36, 24)))))
+M('grandma', svg(330, 390, grandma(165, 206, 1)))
+M('fish', svg(280, 240, bowl(140, 122, 1)))
+M('tub', svg(520, 260, tub(260, 140, 1)))
+
+
+def wstep(name, body):
+    M(f'step-{name}', svg(120, 120, body))
+
+
+def pane(x, y, k, inside):
+    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-50" y="-52" width="100" height="98" rx="10" fill="{PANE}" stroke="{CREAM}" stroke-width="12"/><rect x="-50" y="-52" width="100" height="98" rx="10" fill="none" {S5}/>{inside}</g>'
+
+
+wstep('sponge', sponge(60, 60, 0.66))
+wstep('fish', bowl(60, 60, 0.46))
+wstep('bath', tub(60, 70, 0.22) + f'<circle cx="60" cy="34" r="13" fill="#fff" {S5}/><circle cx="88" cy="20" r="8" fill="#fff" {S5}/>')
+_sticker(M, 'sticker-sponge', sponge(120, 128, 0.95) + ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#ffffff" {S5}/>' for a, b, r in ((74, 66, 14), (164, 58, 18), (122, 46, 10))), '#d8f3ff')
+_sticker(M, 'sticker-grandma', grandma(120, 128, 0.46), '#ffd9ec')
+_sticker(M, 'sticker-fish', bowl(120, 122, 0.78), '#ffe9b8')
+_sticker(M, 'sticker-bath', hero(120, 176, 0.62) + tub(120, 164, 0.36), '#e6dcff')
+
+
+# ---- Scoot's SKATE PARK ---------------------------------------------------------------------------------------------
+import math
+
+PIECES = {'ramp': '#ff7f6b', 'hill': '#6fcf5a', 'dip': '#4da3ff', 'bridge': GOLD, 'tramp': '#b48ff0'}
+
+
+def height(kind, u):
+    """The same as heightAt in src/core/hero/parkShapes.ts."""
+    bump = (1 - math.cos(math.pi * 2 * u)) / 2
+    return {'ramp': 110 * u * u * (3 - 2 * u), 'hill': 105 * bump, 'dip': -98 * bump, 'bridge': 30 * math.sin(math.pi * u), 'tramp': 0}[kind]
+
+
+def piece(kind):
+    """A piece of path in a 290 x 280 picture: 250 wide, its lower edge at the bottom."""
+    if kind == 'tramp':
+        return (f'<path d="M50 150 L40 274 M240 150 L250 274 M145 160 L145 274" stroke="{INK}" stroke-width="22" stroke-linecap="round"/><path d="M50 150 L40 274 M240 150 L250 274 M145 160 L145 274" stroke="#b9c4d8" stroke-width="10" stroke-linecap="round"/>'
+                f'<rect x="20" y="130" width="250" height="36" rx="18" fill="{PIECES[kind]}" {S8}/>')
+    top = ' '.join(f'L{20 + 250 * i / 24:.1f} {130 - height(kind, i / 24):.1f}' for i in range(25))
+    under = 'L222 276 Q222 176 145 176 Q68 176 68 276 L20 276' if kind == 'bridge' else 'L20 276'
+    line = 'M' + top[1:]
+    return f'<path d="M20 276 {top} L270 276 {under} Z" fill="{PIECES[kind]}" {S8}/><path d="{line}" fill="none" stroke="{CREAM}" stroke-width="12"/>'
+
+
+for k in PIECES:
+    P(f'piece-{k}', svg(290, 280, piece(k)))
+P('slab', svg(400, 150, f'<rect x="4" y="4" width="392" height="142" rx="6" fill="#8fa0c4" {S8}/><rect x="6" y="4" width="388" height="22" fill="{CREAM}"/>'))
+
+
+def mini(kind, x, y, k):
+    return f'<g transform="translate({x - 145 * k} {y - 150 * k}) scale({k})">{piece(kind)}</g>'
+
+
+P('step-ramp', svg(120, 120, mini('ramp', 60, 46, 0.42)))
+P('step-hill', svg(120, 120, mini('hill', 60, 46, 0.42)))
+P('step-bridge', svg(120, 120, mini('bridge', 60, 46, 0.42)))
+P('step-tramp', svg(120, 120, mini('tramp', 60, 50, 0.42)))
+_sticker(P, 'sticker-scoot', hero(112, 178, 0.72, 'scoot') + f'<path d="M50 196 L196 196" {S8}/>', '#d8f3ff')
+_sticker(P, 'sticker-ramp', mini('ramp', 120, 100, 0.62), '#ffe9b8')
+_sticker(P, 'sticker-bridge', mini('bridge', 120, 100, 0.62), '#ffd9ec')
+_sticker(P, 'sticker-tramp', hero(120, 126, 0.46, 'scoot') + mini('tramp', 120, 142, 0.5), '#e6dcff')
+
+# ---- Scoot's HIDE AND SEEK --------------------------------------------------------------------------------------------
+BOX = f'<path d="M20 60 L240 60 L232 226 L28 226 Z" fill="#dda566" {S8}/><path d="M20 60 L2 22 L112 34 L130 60 Z M240 60 L258 22 L148 34 L130 60 Z" fill="#eebd84" {S8}/>' + star(130, 146, 40)
+BARREL = f'<path d="M40 20 L200 20 Q236 122 200 226 L40 226 Q4 122 40 20 Z" fill="#b9763f" {S8}/><path d="M26 72 L214 72 M26 176 L214 176" stroke="#8fa0c4" stroke-width="18"/><path d="M92 24 Q78 122 92 222 M148 24 Q162 122 148 222" fill="none" {S5}/>'
+POT = ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#58b34c" {S6}/>' for x, y, r in ((60, 76, 40), (180, 76, 40), (120, 60, 52))) + f'<path d="M30 112 L210 112 L188 226 L52 226 Z" fill="{CORAL}" {S8}/><rect x="16" y="94" width="208" height="38" rx="14" fill="#ff9d8a" {S8}/>'
+TENT = f'<path d="M130 14 L250 226 L10 226 Z" fill="#4db7ea" {S8}/><path d="M130 14 L176 226 L84 226 Z" fill="{CREAM}" {S6}/><path d="M130 60 L156 226 L104 226 Z" fill="#35406e"/>'
+H('box', svg(260, 232, BOX))
+H('barrel', svg(240, 232, BARREL))
+H('pot', svg(240, 232, POT))
+H('tent', svg(260, 232, TENT))
+LEAF = f'<path d="M60 150 L60 60" {S8}/><path d="M60 92 Q6 84 14 26 Q62 30 60 92 Z M60 92 Q114 84 106 26 Q58 30 60 92 Z" fill="#6fcf5a" {S6}/><path d="M60 66 Q34 30 60 4 Q86 30 60 66 Z" fill="#8fe07a" {S6}/>'
+H('leaf', svg(120, 156, LEAF))
+
+
+def small_mole(x, y, k, cap=0, laugh=False):
+    return f'<g transform="translate({x - 170 * k} {y - 150 * k}) scale({k})">{mole_head(CAPS[cap], laugh)}</g>'
+
+
+H('step-box', svg(120, 120, small_mole(60, 40, 0.24) + f'<g transform="translate(18 54) scale(0.32 0.28)">{BOX}</g>'))
+H('step-barrel', svg(120, 120, small_mole(60, 38, 0.24, 2) + f'<g transform="translate(20 52) scale(0.33 0.29)">{BARREL}</g>'))
+H('step-blue', svg(120, 120, small_mole(60, 62, 0.34, 1)))
+H('step-leaf', svg(120, 120, small_mole(60, 76, 0.28, 0, True) + f'<g transform="translate(40 2) scale(0.32)">{LEAF}</g>'))
+_sticker(H, 'sticker-peek', small_mole(120, 96, 0.44) + f'<g transform="translate(64 118) scale(0.43 0.36)">{BOX}</g>', '#ffe9b8')
+_sticker(H, 'sticker-blue', small_mole(120, 124, 0.56, 1, True), '#d8f3ff')
+_sticker(H, 'sticker-leaf', small_mole(120, 142, 0.5, 2, True) + f'<g transform="translate(88 24) scale(0.52)">{LEAF}</g>', '#dff5d0')
+_sticker(H, 'sticker-tent', f'<g transform="translate(46 58) scale(0.57)">{TENT}</g>', '#ffd9ec')
+
+# ---- Scoot's BUBBLE POP -------------------------------------------------------------------------------------------------
+
+
+def bub(x, y, r):
+    return f'<circle cx="{x}" cy="{y}" r="{r}" fill="#c9f0ff" {S6}/><ellipse cx="{x - r * 0.42:.1f}" cy="{y - r * 0.46:.1f}" rx="{r * 0.22:.1f}" ry="{r * 0.13:.1f}" fill="#fff" transform="rotate(-40 {x - r * 0.42:.1f} {y - r * 0.46:.1f})"/>'
+
+
+O('step-blow', svg(120, 120, bub(68, 48, 38) + f'<path d="M40 82 L18 108" stroke="{GOLD}" stroke-width="13" stroke-linecap="round"/>'))
+O('step-lots', svg(120, 120, bub(40, 44, 30) + bub(86, 74, 26) + bub(38, 94, 15) + bub(90, 24, 13)))
+O('step-giant', svg(120, 120, bub(60, 60, 54) + hero(60, 96, 0.38, 'scoot')))
+_sticker(O, 'sticker-ball', bub(120, 122, 76) + f'<g transform="translate(66 68) scale(0.72)">{BALL}</g>', '#ffd9ec')
+_sticker(O, 'sticker-sock', bub(120, 122, 76) + f'<g transform="translate(76 66) scale(0.74)">{SOCK}</g>', '#ffe9b8')
+_sticker(O, 'sticker-duck', bub(120, 122, 76) + f'<g transform="translate(120 122) scale(0.6)"><g transform="translate(-75 -75)">{duck()}</g></g>', '#dfe6ff')
+_sticker(O, 'sticker-giant', bub(120, 122, 82) + hero(120, 176, 0.56, 'scoot'), '#e6dcff')
+
+
+# ---- Kite's STARRY NIGHT ------------------------------------------------------------------------------------------------
+import json
+
+SHAPES = json.load(open('src/core/hero/starShapes.json', encoding='utf-8'))
+DOTS = {1: [1], 2: [2], 3: [1, 2], 4: [2, 2], 5: [2, 1, 2], 6: [2, 2, 2], 7: [2, 3, 2], 8: [3, 2, 3]}
+
+
+def star_dots(n, x=115, y=115, k=1.0):
+    pts = ' L'.join(f'{x + (104 if i % 2 == 0 else 72) * k * math.sin(i * math.pi / 5):.1f},{y - (104 if i % 2 == 0 else 72) * k * math.cos(i * math.pi / 5):.1f}' for i in range(10))
+    out = f'<path d="M{pts} Z" fill="#ffd64a" {S6} stroke-linejoin="round"/>'
+    rows = DOTS[n]
+    for r, m in enumerate(rows):
+        for c in range(m):
+            out += f'<circle cx="{x + (c - (m - 1) / 2) * 34 * k:.1f}" cy="{y + (r - (len(rows) - 1) / 2) * 32 * k:.1f}" r="{12 * k:.1f}" fill="{INK}"/>'
+    return out
+
+
+def shape(name, x, y, k):
+    s = SHAPES[name]
+    pts = ' L'.join(f'{x + a * k:.1f},{y + b * k:.1f}' for a, b in s['stars'])
+    return f'<path d="M{pts} Z" fill="{s["color"]}" {S8} stroke-linejoin="round"/>' + smile(x, y + 30 * k, max(0.5, k))
+
+
+def nightmoon(x, y, r, awake=False):
+    eyes = f'<circle cx="{x - r * 0.34}" cy="{y}" r="{r * 0.1}" fill="{INK}"/><circle cx="{x + r * 0.34}" cy="{y}" r="{r * 0.1}" fill="{INK}"/>' if awake else f'<path d="M{x - r * 0.5} {y} Q{x - r * 0.34} {y + r * 0.16} {x - r * 0.18} {y} M{x + r * 0.18} {y} Q{x + r * 0.34} {y + r * 0.16} {x + r * 0.5} {y}" fill="none" {S5}/>'
+    return (f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff0b0" {S8}/>{eyes}<ellipse cx="{x}" cy="{y + r * 0.42}" rx="{r * 0.13}" ry="{r * 0.15}" fill="{INK}"/>'
+            f'<path d="M{x - r * 0.86} {y - r * 0.5} Q{x - r * 0.2} {y - r * 1.7} {x + r * 1.05} {y - r * 0.9} Q{x + r * 0.7} {y - r * 0.8} {x + r * 0.86} {y - r * 0.5} Q{x} {y - r * 0.8} {x - r * 0.86} {y - r * 0.5} Z" fill="#6f7fe0" {S6}/><circle cx="{x + r * 1.05}" cy="{y - r * 0.86}" r="{r * 0.16}" fill="{CREAM}" {S5}/>')
+
+
+for i in DOTS:
+    N(f'star-{i}', svg(230, 230, star_dots(i)))
+for k, s in SHAPES.items():
+    N(f'pic-{k}', svg(s['w'], s['h'], shape(k, s['w'] / 2, s['h'] / 2, 1)))
+N('line', svg(200, 24, '<rect x="0" y="2" width="200" height="20" fill="#fff3a8"/>'))
+N('card', svg(260, 260, f'<circle cx="130" cy="130" r="122" fill="#dfe8ff" {S8}/>'))
+N('moon', svg(560, 560, nightmoon(270, 320, 215)))
+N('moon-awake', svg(560, 560, nightmoon(270, 320, 215, True)))
+N('bg-night', svg(2000, 1400, '<rect width="2000" height="1400" fill="#2f3f86"/>' + ''.join(f'<circle cx="{(i * 397) % 2000}" cy="{(i * 233) % 1000}" r="{4 + i % 4}" fill="#fff3c4"/>' for i in range(60)) + ''.join(f'<ellipse cx="{x}" cy="1330" rx="260" ry="120" fill="#5c6fc0"/>' for x in range(0, 2100, 330))))
+N('step-hat', svg(120, 120, star_dots(3, 60, 62, 0.52)))
+N('step-house', svg(120, 120, star_dots(5, 60, 62, 0.52)))
+N('step-fish', svg(120, 120, star_dots(8, 60, 62, 0.52)))
+N('step-moon', svg(120, 120, nightmoon(56, 70, 42)))
+_sticker(N, 'sticker-star', star_dots(5, 120, 124, 0.76), '#c9d4ff')
+_sticker(N, 'sticker-moon', nightmoon(114, 134, 62), '#a9b8f5')
+_sticker(N, 'sticker-rocket', shape('rocket', 120, 122, 0.24), '#dfe6ff')
+_sticker(N, 'sticker-fish', shape('fish', 120, 122, 0.22), '#c9f0ff')
+
+# ---- Kite's RAINBOW PAINTER ---------------------------------------------------------------------------------------------
+PAINTS = ['#ff5d55', '#ff9a3c', '#ffd93b', '#62cf5c', '#4aa8f5', '#a47cf0']
+
+
+def blob(x, y, k, color='#fff'):
+    return f'<path d="M{x - 84 * k} {y + 6 * k} Q{x - 96 * k} {y - 50 * k} {x - 46 * k} {y - 56 * k} Q{x - 20 * k} {y - 100 * k} {x + 24 * k} {y - 74 * k} Q{x + 80 * k} {y - 78 * k} {x + 80 * k} {y - 22 * k} Q{x + 104 * k} {y + 30 * k} {x + 54 * k} {y + 48 * k} Q{x + 30 * k} {y + 98 * k} {x - 16 * k} {y + 70 * k} Q{x - 74 * k} {y + 78 * k} {x - 84 * k} {y + 6 * k} Z" fill="{color}" {S6}/>'
+
+
+def tint_cloud(color):
+    return puffy(340, 220, [(66, 146, 54), (138, 96, 74), (226, 104, 68), (278, 152, 50), (172, 150, 62)], smile(176, 120, 0.9)).replace('#ffffff', color)
+
+
+R('cloud', tint_cloud('#ffffff'))
+R('blob', svg(210, 200, blob(104, 100, 1)))
+R('arc', svg(1000, 510, f'<path d="M30 510 A 470 470 0 0 1 970 510" fill="none" stroke="#fff" stroke-width="47"/>'))
+R('card', svg(400, 330, f'<rect x="10" y="10" width="380" height="310" rx="60" fill="{CREAM}" {S8}/>'))
+R('duck', svg(130, 150, duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8')))
+
+
+def mini_bow(cx, cy, r, colors):
+    return ''.join(f'<path d="M{cx - r * 0.86 ** i:.1f} {cy} A {r * 0.86 ** i:.1f} {r * 0.86 ** i:.1f} 0 0 1 {cx + r * 0.86 ** i:.1f} {cy}" fill="none" stroke="{c}" stroke-width="{r * 0.15:.1f}"/>' for i, c in enumerate(colors))
+
+
+GREY = '#dfe6f2'
+for n in (1, 2, 3):
+    R(f'step-{n}', svg(120, 120, mini_bow(60, 92, 50, PAINTS[:n * 2] + [GREY] * (6 - n * 2))))
+R('step-sneeze', svg(120, 120, small(duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8'), 14, 8, 0.7)))
+_sticker(R, 'sticker-rainbow', mini_bow(120, 172, 78, PAINTS), '#e4f5ff')
+_sticker(R, 'sticker-duck', small(duck().replace(YDUCK, '#b48ff0').replace(YDUCK2, '#cdb4f8'), 60, 56, 0.96), '#fff0c4')
+_sticker(R, 'sticker-paint', blob(96, 100, 0.5, PAINTS[0]) + blob(152, 108, 0.5, PAINTS[2]) + blob(122, 158, 0.5, PAINTS[1]), '#dff5d0')
+_sticker(R, 'sticker-kite', small(BLUE_WINGS, 30, 70, 0.6) + hero(120, 206, 0.9, 'kite'), '#ffdff0')
+
+# ---- Kite's BABY BIRDS --------------------------------------------------------------------------------------------------
+BIRDS = ['#6ec3f7', '#ff8fbd', '#8fdc7a', '#b48ff0']
+
+
+def birdie(color, look='sit'):
+    """A round baby bird (170 x 170), looking at us."""
+    eyes = f'<path d="M48 76 Q58 86 68 76 M102 76 Q112 86 122 76" fill="none" {S5}/>' if look == 'sleep' else f'<circle cx="58" cy="76" r="9" fill="{INK}"/><circle cx="112" cy="76" r="9" fill="{INK}"/>'
+    beak = f'<ellipse cx="85" cy="106" rx="24" ry="22" fill="{BEAK}" {S5}/><ellipse cx="85" cy="108" rx="13" ry="12" fill="#d8455a"/>' if look == 'open' else f'<path d="M66 94 Q85 84 104 94 Q85 122 66 94 Z" fill="{BEAK}" {S5}/>'
+    return f'<path d="M84 22 Q74 2 90 4 M88 22 Q100 2 104 10" fill="none" {S6}/><circle cx="85" cy="92" r="70" fill="{color}" {S6}/><ellipse cx="85" cy="128" rx="40" ry="28" fill="#fff" opacity=".45"/>{eyes}{beak}'
+
+
+for i, c in enumerate(BIRDS):
+    for look in ('sit', 'open', 'sleep'):
+        Y(f'bird-{i + 1}-{look}', svg(170, 170, birdie(c, look)))
+NEST = f'<path d="M10 40 Q150 84 290 40 Q276 144 150 146 Q24 144 10 40 Z" fill="#c08a52" {S8}/><path d="M30 76 Q150 118 270 76 M48 106 Q150 138 252 106" fill="none" stroke="#8a5a34" stroke-width="7"/>'
+BOWTIE = f'<path d="M60 40 Q20 4 10 24 L10 62 Q20 78 60 46 Q100 78 110 62 L110 24 Q100 4 60 40 Z" fill="#fff" {S6}/><circle cx="60" cy="43" r="13" fill="#fff" {S5}/>'
+Y('nest', svg(300, 160, NEST))
+Y('bow', svg(120, 86, BOWTIE))
+Y('tree', svg(860, 1160, f'<path d="M390 1150 Q440 700 410 300 L500 300 Q500 700 540 1150 Z M420 560 L700 470 L700 510 L440 640 Z M420 280 L200 180 L190 220 L420 350 Z M430 860 L170 780 L170 820 L440 930 Z" fill="#a8703f" {S8}/>' + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#6fc65a"/>' for x, y, r in ((450, 170, 150), (290, 230, 120), (610, 230, 130), (720, 470, 110), (160, 780, 110)))))
+BERRY = f'<path d="M50 34 Q50 14 66 8" fill="none" {S6}/><circle cx="50" cy="62" r="36" fill="#e8435a" {S6}/><ellipse cx="38" cy="50" rx="9" ry="6" fill="#fff" opacity=".7"/><path d="M50 32 Q24 8 18 28 Q30 42 50 32 Z" fill="#6fc65a" {S5}/>'
+Y('berry', svg(100, 104, BERRY))
+Y('tray', svg(620, 170, f'<ellipse cx="310" cy="96" rx="300" ry="62" fill="#94632f" {S8}/><ellipse cx="310" cy="80" rx="286" ry="50" fill="#d9a566" {S6}/>'))
+Y('step-pick', svg(120, 120, small(birdie(BIRDS[0]), 12, 10, 0.57)))
+Y('step-nest', svg(120, 120, small(birdie(BIRDS[1]), 26, 0, 0.4) + small(NEST, 9, 56, 0.34)))
+Y('step-big', svg(120, 120, small(birdie(BIRDS[3]), 14, 0, 0.54) + small(NEST, 27, 74, 0.22)))
+Y('step-feed', svg(120, 120, small(BERRY, 14, 8, 0.94)))
+_sticker(Y, 'sticker-blue', small(birdie(BIRDS[0]), 50, 48, 0.82), '#fff0c4')
+_sticker(Y, 'sticker-nest', small(birdie(BIRDS[1], 'open'), 76, 48, 0.54) + small(NEST, 48, 122, 0.48), '#dff5d0')
+_sticker(Y, 'sticker-big', small(birdie(BIRDS[3]), 58, 38, 0.74) + small(NEST, 66, 142, 0.36), '#d8f3ff')
+_sticker(Y, 'sticker-sleep', small(birdie(BIRDS[2], 'sleep'), 50, 52, 0.82), '#c9d4ff')
+
+
+# ---- Tug's STACK AND SMASH ----------------------------------------------------------------------------------------------
+TOYS = {'red': '#ff6a5e', 'yellow': '#ffd13f', 'blue': '#4db2f2', 'green': '#6fc95e'}
+
+
+def toy_block(x, y, k, color='#fff'):
+    return f'<g transform="translate({x} {y}) scale({k})"><rect x="-116" y="-62" width="232" height="124" rx="24" fill="{color}" {S6}/><path d="M0 -40 L11 -13 L40 -11 L18 7 L25 36 L0 20 L-25 36 L-18 7 L-40 -11 L-11 -13 Z" fill="#fff" opacity="0.75"/></g>'
+
+
+FOOD = {
+    'pumpkin': (150, f'<ellipse cx="50" cy="84" rx="44" ry="60" fill="#ff9230" {S5}/><ellipse cx="190" cy="84" rx="44" ry="60" fill="#ff9230" {S5}/><ellipse cx="85" cy="82" rx="48" ry="64" fill="#ff9f45" {S5}/><ellipse cx="155" cy="82" rx="48" ry="64" fill="#ff9f45" {S5}/><ellipse cx="120" cy="82" rx="44" ry="66" fill="#ffab58" {S5}/><rect x="106" y="2" width="28" height="22" rx="8" fill="#5fae4a" {S5}/>'),
+    'donut': (110, f'<rect x="6" y="20" width="228" height="86" rx="43" fill="#e0a25c" {S6}/><path d="M8 58 Q8 6 60 6 L180 6 Q232 6 232 58 Q214 78 196 60 Q176 82 154 62 Q134 84 112 62 Q90 82 70 60 Q46 82 8 58 Z" fill="#ff8fc0" {S5}/>' + ''.join(f'<rect x="{x}" y="{y}" width="16" height="7" rx="3" fill="{c}" transform="rotate({r} {x} {y})"/>' for x, y, c, r in ((50, 26, '#fff', 20), (90, 40, '#ffe066', -30), (130, 24, '#7fd8ff', 10), (170, 42, '#fff', 40), (196, 28, '#ffe066', 0)))),
+    'cheese': (110, f'<rect x="6" y="8" width="228" height="96" rx="20" fill="#ffd34a" {S6}/><circle cx="60" cy="50" r="15" fill="#eab02c"/><circle cx="118" cy="72" r="11" fill="#eab02c"/><circle cx="172" cy="42" r="18" fill="#eab02c"/><circle cx="206" cy="80" r="9" fill="#eab02c"/>'),
+}
+BIGBOX = f'<rect x="6" y="6" width="328" height="238" rx="14" fill="#d9a566" {S8}/><rect x="146" y="6" width="48" height="238" fill="#f0d3a0"/><path d="M86 160 L112 128 L138 160 M206 160 L232 128 L258 160" fill="none" stroke="{INK}" stroke-width="7"/>'
+NIGHTCAP = f'<path d="M20 110 Q30 14 130 18 Q196 26 190 96 Q168 58 140 62 Q168 84 164 110 Z" fill="#6f7fe0" {S6}/><rect x="10" y="98" width="164" height="30" rx="15" fill="{CREAM}" {S5}/><circle cx="190" cy="104" r="18" fill="{CREAM}" {S5}/>'
+A('block', svg(240, 130, toy_block(120, 65, 1)))
+for n, (h, body) in FOOD.items():
+    A(n, svg(240, h, body))
+A('card', svg(320, 420, f'<rect x="8" y="8" width="304" height="404" rx="40" fill="{CREAM}" {S8}/>'))
+A('box', svg(340, 250, BIGBOX))
+A('lid', svg(370, 76, f'<rect x="6" y="6" width="358" height="64" rx="12" fill="#c98f4e" {S8}/><rect x="160" y="6" width="50" height="64" fill="#f0d3a0"/>'))
+A('nightcap', svg(220, 140, NIGHTCAP))
+
+
+def food(n, x, y, k):
+    return small(FOOD[n][1], x, y, k)
+
+
+A('step-1', svg(120, 120, toy_block(60, 94, 0.34, TOYS['blue']) + toy_block(60, 58, 0.34, TOYS['yellow']) + toy_block(60, 22, 0.34, TOYS['red'])))
+A('step-2', svg(120, 120, toy_block(60, 92, 0.42, TOYS['green']) + toy_block(60, 54, 0.3, TOYS['yellow']) + toy_block(60, 26, 0.2, TOYS['red'])))
+A('step-3', svg(120, 120, food('pumpkin', 14, 62, 0.38) + food('donut', 14, 24, 0.38)))
+A('step-box', svg(120, 120, small_mole(60, 44, 0.24, 1) + small(BIGBOX, 14, 56, 0.27)))
+_sticker(A, 'sticker-tower', toy_block(120, 176, 0.52, TOYS['blue']) + toy_block(120, 122, 0.4, TOYS['yellow']) + toy_block(120, 80, 0.28, TOYS['red']), '#dff3ff')
+_sticker(A, 'sticker-food', food('pumpkin', 60, 118, 0.5) + food('donut', 60, 70, 0.5), '#fff0c4')
+_sticker(A, 'sticker-mole', small_mole(120, 100, 0.42, 1, True) + small(BIGBOX, 54, 128, 0.39), '#e6dcff')
+_sticker(A, 'sticker-tug', hero(120, 206, 1.0, 'tug') + toy_block(66, 62, 0.24, TOYS['red']) + toy_block(176, 58, 0.24, TOYS['blue']), '#dff5d0')
+
+# ---- Tug's MOVING DAY ---------------------------------------------------------------------------------------------------
+# Every piece fills its cells of 150 px: that is how they fit together in the truck.
+LEG = '#b9763c'
+PIECES = {
+    'fridge': (150, 300, f'<rect x="10" y="6" width="130" height="288" rx="26" fill="#bfeaf2" {S6}/><path d="M12 108 L138 108" {S5}/><rect x="28" y="40" width="12" height="44" rx="6" fill="{CREAM}" {S5}/><rect x="28" y="134" width="12" height="66" rx="6" fill="{CREAM}" {S5}/>'),
+    'lamp': (150, 300, f'<rect x="66" y="110" width="18" height="160" fill="{LEG}" {S5}/><ellipse cx="75" cy="276" rx="54" ry="18" fill="{LEG}" {S5}/><path d="M42 10 L108 10 L142 124 L8 124 Z" fill="#ffcf4a" {S6}/>'),
+    'sofa': (300, 150, f'<rect x="30" y="8" width="240" height="96" rx="34" fill="#ff8a7a" {S6}/><rect x="8" y="50" width="62" height="84" rx="28" fill="#ff7564" {S6}/><rect x="230" y="50" width="62" height="84" rx="28" fill="#ff7564" {S6}/><rect x="66" y="74" width="168" height="54" rx="18" fill="#ffa396" {S5}/><path d="M36 134 L36 146 M264 134 L264 146" stroke="{INK}" stroke-width="12"/>'),
+    'bed': (300, 150, f'<rect x="8" y="6" width="28" height="140" rx="12" fill="{LEG}" {S5}/><rect x="264" y="56" width="28" height="90" rx="12" fill="{LEG}" {S5}/><rect x="30" y="72" width="240" height="56" rx="16" fill="{CREAM}" {S5}/><rect x="110" y="64" width="164" height="66" rx="18" fill="#8fa8f2" {S5}/><rect x="42" y="44" width="70" height="40" rx="18" fill="#fff" {S5}/>'),
+    'tub': (300, 150, f'<path d="M10 52 L290 52 Q286 134 214 134 L86 134 Q14 134 10 52 Z" fill="#fff" {S6}/><path d="M84 134 L74 148 M216 134 L226 148" stroke="{GOLD}" stroke-width="16"/><circle cx="110" cy="40" r="24" fill="#d9f3ff" {S5}/><circle cx="154" cy="30" r="28" fill="#e9f9ff" {S5}/><circle cx="196" cy="42" r="22" fill="#d9f3ff" {S5}/>'),
+    'table': (300, 150, f'<rect x="8" y="40" width="284" height="30" rx="14" fill="#e6ad70" {S6}/><path d="M42 72 L42 144 M258 72 L258 144" stroke="{LEG}" stroke-width="22"/><path d="M108 40 Q108 8 150 8 Q192 8 192 40 Z" fill="#7fd6c8" {S5}/>'),
+    'plant': (150, 150, f'<circle cx="75" cy="48" r="42" fill="#6fc65a" {S5}/><circle cx="42" cy="66" r="26" fill="#83d46c" {S5}/><circle cx="108" cy="66" r="26" fill="#83d46c" {S5}/><path d="M34 88 L116 88 L104 146 L46 146 Z" fill="#ff8a5c" {S6}/>'),
+    'drum': (150, 150, f'<rect x="12" y="34" width="126" height="104" rx="16" fill="#ff6a5e" {S6}/><path d="M16 52 L46 126 L75 52 L104 126 L134 52" fill="none" stroke="{CREAM}" stroke-width="7"/><ellipse cx="75" cy="34" rx="63" ry="20" fill="{CREAM}" {S6}/>'),
+}
+for n, (w, h, body) in PIECES.items():
+    V(n, svg(w, h, body))
+
+
+def wheels(xs, y, r):
+    return ''.join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="#454653" {S6}/><circle cx="{x}" cy="{y}" r="{r * 0.45}" fill="{CREAM}" {S5}/>' for x in xs)
+
+
+TRUCK = f'<rect x="10" y="10" width="650" height="510" rx="24" fill="#ffc23c" {S8}/><rect x="35" y="35" width="600" height="450" rx="8" fill="#8a6a4c"/><path d="M664 180 L790 180 Q850 190 880 320 L900 340 L900 520 L664 520 Z" fill="#4db2f2" {S8}/><path d="M700 214 L780 214 Q820 220 840 320 L700 320 Z" fill="{PANE}" {S6}/><rect x="10" y="516" width="890" height="40" rx="12" fill="#5a5f70" {S6}/>' + wheels((150, 500, 780), 560, 62)
+V('truck', svg(920, 640, TRUCK))
+
+
+def room(x, y, wall, floor, extra):
+    return f'<rect x="{x}" y="{y}" width="450" height="300" fill="{wall}" {S6}/><rect x="{x}" y="{y + 262}" width="450" height="38" fill="{floor}" {S5}/>' + small(extra, x, y, 1)
+
+
+HOME = (f'<path d="M20 214 L500 12 L980 214 Z" fill="#ff7f6b" {S8}/><rect x="36" y="208" width="928" height="642" fill="{CREAM}" {S8}/>'
+        + room(46, 220, '#aebcf5', '#8f9be0', f'<rect x="250" y="40" width="110" height="110" rx="12" fill="#33438c" {S5}/>' + moon(305, 95, 30))
+        + room(504, 220, '#c4eef5', '#8fd0dd', f'<rect x="60" y="40" width="80" height="100" rx="40" fill="#fff" {S5}/><path d="M330 40 L330 100 M290 100 L370 100" {S5}/>')
+        + room(46, 540, '#ffd9b8', '#c98f5a', f'<rect x="150" y="40" width="150" height="96" rx="8" fill="#fff" {S5}/>' + heart(225, 90, 28))
+        + room(504, 540, '#d9f0b8', '#b7cf86', f'<rect x="60" y="40" width="150" height="70" rx="10" fill="{ORANGE}" {S5}/><circle cx="330" cy="80" r="34" fill="{CREAM}" {S5}/>'))
+V('house', svg(1000, 860, HOME))
+V('step-1', svg(120, 120, small(TRUCK, 6, 24, 0.118)))
+V('step-2', svg(120, 120, small(PIECES['sofa'][2], 10, 36, 0.33)))
+V('step-3', svg(120, 120, small(PIECES['fridge'][2], 34, 8, 0.35)))
+V('step-rooms', svg(120, 120, small(HOME, 4, 12, 0.112)))
+_sticker(V, 'sticker-truck', small(TRUCK, 40, 66, 0.175), '#dff3ff')
+_sticker(V, 'sticker-sofa', small(PIECES['sofa'][2], 48, 90, 0.48) + small(duck(), 92, 50, 0.44), '#fff0c4')
+_sticker(V, 'sticker-tub', small(PIECES['tub'][2], 45, 82, 0.5), '#d8f3ff')
+_sticker(V, 'sticker-house', small(HOME, 48, 56, 0.145), '#dff5d0')
+
+# ---- Tug's TUG OF WAR ---------------------------------------------------------------------------------------------------
+PUDDLE = f'<path d="M14 74 Q10 24 110 28 Q220 4 320 26 Q440 20 446 72 Q440 122 320 116 Q200 138 110 116 Q20 122 14 74 Z" fill="{MUD}" {S8}/><ellipse cx="170" cy="56" rx="60" ry="12" fill="#fff" opacity="0.35"/>'
+SPLAT = f'<path d="M60 14 Q74 34 98 28 Q92 50 110 64 Q88 72 88 96 Q68 84 48 104 Q46 80 18 76 Q34 60 22 36 Q48 40 60 14 Z" fill="{MUD}" {S5}/>'
+FLAG = f'<path d="M20 6 L20 40" stroke="{INK}" stroke-width="7"/><path d="M10 34 L90 34 L50 110 Z" fill="#ff5d55" {S6}/>'
+T('mud', svg(460, 140, PUDDLE))
+T('mud-front', svg(460, 80, f'<path d="M14 14 Q60 34 130 24 Q230 40 330 24 Q400 34 446 12 Q440 64 320 58 Q200 80 110 58 Q20 64 14 14 Z" fill="{MUD}" {S6}/>'))
+T('splat', svg(120, 120, SPLAT))
+T('flag', svg(100, 120, FLAG))
+T('rope', svg(400, 36, f'<rect x="0" y="4" width="400" height="28" fill="#d9a566"/>' + ''.join(f'<path d="M{x} 32 L{x + 22} 4" stroke="#a8743c" stroke-width="6"/>' for x in range(-10, 400, 26))))
+T('step-pull', svg(120, 120, f'<rect x="6" y="38" width="108" height="16" rx="8" fill="#d9a566" {S5}/>' + small(FLAG, 32, 34, 0.56)))
+T('step-call', svg(120, 120, hero(60, 114, 0.56, 'zip')))
+T('step-war', svg(120, 120, hero(60, 114, 0.5, 'tug')))
+T('step-mud', svg(120, 120, small(SPLAT, 4, 4, 0.92)))
+_sticker(T, 'sticker-tug', hero(120, 206, 1.0, 'tug') + small(SPLAT, 60, 130, 0.4), '#dff5d0')
+_sticker(T, 'sticker-moles', small_mole(82, 116, 0.4, 0, True) + small_mole(160, 128, 0.4, 2, True), '#e6dcff')
+_sticker(T, 'sticker-flag', f'<rect x="40" y="82" width="160" height="22" rx="11" fill="#d9a566" {S5}/>' + small(FLAG, 74, 78, 0.92), '#fff0c4')
+_sticker(T, 'sticker-splash', small(PUDDLE, 46, 142, 0.32) + small(SPLAT, 70, 44, 0.84), '#ffe3d0')
+
+print('hero art written to art/flat/squad, swing, gang, sky, strong, zipline, delivery, wash, skatepark, hideseek, bubblepop, ui')

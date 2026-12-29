@@ -24,6 +24,12 @@ export interface HeroRecipe extends ActivityBasics {
   sky?: SkySpec;
   /** ...or he stands and walks on the ground, and the background changes (Ground.ts). */
   ground?: Point;
+  /** ...or two roofs with the wide sky between them (Gap.ts). */
+  gap?: GapSpec;
+  /** ...or a house full of doors, across from the hero's roof (Doors.ts). */
+  doors?: DoorsSpec;
+  /** ...or the wall of the tower, with muddy windows (Wall.ts). */
+  wall?: WallSpec;
   steps: HeroStepConfig[];
 }
 
@@ -69,16 +75,86 @@ export interface LaneSpec {
 export interface SkySpec {
   /** Where she stands at the start: her place, and the ground under her. */
   hero: Point;
-  hill: GroundSpec;
+  /** (Left out = she is flying already.) */
+  hill?: GroundSpec;
   /** Clouds far away: their pictures, in turn, and how many. */
   far: { keys: string[]; count: number };
   /** The ducklings: how big. */
-  duck: { scale: number };
+  duck?: { scale: number };
 }
 /** A piece of ground: its picture, and where its lower edge is when it's in view (stage y). */
 export interface GroundSpec {
   key: string;
   bottom: number;
+}
+
+/** TWO ROOFS, and mazes to draw a zip line through. */
+export interface GapSpec {
+  /** Zip's house on the left and the teddies' on the right: their pictures, the middle of each (stage x). */
+  houses: { keys: [string, string]; left: number; right: number };
+  roofY: number;
+  heroX: number;
+  /** The posts the line begins and ends at (stage x); `ring` = how high their ring is. */
+  start: number;
+  goal: number;
+  post: { key: string; ring: number };
+  pulley: string;
+  teddy: string;
+  /** Little ones of these show the way when help is needed. */
+  star: string;
+  far: { key: string; bottom: number };
+  /** Where the line may go. */
+  area: { left: number; right: number; top: number; bottom: number };
+  /** What a line bumps into, by picture. */
+  shapes: Record<string, MazeShape>;
+  /** The mazes: easy, medium, tricky. */
+  mazes: Record<1 | 2 | 3, MazeSpec[]>;
+}
+/** An oval (clouds) around the picture's middle, or a box (buildings) from `h` below the picture's top: half sizes at size 1. */
+export interface MazeShape {
+  kind: 'oval' | 'box';
+  w: number;
+  h: number;
+}
+export interface MazeSpec {
+  /** What is in the way (clouds: their middle; buildings: the middle of their roof). */
+  things: Array<{ key: string; x: number; y: number; scale: number }>;
+  /** Teddies to collect on the way. */
+  teddies?: Point[];
+  /** One way is closed. */
+  deadEnd?: boolean;
+}
+
+/** A HOUSE FULL OF DOORS, and Zip's roof across from it. */
+export interface DoorsSpec {
+  home: { key: string; x: number; roofY: number };
+  heroX: number;
+  far: { key: string; bottom: number };
+  block: { key: string; x: number; top: number };
+  /** Where a door can be (its middle, and the floor under it), and what is there when no door is. */
+  spots: Point[];
+  shutter: string;
+  door: { frame: string; leaf: string };
+  /** The doors' colors and signs, by name (the voice line of a clue is `voice` + ".red" or ".red-star"). */
+  colors: Record<string, number>;
+  signs: Record<string, string>;
+  voice: string;
+  /** Who lives there, in turn. */
+  friends: Array<{ key: string; scale: number }>;
+}
+/** One door: its color and (in the harder rounds) its sign. */
+export interface DoorLook {
+  color: string;
+  sign?: string;
+}
+
+/** THE TOWER'S WALL from close by: Zip hangs on his rope beside the windows. */
+export interface WallSpec {
+  /** A window: the frame (its opening is `w` x `h`, `up` above the picture's middle), and the room behind it. */
+  window: { frame: string; room: string; w: number; h: number; up: number };
+  mud: string[];
+  sponge: string;
+  suds: string;
 }
 
 /** How close we look: how big, and where the hero stands (her x, the ground under her). */
@@ -303,7 +379,342 @@ export interface JamStepConfig extends HeroStepBase {
   voice: { intro: string; hint: string; stuck: string; duck: string; pop: string; done: string };
 }
 
+/** ZIP LINE: one round of the maze puzzle (its level comes from PuzzleLevels), or the silly last ride. */
+export interface ZipLineStepConfig extends HeroStepBase {
+  type: 'zipline';
+  silly?: boolean;
+  voice: { intro: string; tricky: string; hint: string; bump: string; back: string; glow: string; show: string; auto: string; ride: string; loop: string; teddy: string; done: string };
+}
+
+/** DELIVER: one round of the clue puzzle: a picture of a door, and which one is it? (Its level comes from PuzzleLevels.) */
+export interface DeliverStepConfig extends HeroStepBase {
+  type: 'deliver';
+  parcels: number;
+  parcel: { key: string; x: number };
+  /** The picture with the clue. */
+  card: { key: string; x: number; y: number };
+  /** How long it can be seen in the tricky rounds, after the words (ms). */
+  lookMs: number;
+  star: string;
+  voice: { intro: string; next: string; look: string; hidden: string; hint: string; other: string; glow: string; show: string; auto: string; fly: string; thanks: string; done: string };
+}
+
+/** FROGS: the last parcel hops around by itself. Tap it, and... */
+export interface FrogsStepConfig extends HeroStepBase {
+  type: 'frogs';
+  parcel: { key: string; x: number };
+  frog: string;
+  frogs: number;
+  /** So many times it hops away first. */
+  hops: number;
+  voice: { intro: string; hint: string; hop: string; pop: string; done: string };
+}
+
+/** WASH: rub the mud off the windows and see who lives there. */
+export interface WashStepConfig extends HeroStepBase {
+  type: 'wash';
+  /** The middle of each window, its size, and who is inside (`y` = the feet, from the window's middle). */
+  windows: Array<Point & { scale: number; guest: { key: string; scale: number; y: number }; voice: string }>;
+  /** Where Zip hangs (stage x). */
+  heroX: number;
+  /** The last window: somebody is taking a bath, and splashes Zip. */
+  bath?: { tub: string; laugh: string; bubble: string; drop: string };
+  voice: { intro: string; hint: string; rub: string; done: string };
+}
+
+/** SKATE: one round of the missing-piece puzzle: holes in the path, and pieces to drag in. (Its level comes from PuzzleLevels.) */
+export interface SkateStepConfig extends HeroStepBase {
+  type: 'skate';
+  /** The path: how high it is (stage y), and her size on it. */
+  path: { key: string; y: number; zoom: number };
+  /** The pieces: their picture is `piece` + the kind ("skatepark.piece-" + "ramp"). */
+  piece: string;
+  /** Where the pieces wait (the middle of their pictures). */
+  trayY: number;
+  /** How fast she rides (stage px a second). */
+  speed: number;
+  /** The last, silly one: only a trampoline, and up she goes. */
+  silly?: { up: string; down: string };
+  voice: { intro: string; extra: string; hint: string; other: string; glow: string; show: string; auto: string; fits: string; ride: string; trick: string; done: string; piece: string };
+}
+
+/** SEEK: one round of hide and seek: watch where the moles run, then find them. */
+export interface SeekStepConfig extends HeroStepBase {
+  type: 'seek';
+  /** What they can hide behind, and where these stand: for three and for five of them. */
+  places: Array<{ key: string; scale: number }>;
+  three: Point[];
+  five: Point[];
+  /** How big the moles are here. */
+  mole: number;
+  /** The last, silly one: a mole in the open, with a leaf on his head. */
+  leaf?: { key: string; scale: number; found: string };
+  voice: { watch: string; count: string; swap: string; seek: string; first: string; rest: string; notFirst: string; hint: string; empty: string; glow: string; show: string; auto: string; found: string; done: string };
+}
+
+/** BUBBLES: hold the button to blow them (`blow`), a whole sky full of them (`lots`), and one with Scoot inside (`giant`). */
+interface BubbleBase extends HeroStepBase {
+  bubble: string;
+  button: { key: string; x: number; y: number; scale: number };
+}
+export interface BlowStepConfig extends BubbleBase {
+  type: 'blow';
+  /** What is inside, one in each bubble. */
+  toys: Array<{ key: string; scale: number; sfx: string }>;
+  /** Holding so long (ms) = the biggest bubble. */
+  fullMs: number;
+  voice: { intro: string; hint: string; small: string; middle: string; big: string; pop: string; tap: string; free: string; done: string };
+}
+export interface LotsStepConfig extends HeroStepBase {
+  type: 'lots';
+  bubble: string;
+  count: number;
+  /** One of them has this inside. */
+  inside: { key: string; scale: number; sfx: string };
+  voice: { intro: string; hint: string; more: string; done: string };
+}
+export interface GiantStepConfig extends BubbleBase {
+  type: 'giant';
+  /** So long the button is held, in total (ms). */
+  holdMs: number;
+  voice: { intro: string; hint: string; up: string; tap: string; done: string };
+}
+
+/** STARLINE: one round of connect-the-stars: tap the stars in counting order, and they draw a picture (starShapes.json). */
+export interface StarlineStepConfig extends HeroStepBase {
+  type: 'starline';
+  /** The pictures: easy (3 stars), medium (5), tricky (8). */
+  shapes: Record<1 | 2 | 3, string[]>;
+  /** Pictures by name: `star` + the number of dots, `pic` + the shape. */
+  star: string;
+  pic: string;
+  line: string;
+  at: Point;
+  /** Tricky: after so many stars, guess what it will be. */
+  guess: { after: number; card: string; spots: Point[] };
+  voice: { intro: string; find: string; count: string; pic: string; glow: string; show: string; auto: string; done: string; guess: string; guessHint: string; guessOther: string; guessYes: string };
+}
+/** MOON: tap the sleeping moon: he snores, and Kite is blown away. */
+export interface MoonStepConfig extends HeroStepBase {
+  type: 'moon';
+  asleep: string;
+  awake: string;
+  at: Point;
+  snores: number;
+  /** The pictures the child made, small, around him. */
+  pic: string;
+  voice: { intro: string; hint: string; snore: string; awake: string; done: string };
+}
+
+/** The rainbow's stripes from the outside in, and its place. */
+export interface ArchSpec {
+  key: string;
+  x: number;
+  y: number;
+  radius: number;
+  foot: string;
+}
+/** ARCS: one round of Rainbow Painter: color the ribbon in the clouds, then paint these stripes. */
+export interface ArcsStepConfig extends HeroStepBase {
+  type: 'arcs';
+  arch: ArchSpec;
+  /** All the paints by name, from the outside of the rainbow in; `mixes` = which two make it. */
+  paints: Record<string, number>;
+  mixes: Record<string, [string, string]>;
+  arcs: string[];
+  cloud: string;
+  clouds: Point[];
+  blob: string;
+  card: { key: string; x: number; y: number };
+  voice: { intro: string; hint: string; more: string; same: string; other: string; glow: string; show: string; auto: string; ready: string; paint: string; stripe: string; done: string; want: string; need: string; dip: string; mix: string };
+}
+/** SNEEZE: tickle the cloud: ah... ah... choo, and out comes a purple duckling. */
+export interface SneezeStepConfig extends HeroStepBase {
+  type: 'sneeze';
+  cloud: string;
+  duck: string;
+  umbrella: string;
+  at: Point;
+  paints: number[];
+  voice: { intro: string; hint: string; ah: string; choo: string; duck: string; done: string };
+}
+
+/** GATHER: fly to the baby birds, and they hop on. */
+export interface GatherStepConfig extends HeroStepBase {
+  type: 'gather';
+  cloud: string;
+  birds: Array<Point & { key: string; scale: number }>;
+  voice: { intro: string; hint: string; got: string; done: string };
+}
+export interface NestTreeSpec {
+  key: string;
+  nest: string;
+  bow: string;
+  x: number;
+  bottom: number;
+  /** In the order of the birds: where its nest is, how big, and the color of its bow. */
+  nests: Array<Point & { scale: number; color: number; voice: string }>;
+}
+/** NESTS: fly each bird to its own nest: high, middle or low. */
+export interface NestsStepConfig extends HeroStepBase {
+  type: 'nests';
+  ground: GroundSpec;
+  tree: NestTreeSpec;
+  voice: { intro: string; hint: string; other: string; home: string; done: string };
+}
+/** SQUEEZE: the biggest bird wants the littlest nest. */
+export interface SqueezeStepConfig extends HeroStepBase {
+  type: 'squeeze';
+  bird: { key: string; scale: number };
+  /** Which nest, and so many pushes. */
+  nest: number;
+  pushes: number;
+  voice: { intro: string; want: string; hint: string; push: string; done: string };
+}
+/** BERRIES: feed the birds until they sleep. */
+export interface BerriesStepConfig extends HeroStepBase {
+  type: 'berries';
+  berry: string;
+  tray: { key: string; x: number; y: number };
+  /** So many berries for the little birds, and for the big one. */
+  each: number;
+  big: number;
+  voice: { intro: string; hint: string; yum: string; sleep: string; done: string };
+}
+
+/** One thing on a tower: a picture, how big, how high (stage px at size 1), and what it is called (voice line `add` + name). */
+export interface TowerPiece {
+  name: string;
+  key: string;
+  tint?: number;
+  scale: number;
+  height: number;
+}
+/** STACK: one round: hand Tug what comes next, and then he gives the tower one gentle poke. */
+export interface StackStepConfig extends HeroStepBase {
+  type: 'stack';
+  /** The middle of the tower's foot. */
+  tower: Point;
+  /** Where Tug stands. */
+  heroX: number;
+  /** Easy: copy the colors on the card. Medium: big to small. Tricky: how does the pattern go on? */
+  colors: TowerPiece[];
+  sizes: TowerPiece[];
+  foods: TowerPiece[];
+  card: { key: string; x: number; y: number };
+  /** The things to choose from stand in a column. */
+  tray: { x: number; from: number; to: number };
+  voice: { copy: string; size: string; pattern: string; copyHint: string; sizeHint: string; patternHint: string; other: string; glow: string; show: string; auto: string; add: string; ready: string; pokeHint: string; wobble: string; crash: string; done: string };
+}
+/** WAKE: the last tower has somebody asleep in the bottom box. */
+export interface WakeStepConfig extends HeroStepBase {
+  type: 'wake';
+  tower: Point;
+  heroX: number;
+  box: string;
+  lid: string;
+  top: TowerPiece[];
+  mole: { color: number; scale: number; cap: string };
+  voice: { intro: string; hint: string; snore: string; knock: string; awake: string; done: string };
+}
+
+/** A layout for the truck: how many cells, and each piece with its column and row (from the upper left). */
+export interface PackLayout {
+  cols: number;
+  rows: number;
+  at: Array<[string, number, number]>;
+}
+/** PACK: one round of Moving Day. Easy and medium: every piece has its shadow in the truck; tricky: none. */
+export interface PackStepConfig extends HeroStepBase {
+  type: 'pack';
+  truck: { key: string; x: number; y: number };
+  /** The inside of the truck: its middle and floor, and how big (stage px). */
+  inside: { x: number; bottom: number; w: number; h: number };
+  /** How many cells each piece fills; the pictures have 150 px a cell. */
+  pieces: Record<string, [number, number]>;
+  picture: string;
+  layouts: Record<1 | 2 | 3, PackLayout[]>;
+  trayY: number;
+  voice: { intro: string; free: string; hint: string; other: string; glow: string; show: string; auto: string; in: string; done: string; item: string };
+}
+/** ROOMS: everything into its room of the new house, and then Tug sits down on the sofa. */
+export interface RoomsStepConfig extends HeroStepBase {
+  type: 'rooms';
+  house: { key: string; x: number; y: number };
+  picture: string;
+  /** Where each thing stands in its room (the middle of its foot). */
+  rooms: Record<string, Point>;
+  sofa: string;
+  trayY: number;
+  voice: { intro: string; hint: string; other: string; in: string; sit: string; quack: string; sofaHint: string; done: string };
+}
+
+/** The rope, the mud in the middle, and who stands where (stage x when nobody pulls). */
+export interface TeamRopeSpec {
+  key: string;
+  flag: string;
+  mud: string;
+  front: string;
+  y: number;
+  hero: number;
+  middle: number;
+  moles: number[];
+  /** Where the friends hold on, one behind the other. */
+  friends: number[];
+  /** How high the rope is above the ground. */
+  high: number;
+}
+/** PULL: pull the rope. Alone, the moles win; with friends, they fly into the mud. */
+export interface PullStepConfig extends HeroStepBase {
+  type: 'pull';
+  rope: TeamRopeSpec;
+  /** So far to the left (stage px): then it's won, or (alone) then the moles pull back. */
+  goal: number;
+  alone: boolean;
+  /** Here Tug has to sneeze. */
+  sneezeAt?: number;
+  voice: { intro: string; hint: string; heave: string; end: string; ah?: string; choo?: string; again?: string };
+}
+/** CALL: tap the friends, and they come and hold on, counted. */
+export interface CallStepConfig extends HeroStepBase {
+  type: 'call';
+  friends: Array<Point & { key: string; scale: number; voice: string }>;
+  count: string;
+  voice: { intro: string; hint: string; done: string };
+}
+/** MUD: everybody jumps in; every tap is a splat. */
+export interface MudStepConfig extends HeroStepBase {
+  type: 'mud';
+  splat: string;
+  splats: number;
+  voice: { intro: string; hint: string; splat: string; done: string };
+}
+
 export type HeroStepConfig =
+  | StackStepConfig
+  | WakeStepConfig
+  | PackStepConfig
+  | RoomsStepConfig
+  | PullStepConfig
+  | CallStepConfig
+  | MudStepConfig
+  | StarlineStepConfig
+  | MoonStepConfig
+  | ArcsStepConfig
+  | SneezeStepConfig
+  | GatherStepConfig
+  | NestsStepConfig
+  | SqueezeStepConfig
+  | BerriesStepConfig
+  | SkateStepConfig
+  | SeekStepConfig
+  | BlowStepConfig
+  | LotsStepConfig
+  | GiantStepConfig
+  | DeliverStepConfig
+  | FrogsStepConfig
+  | WashStepConfig
+  | ZipLineStepConfig
   | LiftStepConfig
   | ClearStepConfig
   | DonutStepConfig

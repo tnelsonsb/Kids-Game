@@ -20,7 +20,7 @@ const GRASS = mat('#8ed165', { rough: 0.95 });
 const LEAF = mat('#5fbb52', { rough: 0.7 });
 
 /** Two eyes, a smile and pink cheeks, lying at depth z. */
-function smiley(m: Model, x: number, y: number, z: number, k: number, shut = false): void {
+export function smiley(m: Model, x: number, y: number, z: number, k: number, shut = false): void {
   for (const s of [-1, 1]) {
     if (shut) m.add(pipe([[-0.13, 0, 0], [0, -0.07, 0.02], [0.13, 0, 0]].map(([a, b, c]): N3 => [x + (s * 0.36 + a) * k, y + b * k, z + c]), 0.03 * k, 12), DARK);
     else m.add(ball(1, 18), DARK, [x + s * 0.36 * k, y, z], [0, 0, 0], [0.09 * k, 0.12 * k, 0.05]).add(ball(0.032 * k, 8), SHINE, [x + (s * 0.36 - 0.03) * k, y + 0.045 * k, z + 0.05]);
@@ -46,12 +46,12 @@ function clouds(): T.Group[] {
 }
 
 /** A duckling, sitting. `mask` = with Kite's mask on. */
-function duckling(key: string, mask: boolean): T.Group {
+export function duckling(key: string, mask: boolean, photo = photosOf('sky'), color = '#ffd84a', light = '#ffec9e', wing = '#f9bf30'): T.Group {
   const m = photo(key, { yaw: 0.5, pitch: 0.12, margin: 24, sharp: 1.6 });
-  const y = soft('#ffd84a');
+  const y = soft(color);
   m.add(ball(0.44, 34), y, [0, -0.34, -0.06], [0, 0, 0], [1, 0.8, 1.15]).add(ball(0.16, 18), y, [0, -0.18, -0.6], [0.7, 0, 0], [0.9, 0.7, 1.2]);
-  m.add(ball(0.28, 26), soft('#ffec9e'), [0, -0.38, 0.22], [0, 0, 0], [1, 0.9, 0.9]);
-  for (const s of [-1, 1]) m.add(ball(0.24, 22), soft('#f9bf30'), [s * 0.41, -0.3, -0.02], [0.35, 0, s * 0.3], [0.4, 0.72, 1.15]);
+  m.add(ball(0.28, 26), soft(light), [0, -0.38, 0.22], [0, 0, 0], [1, 0.9, 0.9]);
+  for (const s of [-1, 1]) m.add(ball(0.24, 22), soft(wing), [s * 0.41, -0.3, -0.02], [0.35, 0, s * 0.3], [0.4, 0.72, 1.15]);
   m.add(ball(0.4, 34), y, [0, 0.22, 0.04]);
   for (const [x, t] of [[-0.05, 0.4], [0.05, -0.25]]) m.add(ball(0.06, 12), y, [x, 0.65, 0.02], [0, 0, t], [0.7, 1.8, 0.7]);
   if (mask) {

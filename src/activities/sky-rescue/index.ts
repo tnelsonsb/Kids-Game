@@ -12,7 +12,7 @@ class SkyRescueScene extends HeroScene {
 
 registerActivity({
   id: 'sky-rescue',
-  world: 'hero',
+  world: 'kite',
   title: 'Sky Rescue',
   icon: 'ui.tile-sky-rescue',
   color: 0xffcb2e,

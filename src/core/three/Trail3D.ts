@@ -20,6 +20,8 @@ const LOOKS: Record<TrailLook, T.Material> = {
   snow: new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.8, emissive: '#8fbcff', emissiveIntensity: 0.2, transparent: true }),
   // The wire the Christmas lights hang on.
   wire: new T.MeshStandardMaterial({ color: '#2b5a34', roughness: 0.6, transparent: true }),
+  // The zip line Zip rides on.
+  rope: new T.MeshStandardMaterial({ color: '#ff8238', roughness: 0.5, emissive: '#ff8238', emissiveIntensity: 0.15, transparent: true }),
   // Milk, batter, smoothie: takes the drink's color.
   pour: new T.MeshStandardMaterial({ color: '#ffffff', roughness: 0.25, emissive: '#ffffff', emissiveIntensity: 0.22, transparent: true }),
   // The groove a snowball leaves: its shading is painted on (see groove()).

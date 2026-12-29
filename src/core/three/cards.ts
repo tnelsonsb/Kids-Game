@@ -94,6 +94,13 @@ export class Cards {
     return this.textures.size;
   }
 
+  /** The memory its copies of the pictures take (4 bytes per dot). */
+  get bytes(): number {
+    let n = 0;
+    for (const src of this.textures.keys()) n += src.width * src.height * 4;
+    return n;
+  }
+
   begin(): void {
     this.used = 0;
     this.count = 0;

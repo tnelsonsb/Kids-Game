@@ -31,6 +31,8 @@ const HELPERS = `(() => {
   w.pictures = (s, key) => { const out = []; const look = (l) => l.forEach((o) => { if (o.texture?.key === key && o.visible) out.push(o); if (o.list) look(o.list); }); look(s.children.list); return out; };
   // Taps the real tile with this picture, and waits for what it opens.
   w.open = async (from, tile, to) => { await until(() => act(from) && pictures(S(from), tile).length); adv(1800); const t = pictures(S(from), tile)[0]; tap(t.x, t.y); return until(() => !act(from) && (to ? act(to) : now() && now().scene.key !== 'Loading')); };
+  // From a menu into a menu inside it (the same screen, for another world).
+  w.openInner = async (world) => { await until(() => act('Hub') && pictures(S('Hub'), 'ui.world-' + world).length); adv(1800); const t = pictures(S('Hub'), 'ui.world-' + world)[0]; tap(t.x, t.y); await until(() => !act('Hub')); return until(() => act('Hub') && G.registry.get('currentWorld') === world); };
   document.querySelectorAll('body > *').forEach((e) => { if (/^fps:/.test(e.textContent)) e.style.display = 'none'; });
 })()`;
 
@@ -100,7 +102,8 @@ export class Browser {
   }
 
   async stop(): Promise<void> {
-    await this.send('Browser.close').catch(() => undefined);
+    // (It may close before it has answered: don't wait for that forever.)
+    await Promise.race([this.send('Browser.close').catch(() => undefined), wait(2000)]);
     this.kid.kill();
     await wait(800);
     try { rmSync(this.home, { recursive: true, force: true }); } catch { /* the browser is still letting go of it */ }

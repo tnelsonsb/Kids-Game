@@ -16,9 +16,14 @@ import type { View3D } from '../core/three/mode';
 export interface WorldDefinition {
   /** Unique id, e.g. "kitchen". Activities name it in their `world`. */
   id: string;
+  /**
+   * It lives INSIDE another world (Zip's games inside the Whoosh Squad): its tile shows in that
+   * world's mini-hub, not on the home screen, and its house button goes back there.
+   */
+  parent?: string;
   /** For parents / developers only. Kids never see text. */
   title: string;
-  /** Image key of its home-screen tile. */
+  /** Image key of its tile (on the home screen, or in its parent's mini-hub). */
   tile: string;
   /** Accent color (sparkles when its tile is tapped). */
   color: number;
@@ -30,10 +35,12 @@ export interface WorldDefinition {
   /** The mini-hub's room and music. */
   backdrop: string;
   music: string;
-  /** Who keeps the child company in the mini-hub. */
-  companion: 'chef' | 'none';
+  /** Who keeps the child company in the mini-hub: the chef, nobody, or a picture of a friend (its image key). */
+  companion: 'chef' | 'none' | { picture: string };
   /** Picture groups the mini-hub needs (loaded when it opens; kept while playing there). */
   art: string[];
+  /** Single pictures it needs from other groups (a game's backdrop), so the whole group needn't load. */
+  pictures?: string[];
   /**
    * Tiles of games that aren't built yet (shown with a little cone; a tap says "soon").
    * One disappears by itself once an activity uses the same tile picture.
@@ -93,8 +100,13 @@ export function registerWorld(def: WorldDefinition): void {
 }
 
 /** The worlds on the home screen, in the order they were registered. */
-export function allWorlds(): readonly WorldDefinition[] {
-  return worlds;
+export function homeWorlds(): WorldDefinition[] {
+  return worlds.filter((w) => !w.parent);
+}
+
+/** The worlds inside this one (the four heroes), in the order they were registered. */
+export function innerWorlds(id: string): WorldDefinition[] {
+  return worlds.filter((w) => w.parent === id);
 }
 
 export function getWorld(id: string): WorldDefinition {
@@ -121,7 +133,18 @@ export function worldActivities(worldId: string): ActivityDefinition[] {
   return activities.filter((a) => !a.hidden && a.world === worldId);
 }
 
-/** Every sticker any activity can award, in order, without repeats (for the sticker book). */
-export function allStickers(): string[] {
-  return [...new Set(activities.flatMap((a) => a.stickers ?? []))];
+/** The same, with the games of the worlds inside it, one inner world after the other (the sticker book's pages). */
+export function allWorldActivities(worldId: string): ActivityDefinition[] {
+  return [...worldActivities(worldId), ...innerWorlds(worldId).flatMap((w) => allWorldActivities(w.id))];
+}
+
+/** The tiles on the home screen: one per world. */
+export function worldTiles(): string[] {
+  return homeWorlds().map((w) => w.tile);
+}
+
+/** The single pictures one world's mini-hub shows: its tiles (inner worlds, games, games still to come) and what it borrows. */
+export function hubPictures(worldId: string): string[] {
+  const world = getWorld(worldId);
+  return [...new Set([...innerWorlds(worldId).map((w) => w.tile), ...worldActivities(worldId).map((a) => a.icon), ...(world.comingSoon ?? []), ...(world.pictures ?? [])])];
 }

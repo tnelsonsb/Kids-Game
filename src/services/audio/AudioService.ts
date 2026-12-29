@@ -38,6 +38,8 @@ export interface AudioService {
   /** Plays a recorded clip (e.g. a voice line). Resolves when it ends or is stopped. */
   playClip(url: string): Promise<void>;
   stopClip(): void;
+  /** For the ?debug box: how many voice clips are in memory, and how much they take. */
+  clipMemory(): { count: number; bytes: number };
 
   setMusicVolume(volume: number): void;
   setSfxVolume(volume: number): void;

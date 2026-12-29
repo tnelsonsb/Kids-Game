@@ -75,7 +75,8 @@ export function imageSize(key: string): ImageEntry {
 // --- Which pictures load when (memory matters on older iPads) ---------------------------
 
 /**
- * Picture groups every screen may need: loaded at startup and never released.
+ * Picture groups every screen may need: loaded at startup and never released
+ * (except the menu tiles in "ui", see isMenuTile).
  * Each food's own groups (its `art` in the activity registry) load when it starts
  * and are released back at the hub.
  */
@@ -87,15 +88,24 @@ export function imageGroup(key: string): string {
   return key.split('.')[0];
 }
 
+/**
+ * A tile of the home screen or a mini-hub ("ui.world-farm", "ui.tile-pizza")? There are dozens, so
+ * only the ones of the menu on screen are in memory (the sticker book's tabs are the world tiles).
+ */
+export function isMenuTile(key: string): boolean {
+  return /^ui\.(world|tile)-/.test(key);
+}
+
 /** Needed everywhere? (the shared groups, the kitchen and home rooms) */
 export function isSharedImage(key: string): boolean {
+  if (isMenuTile(key)) return false;
   return SHARED_GROUPS.has(imageGroup(key)) || SHARED_KEYS.has(key);
 }
 
 /**
- * The pictures with these keys (e.g. every sticker, for the sticker book). Stickers
+ * The pictures with these keys (e.g. one world's stickers, for the sticker book). Stickers
  * aren't loaded at startup: each game's stickers come with its own picture groups, and
- * the sticker book loads them all when it opens.
+ * the sticker book loads them one world at a time.
  */
 export function imagesWithKeys(keys: readonly string[]): ResolvedImage[] {
   const want = new Set(keys);

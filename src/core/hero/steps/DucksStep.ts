@@ -44,7 +44,7 @@ export class DucksStep extends SkyStep<DucksStepConfig> {
   private next(): void {
     const { cfg, scene } = this;
     const x = cfg.xs[this.n];
-    const { scale } = this.ctx.recipe.sky!.duck;
+    const { scale } = this.ctx.recipe.sky!.duck!;
     this.one = {
       x,
       y: -160,

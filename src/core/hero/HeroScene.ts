@@ -1,15 +1,22 @@
 import { ActivityScene, type StepInfo } from '../scenes/ActivityScene';
 import type { GameStep, GameStepContext } from '../scenes/GameStep';
+import { Doors } from './Doors';
+import { Gap } from './Gap';
 import { Ground } from './Ground';
 import { Lane } from './Lane';
 import { Rooftops } from './Rooftops';
 import { Sky } from './Sky';
+import { Wall } from './Wall';
+import { BlowStep } from './steps/BlowStep';
 import { BridgeStep } from './steps/BridgeStep';
 import { ChaseStep } from './steps/ChaseStep';
 import { ClearStep } from './steps/ClearStep';
+import { DeliverStep } from './steps/DeliverStep';
 import { DonutStep } from './steps/DonutStep';
 import { DucksStep } from './steps/DucksStep';
 import { FlyStep } from './steps/FlyStep';
+import { FrogsStep } from './steps/FrogsStep';
+import { GiantStep } from './steps/GiantStep';
 import { GiveStep } from './steps/GiveStep';
 import { HomeStep } from './steps/HomeStep';
 import { JamStep } from './steps/JamStep';
@@ -18,11 +25,31 @@ import { LiftStep } from './steps/LiftStep';
 import { RainStep } from './steps/RainStep';
 import type { HeroContext, Place } from './steps/HeroStep';
 import { LightsStep } from './steps/LightsStep';
+import { LotsStep } from './steps/LotsStep';
 import { PartyStep } from './steps/PartyStep';
 import { PeekStep } from './steps/PeekStep';
 import { PhoneStep } from './steps/PhoneStep';
+import { SeekStep } from './steps/SeekStep';
+import { SkateStep } from './steps/SkateStep';
 import { SuitStep } from './steps/SuitStep';
 import { SwingStep } from './steps/SwingStep';
+import { WashStep } from './steps/WashStep';
+import { ZipLineStep } from './steps/ZipLineStep';
+import { StarlineStep } from './steps/StarlineStep';
+import { MoonStep } from './steps/MoonStep';
+import { ArcsStep } from './steps/ArcsStep';
+import { SneezeStep } from './steps/SneezeStep';
+import { GatherStep } from './steps/GatherStep';
+import { NestsStep } from './steps/NestsStep';
+import { SqueezeStep } from './steps/SqueezeStep';
+import { BerriesStep } from './steps/BerriesStep';
+import { StackStep } from './steps/StackStep';
+import { WakeStep } from './steps/WakeStep';
+import { PackStep } from './steps/PackStep';
+import { RoomsStep } from './steps/RoomsStep';
+import { PullStep } from './steps/PullStep';
+import { CallStep } from './steps/CallStep';
+import { MudStep } from './steps/MudStep';
 import type { HeroRecipe, HeroStepConfig } from './types';
 
 /** The hero step library: a game's steps name one of these by `type`. */
@@ -45,6 +72,30 @@ const STEP_TYPES: { [T in HeroStepConfig['type']]: (ctx: HeroContext, cfg: Extra
   donut: (ctx, cfg) => new DonutStep(ctx, cfg),
   bridge: (ctx, cfg) => new BridgeStep(ctx, cfg),
   jam: (ctx, cfg) => new JamStep(ctx, cfg),
+  zipline: (ctx, cfg) => new ZipLineStep(ctx, cfg),
+  deliver: (ctx, cfg) => new DeliverStep(ctx, cfg),
+  frogs: (ctx, cfg) => new FrogsStep(ctx, cfg),
+  wash: (ctx, cfg) => new WashStep(ctx, cfg),
+  skate: (ctx, cfg) => new SkateStep(ctx, cfg),
+  seek: (ctx, cfg) => new SeekStep(ctx, cfg),
+  blow: (ctx, cfg) => new BlowStep(ctx, cfg),
+  lots: (ctx, cfg) => new LotsStep(ctx, cfg),
+  giant: (ctx, cfg) => new GiantStep(ctx, cfg),
+  stack: (ctx, cfg) => new StackStep(ctx, cfg),
+  wake: (ctx, cfg) => new WakeStep(ctx, cfg),
+  pack: (ctx, cfg) => new PackStep(ctx, cfg),
+  rooms: (ctx, cfg) => new RoomsStep(ctx, cfg),
+  pull: (ctx, cfg) => new PullStep(ctx, cfg),
+  call: (ctx, cfg) => new CallStep(ctx, cfg),
+  mud: (ctx, cfg) => new MudStep(ctx, cfg),
+  starline: (ctx, cfg) => new StarlineStep(ctx, cfg),
+  moon: (ctx, cfg) => new MoonStep(ctx, cfg),
+  arcs: (ctx, cfg) => new ArcsStep(ctx, cfg),
+  sneeze: (ctx, cfg) => new SneezeStep(ctx, cfg),
+  gather: (ctx, cfg) => new GatherStep(ctx, cfg),
+  nests: (ctx, cfg) => new NestsStep(ctx, cfg),
+  squeeze: (ctx, cfg) => new SqueezeStep(ctx, cfg),
+  berries: (ctx, cfg) => new BerriesStep(ctx, cfg),
 };
 
 /**
@@ -58,6 +109,9 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
   private lane?: Lane;
   private sky?: Sky;
   private ground?: Ground;
+  private gap?: Gap;
+  private doors?: Doors;
+  private wall?: Wall;
 
   constructor(protected recipe: HeroRecipe) {
     super(recipe);
@@ -68,7 +122,10 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
     this.lane = this.recipe.lane && new Lane(this, this.recipe);
     this.sky = this.recipe.sky && new Sky(this, this.recipe);
     this.ground = this.recipe.ground && new Ground(this, this.recipe);
-    const place: Place = (this.roofs ?? this.lane ?? this.sky ?? this.ground)!;
+    this.gap = this.recipe.gap && new Gap(this, this.recipe);
+    this.doors = this.recipe.doors && new Doors(this, this.recipe);
+    this.wall = this.recipe.wall && new Wall(this, this.recipe);
+    const place: Place = (this.roofs ?? this.lane ?? this.sky ?? this.ground ?? this.gap ?? this.doors ?? this.wall)!;
     // (Close by from the first moment, if the game starts with dressing up.)
     const first = this.recipe.steps[0];
     if (first.type !== 'suit') return;
@@ -87,6 +144,6 @@ export abstract class HeroScene extends ActivityScene<HeroContext> {
   protected makeStep(i: number, base: GameStepContext): GameStep<HeroContext> {
     const cfg = this.recipe.steps[i];
     const make = STEP_TYPES[cfg.type] as (ctx: HeroContext, cfg: HeroStepConfig) => GameStep<HeroContext>;
-    return make({ ...base, recipe: this.recipe, roofs: this.roofs, lane: this.lane, sky: this.sky, ground: this.ground }, cfg);
+    return make({ ...base, recipe: this.recipe, roofs: this.roofs, lane: this.lane, sky: this.sky, ground: this.ground, gap: this.gap, doors: this.doors, wall: this.wall }, cfg);
   }
 }

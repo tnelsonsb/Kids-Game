@@ -19,10 +19,11 @@ import { HomeScene } from './app/HomeScene';
 import { HubScene } from './app/HubScene';
 import { LoadingScene } from './app/LoadingScene';
 import { StickerBookScene } from './app/StickerBookScene';
+import { pictureMemory } from './app/artLoader';
 import { app } from './app/context';
 import { allActivities } from './app/registry';
 import { DESIGN, RENDER_SCALE } from './core/layout';
-import { MENUS, plays3D } from './core/three/mode';
+import { MENUS, pictureBytes3D, plays3D } from './core/three/mode';
 import { BreakScene } from './core/parental/BreakScene';
 import { ParentLayer } from './core/parental/ParentLayer';
 import { PlayTimer } from './core/parental/PlayTimer';
@@ -113,7 +114,18 @@ async function start(): Promise<void> {
   });
 
   installStuckTouchGuard(game);
+  const mb = (bytes: number) => `${(bytes / 1e6).toFixed(1)} MB`;
+  const memory = () => {
+    const pictures = pictureMemory(game.textures);
+    const clips = app.audio.clipMemory();
+    return {
+      pictures: `${mb(pictures.bytes)} (${pictures.count})`,
+      '3d pictures': mb(pictureBytes3D()),
+      'voice clips': `${mb(clips.bytes)} (${clips.count})`,
+    };
+  };
   installDebugOverlay(game, () => ({
+    ...memory(),
     version: app.version,
     scale: String(RENDER_SCALE),
     size: `${game.scale.width}x${game.scale.height}`,

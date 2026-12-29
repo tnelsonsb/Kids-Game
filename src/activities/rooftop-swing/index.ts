@@ -12,7 +12,7 @@ class RooftopSwingScene extends HeroScene {
 
 registerActivity({
   id: 'rooftop-swing',
-  world: 'hero',
+  world: 'zip',
   title: 'Rooftop swing',
   icon: 'ui.tile-rooftop-swing',
   color: 0x25a7a5,

@@ -39,7 +39,7 @@ play-and-make game for little hands: no reading, no ads.
 
 **Description**:
 Little chefs and builders, welcome! Theo's Game is a calm, cheerful play-and-make game for
-children aged 2 to 5, with 34 little games in eight worlds.
+children aged 2 to 5, with 46 little games in eight worlds.
 
 THE KITCHEN: stretch pizza dough, swirl the sauce and add toppings. Bake cupcakes, flip
 pancakes, build a sandwich, blend a fruit smoothie. Then serve it all to a very hungry Bear.
@@ -78,7 +78,7 @@ MADE FOR PARENTS
   play-time limit with a sleepy goodnight screen
 
 **What's New** (only asked for an update of an app that's already in the store; also handy as the TestFlight note):
-Meet the Whoosh Squad! Four new superhero games: Rooftop Swing, Catch the Giggle Gang, Fly to the
+Meet the Whoosh Squad! Sixteen new superhero games, among them Rooftop Swing, Catch the Giggle Gang, Fly to the
 Rescue and Super Strong, with a storyteller of their own. Each hero has stickers to collect, and the
 sticker book has bigger tabs for little fingers.
 

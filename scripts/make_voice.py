@@ -31,7 +31,7 @@ ELEVEN_API = 'https://api.elevenlabs.io/v1'
 ELEVEN_VOICE = 'r1KmysJdVYZjJCm4mL3b'
 # Worlds with a narrator of their own: every line whose id starts like this is said by that voice.
 ELEVEN_WORLD_VOICES = {
-    'lE5ZJB6jGeeuvSNxOvs2': ('world.hero', 'hero.', 'swing.', 'giggle.', 'sky.', 'strong.'),  # the Whoosh Squad
+    'lE5ZJB6jGeeuvSNxOvs2': ('world.hero', 'hero.', 'swing.', 'zipline.', 'delivery.', 'wash.', 'skatepark.', 'hideseek.', 'bubblepop.', 'starry.', 'painter.', 'birds.', 'giggle.', 'sky.', 'strong.', 'stack.', 'moving.', 'rope.'),  # the Whoosh Squad
 }
 ELEVEN_MODEL = 'eleven_v4'
 ELEVEN_SETTINGS = {'stability': 0.5, 'similarity_boost': 0.75}

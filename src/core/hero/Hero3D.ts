@@ -74,6 +74,8 @@ const POSES = {
   skate: { armL: [[-1, -0.15, -0.5], [-0.8, 0.45, -0.5]], armR: [[0.6, -0.5, 0.8], [0.3, 0.2, 1]], legL: [[-0.1, -1, 0], [0, -1, -0.3]], legR: [[0.1, -1, 0], [0, -1, -0.3]] },
   /** Blowing bubbles: the wand held up in front of the mouth. */
   blow: { ...STAND, armR: [[0.7, -0.1, 0.9], [-0.1, 0.75, 0.7]] },
+  /** No peeking: both hands over the eyes. */
+  cover: { ...STAND, armL: [[-0.45, 0.5, 0.75], [0.46, 0.56, 0.59]], armR: [[0.45, 0.5, 0.75], [-0.46, 0.56, 0.59]] },
   /** Flying on her wings: lying on the wind, arms wide... */
   soar: { armL: [[-1, 0.12, 0.1], [-1, 0.35, 0.15]], armR: [[1, 0.12, 0.1], [1, 0.35, 0.15]], legL: [[-0.12, -1, -0.12], [0, -1, -0.35]], legR: [[0.12, -1, 0.05], [0, -1, -0.6]] },
   /** ...or both hands ahead, pushing. */
@@ -329,6 +331,9 @@ export class Hero3D implements Hero {
     // (It flaps once.)
     this.q.lift.v += 9;
   }
+  ribbon(color: number): void {
+    this.tail?.tint(color);
+  }
   /** A big happy face. */
   happy(on: boolean): void {
     this.joy = on;
@@ -383,7 +388,7 @@ export class Hero3D implements Hero {
     this.t += dt;
     const { t, q, container: c } = this;
     const dizzy = Math.max(0, this.dizzyUntil - t);
-    const still = this.now === 'stand' || this.now === 'cheer' || this.now === 'show' || this.now === 'blow' || this.now === 'heave' || this.now === 'lift';
+    const still = this.now === 'stand' || this.now === 'cheer' || this.now === 'show' || this.now === 'blow' || this.now === 'cover' || this.now === 'heave' || this.now === 'lift';
 
     // How fast he moves (for the cape): body lengths a second.
     const vx = this.last && dt > 0 ? (this.wind.x + (c.x - this.last.x) / dt) / 100 / c.scaleX : 0;
@@ -427,17 +432,17 @@ export class Hero3D implements Hero {
       this.limbs.armL.swing[0].to.set(-1, 0.45 * Math.sin(a), 0.45 * Math.cos(a));
       this.limbs.armR.swing[0].to.set(1, -0.45 * Math.sin(a), -0.45 * Math.cos(a));
     }
-    q.reachL.target = this.now === 'lift' ? 1.34 : this.now === 'shove' ? 1.15 : 1;
+    q.reachL.target = this.now === 'lift' ? 1.34 : this.now === 'shove' ? 1.15 : this.now === 'cover' ? 1.75 : 1;
     q.reach.target = this.hook ? REACH : q.reachL.target;
     if (this.now === 'show') q.lift.target += 0.42;
     const air = this.now === 'soar' || this.now === 'push';
-    q.yaw.target = air ? 0.5 : this.now === 'cheer' ? 0.1 : this.now === 'show' ? (this.tail ? 0.12 : 2.45) : this.now === 'shove' ? 1.1 : strong ? 0.1 + 0.16 * this.pace : still ? (Math.abs(this.pace) > 0.25 ? 0.9 * Math.sign(this.pace) : YAW) : YAW_AIR;
+    q.yaw.target = air ? 0.5 : this.now === 'cheer' || this.now === 'cover' ? 0.1 : this.now === 'show' ? (this.tail ? 0.12 : 2.45) : this.now === 'shove' ? 1.1 : strong ? 0.1 + 0.16 * this.pace : still ? (Math.abs(this.pace) > 0.25 ? 0.9 * Math.sign(this.pace) : YAW) : YAW_AIR;
     q.headY.target = -q.yaw.target * (this.now === 'show' ? 0.55 : 0.6) + (this.now === 'stand' ? 0.12 * Math.sin(t * 0.7) : 0);
     q.headX.target = this.now === 'hang' || this.now === 'hangUp' ? -0.08 : air ? -0.72 : still ? 0.03 * Math.sin(t * 2.1) : -0.05;
     q.headZ.target = dizzy ? 0.16 * Math.sin(t * 13) : this.hook ? 0.14 : 0.04 * Math.sin(t * 1.1);
     q.pitch.target = this.now === 'fly' ? 0.12 : this.now === 'skate' ? 0.16 : air ? 0.85 : 0;
-    q.mouth.target = (this.now === 'stand' || this.now === 'show' || this.now === 'blow') && !this.joy ? 0 : 1;
-    if (this.now !== 'hang' && this.now !== 'hangUp' && !air) q.roll.target = 0;
+    q.mouth.target = (this.now === 'stand' || this.now === 'show' || this.now === 'blow' || this.now === 'cover') && !this.joy ? 0 : 1;
+    if (this.now !== 'hang' && this.now !== 'hangUp' && this.now !== 'skate' && !air) q.roll.target = 0;
     q.spread.target = air ? 1.55 : this.now === 'stand' ? 1 : 1.2;
     this.round = Math.max(0, this.round - dt / 0.85);
 
@@ -468,7 +473,7 @@ export class Hero3D implements Hero {
 
     // The face.
     if (t > this.blinkAt + 0.13) this.blinkAt = t + 2 + Math.random() * 3;
-    const shut = t > this.blinkAt ? 0.1 : 1;
+    const shut = t > this.blinkAt || this.now === 'cover' ? 0.1 : 1;
     const joy = this.joy && !dizzy;
     // (The very first pictures show every piece once, so nothing stutters later.)
     const all = this.first > 0;
@@ -620,6 +625,10 @@ class Tail {
   }
   show(on: boolean): void {
     this.group.visible = on;
+  }
+  tint(color: number): void {
+    this.look.color.setHex(color);
+    this.look.emissive.setHex(color);
   }
   dispose(): void {
     this.shape.dispose();

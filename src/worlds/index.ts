@@ -121,6 +121,33 @@ registerWorld({
   music: 'hero',
   companion: 'none',
   art: ['squad'],
-  comingSoon: ['ui.tile-giggle-gang', 'ui.tile-sky-rescue', 'ui.tile-super-strong'],
-  comingSoonVoice: 'hero.soon',
 });
+
+// Inside the Whoosh Squad: a place of their own for each hero, with that hero's games.
+// (The backdrop is a place their first game already has.)
+const HEROES = [
+  { id: 'zip', title: 'Zip', color: 0x25a7a5, backdrop: 'squad.bg-city', soon: ['zip-line', 'special-delivery', 'window-wash'] },
+  { id: 'scoot', title: 'Scoot', color: 0xf0407f, backdrop: 'gang.bg-street', soon: ['skate-park', 'hide-seek', 'bubble-pop'] },
+  { id: 'kite', title: 'Kite', color: 0xffcb2e, backdrop: 'sky.bg-sky', soon: ['starry-night', 'rainbow-painter', 'baby-birds'] },
+  { id: 'tug', title: 'Tug', color: 0x8f6cc8, backdrop: 'strong.bg-hill', soon: ['stack-smash', 'moving-day', 'tug-of-war'] },
+];
+for (const h of HEROES) {
+  const friend = `squad.friend-${h.id}`;
+  registerWorld({
+    id: h.id,
+    parent: 'hero',
+    title: h.title,
+    tile: `ui.world-${h.id}`,
+    color: h.color,
+    nameVoice: `hero.${h.id}.name`,
+    hello: `hero.${h.id}.hello`,
+    pick: 'hero.pickGame',
+    backdrop: h.backdrop,
+    music: 'hero',
+    companion: { picture: friend },
+    art: [],
+    pictures: [h.backdrop, friend],
+    comingSoon: h.soon.map((s) => `ui.tile-${s}`),
+    comingSoonVoice: 'hero.soon',
+  });
+}

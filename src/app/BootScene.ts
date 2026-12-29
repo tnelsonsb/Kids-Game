@@ -2,12 +2,14 @@ import Phaser from 'phaser';
 import { makeFxTextures } from '../core/fx/particles';
 import { MENUS, plays3D, prepare3D } from '../core/three/mode';
 import { DESIGN, RENDER_SCALE } from '../core/layout';
+import { imagesWithKeys } from '../manifests/images';
 import { queueImages, startupImages } from './artLoader';
 import { app } from './context';
+import { worldTiles } from './registry';
 
 /**
- * Loads the shared pictures (buttons, chef, bear, stickers, the hub's kitchen; all
- * precached on the device), shows three bouncing dots meanwhile, then goes to the
+ * Loads the shared pictures (buttons, chef, bear, the hub's kitchen; all
+ * precached on the device) and the home screen's tiles, shows three bouncing dots meanwhile, then goes to the
  * Start scene. Each food's own pictures load later, when it's picked (LoadingScene).
  */
 export class BootScene extends Phaser.Scene {
@@ -25,6 +27,8 @@ export class BootScene extends Phaser.Scene {
     // The art gallery wants to see everything.
     const q = new URLSearchParams(location.search);
     queueImages(this, startupImages(q.has('gallery')));
+    // (The home screen comes next. Its tiles are freed again when it's left.)
+    queueImages(this, imagesWithKeys(worldTiles()));
   }
 
   create(): void {

@@ -147,6 +147,10 @@ those (especially `v3-to-v4-migration`) before using an unfamiliar API.
 - `npm run play-all [-- worlds]`: plays every game to its sticker with random taps, from the offline copy with the server switched
   off (after `npm run build`). `npm run store-shots`: App Store pictures of home, Zip, train and Tug into art/store/. Both drive an
   invisible Edge through scripts/play/browser.ts; run one at a time, they are heavy.
+- `npm run step-pictures -- --to art/after [worlds or games]`: a picture of every step (after `npm run build`), and the photo memory per
+  game. art/before/ = the look before the graphics work (tag `before-graphics`): never overwrite it.
+- `npm run check-art`: every model against the saved list scripts/art-list.json (keys, photo facts, part and special material names, no
+  textures / compression / animation, 8 MB). `-- --prove` = breaks copies to test the check, `-- --save` = new list after an approved change.
 - `npm run typecheck`
 
 
@@ -513,7 +517,38 @@ src/
                      goes up, never down again), ClearStep (he carries a thing under the finger; `quick` = how light it is; a tap works too),
                      DonutStep (a tap = a push up the hill), BridgeStep (hold: the ducks cross, counted; let go: they wait), JamStep (he
                      can't open the jar, a tiny duck can; toast for all).
+                     ZIP LINE (recipe.gap; a PUZZLE): Gap.ts = two roofs far apart, the posts, the hero, the teddies at home. ZipLineStep = draw the
+                     rope around what's in the way (boing = stops there and goes on; touch the line further back = on from there), Zip rides
+                     exactly that line (zipRide.ts: loops turn him upside down) and brings the teddies home; `silly` = the last ride.
                      SuitStep takes what to put on and where (`things`) from the recipe; each hero's gear = GEAR in Hero3D.ts.
+                     SPECIAL DELIVERY (recipe.doors; a PUZZLE): Doors.ts = Zip's roof and a house with a spot for six doors; each round hangs up new
+                     ones (white leaf + tint, sign on a dark plate so it shows on every color). DeliverStep = a card shows a door, tap the same
+                     one (puzzle/clues.ts: color / color + sign / the card turns around after a look; tapping it = another look, counts as
+                     some help); two parcels a round. FrogsStep = the parcel that hops away, then frogs everywhere.
+                     WINDOW WASH (recipe.wall; easygoing): Wall.ts = Zip on his rope, watches the finger. WashStep = windows with splats of mud that
+                     shrink under the sponge (RUB = how fast; the last bits fall off), a guest inside waves; `bath` = the mole in his tub.
+                     SCOOT'S PUZZLES (recipe.lane, with things standing in her street): SKATE PARK: SkateStep = holes in the path, drag in the
+                     piece that fits, then she rides it by herself (tap = trick; `silly` = the trampoline). parkShapes.ts = how high the path
+                     is over each piece, shared by the 3D models and the ride. HIDE AND SEEK: SeekStep = the moles hide, she counts, tap where
+                     they are (tricky: one sneaks to another place, blue hat first; `leaf` = the silly one). BUBBLE POP (easygoing): Blower.ts =
+                     the button and the bubble at her wand; BlowStep, LotsStep, GiantStep.
+                     KITE'S OTHER GAMES (recipe.sky without a hill = she flies from the start; Sky keeps what steps leave for each other:
+                     found, arch, tree, passengers). STARRY NIGHT: StarlineStep = stars with dots, tap them in counting order, the line
+                     becomes a picture (starShapes.json = the corners of all nine, shared by game, 3D models and flat art; tricky = guess it
+                     after 5 stars), MoonStep. RAINBOW PAINTER: Arch.ts = six stripes from one white picture; ArcsStep = fly through a cloud,
+                     the ribbon takes its color (`hero.ribbon`), mix two (`mixes`), then paint the stripe; SneezeStep. BABY BIRDS (easygoing):
+                     NestTree.ts = the tree, its nests, BabyBird (sit / open / sleep); GatherStep, NestsStep (high, low, middle), SqueezeStep,
+                     BerriesStep. glowAt.ts = the breathing light behind the right thing.
+                     TUG'S OTHER GAMES (recipe.ground, like Super Strong). STACK AND SMASH: StackStep = hand Tug what comes next (copy colors /
+                     big to small / how does the pattern go on), then a tap = one poke; Tumble.ts = things fall, bounce and roll;
+                     WakeStep = a mole asleep in the bottom box. MOVING DAY: PackStep = furniture fills cells (packing.ts: what fits, and
+                     can the rest still go in? so it never gets stuck; layouts are recipe data, every cell filled); RoomsStep = each thing into
+                     its room, then Tug on the quacking sofa. TUG OF WAR (easygoing): TeamRope.ts = the rope, the moles, the friends, the mud
+                     (kept in ground.rope for all steps); PullStep (slide, hold or tap; `alone` = the moles win, `sneezeAt`), CallStep, MudStep.
+    puzzle/          FOR EVERY PUZZLE GAME: levels.ts (PuzzleLevels: level 1 to 3 per puzzle, saved as counter "puzzle.<id>.level"; two rounds
+                     without help = up, a lot of help = down; the parents' setting `puzzles` easy / auto / tricky), PuzzleHelp.ts (wrong tries:
+                     a word → the way glows → the hand shows it → the hero does it), maze.ts (what a line bumps into, the way around).
+                     Hints wait `thinkMs` (recipe, 12 s) instead of 5. After changing a maze: `npm run check-mazes` (import-free files, run by Node).
     winter/          WINTER ENGINE: WinterScene plays a WinterRecipe (types.ts: steps from STEP_TYPES).
 
                      Winter.ts = the snowy scene that persists (Bear in a knit hat, falling snow that
@@ -651,6 +686,17 @@ src/
                      heroes.ts = Scoot's helmet and bubble wand)
                      sky-rescue/ = a HeroRecipe with the sky (Kite). Art group sky; 3D: scripts/models/skyrescue.ts (heroes.ts = her mask, wing
                      and bows). `node scripts/make-hero-models.ts sky` = only that file
+                     zip-line/ = a HeroRecipe with a gap (world: zip; mazes.ts = four mazes per level). Art group zipline (make-hero-art.py);
+                     3D: scripts/models/zipline.ts. Borrows from swing and sky
+                     special-delivery/, window-wash/ = HeroRecipes (world: zip). Art groups delivery, wash (make-hero-art.py); 3D:
+                     scripts/models/delivery.ts, wash.ts. Friends, kitten and mole are borrowed
+                     skate-park/, hide-seek/, bubble-pop/ = HeroRecipes (world: scoot). Art groups skatepark, hideseek, bubblepop
+                     (make-hero-art.py); 3D: scripts/models/skatepark.ts, hideseek.ts. Street, moles, bubble and toys are borrowed
+                     starry-night/, rainbow-painter/, baby-birds/ = HeroRecipes (world: kite). Art groups starry, painter, birds
+                     (make-hero-art.py; draw with <path>, not <polygon>: step icons lose polygons); 3D: scripts/models/starry.ts, painter.ts,
+                     birds.ts. Sky, clouds, hill and umbrella are borrowed
+                     stack-smash/, moving-day/, tug-of-war/ = HeroRecipes (world: tug). Art groups stack, moving, rope (make-hero-art.py); 3D:
+                     scripts/models/stack.ts, moving.ts (150 px = one cell), rope.ts. Street, farm, moles and the friends' pictures are borrowed
                      doodle/, coloring/, magic/, scratch/ = StudioRecipes (world: studio). Shared studio
 
                      settings (paper, colors, Bear) in studioShared.ts. coloring/pages.ts = the pages as
@@ -713,7 +759,11 @@ src/
 
   startup. STICKERS are not shared: a game's stickers must live in one of its `art` groups (pizza
 
-  lists "stickers"), and the sticker book loads every sticker (LoadingScene `keys`) when opened. Each activity lists its picture groups in `art` (registry);
+  lists "stickers"), and the sticker book loads them one WORLD at a time (the last world's are freed). MENU TILES
+
+  (`ui.world-*`, `ui.tile-*`) aren't shared either: only the open menu's are loaded (images.ts isMenuTile). VOICE CLIPS: only
+
+  the last 20 stay in memory (WebAudioService KEEP_CLIPS). `?debug` shows what pictures and clips take. Each activity lists its picture groups in `art` (registry);
 
   LoadingScene loads them when its tile is tapped, the hub releases them (and painted dish/cupcake
 
@@ -791,6 +841,9 @@ src/
 
   Steps call `beginEnding()` when the child has done enough, celebrate, then `finish()`.
 
+- **Worlds inside worlds**: `parent: '<id>'` puts a world's tile in that world's mini-hub instead of on Home (the four heroes in the
+  Whoosh Squad); the house button goes up one level. `companion: { picture }` = a friend who waves there, `pictures` = single
+  pictures it borrows (its backdrop). The sticker book keeps one tab per HOME world, pages hero by hero.
 - **Worlds**: `registerWorld` in src/worlds/index.ts. Tile art `ui.world-<id>` (460x460), words
 
   in manifests/voiceLines.ts, art groups loaded when its mini-hub opens. Activities pick a world
@@ -1047,7 +1100,7 @@ offline packaging, before going native):
 
    fireworks at night), SCRATCH PICTURES (space, sea, sky). New sfx: crayon, brush, stamp, scratch,
 
-   rain, firework; music "studio". Not iPad-tested yet: drawing speed on the iPad 8 is the thing to check.
+   rain, firework; music "studio". Tested on the iPad 8 with the 3D version (Phase 8 of 16): "Runs great".
 
 15. ✅ WINTER world (Dec 2026, owner's pick: Christmas tree, snowman, sledding, lights on houses):
 
@@ -1097,23 +1150,23 @@ offline packaging, before going native):
    Dec 2026: owner tested on the iPad 8, "Runs great". Store screenshots: art/store/ipad + iphone.
    Release (owner's OK, Dec 2026): every `view3d` and MENUS are 'on' and 3D is merged into main (website + TestFlight). Last 2D-only main: commit e4897fb.
 17. BEAR CITY world (branch `city`, plan + phases in Docs/CITY_PLAN.md; stop for the owner's OK after each phase).
-   Phase 1 (sound at launch, app only) built Dec 2026, not yet tested on the iPad: platform/launchSound.ts →
+   Phase 1 (sound at launch, app only) built Dec 2026. KNOWN PROBLEM (owner, Dec 29 2026): in the iPad app the sound does NOT start by itself /
+   come back after another app; not looked into yet. platform/launchSound.ts →
    audio.startWithoutTap(). A muted iPad stays quiet until the first tap (audio session "ambient", then "playback").
    Back from the background: WebAudioService checks that the sound's clock really moves, and sets the sound up
    again if not, or always after 20 s away. The website still needs the first tap.
    Phase 2 (Bear City world, city engine, GARBAGE TRUCK) built
-   Dec 2026, not yet on the iPad. Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
+   Dec 2026. All four city games work on the iPad 8 (owner, Dec 29 2026). Home shows seven worlds as rows of 4 and 3 (TileGrid.layout). 
    Phase 3 (voice): the owner approved the words (Docs/CITY_WORDS.md) and all 184 clips are recorded, Dec 2026; the owner
-   still has to listen (`node scripts/world-words.ts city --listen` makes the page). The ElevenLabs key is only in the
+   listened: fine (`node scripts/world-words.ts city --listen` makes a page that plays them). The ElevenLabs key is only in the
    Kids-Game-voice folder's .env: run make_voice.py from there with full paths to this folder.
-   Phase 4 (FIRE RESCUE) built Dec 2026, not yet on the iPad. A photo pose with `menu: true` is skipped in games
+   Phase 4 (FIRE RESCUE) built Dec 2026. A photo pose with `menu: true` is skipped in games
    (the town picture: saves 11 MB in every city game).
-   Phase 5 (TRAIN YARD) built Dec 2026, not yet on the iPad: photos 51 MB, about 170 draw calls at most.
-   Phase 6 (AIRPORT, the last of the four city games) built Dec 2026, not yet on the iPad: photos 40 MB, about 100 draw
+   Phase 5 (TRAIN YARD) built Dec 2026: photos 51 MB, about 170 draw calls at most.
+   Phase 6 (AIRPORT, the last of the four city games) built Dec 2026: photos 40 MB, about 100 draw
    calls.
    Phase 7 (icon = Bear behind the fire truck in 3D, launch screen, the name "Theo's Game" everywhere, store text, screenshots, all
-   30 games played offline on the PC) built Dec 2026, not yet on the iPad. Next, the owner's decision: iPad test, merge into main, TestFlight.
-   The owner holds the next TestFlight build until there is more to test.
+   30 games played offline on the PC) built Dec 2026. Merged into main.
 18. SUPERHERO world, the Whoosh Squad (branch `hero`, plan + phases in Docs/HERO_PLAN.md; stop for the owner's OK after each phase).
    Phase 1 (drawings) made Dec 2026, OK'd: the owner chose the Zip with the flying cap and goggles ("zip"; the other one is "zip-a",
    pictures only). scripts/models/heroes.ts (one body for all four), giggle.ts (mole, bus, hook, wand);
@@ -1125,16 +1178,32 @@ offline packaging, before going native):
    scripts/make_voice.py says which line ids (world.hero, hero.*, swing.*, giggle.*, sky.*, strong.*) get which voice, so a plain
    `make-voice` does the right thing. All 278 clips recorded Dec 26 2026; the owner listened: "All good". Hero games never use common.*
    or garage.paint.* lines (that's the other narrator): the same words are hero.count.*, hero.cape.*, hero.sticker, hero.doneHint.
-   Phase 4 (the world, eight home tiles, hero engine, ROOFTOP SWING; the other three heroes have a cone) built Dec 2026, not yet on
-   the iPad. On the PC: 60 fps, 56 MB of photos, about 60 draw calls.
-   Phase 5 (Scoot: CATCH THE GIGGLE GANG) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 63 draw calls at most.
-   Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
-   Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026, not yet on the iPad. On the PC: 60 fps, 46 MB of
+   Phase 4 (the world, eight home tiles, hero engine, ROOFTOP SWING; the other three heroes have a cone) built Dec 2026. On the PC: 60 fps, 56 MB of photos, about 60 draw calls.
+   Phase 5 (Scoot: CATCH THE GIGGLE GANG) built Dec 2026. On the PC: 60 fps, 38 MB of photos, 63 draw calls at most.
+   Phase 6 (Kite: FLY TO THE RESCUE) built Dec 2026. On the PC: 60 fps, 38 MB of photos, 64 draw calls at most.
+   Phase 7 (Tug: SUPER STRONG, the last of the four hero games) built Dec 2026. On the PC: 60 fps, 46 MB of
    photos, 55 draw calls at most.
    Phase 8 (release materials) made Dec 2026: store text, screenshots 1, 2, 5 and 8 (home, swing, train, Tug), KIDS_CATEGORY.md, Apple's
    privacy manifest (ios/App/App/PrivacyInfo.xcprivacy), sticker book tabs per world, all 34 games
    played offline on the PC. The owner played it on the iPad 8 over Wi-Fi, Dec 26: "It runs great". TestFlight build 32 (from `hero`) works on it
    in airplane mode, Dec 26. The owner confirmed that the second narrator's voice allows commercial use. Merged into main Dec 26 2026.
    Next, the owner's step: submit in App Store Connect. Ask before every TestFlight build.
+19. HERO SUB-WORLDS (branch `hero-worlds`, plan + phases in Docs/HERO_WORLDS_PLAN.md; stop for the owner's OK after each phase).
+   ALL SEVEN PHASES DONE: the owner tested the 12 new games on the iPad 8 and listened to all their voice clips, Dec 29 2026: all work well.
+   Merged into main Dec 29 2026 (tag `before-graphics`). Graphics work by another agent goes on the `graphics` branch: AGENTS.md, Docs/GRAPHICS_BRIEF.md
+   and Docs/GRAPHICS_HANDOFF.md (read that one before changing any graphics or character movement).
+   Phase 1 (memory: menu tiles, sticker book, voice clips; numbers in the ?debug box) built Dec 26 2026.
+   Phase 2 (hero menus: worlds `zip`, `scoot`, `kite`, `tug` inside `hero`; 12 games shown with a cone) built Dec 26 2026.
+   `make-voice --only` also redoes other lines with the same
+   words, so keep stand-in words different from recorded ones.
+   Phase 3 (puzzle levels, parents' "Puzzles" setting, ZIP LINE) built Dec 26 2026. On the PC: 60 fps, 36 MB of photos.
+   Phase 4 (SPECIAL DELIVERY, WINDOW WASH) built Dec 26 2026; 39 and 27 MB of photos. The owner approved the words of all three games
+   and of the hero menus; all 156 clips recorded Dec 26 2026 with the squad's narrator (2269 credits).
+   Phase 5 (Scoot: SKATE PARK, HIDE AND SEEK, BUBBLE POP) built Dec 26 2026; 20, 36 and 29 MB of
+   photos, 56 fps on the PC. The owner OK'd the words; all 126 clips recorded Dec 26 2026 with the squad's narrator (1711 credits).
+   Phase 6 (Kite: STARRY NIGHT, RAINBOW PAINTER, BABY BIRDS) built Dec 26 2026; 27, 17 and 39 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 167 clips recorded Dec 26 2026 with the squad's narrator (2228 credits).
+   Phase 7 (Tug: STACK AND SMASH, MOVING DAY, TUG OF WAR) built Dec 26 2026; 20, 24 and 25 MB of photos, 56 fps on
+   the PC. The owner OK'd the words; all 152 clips recorded Dec 26 2026 with the squad's narrator (2015 credits).
 Anytime: parent stats per food/vehicle, speed tuning if the iPad 8 ever feels slow.
 

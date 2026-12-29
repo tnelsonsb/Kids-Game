@@ -14,6 +14,12 @@ interface CurrentMusic {
 /** Music sits well under effects and voice. */
 const MUSIC_LEVEL = 0.55;
 const DUCK_LEVEL = 0.3;
+/**
+ * How many voice clips stay in memory, ready to play again at once. An unpacked clip takes about
+ * half a MB, so keeping every line ever said would slowly fill an older iPad. A dropped one is
+ * simply read from the device again the next time it's said.
+ */
+const KEEP_CLIPS = 20;
 /** App only: away for longer than this, and the sound is set up fresh on return. */
 const LONG_AWAY_MS = 20000;
 
@@ -37,9 +43,13 @@ export class WebAudioService implements AudioService {
   private voiceBus!: GainNode;
   private noise!: AudioBuffer;
   private buffers = new Map<string, Promise<AudioBuffer | null>>();
+  /** The voice clips said last, the newest at the end (KEEP_CLIPS). `buffer` = it's there. */
+  private clips = new Map<string, { loading: Promise<AudioBuffer | null>; buffer?: AudioBuffer }>();
   private music?: CurrentMusic;
   private wantedMusic?: string;
-  private clip?: { source: AudioBufferSourceNode; done: () => void };
+  private clip?: { url: string; source: AudioBufferSourceNode; done: () => void };
+  /** Counts up with every clip that is asked for or stopped. */
+  private clipRun = 0;
   private musicVolume = 0.5;
   private sfxVolume = 0.9;
   private ducked = false;
@@ -181,8 +191,10 @@ export class WebAudioService implements AudioService {
   async playClip(url: string): Promise<void> {
     if (!this.ctx) return;
     this.stopClip();
-    const buf = await this.loadBuffer(url);
-    if (!buf || !this.ctx) return;
+    const run = this.clipRun;
+    const buf = await this.loadClip(url);
+    // (Stopped, or another line was asked for, while this one was still loading? Then stay quiet.)
+    if (!buf || !this.ctx || run !== this.clipRun) return;
     return new Promise((resolve) => {
       const src = this.ctx!.createBufferSource();
       src.buffer = buf;
@@ -192,12 +204,13 @@ export class WebAudioService implements AudioService {
         resolve();
       };
       src.onended = done;
-      this.clip = { source: src, done };
+      this.clip = { url, source: src, done };
       src.start();
     });
   }
 
   stopClip(): void {
+    this.clipRun++;
     if (!this.clip) return;
     const { source, done } = this.clip;
     this.clip = undefined;
@@ -207,6 +220,12 @@ export class WebAudioService implements AudioService {
       /* already stopped */
     }
     done();
+  }
+
+  clipMemory(): { count: number; bytes: number } {
+    let bytes = 0;
+    for (const { buffer } of this.clips.values()) if (buffer) bytes += buffer.length * buffer.numberOfChannels * 4;
+    return { count: this.clips.size, bytes };
   }
 
   setMusicVolume(volume: number): void {
@@ -357,18 +376,37 @@ export class WebAudioService implements AudioService {
     }, 700);
   }
 
+  /** A sound effect or a song: stays in memory once it's loaded. */
   private loadBuffer(url: string): Promise<AudioBuffer | null> {
     let p = this.buffers.get(url);
-    if (!p) {
-      p = fetch(url)
-        .then((r) => r.arrayBuffer())
-        .then((data) => this.ctx!.decodeAudioData(data))
-        .catch((err) => {
-          console.warn(`[audio] could not load ${url}`, err);
-          return null;
-        });
-      this.buffers.set(url, p);
-    }
+    if (!p) this.buffers.set(url, (p = this.fetchBuffer(url)));
     return p;
+  }
+
+  /** A voice clip: only the last few stay in memory (KEEP_CLIPS). */
+  private loadClip(url: string): Promise<AudioBuffer | null> {
+    const clip = this.clips.get(url) ?? { loading: this.fetchBuffer(url) };
+    // (Taken out and put back = now the newest.)
+    this.clips.delete(url);
+    this.clips.set(url, clip);
+    void clip.loading.then((buffer) => {
+      if (buffer) clip.buffer = buffer;
+      else if (this.clips.get(url) === clip) this.clips.delete(url); // (couldn't be read: try again next time)
+    });
+    for (const old of this.clips.keys()) {
+      if (this.clips.size <= KEEP_CLIPS) break;
+      if (old !== url && old !== this.clip?.url) this.clips.delete(old); // (never the one being said)
+    }
+    return clip.loading;
+  }
+
+  private fetchBuffer(url: string): Promise<AudioBuffer | null> {
+    return fetch(url)
+      .then((r) => r.arrayBuffer())
+      .then((data) => this.ctx!.decodeAudioData(data))
+      .catch((err) => {
+        console.warn(`[audio] could not load ${url}`, err);
+        return null;
+      });
   }
 }

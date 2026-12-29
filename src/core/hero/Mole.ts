@@ -19,6 +19,8 @@ export class Mole {
   running = false;
   /** Waving with one paw. */
   waving = false;
+  /** Both paws on a rope. */
+  pulling = false;
   /** Looking down, a little ashamed. */
   sorry = false;
   private all: Phaser.GameObjects.Container;
@@ -75,11 +77,11 @@ export class Mole {
     this.all.add(this.held);
   }
   /** Something funny on its head, over the cap. */
-  wear(key?: string, scale = 1): void {
+  wear(key?: string, scale = 1, angle = 168): void {
     this.hat?.destroy();
     this.hat = undefined;
     if (!key) return;
-    this.hat = addArt(this.scene, -6, -212, key).setAngle(168);
+    this.hat = addArt(this.scene, -6, -212, key).setAngle(angle);
     this.hat.setScale(this.hat.scaleX * scale, this.hat.scaleY * scale);
     this.head.add(this.hat);
   }
@@ -106,7 +108,7 @@ export class Mole {
     const step = t * 12;
     this.hop.target = 0;
     this.tilt.target = this.sorry ? 7 : laughing ? 5 * Math.sin(t * 17) : this.floating ? 9 * Math.sin(t * 1.7) : 3 * Math.sin(t * 1.9);
-    this.armUp.target = this.held ? -0.75 : this.floating ? 1.5 + 0.35 * Math.sin(t * 3) : laughing ? 1.0 + 0.3 * Math.sin(t * 20) : this.running ? 1.2 : this.sorry ? 0.1 : 0.45;
+    this.armUp.target = this.held || this.pulling ? -0.75 : this.floating ? 1.5 + 0.35 * Math.sin(t * 3) : laughing ? 1.0 + 0.3 * Math.sin(t * 20) : this.running ? 1.2 : this.sorry ? 0.1 : 0.45;
     for (const s of [this.hop, this.tilt, this.armUp]) for (let i = 0; i < 2; i++) s.step(dt / 2);
     if (this.hop.value < 0) {
       this.hop.value = 0;

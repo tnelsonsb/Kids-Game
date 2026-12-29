@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { app } from '../../app/context';
 import { setBaseScale } from '../art';
 import { groundShadow } from '../three/groundShadow';
-import { createHero, type Hero, heroFeet } from './Hero';
+import { createHero, type Hero, heroFeet, lastCape } from './Hero';
+import type { TeamRope } from './TeamRope';
 import type { HeroRecipe, Look, Point } from './types';
 
 /** How high his hands are when he holds something over his head, from the ground (stage px at size 1). */
@@ -16,6 +17,8 @@ export class Ground {
   readonly hero: Hero;
   /** How big he is (1 = as in the recipe), and where his feet are. */
   readonly at: Look;
+  /** Tug of War: the rope and who holds it (made by the first step, stays). */
+  rope?: TeamRope;
   private stomped = 0;
 
   constructor(
@@ -23,7 +26,7 @@ export class Ground {
     private r: HeroRecipe,
   ) {
     this.at = this.home;
-    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: r.capes[0].color });
+    this.hero = createHero(scene, 0, 0, r.hero, { scale: r.scale, cape: lastCape(r) });
     this.hero.container.setDepth(100);
     groundShadow(scene, this.hero.container, { width: 270, height: 56, feet: heroFeet(r.hero) }, () => this.at.roofY + 6);
     const tick = (_t: number, delta: number) => this.tick(Math.min(delta, 50) / 1000);

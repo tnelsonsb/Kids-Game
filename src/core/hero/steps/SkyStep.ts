@@ -36,7 +36,7 @@ export abstract class SkyStep<Cfg> extends HeroStep<Cfg> {
   protected poke(): void {
     const { sky } = this;
     sky.jiggle();
-    if (sky.riders.length) app.audio.playSfx('quack', { pitch: 1.3 });
+    if (sky.riders.length) app.audio.playSfx(sky.passengers.length ? 'whistle' : 'quack', { pitch: 1.4 });
     else if (this.scene.time.now - this.looped > 2600) {
       this.looped = this.scene.time.now;
       sky.hero.loop();

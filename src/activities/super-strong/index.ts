@@ -12,7 +12,7 @@ class SuperStrongScene extends HeroScene {
 
 registerActivity({
   id: 'super-strong',
-  world: 'hero',
+  world: 'tug',
   title: 'Super Strong',
   icon: 'ui.tile-super-strong',
   color: 0x8f6cc8,
