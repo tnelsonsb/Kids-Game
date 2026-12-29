@@ -8,7 +8,7 @@ Copy the block below for each game or world, newest first. The look before the w
 ## Garage / Fire Truck
 
 ### Status
-Waiting for Tim's review of the water cannon on iPad 8. Tim confirmed the truck preview worked and approved the FireSpecial visual exception on December 29, 2026. Tim selected concept A on December 29, 2026. Branch graphics-fire-truck from graphics at 2c2c790.
+Approved by Tim on December 29, 2026, including the Garage fire truck and water cannon visuals. Tim approved the FireSpecial visual exception for this effect only. Branch graphics-fire-truck from graphics at 2c2c790.
 
 ### Changed
 - src/core/garage/steps/specials.ts changes FireSpecial visuals only. A blue and yellow nozzle swings up on approach, recoils at the tap and folds away. Two reusable Phaser Graphics objects draw the nozzle and a continuous arc with travelling reflections, droplets, foam and rising steam. The visible outlet follows the ladder at the existing waterFrom.x. The original 480 ms travel, 700 ms splash sound, 500 ms delay plus 1500 ms flame shrink, completion callback, tap and automatic trigger remain in place. City SprayStep is separate and untouched.
@@ -37,7 +37,7 @@ Stickers can still cover the window. Protecting the view would require changing 
 
 ### Known problems and checks not run
 - Setup, typecheck, build, check-art (822 models), five picture renders, step-pictures through the sticker for Fire Truck and Fire Rescue, and play-all garage offline (4/4) passed on Windows. Tested a targeted combination of drags and taps, blue paint, star, heart and one hop. Desktop test frames do not measure device performance.
-- Tim still needs to check the new effect and 55 to 60 fps on iPad 8. No agent device or TestFlight run. The installer reported five existing dependency warnings. No dependency changes.
+- The iPad 8 target of 55 to 60 fps remains unverified. No agent device or TestFlight run. The installer reported five existing dependency warnings. No dependency changes.
 - Local art/Water-Cannon.html contains the spray replay. Fire Truck step captures after the water update are in art/water-final-steps. The separate replay captures the tap because the standard drive screenshot is taken too early.
 - Local review in the separate worktree under art/Fire-Truck.html includes the 32-frame replay. Standard final captures are under art/after. The gallery uses the targeted blue run for steps 3 and 4 to match the original paint.
 
